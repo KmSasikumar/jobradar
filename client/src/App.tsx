@@ -20,6 +20,7 @@ import {
   Bell,
   Copy,
   X,
+  LogOut,
 } from 'lucide-react';
 
 // ==================== TYPES & INTERFACES ====================
@@ -393,6 +394,20 @@ export default function App() {
   const [referrals, setReferrals] = useState<ReferralContact[]>([]);
   const [assessments, setAssessments] = useState<AssessmentItem[]>([]);
   const [apiConnected, setApiConnected] = useState<boolean>(false);
+  const [currentUser, setCurrentUser] = useState<{
+    id: string;
+    name: string;
+    email: string;
+    headline: string;
+  } | null>(null);
+  const [authChecked, setAuthChecked] = useState<boolean>(false);
+  const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin');
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authHeadline, setAuthHeadline] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
   const [nowTick, setNowTick] = useState<number>(Date.now());
 
   // Navigation & UI Tabs
@@ -495,7 +510,7 @@ export default function App() {
     ) => {
       try {
         localStorage.setItem(
-          CACHE_KEY,
+          cacheKeyFor(),
           JSON.stringify({
             applications: nextApps,
             referrals: nextRefs,
@@ -509,14 +524,50 @@ export default function App() {
     []
   );
 
+  // Offline cache is keyed per account so one browser never shows another user's data.
+  const cacheKeyFor = () => {
+    const uid = localStorage.getItem('jobradar_user_id') || 'anon';
+    return `${CACHE_KEY}_${uid}`;
+  };
+
+  // Authenticated API calls: attach the session token; a 401 ends the session.
+  const apiFetch = useCallback(async (url: string, init: RequestInit = {}) => {
+    const token = localStorage.getItem('jobradar_token') || '';
+    const res = await fetch(url, {
+      ...init,
+      headers: {
+        ...(init.headers || {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+    if (res.status === 401) {
+      localStorage.removeItem('jobradar_token');
+      localStorage.removeItem('jobradar_user_id');
+      setCurrentUser(null);
+    }
+    return res;
+  }, []);
+
   // Initial fetch from Express REST API (with fallback to empty/cached state when previewed standalone)
   const fetchFromBackend = useCallback(async () => {
     try {
       const [appsRes, refsRes, asmtsRes] = await Promise.all([
-        fetch(`${API_BASE}/applications`),
-        fetch(`${API_BASE}/referrals`),
-        fetch(`${API_BASE}/assessments`),
+        apiFetch(`${API_BASE}/applications`),
+        apiFetch(`${API_BASE}/referrals`),
+        apiFetch(`${API_BASE}/assessments`),
       ]);
+      if (
+        appsRes.status === 401 ||
+        refsRes.status === 401 ||
+        asmtsRes.status === 401
+      ) {
+        // Session ended: never fall back to cached data for a signed-out user.
+        setApplications([]);
+        setReferrals([]);
+        setAssessments([]);
+        setApiConnected(false);
+        return;
+      }
       if (appsRes.ok && refsRes.ok && asmtsRes.ok) {
         const [appsData, refsData, asmtsData] = await Promise.all([
           appsRes.json(),
@@ -536,7 +587,7 @@ export default function App() {
 
     setApiConnected(false);
     try {
-      const raw = localStorage.getItem(CACHE_KEY);
+      const raw = localStorage.getItem(cacheKeyFor());
       if (raw) {
         const parsed = JSON.parse(raw);
         setApplications(Array.isArray(parsed.applications) ? parsed.applications : []);
@@ -546,11 +597,42 @@ export default function App() {
     } catch {
       // Start with clean empty arrays
     }
-  }, [syncCache]);
+  }, [syncCache, apiFetch]);
+
+  // Validate a saved session on load, then load data only for a signed-in user.
+  useEffect(() => {
+    const token = localStorage.getItem('jobradar_token');
+    if (!token) {
+      setAuthChecked(true);
+      return;
+    }
+    apiFetch(`${API_BASE}/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (res) => {
+        if (res.ok) {
+          const me = await res.json();
+          setCurrentUser(me);
+          localStorage.setItem('jobradar_user_id', me.id);
+        } else {
+          localStorage.removeItem('jobradar_token');
+          localStorage.removeItem('jobradar_user_id');
+        }
+      })
+      .catch(() => {})
+      .finally(() => setAuthChecked(true));
+  }, []);
 
   useEffect(() => {
-    fetchFromBackend();
-  }, [fetchFromBackend]);
+    if (currentUser) {
+      fetchFromBackend();
+    } else if (authChecked) {
+      setApplications([]);
+      setReferrals([]);
+      setAssessments([]);
+      setApiConnected(false);
+    }
+  }, [fetchFromBackend, currentUser, authChecked]);
 
   // ==================== COMPUTED DASHBOARD & WEEKLY STATS ====================
   const stats = useMemo(() => {
@@ -928,7 +1010,7 @@ export default function App() {
 
     if (editingAppId) {
       try {
-        const res = await fetch(`${API_BASE}/applications/${editingAppId}`, {
+        const res = await apiFetch(`${API_BASE}/applications/${editingAppId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -966,7 +1048,7 @@ export default function App() {
 
     // Create new application
     try {
-      const res = await fetch(`${API_BASE}/applications`, {
+      const res = await apiFetch(`${API_BASE}/applications`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -1008,7 +1090,7 @@ export default function App() {
     if (!target || target.status === newStatus) return;
 
     try {
-      const res = await fetch(`${API_BASE}/applications/${appId}/status`, {
+      const res = await apiFetch(`${API_BASE}/applications/${appId}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
@@ -1044,7 +1126,7 @@ export default function App() {
     const target = applications.find((a) => a.id === appId);
     if (!target) return;
     try {
-      await fetch(`${API_BASE}/applications/${appId}`, { method: 'DELETE' });
+      await apiFetch(`${API_BASE}/applications/${appId}`, { method: 'DELETE' });
     } catch {
       // Offline fallback
     }
@@ -1095,7 +1177,7 @@ export default function App() {
 
     if (editingAsmtId) {
       try {
-        const res = await fetch(`${API_BASE}/assessments/${editingAsmtId}`, {
+        const res = await apiFetch(`${API_BASE}/assessments/${editingAsmtId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(asmtForm),
@@ -1129,7 +1211,7 @@ export default function App() {
     }
 
     try {
-      const res = await fetch(`${API_BASE}/assessments`, {
+      const res = await apiFetch(`${API_BASE}/assessments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(asmtForm),
@@ -1169,7 +1251,7 @@ export default function App() {
       if (!target) return;
       const nextDone = !target.done;
       try {
-        const res = await fetch(`${API_BASE}/assessments/${sourceId}/done`, {
+        const res = await apiFetch(`${API_BASE}/assessments/${sourceId}/done`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ done: nextDone }),
@@ -1211,7 +1293,7 @@ export default function App() {
         nextStepCompletedAt: nextDone ? Date.now() : null,
       };
       try {
-        const res = await fetch(`${API_BASE}/applications/${sourceId}`, {
+        const res = await apiFetch(`${API_BASE}/applications/${sourceId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -1244,7 +1326,7 @@ export default function App() {
 
   const handleDeleteAssessment = async (asmtId: string) => {
     try {
-      await fetch(`${API_BASE}/assessments/${asmtId}`, { method: 'DELETE' });
+      await apiFetch(`${API_BASE}/assessments/${asmtId}`, { method: 'DELETE' });
     } catch {
       // Offline fallback
     }
@@ -1298,7 +1380,7 @@ export default function App() {
 
     if (editingRefId) {
       try {
-        const res = await fetch(`${API_BASE}/referrals/${editingRefId}`, {
+        const res = await apiFetch(`${API_BASE}/referrals/${editingRefId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -1326,7 +1408,7 @@ export default function App() {
     }
 
     try {
-      const res = await fetch(`${API_BASE}/referrals`, {
+      const res = await apiFetch(`${API_BASE}/referrals`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -1370,7 +1452,7 @@ export default function App() {
       : target.dateLastContact;
 
     try {
-      const res = await fetch(`${API_BASE}/referrals/${refId}/stage`, {
+      const res = await apiFetch(`${API_BASE}/referrals/${refId}/stage`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ stage: newStage, status: newStage, dateLastContact }),
@@ -1399,7 +1481,7 @@ export default function App() {
 
   const handleDeleteReferral = async (refId: string) => {
     try {
-      await fetch(`${API_BASE}/referrals/${refId}`, { method: 'DELETE' });
+      await apiFetch(`${API_BASE}/referrals/${refId}`, { method: 'DELETE' });
     } catch {
       // Offline fallback
     }
@@ -1428,7 +1510,7 @@ export default function App() {
 
     // Try server-side bulk import endpoint first
     try {
-      const res = await fetch(`${API_BASE}/import`, {
+      const res = await apiFetch(`${API_BASE}/import`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsed),
@@ -1606,7 +1688,7 @@ export default function App() {
   const handleExportJson = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      candidate: 'K. Sasikumar Yadav',
+      candidate: currentUser ? currentUser.name : '',
       applications,
       referrals,
       assessments,
@@ -1654,6 +1736,191 @@ export default function App() {
   );
 
   // ==================== RENDER ====================
+  // ==================== AUTH: SIGN UP / SIGN IN ====================
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+    setAuthBusy(true);
+    try {
+      const endpoint =
+        authMode === 'signup' ? '/api/auth/signup' : '/api/auth/signin';
+      const body =
+        authMode === 'signup'
+          ? {
+              name: authName,
+              email: authEmail,
+              headline: authHeadline,
+              password: authPassword,
+            }
+          : { email: authEmail, password: authPassword };
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setAuthError(data.error || 'Something went wrong. Try again.');
+        return;
+      }
+      localStorage.setItem('jobradar_token', data.token);
+      localStorage.setItem('jobradar_user_id', data.user.id);
+      setCurrentUser(data.user);
+      if (data.claimedLegacy) {
+        showToast('Welcome — the existing tracker data is now on this account.');
+      }
+    } catch {
+      setAuthError('Could not reach the server. Try again.');
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleSignOut = () => {
+    localStorage.removeItem('jobradar_token');
+    localStorage.removeItem('jobradar_user_id');
+    setCurrentUser(null);
+    setApplications([]);
+    setReferrals([]);
+    setAssessments([]);
+    setApiConnected(false);
+  };
+
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-stone-50 flex items-center justify-center">
+        <p className="text-sm text-stone-500">Loading JobRadar…</p>
+      </div>
+    );
+  }
+
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen bg-stone-50 text-stone-900 flex items-center justify-center px-4">
+        <div className="w-full max-w-md bg-white border border-stone-200 rounded-xl shadow-sm p-6 sm:p-8">
+          <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
+            JobRadar — Job Hunt Command Center
+          </div>
+          <h1 className="font-display text-3xl font-semibold tracking-tight mt-1">
+            {authMode === 'signup' ? 'Create your account' : 'Welcome back'}
+          </h1>
+          <p className="text-sm text-stone-600 mt-2">
+            {authMode === 'signup'
+              ? 'Your applications, referrals and deadlines stay private to your account.'
+              : 'Sign in to see your own tracker.'}
+          </p>
+          <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
+            {authMode === 'signup' && (
+              <>
+                <div>
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    value={authName}
+                    onChange={(e) => setAuthName(e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
+                    Headline (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={authHeadline}
+                    onChange={(e) => setAuthHeadline(e.target.value)}
+                    placeholder="e.g. Full-Stack Developer, B.Tech CSE — Class of 2026"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
+                  />
+                </div>
+              </>
+            )}
+            <div>
+              <label className="block text-xs font-semibold text-stone-600 mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                value={authEmail}
+                onChange={(e) => setAuthEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-stone-600 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                value={authPassword}
+                onChange={(e) => setAuthPassword(e.target.value)}
+                placeholder="At least 8 characters"
+                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
+              />
+            </div>
+            {authError && (
+              <p className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                {authError}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={authBusy}
+              className="w-full px-4 py-2.5 rounded-lg text-sm font-bold bg-emerald-800 text-white disabled:opacity-60"
+            >
+              {authBusy
+                ? 'Please wait…'
+                : authMode === 'signup'
+                  ? 'Sign up'
+                  : 'Sign in'}
+            </button>
+          </form>
+          {authMode === 'signup' && (
+            <p className="text-xs text-stone-500 mt-4">
+              The first account created here takes over the existing tracker
+              data; every later account starts empty.
+            </p>
+          )}
+          <p className="text-sm text-stone-600 mt-4 text-center">
+            {authMode === 'signup' ? (
+              <>
+                Already have an account?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode('signin');
+                    setAuthError(null);
+                  }}
+                  className="font-semibold text-emerald-800 underline"
+                >
+                  Sign in
+                </button>
+              </>
+            ) : (
+              <>
+                New here?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode('signup');
+                    setAuthError(null);
+                  }}
+                  className="font-semibold text-emerald-800 underline"
+                >
+                  Create an account
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6">
@@ -1669,7 +1936,7 @@ export default function App() {
                   JobRadar — Job Hunt Command Center
                 </div>
                 <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900 leading-tight">
-                  K. Sasikumar Yadav
+                  {currentUser.name}
                 </h1>
               </div>
               <span
@@ -1685,19 +1952,9 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
-              <span>Full-Stack Developer, B.Tech CSE — Class of 2026</span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
-                React + TypeScript
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
-                Django
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
-                Node.js + Express
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
-                Bengaluru, India
-              </span>
+              <span>{currentUser.headline || 'Job Hunt'}</span>
+              <span className="text-stone-400">·</span>
+              <span className="text-stone-500">{currentUser.email}</span>
             </div>
           </div>
 
@@ -1745,6 +2002,14 @@ export default function App() {
             >
               <Download className="w-4 h-4" />
               Export JSON
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 transition"
+            >
+              <LogOut className="w-4 h-4" />
+              Sign out
             </button>
           </div>
         </header>

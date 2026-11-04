@@ -1,6 +1,9 @@
-import express, { Request, Response } from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import path from 'path';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
 import {
   getApplicationDuplicateKey,
   getAssessmentDuplicateKey,
@@ -12,7 +15,7 @@ import {
   readDb,
   writeDb,
 } from './db';
-import { ImportReport, JobApplication } from './types';
+import { ImportReport, JobApplication, User } from './types';
 
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
@@ -75,23 +78,139 @@ app.get('/api/health', (_req: Request, res: Response) => {
   });
 });
 
-app.get('/api/export', (_req: Request, res: Response) => {
+// ==================== AUTH: multi-user accounts ====================
+// Passwords are stored only as bcrypt hashes. Sessions are JWTs (30 days).
+// The FIRST account ever created claims any unclaimed legacy records
+// (userId null) — so the original owner's data moves to their account and
+// every later account starts empty. Each account sees only its own records.
+const JWT_SECRET =
+  process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+if (!process.env.JWT_SECRET) {
+  console.warn(
+    '[auth] JWT_SECRET not set — using an ephemeral secret (sessions will not survive restarts). Set JWT_SECRET in production.'
+  );
+}
+
+function publicUser(u: User) {
+  return { id: u.id, name: u.name, email: u.email, headline: u.headline || '' };
+}
+
+function signToken(u: User) {
+  return jwt.sign({ userId: u.id, email: u.email }, JWT_SECRET, {
+    expiresIn: '30d',
+  });
+}
+
+function requireAuth(req: Request, res: Response, next: NextFunction) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+  if (!token) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
+  try {
+    const payload = jwt.verify(token, JWT_SECRET) as { userId: string };
+    (req as any).userId = payload.userId;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Unauthorized' });
+  }
+}
+
+app.post('/api/auth/signup', async (req: Request, res: Response) => {
+  const name = String(req.body?.name || '').trim();
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const headline = String(req.body?.headline || '').trim().slice(0, 120);
+  const password = String(req.body?.password || '');
+  if (!name) {
+    res.status(400).json({ error: 'Name is required' });
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    res.status(400).json({ error: 'A valid email is required' });
+    return;
+  }
+  if (password.length < 8) {
+    res.status(400).json({ error: 'Password must be at least 8 characters' });
+    return;
+  }
   const db = readDb();
+  const userId = (req as any).userId as string;
+  if (db.users.some((u) => u.email === email)) {
+    res.status(409).json({ error: 'An account with this email already exists' });
+    return;
+  }
+  const passwordHash = await bcrypt.hash(password, 10);
+  const user: User = {
+    id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    name,
+    email,
+    headline,
+    passwordHash,
+    createdAt: Date.now(),
+  };
+  const firstUser = db.users.length === 0;
+  db.users.push(user);
+  if (firstUser) {
+    for (const a of db.applications) if (!a.userId) a.userId = user.id;
+    for (const r of db.referrals) if (!r.userId) r.userId = user.id;
+    for (const s of db.assessments) if (!s.userId) s.userId = user.id;
+  }
+  writeDb(db);
+  res.status(201).json({
+    token: signToken(user),
+    user: publicUser(user),
+    claimedLegacy: firstUser,
+  });
+});
+
+app.post('/api/auth/signin', async (req: Request, res: Response) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  const db = readDb();
+  const userId = (req as any).userId as string;
+  const user = db.users.find((u) => u.email === email);
+  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    res.status(401).json({ error: 'Invalid email or password' });
+    return;
+  }
+  res.json({ token: signToken(user), user: publicUser(user) });
+});
+
+app.get('/api/auth/me', requireAuth, (req: Request, res: Response) => {
+  const db = readDb();
+  const userId = (req as any).userId as string;
+  const user = db.users.find((u) => u.id === (req as any).userId);
+  if (!user) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
+  res.json(publicUser(user));
+});
+
+// Everything below is per-account: health + auth above stay public.
+app.use('/api', requireAuth);
+
+app.get('/api/export', (req: Request, res: Response) => {
+  const db = readDb();
+  const userId = (req as any).userId as string;
+  const me = db.users.find((u) => u.id === userId);
   res.json({
     exportedAt: new Date().toISOString(),
-    candidate: 'K. Sasikumar Yadav',
-    applications: db.applications,
-    referrals: db.referrals,
-    assessments: db.assessments,
+    candidate: me ? me.name : '',
+    applications: db.applications.filter((a) => a.userId === userId),
+    referrals: db.referrals.filter((r) => r.userId === userId),
+    assessments: db.assessments.filter((s) => s.userId === userId),
   });
 });
 
 // ==================== 2. STATS & WEEKLY SUMMARY ====================
-app.get('/api/stats/summary', (_req: Request, res: Response) => {
+app.get('/api/stats/summary', (req: Request, res: Response) => {
   const db = readDb();
-  const apps = db.applications;
-  const refs = db.referrals;
-  const asmts = db.assessments;
+  const userId = (req as any).userId as string;
+  const apps = db.applications.filter((a) => a.userId === userId);
+  const refs = db.referrals.filter((r) => r.userId === userId);
+  const asmts = db.assessments.filter((s) => s.userId === userId);
 
   const totalApplications = apps.length;
   const appliedThisWeek = apps.filter(isAppliedThisWeek).length;
@@ -216,9 +335,10 @@ app.get('/api/stats/summary', (_req: Request, res: Response) => {
 // ==================== 3. APPLICATIONS CRUD ====================
 app.get('/api/applications', (req: Request, res: Response) => {
   const db = readDb();
+  const userId = (req as any).userId as string;
   const { search, status, platform, workType, dateFrom, dateTo, sort } = req.query;
 
-  let list = db.applications.slice();
+  let list = db.applications.filter((a) => a.userId === userId);
 
   if (status && status !== 'ALL') {
     if (status === 'FOLLOWUP') {
@@ -294,7 +414,8 @@ app.get('/api/applications', (req: Request, res: Response) => {
 
 app.post('/api/applications', (req: Request, res: Response) => {
   const db = readDb();
-  const created = normalizeApplication(req.body || {}, db.applications.length);
+  const userId = (req as any).userId as string;
+  const created = normalizeApplication({ ...(req.body || {}), userId }, db.applications.length);
   db.applications.unshift(created);
   writeDb(db);
   res.status(201).json(created);
@@ -302,14 +423,15 @@ app.post('/api/applications', (req: Request, res: Response) => {
 
 app.put('/api/applications/:id', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.applications.findIndex((a) => a.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.applications.findIndex((a) => a.id === req.params.id && a.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Application not found' });
     return;
   }
   const prev = db.applications[idx];
   const merged = normalizeApplication(
-    { ...prev, ...req.body, id: prev.id, createdAt: prev.createdAt },
+    { ...prev, ...req.body, id: prev.id, createdAt: prev.createdAt, userId: prev.userId },
     idx
   );
   if (merged.nextStepDone && !prev.nextStepDone && merged.nextStepType) {
@@ -326,7 +448,8 @@ app.put('/api/applications/:id', (req: Request, res: Response) => {
 
 app.patch('/api/applications/:id/status', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.applications.findIndex((a) => a.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.applications.findIndex((a) => a.id === req.params.id && a.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Application not found' });
     return;
@@ -352,7 +475,8 @@ app.patch('/api/applications/:id/status', (req: Request, res: Response) => {
 
 app.delete('/api/applications/:id', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.applications.findIndex((a) => a.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.applications.findIndex((a) => a.id === req.params.id && a.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Application not found' });
     return;
@@ -363,14 +487,16 @@ app.delete('/api/applications/:id', (req: Request, res: Response) => {
 });
 
 // ==================== 4. REFERRALS CRUD ====================
-app.get('/api/referrals', (_req: Request, res: Response) => {
+app.get('/api/referrals', (req: Request, res: Response) => {
   const db = readDb();
-  res.json(db.referrals);
+  const userId = (req as any).userId as string;
+  res.json(db.referrals.filter((r) => r.userId === userId));
 });
 
 app.post('/api/referrals', (req: Request, res: Response) => {
   const db = readDb();
-  const created = normalizeReferral(req.body || {}, db.referrals.length);
+  const userId = (req as any).userId as string;
+  const created = normalizeReferral({ ...(req.body || {}), userId }, db.referrals.length);
   db.referrals.unshift(created);
   writeDb(db);
   res.status(201).json(created);
@@ -378,7 +504,8 @@ app.post('/api/referrals', (req: Request, res: Response) => {
 
 app.put('/api/referrals/:id', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.referrals.findIndex((r) => r.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.referrals.findIndex((r) => r.id === req.params.id && r.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Referral contact not found' });
     return;
@@ -395,7 +522,8 @@ app.put('/api/referrals/:id', (req: Request, res: Response) => {
 
 app.patch('/api/referrals/:id/stage', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.referrals.findIndex((r) => r.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.referrals.findIndex((r) => r.id === req.params.id && r.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Referral contact not found' });
     return;
@@ -414,7 +542,8 @@ app.patch('/api/referrals/:id/stage', (req: Request, res: Response) => {
 
 app.delete('/api/referrals/:id', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.referrals.findIndex((r) => r.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.referrals.findIndex((r) => r.id === req.params.id && r.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Referral contact not found' });
     return;
@@ -425,14 +554,16 @@ app.delete('/api/referrals/:id', (req: Request, res: Response) => {
 });
 
 // ==================== 5. ASSESSMENTS / DEADLINES CRUD ====================
-app.get('/api/assessments', (_req: Request, res: Response) => {
+app.get('/api/assessments', (req: Request, res: Response) => {
   const db = readDb();
-  res.json(db.assessments);
+  const userId = (req as any).userId as string;
+  res.json(db.assessments.filter((s) => s.userId === userId));
 });
 
 app.post('/api/assessments', (req: Request, res: Response) => {
   const db = readDb();
-  const created = normalizeAssessment(req.body || {}, db.assessments.length);
+  const userId = (req as any).userId as string;
+  const created = normalizeAssessment({ ...(req.body || {}), userId }, db.assessments.length);
   db.assessments.unshift(created);
   writeDb(db);
   res.status(201).json(created);
@@ -440,7 +571,8 @@ app.post('/api/assessments', (req: Request, res: Response) => {
 
 app.put('/api/assessments/:id', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.assessments.findIndex((s) => s.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.assessments.findIndex((s) => s.id === req.params.id && s.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Assessment not found' });
     return;
@@ -462,7 +594,8 @@ app.put('/api/assessments/:id', (req: Request, res: Response) => {
 
 app.patch('/api/assessments/:id/done', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.assessments.findIndex((s) => s.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.assessments.findIndex((s) => s.id === req.params.id && s.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Assessment not found' });
     return;
@@ -485,7 +618,8 @@ app.patch('/api/assessments/:id/done', (req: Request, res: Response) => {
 
 app.delete('/api/assessments/:id', (req: Request, res: Response) => {
   const db = readDb();
-  const idx = db.assessments.findIndex((s) => s.id === req.params.id);
+  const userId = (req as any).userId as string;
+  const idx = db.assessments.findIndex((s) => s.id === req.params.id && s.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Assessment not found' });
     return;
@@ -498,6 +632,7 @@ app.delete('/api/assessments/:id', (req: Request, res: Response) => {
 // ==================== 6. BULK IMPORT / SEED ENDPOINT ====================
 app.post('/api/import', (req: Request, res: Response) => {
   const db = readDb();
+  const userId = (req as any).userId as string;
   const body = req.body;
 
   const incomingApps: any[] = Array.isArray(body)
@@ -529,14 +664,14 @@ app.post('/api/import', (req: Request, res: Response) => {
 
   // 1. Merge Applications (same company + role + dateApplied = duplicate)
   const existingAppKeys = new Set(
-    db.applications.map((a) => getApplicationDuplicateKey(a))
+    db.applications.filter((a) => a.userId === userId).map((a) => getApplicationDuplicateKey(a))
   );
   let applicationsAdded = 0;
   let applicationsSkippedDuplicates = 0;
 
   incomingApps.forEach((rawApp, i) => {
     if (!rawApp || typeof rawApp !== 'object') return;
-    const norm = normalizeApplication(rawApp, i);
+    const norm = normalizeApplication({ ...rawApp, userId }, i);
     const key = getApplicationDuplicateKey(norm);
     if (existingAppKeys.has(key)) {
       applicationsSkippedDuplicates += 1;
@@ -549,14 +684,14 @@ app.post('/api/import', (req: Request, res: Response) => {
 
   // 2. Merge Referrals (same name + company + role = duplicate)
   const existingRefKeys = new Set(
-    db.referrals.map((r) => getReferralDuplicateKey(r))
+    db.referrals.filter((r) => r.userId === userId).map((r) => getReferralDuplicateKey(r))
   );
   let referralsAdded = 0;
   let referralsSkippedDuplicates = 0;
 
   incomingReferrals.forEach((rawRef, i) => {
     if (!rawRef || typeof rawRef !== 'object') return;
-    const norm = normalizeReferral(rawRef, i);
+    const norm = normalizeReferral({ ...rawRef, userId }, i);
     const key = getReferralDuplicateKey(norm);
     if (existingRefKeys.has(key)) {
       referralsSkippedDuplicates += 1;
@@ -569,14 +704,14 @@ app.post('/api/import', (req: Request, res: Response) => {
 
   // 3. Merge Assessments (same title + company + deadline = duplicate)
   const existingAsmtKeys = new Set(
-    db.assessments.map((s) => getAssessmentDuplicateKey(s))
+    db.assessments.filter((s) => s.userId === userId).map((s) => getAssessmentDuplicateKey(s))
   );
   let assessmentsAdded = 0;
   let assessmentsSkippedDuplicates = 0;
 
   incomingAssessments.forEach((rawAsmt, i) => {
     if (!rawAsmt || typeof rawAsmt !== 'object') return;
-    const norm = normalizeAssessment(rawAsmt, i);
+    const norm = normalizeAssessment({ ...rawAsmt, userId }, i);
     const key = getAssessmentDuplicateKey(norm);
     if (existingAsmtKeys.has(key)) {
       assessmentsSkippedDuplicates += 1;
@@ -601,9 +736,9 @@ app.post('/api/import', (req: Request, res: Response) => {
 
   res.json({
     report,
-    applications: db.applications,
-    referrals: db.referrals,
-    assessments: db.assessments,
+    applications: db.applications.filter((a) => a.userId === userId),
+    referrals: db.referrals.filter((r) => r.userId === userId),
+    assessments: db.assessments.filter((s) => s.userId === userId),
   });
 });
 

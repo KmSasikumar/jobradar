@@ -105,6 +105,7 @@ export function normalizeApplication(
     id: String(
       raw.id || `app-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`
     ),
+    userId: raw.userId ? String(raw.userId) : null,
     company: String(raw.company || 'Unnamed Company').trim(),
     role: String(raw.role || 'Full-Stack Developer').trim(),
     location: String(raw.location || 'Bengaluru').trim(),
@@ -148,6 +149,7 @@ export function normalizeReferral(
     id: String(
       raw.id || `ref-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`
     ),
+    userId: raw.userId ? String(raw.userId) : null,
     name: String(raw.name || 'Unnamed Contact').trim(),
     company: String(raw.company || 'Unnamed Company').trim(),
     role: String(raw.role || 'Full-Stack Developer').trim(),
@@ -175,6 +177,7 @@ export function normalizeAssessment(
     id: String(
       raw.id || `asmt-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`
     ),
+    userId: raw.userId ? String(raw.userId) : null,
     title: String(raw.title || `${type} Round`).trim(),
     company: String(raw.company || 'Unnamed Company').trim(),
     role: String(raw.role || '').trim(),
@@ -248,6 +251,7 @@ export function readDb(): DatabaseSchema {
   try {
     if (!fs.existsSync(DB_FILE_PATH)) {
       const empty: DatabaseSchema = {
+        users: [],
         applications: [],
         referrals: [],
         assessments: [],
@@ -258,6 +262,16 @@ export function readDb(): DatabaseSchema {
     const raw = fs.readFileSync(DB_FILE_PATH, 'utf-8');
     const parsed = JSON.parse(raw);
     return {
+      users: Array.isArray(parsed.users)
+        ? parsed.users.map((u: any) => ({
+            id: String(u.id),
+            name: String(u.name || ''),
+            email: String(u.email || '').toLowerCase(),
+            headline: String(u.headline || ''),
+            passwordHash: String(u.passwordHash || ''),
+            createdAt: Number(u.createdAt) || Date.now(),
+          }))
+        : [],
       applications: Array.isArray(parsed.applications)
         ? parsed.applications.map((a: any, i: number) => normalizeApplication(a, i))
         : [],
@@ -269,7 +283,7 @@ export function readDb(): DatabaseSchema {
         : [],
     };
   } catch (err) {
-    return { applications: [], referrals: [], assessments: [] };
+    return { users: [], applications: [], referrals: [], assessments: [] };
   }
 }
 

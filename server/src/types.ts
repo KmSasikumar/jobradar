@@ -34,6 +34,7 @@ export interface CompletedStepRecord {
 
 export interface JobApplication {
   id: string;
+  userId?: string | null; // owner account; null = unclaimed legacy record
   company: string;
   role: string;
   location: string;
@@ -58,6 +59,7 @@ export interface JobApplication {
 
 export interface ReferralContact {
   id: string;
+  userId?: string | null; // owner account; null = unclaimed legacy record
   name: string;
   company: string;
   role: string;
@@ -71,6 +73,7 @@ export interface ReferralContact {
 
 export interface AssessmentItem {
   id: string;
+  userId?: string | null; // owner account; null = unclaimed legacy record
   title: string;
   company: string;
   role?: string;
@@ -84,7 +87,17 @@ export interface AssessmentItem {
   createdAt: number;
 }
 
+export interface User {
+  id: string;
+  name: string;
+  email: string; // lowercase
+  headline?: string;
+  passwordHash: string; // bcrypt hash only — never a plain password
+  createdAt: number;
+}
+
 export interface DatabaseSchema {
+  users: User[];
   applications: JobApplication[];
   referrals: ReferralContact[];
   assessments: AssessmentItem[];

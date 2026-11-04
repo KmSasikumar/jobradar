@@ -112,3 +112,24 @@ Paste your real export in this exact JSON shape into the **Import JSON** modal (
 3. **Zero Sample Data:** Removed all fictional sample entries (`Cred`, `Infosys`, `Razorpay`, `Postman`, `Swiggy`, `Zerodha`) and the sample banner. The app boots in a clean empty state ready for real data import.
 4. **First-Class Assessments & Deadlines Resource:** Added dedicated `/api/assessments` CRUD endpoints and a "+ Add Deadline" modal so assessments, take-homes, and interviews can be created standalone or via seed JSON in addition to per-application next steps.
 5. **Expanded Filtering:** Added filters by **Platform** (`Naukri`, `Indeed`, `LinkedIn`, `Referral`, `Company site`, `Instahyre`, `Wellfound`, `Other`), **Status**, **Work Type**, and **Date Applied Range** (`dateFrom` / `dateTo`), alongside live search by company and role.
+
+---
+
+## 6. Accounts & Multi-User
+
+JobRadar supports multiple accounts. Sign up from the sign-in screen with a
+name, email and password (minimum 8 characters). Passwords are stored only as
+bcrypt hashes; sessions are JWTs valid for 30 days.
+
+- Every account sees only its own applications, referrals and deadlines.
+  Lists, stats, export and import are all scoped to the signed-in account.
+- The FIRST account ever created claims any existing unclaimed records in
+  `server/data/db.json` — so the original owner's data moves to their account
+  and every later account starts empty.
+- Set `JWT_SECRET` in production (for example as a Render environment
+  variable). Without it the server uses a generated secret and sessions do
+  not survive restarts.
+
+Auth endpoints: `POST /api/auth/signup`, `POST /api/auth/signin`,
+`GET /api/auth/me` (Bearer token). All other `/api/*` endpoints require the
+`Authorization: Bearer <token>` header and return `401` without it.
