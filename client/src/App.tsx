@@ -1743,7 +1743,7 @@ export default function App() {
     setAuthBusy(true);
     try {
       const endpoint =
-        authMode === 'signup' ? '/api/auth/signup' : '/api/auth/signin';
+        authMode === 'signup' ? '/auth/signup' : '/auth/signin';
       const body =
         authMode === 'signup'
           ? {
