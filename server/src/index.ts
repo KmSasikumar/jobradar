@@ -1,0 +1,611 @@
+import express, { Request, Response } from 'express';
+import cors from 'cors';
+import {
+  getApplicationDuplicateKey,
+  getAssessmentDuplicateKey,
+  getLocalDateString,
+  getReferralDuplicateKey,
+  normalizeApplication,
+  normalizeAssessment,
+  normalizeReferral,
+  readDb,
+  writeDb,
+} from './db';
+import { ImportReport, JobApplication } from './types';
+
+const app = express();
+const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
+
+app.use(cors());
+app.use(express.json({ limit: '10mb' }));
+
+// Helper: parse YYYY-MM-DD to local midnight timestamp
+function parseLocalDateMidnight(dateStr: string): number | null {
+  if (!dateStr || typeof dateStr !== 'string') return null;
+  const parts = dateStr.trim().split('T')[0].split('-');
+  if (parts.length !== 3) return null;
+  const y = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10) - 1;
+  const d = parseInt(parts[2], 10);
+  const dt = new Date(y, m, d);
+  return isNaN(dt.getTime()) ? null : dt.getTime();
+}
+
+function getDaysSince(dateStr: string): number {
+  const ms = parseLocalDateMidnight(dateStr);
+  if (ms === null) return 0;
+  const now = new Date();
+  const todayMs = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  ).getTime();
+  return Math.round((todayMs - ms) / 86400000);
+}
+
+function isAppliedThisWeek(appItem: JobApplication): boolean {
+  const days = getDaysSince(appItem.dateApplied);
+  return days >= 0 && days < 7;
+}
+
+function isAppliedLastWeek(appItem: JobApplication): boolean {
+  const days = getDaysSince(appItem.dateApplied);
+  return days >= 7 && days < 14;
+}
+
+function isTimestampThisWeek(ts?: number | null): boolean {
+  if (!ts || isNaN(Number(ts))) return false;
+  const now = new Date();
+  const todayMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  ).getTime();
+  const sixDaysAgoMidnight = todayMidnight - 6 * 86400000;
+  return Number(ts) >= sixDaysAgoMidnight && Number(ts) <= now.getTime() + 86400000;
+}
+
+// ==================== 1. HEALTH & EXPORT ====================
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    service: 'JobRadar Command Center API',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.get('/api/export', (_req: Request, res: Response) => {
+  const db = readDb();
+  res.json({
+    exportedAt: new Date().toISOString(),
+    candidate: 'K. Sasikumar Yadav',
+    applications: db.applications,
+    referrals: db.referrals,
+    assessments: db.assessments,
+  });
+});
+
+// ==================== 2. STATS & WEEKLY SUMMARY ====================
+app.get('/api/stats/summary', (_req: Request, res: Response) => {
+  const db = readDb();
+  const apps = db.applications;
+  const refs = db.referrals;
+  const asmts = db.assessments;
+
+  const totalApplications = apps.length;
+  const appliedThisWeek = apps.filter(isAppliedThisWeek).length;
+  const appliedLastWeek = apps.filter(isAppliedLastWeek).length;
+  const inAssessmentCount = apps.filter((a) => a.status === 'Assessment').length;
+  const interviewsCount = apps.filter((a) => a.status === 'Interview').length;
+  const offersCount = apps.filter((a) => a.status === 'Offer').length;
+
+  const isProgressed = (a: JobApplication) =>
+    a.status === 'Assessment' || a.status === 'Interview' || a.status === 'Offer';
+
+  const movedPastAppliedCount = apps.filter(isProgressed).length;
+  const responseRate =
+    totalApplications > 0
+      ? Math.round((movedPastAppliedCount / totalApplications) * 1000) / 10
+      : 0;
+
+  // Baseline response rate vs last week (applications applied 7+ days ago)
+  const priorWeekApps = apps.filter((a) => getDaysSince(a.dateApplied) >= 7);
+  const priorProgressed = priorWeekApps.filter(isProgressed).length;
+  const lastWeekResponseRate =
+    priorWeekApps.length > 0
+      ? Math.round((priorProgressed / priorWeekApps.length) * 1000) / 10
+      : 0;
+  const responseRateDelta =
+    Math.round((responseRate - lastWeekResponseRate) * 10) / 10;
+
+  // Assessments completed this week (from standalone assessments + app steps)
+  const standaloneAsmtsDoneThisWeek = asmts.filter(
+    (s) =>
+      s.done &&
+      (s.type === 'Assessment' || s.type === 'Take-home') &&
+      (!s.completedAt || isTimestampThisWeek(s.completedAt))
+  ).length;
+
+  const appAsmtsDoneThisWeek = apps.filter((appItem) => {
+    if (
+      appItem.nextStepDone &&
+      (appItem.nextStepType === 'Assessment' ||
+        appItem.nextStepType === 'Take-home') &&
+      (!appItem.nextStepCompletedAt ||
+        isTimestampThisWeek(appItem.nextStepCompletedAt))
+    ) {
+      return true;
+    }
+    if (
+      Array.isArray(appItem.completedSteps) &&
+      appItem.completedSteps.some(
+        (s) =>
+          (s.type === 'Assessment' || s.type === 'Take-home') &&
+          isTimestampThisWeek(s.completedAt)
+      )
+    ) {
+      return true;
+    }
+    return false;
+  }).length;
+
+  // Interviews attended this week
+  const standaloneInterviewsDoneThisWeek = asmts.filter(
+    (s) =>
+      s.done &&
+      s.type === 'Interview' &&
+      (!s.completedAt || isTimestampThisWeek(s.completedAt))
+  ).length;
+
+  const appInterviewsThisWeek = apps.filter((appItem) => {
+    if (
+      appItem.nextStepDone &&
+      appItem.nextStepType === 'Interview' &&
+      (!appItem.nextStepCompletedAt ||
+        isTimestampThisWeek(appItem.nextStepCompletedAt))
+    ) {
+      return true;
+    }
+    if (
+      Array.isArray(appItem.completedSteps) &&
+      appItem.completedSteps.some(
+        (s) => s.type === 'Interview' && isTimestampThisWeek(s.completedAt)
+      )
+    ) {
+      return true;
+    }
+    return isAppliedThisWeek(appItem) && (appItem.status === 'Interview' || appItem.status === 'Offer');
+  }).length;
+
+  const followUpRadarCount = apps.filter(
+    (a) => a.status === 'Applied' && getDaysSince(a.dateApplied) >= 7
+  ).length;
+
+  const referralNudgeDueCount = refs.filter(
+    (r) => r.stage !== 'Closed' && r.stage !== 'HR Contacted' && getDaysSince(r.dateLastContact) >= 3
+  ).length;
+
+  res.json({
+    totalApplications,
+    appliedThisWeek,
+    appliedLastWeek,
+    inAssessmentCount,
+    interviewsCount,
+    offersCount,
+    movedPastAppliedCount,
+    responseRate,
+    lastWeekResponseRate,
+    responseRateDelta,
+    weeklySummary: {
+      applicationsAdded: appliedThisWeek,
+      applicationsAddedLastWeek: appliedLastWeek,
+      assessmentsCompleted: standaloneAsmtsDoneThisWeek + appAsmtsDoneThisWeek,
+      interviewsAttended: standaloneInterviewsDoneThisWeek + appInterviewsThisWeek,
+      responseRate,
+      lastWeekResponseRate,
+      responseRateDelta,
+      weekStart: getLocalDateString(6),
+      weekEnd: getLocalDateString(0),
+    },
+    followUpRadarCount,
+    referralNudgeDueCount,
+  });
+});
+
+// ==================== 3. APPLICATIONS CRUD ====================
+app.get('/api/applications', (req: Request, res: Response) => {
+  const db = readDb();
+  const { search, status, platform, workType, dateFrom, dateTo, sort } = req.query;
+
+  let list = db.applications.slice();
+
+  if (status && status !== 'ALL') {
+    if (status === 'FOLLOWUP') {
+      list = list.filter(
+        (a) => a.status === 'Applied' && getDaysSince(a.dateApplied) >= 7
+      );
+    } else {
+      list = list.filter((a) => a.status === status);
+    }
+  }
+
+  if (platform && platform !== 'ALL') {
+    list = list.filter((a) => a.platform === platform || a.source === platform);
+  }
+
+  if (workType && workType !== 'ALL') {
+    list = list.filter((a) => a.workType === workType);
+  }
+
+  if (dateFrom && typeof dateFrom === 'string') {
+    const fromMs = parseLocalDateMidnight(dateFrom);
+    if (fromMs !== null) {
+      list = list.filter((a) => {
+        const ms = parseLocalDateMidnight(a.dateApplied);
+        return ms !== null && ms >= fromMs;
+      });
+    }
+  }
+
+  if (dateTo && typeof dateTo === 'string') {
+    const toMs = parseLocalDateMidnight(dateTo);
+    if (toMs !== null) {
+      list = list.filter((a) => {
+        const ms = parseLocalDateMidnight(a.dateApplied);
+        return ms !== null && ms <= toMs;
+      });
+    }
+  }
+
+  if (search && typeof search === 'string' && search.trim() !== '') {
+    const q = search.trim().toLowerCase();
+    list = list.filter((a) =>
+      [
+        a.company,
+        a.role,
+        a.location,
+        a.platform,
+        a.workType,
+        a.salary,
+        a.notes,
+        a.prepNotes,
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    );
+  }
+
+  list.sort((a, b) => {
+    if (sort === 'company') {
+      return a.company.localeCompare(b.company);
+    }
+    const msA = parseLocalDateMidnight(a.dateApplied) || 0;
+    const msB = parseLocalDateMidnight(b.dateApplied) || 0;
+    if (sort === 'oldest') {
+      return msA !== msB ? msA - msB : a.createdAt - b.createdAt;
+    }
+    return msB !== msA ? msB - msA : b.createdAt - a.createdAt;
+  });
+
+  res.json(list);
+});
+
+app.post('/api/applications', (req: Request, res: Response) => {
+  const db = readDb();
+  const created = normalizeApplication(req.body || {}, db.applications.length);
+  db.applications.unshift(created);
+  writeDb(db);
+  res.status(201).json(created);
+});
+
+app.put('/api/applications/:id', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.applications.findIndex((a) => a.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Application not found' });
+    return;
+  }
+  const prev = db.applications[idx];
+  const merged = normalizeApplication(
+    { ...prev, ...req.body, id: prev.id, createdAt: prev.createdAt },
+    idx
+  );
+  if (merged.nextStepDone && !prev.nextStepDone && merged.nextStepType) {
+    merged.nextStepCompletedAt = Date.now();
+    merged.completedSteps = [
+      ...(prev.completedSteps || []),
+      { type: merged.nextStepType, completedAt: Date.now() },
+    ];
+  }
+  db.applications[idx] = merged;
+  writeDb(db);
+  res.json(merged);
+});
+
+app.patch('/api/applications/:id/status', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.applications.findIndex((a) => a.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Application not found' });
+    return;
+  }
+  const prev = db.applications[idx];
+  const newStatus = req.body?.status;
+  const updated = normalizeApplication({ ...prev, status: newStatus }, idx);
+  if (updated.status === 'Interview' && prev.status === 'Assessment') {
+    updated.completedSteps = [
+      ...(prev.completedSteps || []),
+      { type: 'Assessment', completedAt: Date.now() },
+    ];
+  } else if (updated.status === 'Offer' && prev.status === 'Interview') {
+    updated.completedSteps = [
+      ...(prev.completedSteps || []),
+      { type: 'Interview', completedAt: Date.now() },
+    ];
+  }
+  db.applications[idx] = updated;
+  writeDb(db);
+  res.json(updated);
+});
+
+app.delete('/api/applications/:id', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.applications.findIndex((a) => a.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Application not found' });
+    return;
+  }
+  const [removed] = db.applications.splice(idx, 1);
+  writeDb(db);
+  res.json({ deleted: removed });
+});
+
+// ==================== 4. REFERRALS CRUD ====================
+app.get('/api/referrals', (_req: Request, res: Response) => {
+  const db = readDb();
+  res.json(db.referrals);
+});
+
+app.post('/api/referrals', (req: Request, res: Response) => {
+  const db = readDb();
+  const created = normalizeReferral(req.body || {}, db.referrals.length);
+  db.referrals.unshift(created);
+  writeDb(db);
+  res.status(201).json(created);
+});
+
+app.put('/api/referrals/:id', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.referrals.findIndex((r) => r.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Referral contact not found' });
+    return;
+  }
+  const prev = db.referrals[idx];
+  const updated = normalizeReferral(
+    { ...prev, ...req.body, id: prev.id, createdAt: prev.createdAt },
+    idx
+  );
+  db.referrals[idx] = updated;
+  writeDb(db);
+  res.json(updated);
+});
+
+app.patch('/api/referrals/:id/stage', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.referrals.findIndex((r) => r.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Referral contact not found' });
+    return;
+  }
+  const prev = db.referrals[idx];
+  const newStage = req.body?.stage || req.body?.status;
+  const dateLastContact = req.body?.dateLastContact || prev.dateLastContact;
+  const updated = normalizeReferral(
+    { ...prev, stage: newStage, status: newStage, dateLastContact },
+    idx
+  );
+  db.referrals[idx] = updated;
+  writeDb(db);
+  res.json(updated);
+});
+
+app.delete('/api/referrals/:id', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.referrals.findIndex((r) => r.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Referral contact not found' });
+    return;
+  }
+  const [removed] = db.referrals.splice(idx, 1);
+  writeDb(db);
+  res.json({ deleted: removed });
+});
+
+// ==================== 5. ASSESSMENTS / DEADLINES CRUD ====================
+app.get('/api/assessments', (_req: Request, res: Response) => {
+  const db = readDb();
+  res.json(db.assessments);
+});
+
+app.post('/api/assessments', (req: Request, res: Response) => {
+  const db = readDb();
+  const created = normalizeAssessment(req.body || {}, db.assessments.length);
+  db.assessments.unshift(created);
+  writeDb(db);
+  res.status(201).json(created);
+});
+
+app.put('/api/assessments/:id', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.assessments.findIndex((s) => s.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Assessment not found' });
+    return;
+  }
+  const prev = db.assessments[idx];
+  const updated = normalizeAssessment(
+    { ...prev, ...req.body, id: prev.id, createdAt: prev.createdAt },
+    idx
+  );
+  if (updated.done && !prev.done) {
+    updated.completedAt = Date.now();
+  } else if (!updated.done) {
+    updated.completedAt = null;
+  }
+  db.assessments[idx] = updated;
+  writeDb(db);
+  res.json(updated);
+});
+
+app.patch('/api/assessments/:id/done', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.assessments.findIndex((s) => s.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Assessment not found' });
+    return;
+  }
+  const prev = db.assessments[idx];
+  const done =
+    req.body?.done !== undefined ? Boolean(req.body.done) : !prev.done;
+  const updated = normalizeAssessment(
+    {
+      ...prev,
+      done,
+      completedAt: done ? Date.now() : null,
+    },
+    idx
+  );
+  db.assessments[idx] = updated;
+  writeDb(db);
+  res.json(updated);
+});
+
+app.delete('/api/assessments/:id', (req: Request, res: Response) => {
+  const db = readDb();
+  const idx = db.assessments.findIndex((s) => s.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: 'Assessment not found' });
+    return;
+  }
+  const [removed] = db.assessments.splice(idx, 1);
+  writeDb(db);
+  res.json({ deleted: removed });
+});
+
+// ==================== 6. BULK IMPORT / SEED ENDPOINT ====================
+app.post('/api/import', (req: Request, res: Response) => {
+  const db = readDb();
+  const body = req.body;
+
+  const incomingApps: any[] = Array.isArray(body)
+    ? body
+    : Array.isArray(body?.applications)
+    ? body.applications
+    : [];
+
+  const incomingReferrals: any[] = Array.isArray(body?.referrals)
+    ? body.referrals
+    : [];
+
+  const incomingAssessments: any[] = Array.isArray(body?.assessments)
+    ? body.assessments
+    : [];
+
+  if (
+    !Array.isArray(body) &&
+    !Array.isArray(body?.applications) &&
+    !Array.isArray(body?.referrals) &&
+    !Array.isArray(body?.assessments)
+  ) {
+    res.status(400).json({
+      error:
+        'Invalid JSON payload. Expected an array of applications or an object with { applications, referrals, assessments }.',
+    });
+    return;
+  }
+
+  // 1. Merge Applications (same company + role + dateApplied = duplicate)
+  const existingAppKeys = new Set(
+    db.applications.map((a) => getApplicationDuplicateKey(a))
+  );
+  let applicationsAdded = 0;
+  let applicationsSkippedDuplicates = 0;
+
+  incomingApps.forEach((rawApp, i) => {
+    if (!rawApp || typeof rawApp !== 'object') return;
+    const norm = normalizeApplication(rawApp, i);
+    const key = getApplicationDuplicateKey(norm);
+    if (existingAppKeys.has(key)) {
+      applicationsSkippedDuplicates += 1;
+    } else {
+      existingAppKeys.add(key);
+      db.applications.unshift(norm);
+      applicationsAdded += 1;
+    }
+  });
+
+  // 2. Merge Referrals (same name + company + role = duplicate)
+  const existingRefKeys = new Set(
+    db.referrals.map((r) => getReferralDuplicateKey(r))
+  );
+  let referralsAdded = 0;
+  let referralsSkippedDuplicates = 0;
+
+  incomingReferrals.forEach((rawRef, i) => {
+    if (!rawRef || typeof rawRef !== 'object') return;
+    const norm = normalizeReferral(rawRef, i);
+    const key = getReferralDuplicateKey(norm);
+    if (existingRefKeys.has(key)) {
+      referralsSkippedDuplicates += 1;
+    } else {
+      existingRefKeys.add(key);
+      db.referrals.unshift(norm);
+      referralsAdded += 1;
+    }
+  });
+
+  // 3. Merge Assessments (same title + company + deadline = duplicate)
+  const existingAsmtKeys = new Set(
+    db.assessments.map((s) => getAssessmentDuplicateKey(s))
+  );
+  let assessmentsAdded = 0;
+  let assessmentsSkippedDuplicates = 0;
+
+  incomingAssessments.forEach((rawAsmt, i) => {
+    if (!rawAsmt || typeof rawAsmt !== 'object') return;
+    const norm = normalizeAssessment(rawAsmt, i);
+    const key = getAssessmentDuplicateKey(norm);
+    if (existingAsmtKeys.has(key)) {
+      assessmentsSkippedDuplicates += 1;
+    } else {
+      existingAsmtKeys.add(key);
+      db.assessments.unshift(norm);
+      assessmentsAdded += 1;
+    }
+  });
+
+  writeDb(db);
+
+  const report: ImportReport = {
+    applicationsAdded,
+    applicationsSkippedDuplicates,
+    referralsAdded,
+    referralsSkippedDuplicates,
+    assessmentsAdded,
+    assessmentsSkippedDuplicates,
+    message: `Import complete: ${applicationsAdded} application(s) added (${applicationsSkippedDuplicates} duplicate(s) skipped), ${referralsAdded} referral(s) added, ${assessmentsAdded} assessment(s) added.`,
+  };
+
+  res.json({
+    report,
+    applications: db.applications,
+    referrals: db.referrals,
+    assessments: db.assessments,
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`JobRadar REST API listening on http://localhost:${PORT}`);
+});
