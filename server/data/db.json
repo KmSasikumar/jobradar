@@ -380,6 +380,2667 @@
       "platform": "Indeed",
       "role": "Full Stack Developer \u2013 AI-First Development",
       "status": "Applied"
+    },
+    {
+      "company": "Canonical",
+      "role": "Web Frontend Engineer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-16",
+      "status": "Rejected",
+      "notes": "Applied 16 Oct; rejected mail 4 Nov; thread closed."
+    },
+    {
+      "company": "Cloud Zappy",
+      "role": "Python/Django Developer",
+      "location": "New Palasia, Indore, Madhya Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-22",
+      "status": "Rejected",
+      "notes": "Python/Django outcome reported not selected 25 Oct."
+    },
+    {
+      "company": "iCelero Technologies",
+      "role": "Product Testing Internship",
+      "location": "Remote",
+      "platform": "Other",
+      "dateApplied": "2026-10-22",
+      "status": "Rejected",
+      "workType": "Remote",
+      "notes": "QA take-home submitted 23 Oct; retest reply sent 26 Oct asking for an HTTPS mirror; application shows Not selected."
+    },
+    {
+      "company": "MaxHome.ai",
+      "role": "Junior Full-Stack Developer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-23",
+      "status": "Rejected",
+      "notes": "Application accepted by recruiter 23 Oct; closed 27 Oct for the current role, profile kept for future roles; exact submission date not in ledger; recruiter Petrina Pinto."
+    },
+    {
+      "company": "Kyndryl",
+      "role": "Senior Software Engineer (Full Stack Development)",
+      "location": "Bangalore",
+      "platform": "Other",
+      "dateApplied": "2026-10-27",
+      "status": "Rejected",
+      "notes": "Role no longer hiring; thread closed 4 Nov; req R-66151."
+    },
+    {
+      "company": "3wheels.ai",
+      "role": "AI/LLM Associate Engineer",
+      "location": "Lucknow, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "3wheelsAi",
+      "role": "Associate AI Engineer",
+      "location": "Lucknow, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Adhoc Softwares, Inc",
+      "role": "Front-End Developer",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "AMTERP Solutions India Private Limited",
+      "role": "Trainee Software Engineer",
+      "location": "Kolshet, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "APJ Softwares",
+      "role": "Salesforce Developer",
+      "location": "Remote",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Appinventiv",
+      "role": "Software Engineer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Appinventiv",
+      "role": "Software Developer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Axe Consultancy And Security Services LLC",
+      "role": "Full Stack Developer - Fresher (WFH)",
+      "location": "Work from home",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "AXOLOTLS INNOVATIVE TECHNOLOGIES",
+      "role": "Flutter Full-Stack Developer",
+      "location": "Katraj, Pune",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Capgemini Technology Services India Limited",
+      "role": "Java FullStack Developer with React",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Caterpillar Inc.",
+      "role": "AI Engineer",
+      "location": "India (location not stated in mail)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "CES LTD",
+      "role": "Ai ML Engineer",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "CodeCaste PVT LTD",
+      "role": "Frontend Developer Trainee",
+      "location": "Ahmedabad, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Cryptex Technologies Pvt. Ltd.",
+      "role": "Software Developer Trainee",
+      "location": "Nagpur, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Devkrushna Infotech",
+      "role": "QA Tester (Fresher)",
+      "location": "Surat, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Digital ORRA",
+      "role": "Website Developer",
+      "location": "Panchkula, Haryana",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "eAspire Technolabs Inc.",
+      "role": "Software Developer Trainee",
+      "location": "Ahmedabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "eAspire Technolabs Inc.",
+      "role": "Junior Web Developer",
+      "location": "Ahmedabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "eAspire Technolabs Inc.",
+      "role": "Fullstack Developer Trainee",
+      "location": "Ahmedabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "ESENSE IT",
+      "role": "Front End Developer",
+      "location": "Narendra Nagar, Nagpur, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "HandBuiltApps",
+      "role": "React Native Developer",
+      "location": "Sivakasi (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "HCLTech",
+      "role": "Campus-Advanced Beginner (Fresher AIML Developer)",
+      "location": "Noida",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Heizen",
+      "role": "Associate Software Engineer",
+      "location": "Remote / Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "IMUII TECHNOLOGY PRIVATE LIMITED",
+      "role": "Software Tester",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Infinity Engineers Solutions",
+      "role": "Tekla API Developer (Fresher)",
+      "location": "Vizianagaram, Andhra Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "InnovKaro Solutions",
+      "role": "MERN Stack Developer",
+      "location": "Bengaluru (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Inov8 solutions",
+      "role": "Test Engineer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "JOGGER GROUP",
+      "role": "Full Stack Developer Trainee",
+      "location": "Ramanattukara, Calicut, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "KIBA Labs PVT.LTD.",
+      "role": "Software developer fresher",
+      "location": "Patna, Bihar",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Kran Consulting Pvt. Ltd",
+      "role": "Associate Software Engineer",
+      "location": "Bhubaneswar, Odisha (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Kun Aerospace Pvt Ltd",
+      "role": "Back-end Developer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Lilac Infotech Pvt. Ltd.",
+      "role": "Flutter Developer (Fresher/Junior)",
+      "location": "Calicut",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Mercury Blue",
+      "role": "Junior Software Engineer Trainee",
+      "location": "Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Meril",
+      "role": "Software Developer \u2013 Backend & SQL Database",
+      "location": "Vapi, Gujarat (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Meril",
+      "role": "Software Developer - C#.Net WPF",
+      "location": "Vapi, Gujarat (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Microgenesis Techsoft",
+      "role": "Associate Software Engineer",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "mxs technologies Pvt Ltd",
+      "role": "Junior Developer",
+      "location": "Remote",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Neoware Technology Solutions",
+      "role": "Data scientist- Fresher",
+      "location": "Bangalore Urban / Chennai",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Nilesh IT Solution",
+      "role": "Front-End Developer (Fresher)",
+      "location": "Vadodara, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Nithish Software Soluctions Private Limited",
+      "role": "Java Developer",
+      "location": "Visakhapatnam",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "NTT DATA",
+      "role": "Z2 Python Developer",
+      "location": "Bangalore",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "NxtSft Realtytech Innovations Pvt Ltd",
+      "role": "BE_BTECH Freshers Job (WFH)",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Quartica, Inc.",
+      "role": "Jr Software Engineer (Frontend Developer)",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Rayon Web Solutions",
+      "role": "Frontend Developer (Fresher)",
+      "location": "Mohali / Hybrid / Remote",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "RiVirtual Inc",
+      "role": "Software Engineer",
+      "location": "Hyderabad (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Romil",
+      "role": "Full Stack Developer",
+      "location": "Andheri, Mumbai, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Saatvik Agro",
+      "role": "Java - Backend Engineer",
+      "location": "Morena (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Saatvik Agro",
+      "role": "SQL Backend Engineer",
+      "location": "Morena, Madhya Pradesh (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Saatvik Agro",
+      "role": "Java Frontend Developer",
+      "location": "Morena, Madhya Pradesh (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Saatvik Agro",
+      "role": "Associate Java Frontend Developer",
+      "location": "Morena, Madhya Pradesh (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Sarathi Softech Pvt. Ltd.",
+      "role": "Jr. Java Developer",
+      "location": "Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "School Of Politics",
+      "role": "QA Tester",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Scoutit",
+      "role": "Software Engineer",
+      "location": "Hyderabad (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Scoutit",
+      "role": "React JS Developer",
+      "location": "Pune City (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Shri Pro Craft",
+      "role": "Full Stack Developer",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Space Softech Pvt Ltd",
+      "role": "Fresher Backend Developer",
+      "location": "Jaipur, Rajasthan",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Stitch Financial Technologies",
+      "role": "AI Engineer (Fresher)",
+      "location": "Chennai",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Supra Industries",
+      "role": "Junior Full-Stack Developer (TypeScript)",
+      "location": "Pune (Bhosari)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Syntrex Technology",
+      "role": "Web And Software Developer",
+      "location": "Hyderabad, Pune",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "TalentMicro",
+      "role": "Product Coders-Freshers",
+      "location": "Bengaluru (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "TechSwing Solutions",
+      "role": "Java Developer",
+      "location": "Thanjavur, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Testrig",
+      "role": "QA Engineer",
+      "location": "Pune (Magarpatta)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "The Alter Office",
+      "role": "Backend Engineer",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Rejected",
+      "notes": "Rejected 3 Nov (outcome); applied 29 Oct via Wellfound."
+    },
+    {
+      "company": "UniFlynSoftware",
+      "role": "Fresher Software Engineer",
+      "location": "Thudiyalur, Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "UPS",
+      "role": "Applications Devt Associate",
+      "location": "\u2014 (location not observed in window evidence)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "valency contech",
+      "role": "Frontend Developer (React Js), React Native",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "VALUEMORE TEC LLP",
+      "role": "Java Backend Developer",
+      "location": "Hyderabad, Telangana",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Vedak",
+      "role": "Unknown",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Rejected",
+      "notes": "Role reported filled 29 Oct (Himanshu Patra); dateApplied is the outcome date \u2014 original application date/role not confirmed in ledger."
+    },
+    {
+      "company": "Virtuoso Netsoft Pvt Ltd",
+      "role": "Junior Java Developer",
+      "location": "Chandigarh / Mumbai",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "Visiblaze",
+      "role": "Software Engineer",
+      "location": "Gurugram (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Vistex Asia-Pacific Private Ltd.",
+      "role": "Associate Software Engineer -Trainee",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-10-29",
+      "status": "Applied"
+    },
+    {
+      "company": "3Wheels AI",
+      "role": "AI Engineer",
+      "location": "Lucknow, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "3wheelsAi",
+      "role": "AI Engineer",
+      "location": "Lucknow, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "App Innovation Technologies",
+      "role": "Machine Learning",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Appinventiv",
+      "role": "Software Developer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Appinventiv",
+      "role": "Software Engineer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "BinaryFlo",
+      "role": "Frontend Developer",
+      "location": "Pune",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "BookMyTourNow",
+      "role": "Web Developer",
+      "location": "Gurugram, Haryana (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "bswift India",
+      "role": "Associate Software Engineer",
+      "location": "Bangalore, India (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Cisco",
+      "role": "Software Engineer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Codilar Technologies Pvt. Ltd.",
+      "role": "NodeJs Backend Developer (Fresher)",
+      "location": "Kozhikode, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Cremisoft AI",
+      "role": "Associate AI Engineer (GenAI / Agentic AI)",
+      "location": "India",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Digital Roundabout Pte Ltd",
+      "role": "Junior Software Developer",
+      "location": "Mumbai, Maharashtra (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Gantt Guild",
+      "role": "Full-Stack Software Engineer (New Grad)",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Genpact India Pvt. Ltd.",
+      "role": "AI Engineer 4A",
+      "location": "Gurugram, Haryana",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Genpact India Pvt. Ltd.",
+      "role": "AI Engineer 4A",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Hawk Aerospace Private Limited",
+      "role": "Software Engineer",
+      "location": "Mumbai, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Honeywell",
+      "role": "Software Engr I (UI Developer)",
+      "location": "Bengaluru, Karnataka (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484421640/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4484421640"
+    },
+    {
+      "company": "IBM",
+      "role": "Software Engineer (ISDL)",
+      "location": "Hyderabad/Pune/Bangalore, India (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Info Way Solutions",
+      "role": "Python Backend Developer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Jio",
+      "role": "Software Development Engineer I",
+      "location": "Mumbai, India",
+      "platform": "Company site",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "notes": "Applied via official careers page"
+    },
+    {
+      "company": "Kamineni Hospitals",
+      "role": "Software Engineer (Full Stack & Applied AI)",
+      "location": "Hyderabad (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Miamin Systems",
+      "role": "Associate Software Engineer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Miamin Systems",
+      "role": "Associate Software Engineer",
+      "location": "Bengaluru, Karnataka, India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "NeST Digital",
+      "role": "Software Engineer \u2013 Full Stack Java Developer",
+      "location": "Bangalore, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Notasco Technologies",
+      "role": "AI/ML Developer",
+      "location": "Madurai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Oytra",
+      "role": "Associate Software Developer",
+      "location": "Work from home",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Prospect Infosystem Inc.",
+      "role": "Javascript Developer",
+      "location": "Hyderabad, Telangana",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Qdev Technolab Pvt. Ltd.",
+      "role": "QA Manual Tester",
+      "location": "Gota, Ahmedabad, Gujarat (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Quest Global",
+      "role": "GenAI Developer -Python programming",
+      "location": "Hyderabad, Telangana",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Saatvik Agro",
+      "role": "Analyst Backend Engineer Java",
+      "location": "Morena, Madhya Pradesh (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Salesforce",
+      "role": "Software Engineering AMTS",
+      "location": "Bangalore/Hyderabad",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485228932/",
+      "notes": "LinkedIn 4485228932"
+    },
+    {
+      "company": "Satyukt Analytics",
+      "role": "Full Stack Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Scoutit",
+      "role": "Application Developer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Seceon Inc.",
+      "role": "Software Engineer \u2013 22+ Positions",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484841290/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4484841290"
+    },
+    {
+      "company": "Shriram General Insurance",
+      "role": "Python Developer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Suman",
+      "role": "Backend Developer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "TalentRabbit",
+      "role": "Associate Software Engineer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Tasknera HR Solution",
+      "role": "Python Tester",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Techinorm",
+      "role": "Flutter Developer",
+      "location": "Thiruvananthapuram (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "TransUnion",
+      "role": "Associate Software Engineer",
+      "location": "Bengaluru, Karnataka (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-30",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483040321/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4483040321"
+    },
+    {
+      "company": "UiPath",
+      "role": "Software Engineer I",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Rejected",
+      "notes": "Rejected 3 Nov (outcome)."
+    },
+    {
+      "company": "United Airlines",
+      "role": "Associate - Data Scientist",
+      "location": "Gurugram, Haryana, India",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Wafer Technologies",
+      "role": "Jr. Full Stack Developer",
+      "location": "Panaji, Goa",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "WebAxis Software Services",
+      "role": "Software Developer",
+      "location": "Hyderabad, Visakhapatnam, Warangal",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Wonderbiz Technologies",
+      "role": "Software Engineer",
+      "location": "Thane",
+      "platform": "Other",
+      "dateApplied": "2026-10-30",
+      "status": "Applied"
+    },
+    {
+      "company": "Apni Service",
+      "role": "PWA developer",
+      "location": "Guwahati, Assam, India (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483940577/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4483940577"
+    },
+    {
+      "company": "Artha Group",
+      "role": "Analyst - Full Stack Engineer",
+      "location": "Mumbai, Maharashtra (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483006568/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4483006568"
+    },
+    {
+      "company": "Asaaeta Privet Limited",
+      "role": "Junior Engineer",
+      "location": "Indore, Madhya Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Ascendion",
+      "role": "Python AI Engineer",
+      "location": "Bengaluru (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484922701/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4484922701"
+    },
+    {
+      "company": "Ascendion",
+      "role": "Python Backend Engineer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Ascendion",
+      "role": "QA Engineer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Bluebex",
+      "role": "Full Stack Developer",
+      "location": "Bengaluru (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Broadridge Financial Solutions",
+      "role": "Member Technical",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Code bind technologies",
+      "role": "AI Developer",
+      "location": "Chennai, Tamil Nadu, India (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485158305/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4485158305"
+    },
+    {
+      "company": "Code Regime Technologies",
+      "role": "Manual Tester",
+      "location": "Madurai, Tamil Nadu",
+      "platform": "Indeed",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Cognike Technologies",
+      "role": "Junior Python Developer",
+      "location": "Hyderabad, Telangana",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Commvault",
+      "role": "Software Engineer (Python)",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Rejected",
+      "notes": "Rejected 3 Nov (outcome); location unstated in mail."
+    },
+    {
+      "company": "Digisculpt Technologies Pvt Ltd",
+      "role": "QA Engineer",
+      "location": "Vadodara, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Dnasset",
+      "role": "Software Developer",
+      "location": "Madipakkam, Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "dreamcode",
+      "role": "Software Developer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Harsham Group",
+      "role": "Software Developer",
+      "location": "Hyderabad, Telangana",
+      "platform": "Indeed",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "HRM Counsel",
+      "role": "Python Developer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Hussaini Holding",
+      "role": "Angular Developer",
+      "location": "Hyderabad (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483915553/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4483915553"
+    },
+    {
+      "company": "Kofuku Technologies Pvt. Ltd.",
+      "role": "Associate AI/ML Engineer",
+      "location": "Kolkata, West Bengal",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Living Link Bahrain",
+      "role": "Junior Frontend Developer",
+      "location": "Kerala, India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483487885/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4483487885"
+    },
+    {
+      "company": "LSEG (London Stock Exchange Group)",
+      "role": "Associate Software Engineer",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Mando Engineering india pvt ltd",
+      "role": "Junior Python Developer",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Miamin Systems",
+      "role": "Associate Software Engineer",
+      "location": "Chennai (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Miamin Systems",
+      "role": "Associate Software Engineer",
+      "location": "Bengaluru (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "MindVora Solution",
+      "role": "Java And React Full Stack Developer",
+      "location": "Hyderabad (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483466675/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4483466675"
+    },
+    {
+      "company": "MOMENTUM.",
+      "role": "AI Engineer",
+      "location": "Pune/Pimpri-Chinchwad Area (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483915088/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4483915088"
+    },
+    {
+      "company": "NUBIZNEZ PRIVATE LIMITED",
+      "role": "AI based Developer with React and Node Js",
+      "location": "Tiruppur, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Octasence O\u00dc",
+      "role": "Full Stack Developer",
+      "location": "Bengaluru (Remote, India)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "People Foundry",
+      "role": "AI Agent Orchestration Engineer",
+      "location": "Bengaluru (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Quixta",
+      "role": "Junior Backend & Data Developer",
+      "location": "Bengaluru (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Quixta",
+      "role": "Junior Next.js Developer",
+      "location": "Bengaluru (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Quixta",
+      "role": "Junior React Native Developer",
+      "location": "Bengaluru (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "RChilli",
+      "role": "QA Engineer \u2013 Manual Testing & Dataset Benchmarking",
+      "location": "Mohali, Punjab",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Saatvik Agro",
+      "role": "Java Full Stack Engineer",
+      "location": "Morena (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485137217/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4485137217"
+    },
+    {
+      "company": "Scoutit",
+      "role": "AI ML Developer",
+      "location": "Bengaluru (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484833312/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4484833312"
+    },
+    {
+      "company": "Scoutit",
+      "role": "Java Developer",
+      "location": "Bengaluru (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484826512/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4484826512"
+    },
+    {
+      "company": "Scoutit",
+      "role": "React JS Developer",
+      "location": "Pune City, Maharashtra (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485137959/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4485137959"
+    },
+    {
+      "company": "Scoutit",
+      "role": "Software Engineer",
+      "location": "Hyderabad, Telangana (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485152040/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4485152040"
+    },
+    {
+      "company": "Scoutit",
+      "role": "Application Developer",
+      "location": "Bengaluru, Karnataka (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485137955/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4485137955"
+    },
+    {
+      "company": "Scoutit",
+      "role": "Full Stack Engineer",
+      "location": "Hyderabad, Telangana (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485161007/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4485161007"
+    },
+    {
+      "company": "SISGAIN",
+      "role": "QA Tester",
+      "location": "Noida, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "SOFTGEN SOLUTIONS LLP",
+      "role": "Software Tester Fresher",
+      "location": "Bhandup West, Mumbai, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Sparrow Softech Pvt. Ltd.",
+      "role": "PYTHON DEVELOPER",
+      "location": "Ranchi, Jharkhand",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "SUSHAIN",
+      "role": "Shopify Developer",
+      "location": "Noida, Uttar Pradesh, India (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483927561/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4483927561"
+    },
+    {
+      "company": "TalentRabbit",
+      "role": "Associate Software Engineer",
+      "location": "Bengaluru (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "TalentRabbit",
+      "role": "Associate Software Engineer",
+      "location": "Chennai (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "TalentRabbit",
+      "role": "Frontend Developer",
+      "location": "Bengaluru (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483916998/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4483916998"
+    },
+    {
+      "company": "TalentRabbit",
+      "role": "Associate Software Engineer",
+      "location": "Gurugram, Haryana, India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483919963/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4483919963"
+    },
+    {
+      "company": "TEVYA",
+      "role": "Back End Developer",
+      "location": "Bangalore Urban, Karnataka (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485157187/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4485157187"
+    },
+    {
+      "company": "UST",
+      "role": "ML Engineer I_Python, Generative AI, FastAPI, ML",
+      "location": "Thiruvananthapuram, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Vanel Tech India Pvt. Ltd.",
+      "role": "IT developer",
+      "location": "Rajkot (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485912414/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4485912414"
+    },
+    {
+      "company": "Viraya SKAI Pvt Ltd",
+      "role": "AI Application Developer",
+      "location": "Kolkata, West Bengal (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Vortexen Dynamics",
+      "role": "SOFTWARE DEVELOPER",
+      "location": "Kochi, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "WafyNet",
+      "role": "Frontend Engineer (React.js)",
+      "location": "Bangalore Urban, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Wipro",
+      "role": "Junior Developer (AI-native) (AI_native, req 201557)",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "Xgodo",
+      "role": "Junior Software Developer - TypeScript & Next.js (Fresher)",
+      "location": "Bodeli, Vadodara, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-10-31",
+      "status": "Applied"
+    },
+    {
+      "company": "AI Vidya",
+      "role": "Software Engineer",
+      "location": "Hyderabad, Remote",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Ananthu's Coderspace Solutions LLP",
+      "role": "Software Tester",
+      "location": "Peyad, Thiruvananthapuram, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Arkin Software Technologies",
+      "role": "Mobile application developer - Healthcare Technology / Health Monitoring Applications",
+      "location": "Hyderabad (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485140348/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4485140348"
+    },
+    {
+      "company": "Bira Ventures Private Limited",
+      "role": "React Native Developer",
+      "location": "Harmu, Ranchi, Jharkhand",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "BlueRibbon Solution",
+      "role": "Ios Swift Developer",
+      "location": "Surat (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "CXO TV",
+      "role": "Software Engineer",
+      "location": "Hyderabad (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Deloitte",
+      "role": "Salesforce UI Developer",
+      "location": "Hyderabad (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Eunoia Designtech",
+      "role": "Wordpress Developer",
+      "location": "Ahmedabad (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Greeksoft Technologies Pvt Ltd",
+      "role": "QA Manual Tester",
+      "location": "Borivali, Mumbai, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Heirloom Technologies Pvt. Ltd.",
+      "role": "Software Developer",
+      "location": "Mohali, Punjab",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Hirevoo",
+      "role": "Generalist Developer (Python-Bash)",
+      "location": "Kothrud, Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "HRL Infotech",
+      "role": "Junior Full Stack Developer",
+      "location": "Jaipur, Rajasthan",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Idea Elan India",
+      "role": "Junior Angular Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4481845645/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4481845645"
+    },
+    {
+      "company": "iFilms Media Productions Pvt. Ltd.",
+      "role": "Mobile Application Developer",
+      "location": "Pune/Pimpri-Chinchwad Area (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "iTester Inc",
+      "role": "Software Engineer",
+      "location": "Hyderabad, Remote",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "NightShift",
+      "role": "Full Stack Engineer",
+      "location": "Surat, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Nornux Solutions Private Limited",
+      "role": "ERPNext Developer",
+      "location": "Calicut, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Nthalpix Technologies",
+      "role": "Software Developer",
+      "location": "Thane, Maharashtra (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Saileela Infotech Consultancy (OPC) PVT. LTD",
+      "role": "QA Tester \u2013 Python, Manual Testing & API Testing",
+      "location": "Surat, Gujarat",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Sajo technologies",
+      "role": "Full Stack Developer (AI Tools) - Fresher",
+      "location": "Tuticorin, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Seawind Solution",
+      "role": "Python Developer",
+      "location": "Ahmedabad, Gujarat",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Seawind Solution",
+      "role": "AI/ML Developer",
+      "location": "Ahmedabad, Gujarat",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Shalini Enterprises",
+      "role": "Full Stack Developer",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "SkilgenTech",
+      "role": "Software Developer",
+      "location": "Hyderabad (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483973294/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4483973294; caveat noted, not a fee trap) \u2713 2026-11-01"
+    },
+    {
+      "company": "Skyappz Software India Private Limited",
+      "role": "Full Stack Developer \u2013 Fresher - Tamil Nadu only",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Speedum Technologies",
+      "role": "Software Intern (JD title: Software Trainee)",
+      "location": "Mohali, Punjab",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "TechBaton",
+      "role": "AI Engineer (Microsoft Technology)",
+      "location": "New Delhi, Remote",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Tensei Tech Pvt Ltd",
+      "role": "Application Developer",
+      "location": "Nagpur",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "ThreatXIntel",
+      "role": "Junior Full-Stack & Mobile App Developer (React / Next.js / React Native)",
+      "location": "Chennai, Tamil Nadu (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4480772905/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4480772905"
+    },
+    {
+      "company": "Tradelab",
+      "role": "Junior C++ Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "Uplevyl",
+      "role": "Data Scientist, Response Evaluation",
+      "location": "Noida (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-01",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485151622/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4485151622"
+    },
+    {
+      "company": "Web Infinite Solutions Pvt. Ltd.",
+      "role": "Frontend Developer fresher",
+      "location": "Mohali, Punjab",
+      "platform": "Other",
+      "dateApplied": "2026-11-01",
+      "status": "Applied"
+    },
+    {
+      "company": "A S Global Solution",
+      "role": "Software Developer",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Appinventiv",
+      "role": "Web Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484323403/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4484323403"
+    },
+    {
+      "company": "Appinventiv",
+      "role": "Application Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484328339/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4484328339"
+    },
+    {
+      "company": "ASM Technologies",
+      "role": "Hiring ALERT Freshers",
+      "location": "2026 PASS-OUTS",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Aultum International",
+      "role": "Software Developer",
+      "location": "Hubli, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "BNS (Brains N Skills Chennai)",
+      "role": "Java Full Stack Developer-Diary Circle-Bangalore",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Brela Innovations Private Limited",
+      "role": "Full Stack Developer",
+      "location": "Kanpur (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Chausar",
+      "role": "Founding Engineer",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Cohezia Creative Technology Pvt. Ltd.",
+      "role": "Software Test Engineer",
+      "location": "Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "CVViZ",
+      "role": "ReactJS Full Stack Developer",
+      "location": "Mumbai, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "CXO Inc",
+      "role": "Software Engineer",
+      "location": "Hyderabad, Telangana, India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Define Labs",
+      "role": "Software Tester",
+      "location": "Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "DP World",
+      "role": "Machine Learning Scientist",
+      "location": "Bengaluru (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Finbook Advisors LLP",
+      "role": "Artificial Intelligence Developer",
+      "location": "Indore",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Fuelemy",
+      "role": "Software Developer",
+      "location": "Remote",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "G Cloud Networks",
+      "role": "Junior Software Developer",
+      "location": "Hybrid, Chennai",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "GE Vernova",
+      "role": "Software Engineer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Company site",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "notes": "Workday R5052758"
+    },
+    {
+      "company": "Hanumant Technology Pvt. Ltd.",
+      "role": "Full Stack Developer",
+      "location": "Lucknow, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Ignitefortune Tech",
+      "role": "Java Full Stack Developer (angular)",
+      "location": "Remote (listed Chennai)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Incanus Technologies",
+      "role": "Software Development Engineer I - Backend Technologies",
+      "location": "Multiple Locations",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1668404"
+    },
+    {
+      "company": "Infolog Solutions Pvt Ltd",
+      "role": "Software Tester",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Infonox (Global Payments)",
+      "role": "Software Engineer C++",
+      "location": "Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Infotech solution Pvt Ltd",
+      "role": "NodeJs Backend Developer",
+      "location": "Electronic City, Bengaluru, Karnataka (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "KIAQ Technologies",
+      "role": "Python Developer (Fresher)",
+      "location": "Hybrid",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "Lehar AI",
+      "role": "Software Engineer - Python/TypeScript",
+      "location": "Noida",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1676556"
+    },
+    {
+      "company": "MacroCosmos Creations",
+      "role": "Full Stack Engineer",
+      "location": "Anywhere in India / Multiple Locations",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1663136"
+    },
+    {
+      "company": "Meltronics Systemtech",
+      "role": "Application software developer",
+      "location": "AECS Layout, Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Meril",
+      "role": "Mobile Application Developer",
+      "location": "Vapi (On-site)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "On-site"
+    },
+    {
+      "company": "Microcosmworks",
+      "role": "Fullstack Developer",
+      "location": "New Delhi",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "MySathi Tech Private Limited",
+      "role": "Mobile Application Tester",
+      "location": "Bikaner, Rajasthan",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Nikola Power",
+      "role": "Full Stack Engineer",
+      "location": "New Delhi, Delhi",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Notary App",
+      "role": "Full Stack Developer",
+      "location": "Work From Home (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Notasco Technologies",
+      "role": "MERN Stack Developer",
+      "location": "Koothiyargundu, Madurai, Tamil Nadu",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "NRI PelliGola",
+      "role": "Reach Native Mobile App Developer (React Native)",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Nxtwave Disruptive Technologies",
+      "role": "Python Fullstack Developer",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Pace Stock Broking Services",
+      "role": "PACE - Backend Developer - Python",
+      "location": "Gurgaon/Gurugram",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1670052"
+    },
+    {
+      "company": "Philips",
+      "role": "Software Technologist I",
+      "location": "Bengaluru",
+      "platform": "Company site",
+      "dateApplied": "2026-11-02",
+      "status": "Rejected",
+      "notes": "Workday 593980-1; Rejected 3 Nov (mail 12:26 IST); do not re-apply."
+    },
+    {
+      "company": "Phoenix Advanced",
+      "role": "WFH/Remote/Hybrid - Software Developer (120 Vacancies)",
+      "location": "Bengaluru (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "PineVox PRIVATE LIMITED",
+      "role": "Associate Software Engineer (Full-Stack)",
+      "location": "Baner, Pune, Maharashtra",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Quest Global",
+      "role": "Fullstack Engineer (P-124230)",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Reach Us Business Hub",
+      "role": "Junior AI Automation Developer",
+      "location": "Kaimanam, Thiruvananthapuram, Kerala",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Rippling",
+      "role": "Software Engineer-1",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485720906/",
+      "notes": "LinkedIn 4485720906"
+    },
+    {
+      "company": "Root Bridge Careers",
+      "role": "Immediate Hiring For IT Developer in Chennai",
+      "location": "Chennai, Salem, Tiruchirappalli",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "SaathApp",
+      "role": "Software Engineer",
+      "location": "Hyderabad (Hybrid)",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Hybrid"
+    },
+    {
+      "company": "ServiceNow",
+      "role": "Associate Machine Learning Engineer",
+      "location": "Hyderabad, Telangana",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Smart Joules",
+      "role": "Software Engineer - Python/Machine Learning",
+      "location": "Delhi",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1669422"
+    },
+    {
+      "company": "SquareYards",
+      "role": "Full Stack Engineer (NodeJS/ExpressJS/ReactJS, 2026 Pass-outs Only)",
+      "location": "Mumbai",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Swiftcore Technologies India",
+      "role": "Software Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Syszoo Technologies LLP",
+      "role": "Fullstack Developer",
+      "location": "Chennai",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Training Basket",
+      "role": "React.js Developer",
+      "location": "Noida",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "TransUnion",
+      "role": "Associate Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4483034524/",
+      "notes": "LinkedIn 4483034524"
+    },
+    {
+      "company": "Unikloud Technext",
+      "role": "Fullstack Developer- Remote",
+      "location": "Remote / Lucknow",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "Vinove Software",
+      "role": "Fullstack Developer",
+      "location": "Noida (Sector 129), Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "WebAxis Software Services",
+      "role": "Software Developer",
+      "location": "Bengaluru, Mangaluru, Mysuru",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "WIMD Technologies Private Limited",
+      "role": "Backend Developer",
+      "location": "Remote / Work From Home",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "workType": "Remote"
+    },
+    {
+      "company": "xhawk",
+      "role": "Software Engineer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-02",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4486124575/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4486124575"
+    },
+    {
+      "company": "Z Tech Solutions",
+      "role": "Software Developer \u2013 Fresher",
+      "location": "Chennai",
+      "platform": "Other",
+      "dateApplied": "2026-11-02",
+      "status": "Applied"
+    },
+    {
+      "company": "Agicent Technologies",
+      "role": "Full Stack Developer",
+      "location": "Noida",
+      "platform": "Company site",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via official careers page"
+    },
+    {
+      "company": "Alligator Infosoft",
+      "role": "Full Stack Developer",
+      "location": "Pimpri-Chinchwad, Maharashtra",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Backoffice",
+      "role": "Full Stack Developer",
+      "location": "Noida, Uttar Pradesh",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied"
+    },
+    {
+      "company": "Bajaj Finance Limited",
+      "role": "Trainee Technology",
+      "location": "Bengaluru",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Naukri 091026913036"
+    },
+    {
+      "company": "Bluetris Technologies Pvt. Ltd.",
+      "role": "Full Stack Developer (MERN)",
+      "location": "Jaipur, Rajasthan",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied"
+    },
+    {
+      "company": "Breakout",
+      "role": "Founding AI Engineer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4486843400/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4486843400"
+    },
+    {
+      "company": "CoMakeIT Software Pvt Ltd",
+      "role": "HTML Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied"
+    },
+    {
+      "company": "Cummins India",
+      "role": "Software Engineer",
+      "location": "Pune Division (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485735991/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4485735991"
+    },
+    {
+      "company": "Equinox Hcp Llp",
+      "role": "Product Operations & QA Analyst",
+      "location": "Remote",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "workType": "Remote",
+      "notes": "Naukri 291026037950"
+    },
+    {
+      "company": "Finflock Systems Private Limited",
+      "role": "QA Tester",
+      "location": "Work From Home",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "workType": "Remote",
+      "notes": "Applied via Internshala 1793586665"
+    },
+    {
+      "company": "Generali Central Insurance (Generali Central Life Insurance)",
+      "role": "Data Engineer",
+      "location": "Mumbai",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1679914; CAVEAT UNVERIFIED: screening asked batch ranking (Top 10% / 10-30% / 30-50% / 50-100%) \u2014 no option was selected by the browser agent and no ranking is on file (CGPA 8.29 alone does not establish a bracket); application neverth"
+    },
+    {
+      "company": "GetixHealth",
+      "role": "Developer",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4486834782/",
+      "notes": "LinkedIn 4486834782"
+    },
+    {
+      "company": "Google",
+      "role": "Data and AI Engineer",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied"
+    },
+    {
+      "company": "Govt. Women's College, Baripada",
+      "role": "Software Engineer",
+      "location": "Baripada, Odisha",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484630320/",
+      "notes": "LinkedIn 4484630320"
+    },
+    {
+      "company": "Gurusoft Technology",
+      "role": "Junior Software Developer",
+      "location": "Thanjavur, Tamil Nadu",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "HRM Counsel",
+      "role": "Machine Learning Engineer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4486167768/",
+      "workType": "Remote",
+      "notes": "LinkedIn 4486167768"
+    },
+    {
+      "company": "Husky Technologies",
+      "role": "IoT Software Developer - Device Engineering Team-Husky(India) Guindy, Chennai",
+      "location": "Chennai (Guindy)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4486033644/",
+      "notes": "LinkedIn 4486033644"
+    },
+    {
+      "company": "Lynky AI",
+      "role": "AI Engineer",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Mikky Softtech Solutions",
+      "role": "Full Stack Developer",
+      "location": "Hyderabad, Telangana (Hybrid)",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "workType": "Hybrid",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Neurosaathi",
+      "role": "Software Developer",
+      "location": "Lalbagh, Karnataka",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Proofpoint",
+      "role": "Backend Golang Developer",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4414951714/",
+      "notes": "LinkedIn 4414951714"
+    },
+    {
+      "company": "Qvantel",
+      "role": "AI Native Software Engineer",
+      "location": "Hyderabad (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484377120/",
+      "workType": "Hybrid",
+      "notes": "LinkedIn 4484377120"
+    },
+    {
+      "company": "Real Time Applications Center - RTAC",
+      "role": "Android Application Engineer",
+      "location": "Kolhapur, Maharashtra",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484647591/",
+      "notes": "LinkedIn 4484647591"
+    },
+    {
+      "company": "SAP",
+      "role": "Forward Deployed Developer Associate",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484384161/",
+      "notes": "LinkedIn 4484384161; CAVEAT FOR MAIN ADJUDICATION: browser reports experience entries were the candidate's real internships as parsed from the resume \u2014 no professional experience was claimed, but exactly what SmartRecruiters recorded for Experienc"
+    },
+    {
+      "company": "Saritha Enterprise",
+      "role": "Full Stack Developer",
+      "location": "Coimbatore, Tamil Nadu",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Sciactive Solutions (Sciative)",
+      "role": "Junior Frontend Developer - React.js/AngularJSVue.js",
+      "location": "Navi Mumbai",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1677988"
+    },
+    {
+      "company": "Sciative Solutions (Sciative - We Price Right)",
+      "role": "Quality Assurance Engineer",
+      "location": "Navi Mumbai",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Hirist 1681944"
+    },
+    {
+      "company": "Shaury Infotech",
+      "role": "Flutter Developer",
+      "location": "Surat (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4484656557/",
+      "workType": "On-site",
+      "notes": "LinkedIn 4484656557"
+    },
+    {
+      "company": "Tridots Tech Pvt Ltd",
+      "role": "Python Developer",
+      "location": "Chennai (Porur)",
+      "platform": "Company site",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via official careers page; CAVEATS for main-chat verification: (1) page accessibility snapshot showed phone spinbutton 8985037824 alongside visibly typed 8985037606, unresolved on-screen; (2) JD responsibilities mention Frappe Framework while requiremen"
+    },
+    {
+      "company": "UAi - School of Management",
+      "role": "Ai Engineer",
+      "location": "Karjat",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4485767653/",
+      "notes": "LinkedIn 4485767653"
+    },
+    {
+      "company": "WEX",
+      "role": "Software Development Engineer 1-2",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "link": "https://www.linkedin.com/jobs/view/4486857356/",
+      "notes": "LinkedIn 4486857356"
+    },
+    {
+      "company": "Windfall Production Pvt Ltd",
+      "role": "Junior Full-Stack Developer",
+      "location": "Koratti, Thrissur, Kerala",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-03",
+      "status": "Applied",
+      "notes": "Applied via Indeed"
+    },
+    {
+      "company": "Wonder Cloud Services",
+      "role": "Software Developer",
+      "location": "Hyderabad, Telangana",
+      "platform": "Other",
+      "dateApplied": "2026-11-03",
+      "status": "Applied"
+    },
+    {
+      "company": "Mahindra",
+      "role": "Unknown",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-11-04",
+      "status": "Rejected",
+      "notes": "Outcome 'not in favour' 4 Nov; original application date/role not found in ledger."
+    },
+    {
+      "company": "micro1",
+      "role": "Software Engineer (GitHub Contributor)",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-11-04",
+      "status": "Rejected",
+      "notes": "Outcome 'not in favour' 4 Nov; original application date not in ledger; related QuickHyre AI interview done 2 Nov (see assessments)."
+    },
+    {
+      "company": "Sciactive Solutions (Sciative)",
+      "role": "Junior Full-Stack Developer",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-11-04",
+      "status": "Rejected",
+      "notes": "Not Suitable outcome 4 Nov; dateApplied is the outcome date \u2014 original application date not confirmed in ledger; possible link to Hirist 1677988 Junior Frontend Developer application (3 Nov) unconfirmed, not merged."
     }
   ],
   "assessments": [
@@ -441,6 +3102,144 @@
       "done": false,
       "title": "Quest Global screening complete-by",
       "type": "Assessment"
+    },
+    {
+      "title": "Hydizo take-home",
+      "company": "Hydizo",
+      "deadline": "2026-10-23T23:59",
+      "type": "Take-home",
+      "done": true,
+      "completedAt": null,
+      "notes": "Take-home submitted 23 Oct (repo + live demo); online-round reply awaited."
+    },
+    {
+      "title": "ICelero QA take-home",
+      "company": "iCelero Technologies",
+      "deadline": "2026-10-23T23:59",
+      "type": "Take-home",
+      "done": true,
+      "completedAt": null,
+      "notes": "QA take-home submitted 23 Oct; retest reply sent 26 Oct asking for an HTTPS mirror; application shows Not selected."
+    },
+    {
+      "title": "Helios selection form",
+      "company": "Helios Tech Labs",
+      "role": "Software Engineer (AI Focused)",
+      "deadline": "2026-10-24T23:59",
+      "type": "Follow-up",
+      "done": true,
+      "completedAt": null,
+      "notes": "Shortlisted for Software Engineer (AI Focused); selection form submitted 24 Oct."
+    },
+    {
+      "title": "MB Learning practical",
+      "company": "MB Learning",
+      "deadline": "2026-10-25T23:59",
+      "type": "Take-home",
+      "done": true,
+      "completedAt": null,
+      "notes": "Practical submitted (25 Oct per people record; one cycle note says 26 Oct \u2014 date discrepancy noted); walkthrough interview 7 Nov is already in the app."
+    },
+    {
+      "title": "Evo11ve assessment",
+      "company": "Evo11ve",
+      "deadline": "2026-10-29T23:59",
+      "type": "Assessment",
+      "done": true,
+      "completedAt": null,
+      "notes": "Assessment submitted 29 Oct; HR replied 2 Nov they will get back."
+    },
+    {
+      "title": "Guidanz Round 1",
+      "company": "Guidanz",
+      "role": "Round 1 (Sivapriya T)",
+      "deadline": "2026-10-30T23:59",
+      "type": "Interview",
+      "done": true,
+      "completedAt": null,
+      "notes": "Round 1 done 30 Oct; outcome awaited (R2 = CEO round)."
+    },
+    {
+      "title": "Deloitte Preliminary Screening",
+      "company": "Deloitte",
+      "role": "Analyst Java, Bengaluru",
+      "deadline": "2026-11-02T23:59",
+      "type": "Assessment",
+      "done": true,
+      "completedAt": null,
+      "notes": "Screening done by user 2 Nov; outcome awaited."
+    },
+    {
+      "title": "Infosys SP/DSE registration",
+      "company": "Infosys",
+      "deadline": "2026-11-02T23:59",
+      "type": "Follow-up",
+      "done": true,
+      "completedAt": null,
+      "notes": "Registered 2 Nov; PAN used as ID proof; 12th = March 2022."
+    },
+    {
+      "title": "QuickHyre SDE-Freshers AI interview",
+      "company": "QuickHyre",
+      "role": "SDE - Freshers",
+      "deadline": "2026-11-02T23:59",
+      "type": "Interview",
+      "done": true,
+      "completedAt": null,
+      "notes": "Done 2 Nov incl. ~20-min AI interview; outcome awaited; not counted as an application."
+    },
+    {
+      "title": "Nxtwave Gen AI Round 1",
+      "company": "Nxtwave",
+      "deadline": "2026-11-02T23:59",
+      "type": "Assessment",
+      "done": true,
+      "completedAt": null,
+      "notes": "Round 1 done 2 Nov; outcome awaited."
+    },
+    {
+      "title": "Webkorps extempore",
+      "company": "Webkorps",
+      "deadline": "2026-11-04T15:00",
+      "type": "Interview",
+      "done": true,
+      "completedAt": null,
+      "notes": "Extempore attended 4 Nov 15:00, left halfway (Indore + night shift); withdrawn by user; thread closed."
+    },
+    {
+      "title": "Econship interview",
+      "company": "Econship",
+      "role": "Software Developer (NVOCC, Navi Mumbai)",
+      "deadline": "2026-11-04T16:00",
+      "type": "Interview",
+      "done": true,
+      "completedAt": null,
+      "notes": "Interview held 4 Nov 16:00; awaiting their next call."
+    },
+    {
+      "title": "Redrob/Kaabil link",
+      "company": "Redrob",
+      "deadline": "2026-11-14T23:59",
+      "type": "Follow-up",
+      "done": false,
+      "notes": "Link open until 14 Nov; portal not accepting new attempts; support mail sent 1 Nov, reply awaited."
+    },
+    {
+      "title": "TCS NQT exam",
+      "company": "TCS",
+      "deadline": "2026-11-24T23:59",
+      "type": "Follow-up",
+      "done": false,
+      "notes": "Exam 24 Nov; HOLD: his decision only, not registered. Registration last date 12 Nov is already in the app."
+    },
+    {
+      "title": "HireX first interview scheduling",
+      "company": "HireX",
+      "role": "Software Engineer, AI Training & Evaluation (Remote)",
+      "deadline": "",
+      "type": "Follow-up",
+      "done": false,
+      "notes": "HireX accepted the Wellfound application; asks him to schedule the first interview; no date/link/deadline in mail; nothing booked."
     }
   ],
   "referrals": [
@@ -491,6 +3290,1414 @@
       "notes": "Replied 4 Nov 2026: no suitable opportunities now; thanked and closed. Do not follow up again.",
       "role": "Junior Developer AI-native",
       "stage": "Closed"
+    },
+    {
+      "name": "Aakash R P",
+      "company": "Hyreo",
+      "role": "Software Engineer (Java)",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-14",
+      "notes": "\"Can you please forward me the software engineer opening\u2026 i will surely refer you\" \u2192 \"that position is already filled\""
+    },
+    {
+      "name": "Aarti G",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Aastha Bagri",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Abhijeet Dixit",
+      "company": "BookMyTourNow",
+      "role": "Web Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Abhishek Agarwal",
+      "company": "Finnup Global Services",
+      "role": "Full Stack Development Internship",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-25",
+      "notes": "ESCALATION 2026-10-25: inbound \"lets meet\" 2026-10-24 22:28 IST + an outbound reply 2026-10-25 00:27 IST asking time/place/agenda \u2014 that reply was NOT sent by this tracker pass (appeared during a sess"
+    },
+    {
+      "name": "Abhishekh Jadam",
+      "company": "NewTechFusion Cybertech",
+      "role": "Full Stack Developer (MERN)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "\u2014 none \u2014 (3 days at build; nudge due next cycle if still silent)"
+    },
+    {
+      "name": "Aditi Mudgal",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet. Follow-up held for mapping/confirmation."
+    },
+    {
+      "name": "Aditi Nikku",
+      "company": "FinalLayer",
+      "role": "QA Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Aditya prasad",
+      "company": "HSV Digital",
+      "role": "SDE I",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Aditya Singh",
+      "company": "Emplay",
+      "role": "Associate AI",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-13",
+      "notes": "\"Will try\" + advice: tailor resume per JD; his referral is blocked by a company portal issue"
+    },
+    {
+      "name": "Aishwarya Marathe",
+      "company": "Winapps",
+      "role": "Mobile App Developer",
+      "stage": "Referred",
+      "dateLastContact": "2026-10-29",
+      "notes": "SALARY ANSWER SENT 2026-10-27 08:35 IST (owner-approved exact wording, main-chat approval 08:34 IST; no figure invented): \"Hi Aishwarya, thanks for asking \u2014 I'm a fresher, graduated in July 2026, so I"
+    },
+    {
+      "name": "Ajay Kumar",
+      "company": "Prime Talent Partners",
+      "role": "Software Engineer QA & Development (Fresher)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Akash Kumar",
+      "company": "Stamens Software",
+      "role": "Junior .NET Full Stack Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Akriti Dobhal",
+      "company": "Axe Consultancy And Security Services LLC",
+      "role": "Python Developer Fresher",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Akshay Solanki",
+      "company": "High Custom Jewellers",
+      "role": "ReactJS Intern",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Amal Jose",
+      "company": "Safe Security",
+      "role": "Software Development Engineer I",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Aman Chaudhary",
+      "company": "PharmEasy",
+      "role": "Application Development Intern",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-22",
+      "notes": "\"I don't know Sasi , whom to talk to regarding this\" 2026-10-22 13:30 \u2014 cannot-help"
+    },
+    {
+      "name": "Amit Pundir",
+      "company": "Aucourant Technologies",
+      "role": "Web Developer Fresher \u2013 MERN",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-29",
+      "notes": "LinkedIn digest 2026-10-29 06:24 IST \"Amit just messaged you\" \u2014 REPLIED 2026-10-29 06:08 IST: \"Hi Sasi, Sorry, I'm unable to refer you at the moment, as I'm currently serving my notice period.\" \u2014 poli"
+    },
+    {
+      "name": "Amit Yadav",
+      "company": "InstaAstro",
+      "role": "React Native Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ananya R Bhat",
+      "company": "TransUnion",
+      "role": "Associate Software Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-11-04",
+      "notes": "REPLIED 2026-11-04 06:36 IST (verified in-thread, tracker pass 12:21 cycle; Gmail digest 06:52 IST): \"I'm not aware of the process yet. Try reaching out to someone who are there for in the company for"
+    },
+    {
+      "name": "Anirudh Dayal Mathur",
+      "company": "eAspire Technolabs",
+      "role": "Fullstack Developer Trainee",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "FIRST NUDGE sent 2026-11-02 00:28 IST (tracker cycle, verified in-thread + toast \u2014 Fullstack Developer Trainee, eAspire Technolabs circling-back + availability line)."
+    },
+    {
+      "name": "ankit bisht",
+      "company": "InstaAstro",
+      "role": "Quality Analyst",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "REPLIED 2026-10-30 16:05 IST \"you can try for front end development as per your portfolio.\"; Sasi replied 16:37 IST thank-you + front-end-focus question (seen 17:20); his answer awaited"
+    },
+    {
+      "name": "Ankita B",
+      "company": "StartxLabs",
+      "role": "Python Django Developer (Backend)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ankita Srivastava",
+      "company": "Talent Corner HR Services Pvt Ltd",
+      "role": "Software Engineer Backend",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Anoop Kumar",
+      "company": "Appinventiv",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-27",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Anshika Goel",
+      "company": "Hevo",
+      "role": "Associate Software Development Engineer (Backend)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Arjun K",
+      "company": "NUBIZNEZ",
+      "role": "AI based Developer with React and Node Js",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Aryan Trivedi",
+      "company": "UniversalMed Supply",
+      "role": "Python Developer \u2013 AI & API Integration",
+      "stage": "HR Contacted",
+      "dateLastContact": "2026-11-02",
+      "notes": "HR-ENGAGED CHECK-IN sent 2026-11-02 00:26 IST (tracker cycle, verified in-thread + toast \u2014 UniversalMed Supply HR update ask + Bengaluru / open anywhere India/remote / immediate joiner; no opinion re-"
+    },
+    {
+      "name": "Ashna Choudhary",
+      "company": "Teradata",
+      "role": "AI Engineer Test & Quality",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ashray V Shetty",
+      "company": "Ace Micromatic",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "\u2014 none yet \u2014"
+    },
+    {
+      "name": "Avanthikha Palanivelan",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ayaz Ali",
+      "company": "Bytescare (left)",
+      "role": "Full Stack Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-14",
+      "notes": "\"I've left bytescare / Please reach out to Susmita\" / \"She's in HR dept of bytescare\" \u2014 redirect completed via Susmita Kar invite"
+    },
+    {
+      "name": "Ayush Rajak (AYUSH R.)",
+      "company": "Mobius bloom",
+      "role": "AI/ML Engineer",
+      "stage": "Referred",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ayushi Goel",
+      "company": "PinnacleU",
+      "role": "Recruitment Specialist",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "NUDGE 2 sent 2026-11-02 00:29 IST (tracker cycle, verified in-thread + toast \u2014 portfolio link + full-stack React/Node/Python line + availability line; no role title restated)."
+    },
+    {
+      "name": "Barath Kumar A",
+      "company": "Infinity Crest",
+      "role": "AI/ML Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Basit Azeem Sheikh",
+      "company": "Guava Trees Softech",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Bharathi Bachhakkal T V",
+      "company": "New Street Technologies",
+      "role": "Software Engineer II, Backend",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-23",
+      "notes": "REPLIED 2026-10-23 13:28 IST: \"Hi, K. Sasi Kumar / I am on a break\" \u2014 temporarily unavailable; graceful thank-you SENT-VERIFIED 14:21 IST (browser-task:9d17af7e); REPLIED 2026-10-23 15:01 IST: \"Thanks"
+    },
+    {
+      "name": "Bhargav Sabarinadh",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-25",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Bhavna Singh",
+      "company": "RK Digital",
+      "role": "Web Developer Trainee",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Bhawna Dhiman",
+      "company": "Securelytix",
+      "role": "Backend Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Bishnu Mukherjee",
+      "company": "METAHUD",
+      "role": "Full-Stack Developer (React.js / Next.js / Node.js)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Chanchal Soni",
+      "company": "Famepilot",
+      "role": "Frontend Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Charan Naik",
+      "company": "Ploceus Software",
+      "role": "Junior Software Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-30",
+      "notes": "\"Currently hiring is not there\" 2026-10-23 16:35; graceful thank-you SENT-VERIFIED 16:36 IST (referrals Cycle 41; no opinion ask \u2014 closed outcome)"
+    },
+    {
+      "name": "Chokka Venkateswarlu",
+      "company": "Anju Siima Technologies",
+      "role": "Fresher/Intern Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-17",
+      "notes": "\"I Will review your background and let you know ASAP.\" \u2014 review outcome outstanding"
+    },
+    {
+      "name": "Devasundaram S",
+      "company": "Glanceify Technologies",
+      "role": "Software Testing and Implementation Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-25",
+      "notes": "hiring team will review profile; advice received + thanked; outcome awaited"
+    },
+    {
+      "name": "DHANAKUMARAN R",
+      "company": "HandBuiltApps",
+      "role": "React Native Developer (follow-up sent as; referrals pending list said Web Developer)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "\u2014 none yet \u2014"
+    },
+    {
+      "name": "Dipendra Bhardwaj",
+      "company": "Bytescare",
+      "role": "Full Stack Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-29",
+      "notes": "\"Hi, I left the bytescare and actually I have no connection from bytescare either sorry i won't be able to help you with that.\" 2026-10-29 18:48 IST \u2014 decline/cannot-help (left Bytescare)"
+    },
+    {
+      "name": "Garvit Agarwal",
+      "company": "Kulfi",
+      "role": "Software Engineer I",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-27",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Gayathri Lambolla",
+      "company": "AlgoUniversity",
+      "role": "Full-Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Gayatri Padma sree",
+      "company": "Young Minds Technology Solutions",
+      "role": "MERN Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Gokul Selva",
+      "company": "Scalabox Technologies",
+      "role": "Mobile Application Developer",
+      "stage": "Referred",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Govind Sharma",
+      "company": "Space Softech",
+      "role": "Fresher Backend Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "FIRST NUDGE sent 2026-11-02 00:28 IST (tracker cycle, verified in-thread + toast \u2014 Fresher Backend Developer, Space Softech circling-back + availability line)."
+    },
+    {
+      "name": "Hariprasad Dhandapani MSW",
+      "company": "Manju Groups",
+      "role": "Software Testing",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "NUDGE 2 sent 2026-11-02 00:29 IST (tracker cycle, verified in-thread + toast \u2014 portfolio link + full-stack React/Node/Python line + availability line)."
+    },
+    {
+      "name": "Harshal Kotian",
+      "company": "TSS Consultancy",
+      "role": "Associate Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Harun Ali",
+      "company": "EdgeVerve",
+      "role": "Full Stack Engineer",
+      "stage": "HR Contacted",
+      "dateLastContact": "2026-11-05",
+      "notes": "\"They have not told me anything yet after sharing resume. Will inform you if there are any updates.\" (2026-10-20 23:54) + 2026-10-26 16:36 IST: \"Hi Sasi, I've messaged them about an update byt no resp"
+    },
+    {
+      "name": "Himani Dhouta",
+      "company": "OyeLabs",
+      "role": "Software Testing Internship",
+      "stage": "Referred",
+      "dateLastContact": "2026-11-01",
+      "notes": "2026-10-31 11:42 IST: \"Thank you for your interest. Please share your resume with me for further consideration.\" \u2014 fulfilled 2026-11-01 16:33 IST (referrals Cycle 76, resume-general-fresher-v2.pdf att"
+    },
+    {
+      "name": "Himanshu Dubey",
+      "company": "Rippling",
+      "role": "Software Engineer-1",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Himanshu Kumar Patra",
+      "company": "Vedak",
+      "role": "Full Stack Development Internship",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-29",
+      "notes": "REPLIED 2026-10-23 13:27 IST: \"Hi, K. Sasi Kumar / I am forewarning your profile to the hiring manager / U will be getting update from team\" \u2014 will forward profile to hiring manager; thank-you + opini"
+    },
+    {
+      "name": "Hiral Joshi",
+      "company": "Cloud Zappy",
+      "role": "Python/Django Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-29",
+      "notes": "REPLIED ~12:38 IST (within a minute): 2 unread inbound asking for CV + recruiter intake details \u2014 Name / Contact / Email / Total Experience / Current CTC (Monthly) / Expected CTC / Current Location / "
+    },
+    {
+      "name": "Hiren Khokhar",
+      "company": "Analytix Business Solutions",
+      "role": "Artificial Intelligence Engineer / AI Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Isha Singadiya",
+      "company": "FYN Tune Solution",
+      "role": "React JS Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Janvi Sahibani",
+      "company": "Kadel Labs",
+      "role": "Trainee Software Engineer - MERN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Jasmeet Singh",
+      "company": "Bytescare",
+      "role": "Full Stack Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Jasmine Chhillar",
+      "company": "Ensylon",
+      "role": "Junior Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Jayrajsinh Thakor",
+      "company": "Nosh Robotics",
+      "role": "Full Stack Intern",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Jenifar S",
+      "company": "Sinrorobotics",
+      "role": "Software Trainee",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "\"\ud83d\udc4d\" 2026-10-28 (acknowledgment of the follow-up); thank-you + opinion/suggestions ask SENT-VERIFIED 2026-10-29 12:26 IST (tracker cycle, verified in-thread \u2014 a 28 Oct 17:52 thank-you + update ask was "
+    },
+    {
+      "name": "Jinal Patel",
+      "company": "Moltech Solutions",
+      "role": "Software Developer Intern",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Jitendra Kumar Mahto",
+      "company": "Wafer Technologies",
+      "role": "Jr. Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Khusab Ansari",
+      "company": "Kamineni Hospitals",
+      "role": "Software Engineer, Full Stack & Applied AI",
+      "stage": "Referred",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Khushboo Jaiswal",
+      "company": "CGI",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Khushi Bumb",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Kishore Manimaran",
+      "company": "Cornixe",
+      "role": "Full Stack Internship",
+      "stage": "Referred",
+      "dateLastContact": "2026-10-31",
+      "notes": "\"Hi, K. Sasi Kumar\" (greeting only)"
+    },
+    {
+      "name": "Krishna Dabhi",
+      "company": "Sparkbeta Tech",
+      "role": "AI/ML Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-25",
+      "notes": "REPLIED 2026-10-25 14:27 IST \"Yes sure\" (referral-positive); thank-you + opinion/suggestions ask SENT-VERIFIED 16:31 IST (referrals Cycle 49); REPLIED 2026-10-25 17:11 IST \"I will refer you \ud83d\udc4d\ud83c\udffb\" \u2014 refe"
+    },
+    {
+      "name": "Kruthika Shetty",
+      "company": "Fidelity Investments",
+      "role": "Apprenticeship - Engineering - Chennai / Bangalore",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "L Rakshith Karthik Raju",
+      "company": "Altx Convergence Private Limited",
+      "role": "QA Testing & Product Implementation Internship",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-25",
+      "notes": "\"Hey Sasi,, Thanks for reaching out.. currently i am not working with Altx. I will definitely refer your profile to my colleagues.\" \u2014 referral to colleagues + advice awaited"
+    },
+    {
+      "name": "Lagudu Sree Madhu Kiran",
+      "company": "Unthinkable Solutions",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-27",
+      "notes": "\"Sure, I'll look into it and let you know!\" \u2014 will look into it; advice awaited"
+    },
+    {
+      "name": "Lincy Bhardwaj",
+      "company": "Fillip Technologies",
+      "role": "Junior Software Tester",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mahab basha Shaik",
+      "company": "NeST Digital",
+      "role": "Software Engineer Full Stack Java",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Malti Yadav",
+      "company": "Qvantel",
+      "role": "AI Native Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "\"Sure, I would refer and talk with HR\" 2026-11-03 18:13 IST \u2014 referral-positive; HR-talk outcome + advice awaited"
+    },
+    {
+      "name": "Manikant Singh",
+      "company": "Teknophile Services",
+      "role": "Data Analyst",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Manoj Sai",
+      "company": "Lucia Financial Services India",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Manojkumar S",
+      "company": "Red Sag Fintech Solutions",
+      "role": "Software QA & Code Review Intern",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mansi Bhatnagar",
+      "company": "FreJun India",
+      "role": "Front End Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-24",
+      "notes": "REPLIED 2026-10-24 08:10 IST: \"hey.. sorry hiring has been freezed at FreJun for all the roles\" \u2014 all roles frozen"
+    },
+    {
+      "name": "Mayank Parashar",
+      "company": "MBS GLOBAL",
+      "role": "Java Developer Freshers",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mayank Patil",
+      "company": "SP IT Solutions",
+      "role": "Jr. Software Tester",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "REPLIED 2026-10-29 14:07 IST: \"Where did you see opening?\" \u2014 answered by Sasi 29 Oct 16:37 IST (found by tracker pass 1 Nov guard check; register previously recorded no reply)"
+    },
+    {
+      "name": "Meghana Kunchala",
+      "company": "Vipany Global Solutions",
+      "role": "Software Engineer / AI Developer",
+      "stage": "Referred",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mehak Thakur",
+      "company": "DSights Consultancy Services",
+      "role": "Full Stack Internship",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "\u2014 none yet \u2014"
+    },
+    {
+      "name": "minakshi sonvane",
+      "company": "CLUSTOR COMPUTING",
+      "role": "Python Full Stack Developer Intern",
+      "stage": "Referred",
+      "dateLastContact": "2026-10-21",
+      "notes": "\"Sure\" (agreed to refer) + advice (projects/impact, target roles, DSA/CS) + \"Send your resume\""
+    },
+    {
+      "name": "Mitasha Puri",
+      "company": "OMFYS",
+      "role": "Front End Developer Fresher",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mohammad Shahjahan",
+      "company": "Hevo",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mohan Manikanta",
+      "company": "DigiCert",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Mohit Lanjewar",
+      "company": "Jio",
+      "role": "Software Development Engineer I",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Monika Malviya",
+      "company": "Technotoil",
+      "role": "Software Testing Trainee",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "MUHAMMED IRFAN E M",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "NAVEEN KUMAAR",
+      "company": "Stitch Financial Technologies",
+      "role": "AI Engineer Fresher",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "REPLIED 2026-11-02 17:27 IST: \"sure ok\" \u2014 referral-positive for AI Engineer Fresher, Stitch Financial Technologies; advice awaited"
+    },
+    {
+      "name": "Neha Kumari",
+      "company": "KIBA Labs",
+      "role": "Software developer fresher",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Nikhil Maurya",
+      "company": "StrivEdge",
+      "role": "Junior Full Stack AI Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "NITESH TIWARI",
+      "company": "My Virtual Teams Pvt. Ltd.",
+      "role": "Quality Analyst",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-26",
+      "notes": "REPLIED 2026-10-26 11:12 IST: \"Hi, K. Sasi Kumar / As I checked your profile you are a Full stack developer. SO why you are looking to change from developer to Quality Analyst?\" \u2014 digest 11:28 IST ver"
+    },
+    {
+      "name": "Om Pawar",
+      "company": "CEEC Global Ventures",
+      "role": "Backend Development Intern",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-26",
+      "notes": "\"Hii sasi, Currently we are not looking for this role as the position is already full if there is a new opening i will let you know.\" \u2014 decline, door left open"
+    },
+    {
+      "name": "Parul Gupta",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Pavithra T R",
+      "company": "Enable Data Incorporated",
+      "role": "Software Development Intern",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-25",
+      "notes": "\"At present we do not have suitable opportunities to your expertise, will connect back if any suitable opportunities arise in future.\""
+    },
+    {
+      "name": "Payel sharma",
+      "company": "INDKAN WORLD WIDE EXIM",
+      "role": "Website Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Pooja Chikate",
+      "company": "SyncWorks Technologies",
+      "role": "Software Tester / QA Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Pooja Rathore (Pooja R.)",
+      "company": "Kugelblitz",
+      "role": "Tester \u2013 Manual & Automation",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-22",
+      "notes": "\"Thank you for reaching out but we are not hiring as of now for any position.\" + future-requirements form link (NOT filled \u2014 not authorized) 2026-10-22 10:32"
+    },
+    {
+      "name": "Pratham Sharma",
+      "company": "SOAIS",
+      "role": "Data Scientist - AI & Python",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-26",
+      "notes": "\"Sure\" \u2014 referral-positive; advice received + thanked 22:32 IST; acknowledgment \"Sure thing\" 23:01 IST"
+    },
+    {
+      "name": "Pratik Matsagar",
+      "company": "Golden Rich",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Pratiksha Adekar",
+      "company": "Define Labs",
+      "role": "Software Test Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Pratuesh Anand",
+      "company": "Medjeex Edutech",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Pravin Doss",
+      "company": "PL Soft tech Solution",
+      "role": "Python Full Stack Developer Intern",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-21",
+      "notes": "\"Sure\" 2026-10-21 (referral-positive)"
+    },
+    {
+      "name": "Preeti Dahiya",
+      "company": "Koders Korporation",
+      "role": "Front End Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Premanand K",
+      "company": "App Innovation Technologies",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Prince Ranjan",
+      "company": "Senwell Solutions",
+      "role": "Angular Junior Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-28",
+      "notes": "REPLIED 2026-10-27 09:00 IST (digest 09:16): warns Senwell \"isn't really employee-friendly\", suggests keeping it as last option / checking Google reviews, offers to ask HR to schedule an interview IF "
+    },
+    {
+      "name": "Priyanka Shinde",
+      "company": "NDX Financial Services",
+      "role": "Back End Engineer I",
+      "stage": "Referred",
+      "dateLastContact": "2026-10-23",
+      "notes": "REPLIED 2026-10-23 11:15 IST: \"Hi, K. Sasi Kumar\" / \"Kindly share your resume please\" \u2014 resume request, fulfilled; NO message after the 12:39 IST resume send (verified 14:23 IST, browser-task:9d17af7e"
+    },
+    {
+      "name": "Priyanka Soni",
+      "company": "3Wheels AI",
+      "role": "AI/LLM Associate Engineer",
+      "stage": "Referred",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Priyanka Sonkesriya",
+      "company": "Visko Group",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "NUDGE 2 sent 2026-11-02 00:30 IST (tracker cycle, verified in-thread + toast \u2014 portfolio link + full-stack React/Node/Python line + availability line)."
+    },
+    {
+      "name": "Purushothaman M",
+      "company": "TVM Infotech",
+      "role": "React/MERN Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Rahul Jain",
+      "company": "Bytescare",
+      "role": "Full Stack Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Rahul Katikineni",
+      "company": "UiPath",
+      "role": "Software Engineer I",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "\"Hi Sasi, Sure, will do\" 2026-11-01 12:51 IST \u2014 referral-positive; advice awaited"
+    },
+    {
+      "name": "Rajapriyanka R",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Rajul Bhadouria",
+      "company": "Cisco",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Rakshit Parmar",
+      "company": "IT Geeks",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-24",
+      "notes": "\"Will do\" \u2014 answering the referral ask for Full Stack Developer, IT Geeks; advice awaited"
+    },
+    {
+      "name": "RAUSHAN KUMAR",
+      "company": "Raushang4 Technology",
+      "role": "AI Agent / LLM Engineer",
+      "stage": "HR Contacted",
+      "dateLastContact": "2026-11-01",
+      "notes": "\"Hi Sasi, thanks for applying and for reaching out. Our team is reviewing applications for the AI Agent / LLM Engineer role this week, and shortlisted candidates will hear from us by email with the ne"
+    },
+    {
+      "name": "Raushan Kumar, CFA, FRM",
+      "company": "Researchinfo",
+      "role": "Fullstack Web Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-05",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ravi Prakashrao Patki",
+      "company": "Sadhana IT Solutions",
+      "role": "SE Entry-Level / Fresher",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Richa Tiwari",
+      "company": "Sophos",
+      "role": "Software Engineer (SDET)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Riya Verma",
+      "company": "Maxtra Technologies",
+      "role": "React Native Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Rohan Napa",
+      "company": "Future Profilez",
+      "role": "Quality Analyst (TESTER)",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Ruchika Soni",
+      "company": "Rewa Infotech",
+      "role": "Web Developer - Fresher Only",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-21",
+      "notes": "\"Please connect to the hr team\" (2026-10-21 \u2014 redirect to Rewa HR team) + advice 16:45: \"Keep applying for interviews while preparing for them.\" (+ \ud83d\udc4d 16:44)"
+    },
+    {
+      "name": "Rutuja Patil",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-25",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Sachin Maurya",
+      "company": "Cywarden",
+      "role": "AI/ML Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-23",
+      "notes": "REPLIED 2026-10-23 20:18 IST: \"Sure, I will refer your profile if there ia any opening regarding your expertises they will surely reach out to you.\" \u2014 referral-positive (conditional on an opening); ad"
+    },
+    {
+      "name": "Sahil Patil",
+      "company": "Virtualyyst (?)",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Saisree Ankathi",
+      "company": "NxtWave",
+      "role": "AI Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-26",
+      "notes": "REPLIED 2026-10-26 11:55 IST: \"Hi, K. Sasi Kumar / can you provide me your contact number once\" \u2014 digest 12:11 IST verified as a REAL reply (tracker pass browser-task:0387eed1, in-thread); OWNER DECIS"
+    },
+    {
+      "name": "Sakshi Kumari",
+      "company": "Bajaj Finance",
+      "role": "Trainee Technology",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Samruddhi Deshmukh",
+      "company": "Proceed Digital",
+      "role": "Web Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Sarath Pavan Kondapalli",
+      "company": "Cadel.ai",
+      "role": "AI Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-22",
+      "notes": "\"Hi Sasi, you can mail to sanjay@uttaralabs.com, he can connect you to the right people, thanks for reaching out.\" 2026-10-22 11:52 \u2014 helpful redirect to Uttara Labs contact"
+    },
+    {
+      "name": "Saurav Singhal",
+      "company": "Coherent Lab",
+      "role": "Quality Analyst",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "\u2014 none yet \u2014"
+    },
+    {
+      "name": "Sayali Ugalmugale",
+      "company": "COFA Studio",
+      "role": "Full Stack Internship",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-18",
+      "notes": "\"I am currently not working at Cofa Studio, so I won't be able to refer you\u2026 apply through the company's official website\" + \"Same to you \ud83d\udc4d\""
+    },
+    {
+      "name": "Shaeique Mustafa",
+      "company": "Infinity Learn",
+      "role": "Software Engineer (AI)",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shehna Yusufzai",
+      "company": "HiringTag",
+      "role": "Java Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shishir Dev",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-21",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shivam Sharma",
+      "company": "Noise",
+      "role": "Intern \u2013 Software Engineering",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-19",
+      "notes": "\"Not hiring for intern\""
+    },
+    {
+      "name": "Shiwang Kushwaha",
+      "company": "Medjeex Edutech",
+      "role": "Software Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shorya Kumar",
+      "company": "Tailored AI",
+      "role": "AI Engineer 1",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shraya S",
+      "company": "Ploceus Software",
+      "role": "Junior Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shreya Gupta",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shreya Kunda",
+      "company": "Honeywell",
+      "role": "Software Engr I UI Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shrihari S",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shripathi C",
+      "company": "Neurealm",
+      "role": "Trainee Programmer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Shubham Meena",
+      "company": "DB Vertex Technologies",
+      "role": "Flutter developer Fresher",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-27",
+      "notes": "\"I will connect you\" \u2014 will connect; advice awaited"
+    },
+    {
+      "name": "Shwetha B Hulkannavar",
+      "company": "Cimpress",
+      "role": "Frontend Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "SHYAM KUMAR",
+      "company": "Zema Global Data Corporation",
+      "role": "Software Engineer (Junior)",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-27",
+      "notes": "REPLIED 2026-10-27 10:44 IST (digest 10:51): \"sorry bro... I'm on notice period cannot refer anyone during this time\" \u2014 decline, cannot refer during notice period; graceful thank-you close SENT-VERIFI"
+    },
+    {
+      "name": "Silpa S",
+      "company": "Hyreo",
+      "role": "Software Engineer",
+      "stage": "HR Contacted",
+      "dateLastContact": "2026-11-04",
+      "notes": "2026-10-20: shared live opening link careers.hyreo.com REQ-000038 + \"Pls apply\" \u2014 check-in awaited"
+    },
+    {
+      "name": "Sneha Gangwar",
+      "company": "Tripple One Solutions",
+      "role": "Web Development Internship",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Sohana Khatun",
+      "company": "Codilar Technologies",
+      "role": "NodeJs Backend Developer Fresher",
+      "stage": "HR Contacted",
+      "dateLastContact": "2026-11-02",
+      "notes": "Thank-you for HR-share reply sent 2026-11-02 00:37 IST (tracker cycle, verified in-thread + toast); opinion/suggestions ask in-thread 2026-11-02 05:14 IST (NOT tracker-sent \u2014 pre-existing at the 06:25"
+    },
+    {
+      "name": "Sourabh Pandey",
+      "company": "Coderwing",
+      "role": "Junior Full Stack Developer Trainee",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "SS Rafi",
+      "company": "InnovKaro Solutions",
+      "role": "MERN Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "FIRST NUDGE sent 2026-11-02 00:27 IST (tracker cycle, verified in-thread + toast \u2014 MERN Stack Developer, InnovKaro Solutions circling-back + availability line)."
+    },
+    {
+      "name": "Sumit Singh",
+      "company": "TechMutant Software Solutions",
+      "role": "Junior Software Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-19",
+      "notes": "\"But here need .Net developer\" (requirement mismatch) + \"Thanks\" 10-20"
+    },
+    {
+      "name": "Suresh Kumar Maddula",
+      "company": "VALUEMORE TEC LLP",
+      "role": "Java Backend Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-31",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Sushant Jaiswal",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Susmita Kar",
+      "company": "Bytescare",
+      "role": "Full Stack Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Suvadeep Bhattacharjee",
+      "company": "Kofuku Technologies",
+      "role": "Associate AI/ML Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "\"Ok will let you know.\" 2026-11-01 10:43 IST + advice 2026-11-01 16:33 IST: \"Make sure What ever role you try to tap in, the theory and practical knowledge should be very good. Learn how you can make "
+    },
+    {
+      "name": "Swapnil Mondal",
+      "company": "Teal India",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Swaraj Dhumale",
+      "company": "DigiCert",
+      "role": "Software Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-14",
+      "notes": "\"I think all openings need at least 2+ years of experience.\" + advice: explore Python/AI roles"
+    },
+    {
+      "name": "Taranjeet Singh Bakshi",
+      "company": "PIG Info",
+      "role": "AI Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-29",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Umang Sharma",
+      "company": "Motadata",
+      "role": "Trainee Software Engineer",
+      "stage": "Referred",
+      "dateLastContact": "2026-11-03",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Vaishnavidevi K",
+      "company": "Evo11ve (Evo11ve.ai)",
+      "role": "Artificial Intelligence (AI) Trainee",
+      "stage": "HR Contacted",
+      "dateLastContact": "2026-10-27",
+      "notes": "DETAILS/RESUME EMAIL SENT 2026-10-27 12:24:51 IST via Gmail connector (tracker cycle, verified in Sent: to hr@evo11ve.ai, subject \"Application for Artificial Intelligence (AI) Trainee role - K. Sasiku (Register status INTERVIEW TRACK; app has no Interview referral stage, mapped to HR Contacted.)"
+    },
+    {
+      "name": "Vandana J",
+      "company": "DigiCert",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Vedant Patil",
+      "company": "UNKNOWN",
+      "role": "UNKNOWN",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-03",
+      "notes": "\"Suree\" 2026-11-03 13:46 IST \u2014 referral-positive; advice awaited"
+    },
+    {
+      "name": "Venkata Jagadeesh Tummala",
+      "company": "Salesforce",
+      "role": "Software Engineering AMTS",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-02",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Veronica Reshma",
+      "company": "LeadSense Media",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-10-30",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Vignesh R",
+      "company": "Innomatrics Technologies",
+      "role": "Full Stack Developer (MERN)",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-17",
+      "notes": "\"Currently we're not hiring actually. Will Let you know when available\" + \ud83d\udc4d 10-19"
+    },
+    {
+      "name": "Vishnu Patel",
+      "company": "Info Way Solutions",
+      "role": "Python Backend Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Viswateja Tummala",
+      "company": "Smarter Codes",
+      "role": "Full-Stack Developer",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-27",
+      "notes": "\"Hi sasi kumar, i dont think referrals work in the company currently, if your profile is shortlisted the HR will contact u for the next steps\" \u2014 referral path CLOSED for now, application stands"
+    },
+    {
+      "name": "Yagyik Raghuwanshi",
+      "company": "Seceon",
+      "role": "Software Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "No reply yet."
+    },
+    {
+      "name": "Yash Tyagi",
+      "company": "Arrota",
+      "role": "Backend Development Internship",
+      "stage": "Closed",
+      "dateLastContact": "2026-10-20",
+      "notes": "\"Hey Sasi, I just got started at Arrota, so I'm not in a position to refer anyone yet. Hope you understand, and all the best with your job search!\" (2026-10-20 22:03)"
+    },
+    {
+      "name": "Yashraj Thakur",
+      "company": "QTrino Labs",
+      "role": "Backend Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-01",
+      "notes": "No reply yet."
     }
   ]
 }
