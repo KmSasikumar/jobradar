@@ -849,6 +849,12 @@ export default function App() {
         return false;
       }
 
+      // Default "All Statuses" view hides Rejected — rejected records only
+      // appear when the user explicitly picks the Rejected filter.
+      if (filterStatus === 'ALL' && app.status === 'Rejected') {
+        return false;
+      }
+
       const appPlatform = app.platform || app.source;
       if (filterPlatform !== 'ALL' && appPlatform !== filterPlatform) {
         return false;
