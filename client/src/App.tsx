@@ -1655,23 +1655,28 @@ export default function App() {
 
   // ==================== RENDER ====================
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 pb-16">
+    <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6">
         {/* Top Command Header */}
-        <header className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl mb-5">
+        <header className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white border border-stone-200 shadow-sm mb-5">
           <div className="space-y-2">
             <div className="flex items-center gap-3 flex-wrap">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+              <div className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center">
                 <Briefcase className="w-5 h-5 text-white" />
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                JobRadar — Job Hunt Command Center
-              </h1>
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
+                  JobRadar — Job Hunt Command Center
+                </div>
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900 leading-tight">
+                  K. Sasikumar Yadav
+                </h1>
+              </div>
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                   apiConnected
-                    ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                    : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30'
+                    ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30'
+                    : 'bg-emerald-800/10 text-emerald-700 border-emerald-800/30'
                 }`}
               >
                 <Server className="w-3 h-3" />
@@ -1679,20 +1684,18 @@ export default function App() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
-              <span className="font-semibold text-indigo-200">K. Sasikumar Yadav</span>
-              <span>·</span>
-              <span>Fresher Full-Stack Developer</span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+            <div className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
+              <span>Full-Stack Developer, B.Tech CSE — Class of 2026</span>
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
                 React + TypeScript
               </span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
                 Django
               </span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
                 Node.js + Express
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
                 Bengaluru, India
               </span>
             </div>
@@ -1702,7 +1705,7 @@ export default function App() {
             <button
               type="button"
               onClick={openAddApplicationModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/25 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-800 text-white shadow-md shadow-stone-300/25 transition"
             >
               <Plus className="w-4 h-4" />
               Add Application
@@ -1710,7 +1713,7 @@ export default function App() {
             <button
               type="button"
               onClick={openAddAssessmentModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-sky-700 border border-sky-600/30 transition"
             >
               <Clock className="w-4 h-4" />
               Add Deadline
@@ -1718,7 +1721,7 @@ export default function App() {
             <button
               type="button"
               onClick={openAddReferralModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-800 border border-stone-300 transition"
             >
               <Users className="w-4 h-4" />
               Add Referral
@@ -1730,7 +1733,7 @@ export default function App() {
                 setImportJsonText('');
                 setImportModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-700 border border-emerald-500/40 transition"
             >
               <Upload className="w-4 h-4" />
               Import JSON
@@ -1738,7 +1741,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-800 border border-stone-300 transition"
             >
               <Download className="w-4 h-4" />
               Export JSON
@@ -1747,20 +1750,20 @@ export default function App() {
         </header>
 
         {/* Primary Navigation Tabs */}
-        <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3 mb-5">
+        <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-5">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('applications')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
                 activeTab === 'applications'
-                  ? 'bg-indigo-600/25 text-white border-indigo-500 shadow-md shadow-indigo-500/15'
-                  : 'bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800'
+                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
+                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
             >
               <Briefcase className="w-4 h-4" />
               Applications &amp; Deadlines
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-200">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-stone-200 text-stone-800">
                 {applications.length}
               </span>
             </button>
@@ -1770,17 +1773,17 @@ export default function App() {
               onClick={() => setActiveTab('referrals')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
                 activeTab === 'referrals'
-                  ? 'bg-indigo-600/25 text-white border-indigo-500 shadow-md shadow-indigo-500/15'
-                  : 'bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800'
+                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
+                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
             >
               <Users className="w-4 h-4" />
               Referral Tracker
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-200">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-stone-200 text-stone-800">
                 {referrals.length}
               </span>
               {referralNudgeCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/20 text-amber-700 border border-amber-500/40">
                   {referralNudgeCount} nudge due
                 </span>
               )}
@@ -1791,8 +1794,8 @@ export default function App() {
               onClick={() => setActiveTab('schema')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
                 activeTab === 'schema'
-                  ? 'bg-indigo-600/25 text-white border-indigo-500 shadow-md shadow-indigo-500/15'
-                  : 'bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800'
+                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
+                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
             >
               <Server className="w-4 h-4" />
@@ -1800,7 +1803,7 @@ export default function App() {
             </button>
           </div>
 
-          <div className="text-xs font-mono text-slate-400">
+          <div className="text-xs font-mono text-stone-500">
             Live Clock:{' '}
             {new Date(nowTick).toLocaleDateString('en-IN', {
               day: 'numeric',
@@ -1813,12 +1816,12 @@ export default function App() {
 
         {/* Last Import Report Banner */}
         {lastImportReport && (
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 mb-5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 mb-5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 text-sm">
             <span>{lastImportReport.message}</span>
             <button
               type="button"
               onClick={() => setLastImportReport(null)}
-              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900/70 hover:bg-slate-900 text-slate-200"
+              className="px-2.5 py-1 rounded-md text-xs font-semibold bg-white/70 hover:bg-white text-stone-800"
             >
               Dismiss
             </button>
@@ -1833,66 +1836,66 @@ export default function App() {
               aria-label="Application Statistics"
               className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-5"
             >
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 border-t-2 border-t-indigo-500">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-800">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Total Applications
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
                   {stats.total}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">
+                <div className="text-xs text-stone-500 mt-1">
                   Real persistent records
                 </div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 border-t-2 border-t-sky-400">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-sky-700">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Applied This Week
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
                   {stats.appliedThisWeek}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">Last 7 days velocity</div>
+                <div className="text-xs text-stone-500 mt-1">Last 7 days velocity</div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 border-t-2 border-t-amber-400">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-amber-700">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   In-Assessment
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
                   {stats.inAssessment}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">OA / Coding / Take-home</div>
+                <div className="text-xs text-stone-500 mt-1">OA / Coding / Take-home</div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 border-t-2 border-t-purple-400">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-purple-700">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Interviews
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
                   {stats.interviews}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">Tech &amp; HR rounds</div>
+                <div className="text-xs text-stone-500 mt-1">Tech &amp; HR rounds</div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 border-t-2 border-t-emerald-400">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-700">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Offers
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
                   {stats.offers}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">Full-time IT offers</div>
+                <div className="text-xs text-stone-500 mt-1">Full-time IT offers</div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 border-t-2 border-t-pink-500">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-pink-500">
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Response Rate
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
                   {stats.responseRate}%
                 </div>
-                <div className="text-xs text-slate-400 mt-1">
+                <div className="text-xs text-stone-500 mt-1">
                   {stats.movedPastApplied} of {stats.total} moved past Applied
                 </div>
               </div>
@@ -1901,77 +1904,77 @@ export default function App() {
             {/* Weekly Summary Card ("This Week") */}
             <section
               aria-label="This Week Summary"
-              className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/30 border border-indigo-500/30 p-5 mb-5 shadow-lg"
+              className="rounded-2xl bg-gradient-to-br from-white via-white to-emerald-50/30 border border-emerald-800/30 p-5 mb-5 shadow-lg"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-800/20 text-emerald-700 border border-emerald-800/40">
                     This Week
                   </span>
-                  <h2 className="text-base font-bold text-white">
+                  <h2 className="text-base font-bold text-stone-900">
                     7-Day Momentum &amp; Conversion Summary
                   </h2>
                 </div>
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs font-mono text-stone-500">
                   {formatReadableDate(getLocalDateString(6))} –{' '}
                   {formatReadableDate(getLocalDateString(0))}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
-                  <div className="text-xs font-semibold text-slate-400">
+                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-xs font-semibold text-stone-500">
                     Applications Added This Week
                   </div>
-                  <div className="text-2xl font-extrabold font-mono text-white mt-1">
+                  <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">
                     {stats.appliedThisWeek}
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <div className="text-xs text-stone-500 mt-0.5">
                     vs {stats.appliedLastWeek} added last week
                   </div>
                 </div>
 
-                <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
-                  <div className="text-xs font-semibold text-slate-400">
+                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-xs font-semibold text-stone-500">
                     Assessments Completed
                   </div>
-                  <div className="text-2xl font-extrabold font-mono text-white mt-1">
+                  <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">
                     {stats.assessmentsCompletedThisWeek}
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <div className="text-xs text-stone-500 mt-0.5">
                     OAs &amp; take-homes finished this week
                   </div>
                 </div>
 
-                <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
-                  <div className="text-xs font-semibold text-slate-400">
+                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-xs font-semibold text-stone-500">
                     Interviews Attended
                   </div>
-                  <div className="text-2xl font-extrabold font-mono text-white mt-1">
+                  <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">
                     {stats.interviewsAttendedThisWeek}
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <div className="text-xs text-stone-500 mt-0.5">
                     Rounds attended or active this week
                   </div>
                 </div>
 
-                <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
-                  <div className="text-xs font-semibold text-slate-400">
+                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-xs font-semibold text-stone-500">
                     Response Rate Change vs Last Week
                   </div>
                   <div
                     className={`text-2xl font-extrabold font-mono mt-1 ${
                       stats.responseDelta > 0
-                        ? 'text-emerald-400'
+                        ? 'text-emerald-700'
                         : stats.responseDelta < 0
-                        ? 'text-rose-400'
-                        : 'text-slate-300'
+                        ? 'text-rose-700'
+                        : 'text-stone-600'
                     }`}
                   >
                     {stats.responseDelta > 0 ? '+' : ''}
                     {stats.responseDelta}%
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <div className="text-xs text-stone-500 mt-0.5">
                     Now {stats.responseRate}% vs {stats.lastWeekRate}% last week
                   </div>
                 </div>
@@ -1983,21 +1986,21 @@ export default function App() {
               aria-label="Assessments and Deadlines Panel"
               className={`rounded-2xl p-5 mb-5 border shadow-lg ${
                 combinedDeadlines.overdueCount > 0
-                  ? 'bg-gradient-to-br from-rose-950/35 to-slate-900 border-rose-500/50'
-                  : 'bg-slate-900/95 border-sky-500/30'
+                  ? 'bg-gradient-to-br from-rose-50/35 to-white border-rose-600/50'
+                  : 'bg-white/95 border-sky-600/30'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <Clock className="w-5 h-5 text-sky-400" />
-                  <h2 className="text-base font-bold text-white">
+                  <Clock className="w-5 h-5 text-sky-700" />
+                  <h2 className="text-base font-bold text-stone-900">
                     Assessments &amp; Deadlines
                   </h2>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${
                       combinedDeadlines.overdueCount > 0
-                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/50'
-                        : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                        ? 'bg-rose-600/20 text-rose-700 border-rose-600/50'
+                        : 'bg-sky-600/15 text-sky-700 border-sky-600/30'
                     }`}
                   >
                     {combinedDeadlines.active.length} active
@@ -2012,7 +2015,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setShowCompletedDeadlines((prev) => !prev)}
-                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-200 hover:bg-stone-300 text-stone-600 border border-stone-300"
                     >
                       {showCompletedDeadlines
                         ? `Hide Completed (${combinedDeadlines.completed.length})`
@@ -2022,7 +2025,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={openAddAssessmentModal}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600/20 hover:bg-sky-600/30 text-sky-700 border border-sky-600/40"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add Assessment / Deadline
@@ -2032,9 +2035,9 @@ export default function App() {
 
               {combinedDeadlines.active.length === 0 &&
               (!showCompletedDeadlines || combinedDeadlines.completed.length === 0) ? (
-                <div className="text-center py-6 px-4 rounded-xl border border-dashed border-slate-800 text-slate-400 text-sm">
+                <div className="text-center py-6 px-4 rounded-xl border border-dashed border-stone-200 text-stone-500 text-sm">
                   No active assessments or interview deadlines yet. Click{' '}
-                  <strong className="text-slate-200">+ Add Assessment / Deadline</strong>{' '}
+                  <strong className="text-stone-800">+ Add Assessment / Deadline</strong>{' '}
                   or import your seed JSON to see live countdowns here.
                 </div>
               ) : (
@@ -2047,39 +2050,39 @@ export default function App() {
                       key={item.uid}
                       className={`rounded-xl p-3.5 border flex flex-col justify-between gap-3 ${
                         item.done
-                          ? 'bg-slate-950/50 border-slate-800 border-dashed opacity-70'
+                          ? 'bg-stone-50/50 border-stone-200 border-dashed opacity-70'
                           : item.eval.isOverdue
-                          ? 'bg-rose-950/40 border-rose-500/60'
-                          : 'bg-slate-950/80 border-slate-800'
+                          ? 'bg-rose-50/40 border-rose-600/60'
+                          : 'bg-stone-50/80 border-stone-200'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                            <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-800/20 text-emerald-700 border border-emerald-800/30">
                               {item.type}
                             </span>
-                            <span className="font-bold text-white text-sm">
+                            <span className="font-bold text-stone-900 text-sm">
                               {item.company}
                             </span>
                           </div>
-                          <div className="text-xs text-slate-300 mt-1 font-medium">
+                          <div className="text-xs text-stone-600 mt-1 font-medium">
                             {item.title}
                           </div>
                         </div>
 
                         {item.done ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">
                             ✓ DONE
                           </span>
                         ) : (
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${
                               item.eval.isOverdue
-                                ? 'bg-rose-500/20 text-rose-300 border-rose-500/50'
+                                ? 'bg-rose-600/20 text-rose-700 border-rose-600/50'
                                 : item.eval.isToday
-                                ? 'bg-amber-500/20 text-amber-200 border-amber-500/40'
-                                : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                                ? 'bg-amber-500/20 text-amber-800 border-amber-500/40'
+                                : 'bg-sky-600/15 text-sky-700 border-sky-600/30'
                             }`}
                           >
                             {item.eval.badgeText}
@@ -2087,7 +2090,7 @@ export default function App() {
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs text-slate-400">
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/80 text-xs text-stone-500">
                         <span>Due: {item.eval.readableDateTime}</span>
                         <div className="flex items-center gap-1.5">
                           {item.link && (
@@ -2095,7 +2098,7 @@ export default function App() {
                               href={item.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 font-semibold"
+                              className="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-emerald-700 font-semibold"
                             >
                               Link ↗
                             </a>
@@ -2110,8 +2113,8 @@ export default function App() {
                             }
                             className={`px-2.5 py-1 rounded font-semibold ${
                               item.done
-                                ? 'bg-slate-800 text-slate-300'
-                                : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40'
+                                ? 'bg-stone-200 text-stone-600'
+                                : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-700 border border-emerald-500/40'
                             }`}
                           >
                             {item.done ? 'Reopen' : '✓ Done'}
@@ -2125,7 +2128,7 @@ export default function App() {
                                 );
                                 if (found) openEditAssessmentModal(found);
                               }}
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
+                              className="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800"
                             >
                               Edit
                             </button>
@@ -2143,8 +2146,8 @@ export default function App() {
               aria-label="Follow-up Radar"
               className={`rounded-2xl p-4 sm:p-5 mb-5 border ${
                 followUpRadarApps.length > 0
-                  ? 'bg-gradient-to-br from-amber-950/30 to-slate-900 border-amber-500/40'
-                  : 'bg-slate-900 border-slate-800'
+                  ? 'bg-gradient-to-br from-amber-50/30 to-white border-amber-500/40'
+                  : 'bg-white border-stone-200'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2152,18 +2155,18 @@ export default function App() {
                   <AlertTriangle
                     className={`w-4 h-4 ${
                       followUpRadarApps.length > 0
-                        ? 'text-amber-400'
-                        : 'text-emerald-400'
+                        ? 'text-amber-700'
+                        : 'text-emerald-700'
                     }`}
                   />
-                  <h2 className="text-sm sm:text-base font-bold text-white">
+                  <h2 className="text-sm sm:text-base font-bold text-stone-900">
                     Follow-up Radar
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 border border-amber-500/30">
                     {followUpRadarApps.length} stuck 7+ days
                   </span>
                 </div>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-stone-500">
                   {followUpRadarApps.length === 0
                     ? 'Zero applications stuck in Applied for 7+ days.'
                     : 'Applications stuck in Applied for 7+ days, sorted oldest first:'}
@@ -2177,22 +2180,22 @@ export default function App() {
                     return (
                       <div
                         key={app.id}
-                        className="rounded-xl p-3.5 bg-slate-950/80 border border-amber-500/30 flex flex-col justify-between gap-2.5"
+                        className="rounded-xl p-3.5 bg-stone-50/80 border border-amber-500/30 flex flex-col justify-between gap-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <div className="font-bold text-white text-sm">
+                            <div className="font-bold text-stone-900 text-sm">
                               {app.company}
                             </div>
-                            <div className="text-xs text-slate-300">
+                            <div className="text-xs text-stone-600">
                               {app.role} · {app.platform || app.source}
                             </div>
                           </div>
-                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
                             Follow up · {days}d
                           </span>
                         </div>
-                        <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
+                        <div className="flex items-center justify-between text-xs text-stone-500 pt-2 border-t border-stone-200">
                           <span>Applied {formatReadableDate(app.dateApplied)}</span>
                           <div className="flex gap-1.5">
                             <button
@@ -2200,14 +2203,14 @@ export default function App() {
                               onClick={() =>
                                 handleQuickStatusChange(app.id, 'Assessment')
                               }
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"
+                              className="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold"
                             >
                               → Assessment
                             </button>
                             <button
                               type="button"
                               onClick={() => openEditApplicationModal(app)}
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"
+                              className="px-2 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold"
                             >
                               Edit
                             </button>
@@ -2223,17 +2226,17 @@ export default function App() {
             {/* Search + Platform + Status + WorkType + Date Range Filter Bar */}
             <section
               aria-label="Search and Filters"
-              className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 mb-5 space-y-3.5"
+              className="rounded-2xl bg-white border border-stone-200 p-4 sm:p-5 mb-5 space-y-3.5"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 <div className="sm:col-span-2 relative flex items-center">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                  <Search className="w-4 h-4 text-stone-500 absolute left-3 pointer-events-none" />
                   <input
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search company, role, location, notes..."
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-emerald-800"
                   />
                 </div>
 
@@ -2241,7 +2244,7 @@ export default function App() {
                   aria-label="Filter by status"
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="FOLLOWUP">Needs Follow-up (7+ days)</option>
@@ -2256,7 +2259,7 @@ export default function App() {
                   aria-label="Filter by platform"
                   value={filterPlatform}
                   onChange={(e) => setFilterPlatform(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 >
                   <option value="ALL">All Platforms</option>
                   {PLATFORMS.map((p) => (
@@ -2270,7 +2273,7 @@ export default function App() {
                   aria-label="Filter by work type"
                   value={filterWorkType}
                   onChange={(e) => setFilterWorkType(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 >
                   <option value="ALL">All Work Types</option>
                   {WORK_TYPES.map((w) => (
@@ -2286,7 +2289,7 @@ export default function App() {
                   onChange={(e) =>
                     setSortOrder(e.target.value as 'newest' | 'oldest' | 'company')
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 >
                   <option value="newest">Sort: Newest First</option>
                   <option value="oldest">Sort: Oldest First</option>
@@ -2295,9 +2298,9 @@ export default function App() {
               </div>
 
               {/* Date Range Filter Row + Quick Status Pills */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200/80 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-slate-400 font-semibold flex items-center gap-1">
+                  <span className="text-stone-500 font-semibold flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
                     Date Applied Range:
                   </span>
@@ -2306,20 +2309,20 @@ export default function App() {
                     aria-label="Date applied from"
                     value={filterDateFrom}
                     onChange={(e) => setFilterDateFrom(e.target.value)}
-                    className="px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-slate-200"
+                    className="px-2.5 py-1 rounded bg-stone-50 border border-stone-200 text-stone-800"
                   />
-                  <span className="text-slate-500">to</span>
+                  <span className="text-stone-400">to</span>
                   <input
                     type="date"
                     aria-label="Date applied to"
                     value={filterDateTo}
                     onChange={(e) => setFilterDateTo(e.target.value)}
-                    className="px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-slate-200"
+                    className="px-2.5 py-1 rounded bg-stone-50 border border-stone-200 text-stone-800"
                   />
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-slate-400">
+                  <span className="text-stone-500">
                     Showing {filteredApplications.length} of {applications.length}{' '}
                     application(s)
                   </span>
@@ -2327,7 +2330,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"
+                      className="px-2.5 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold"
                     >
                       Reset Filters
                     </button>
@@ -2338,14 +2341,14 @@ export default function App() {
 
             {/* Applications Grid or Clean Empty State (Zero Samples) */}
             {filteredApplications.length === 0 ? (
-              <div className="rounded-2xl bg-slate-900 border border-dashed border-slate-700 p-10 text-center max-w-2xl mx-auto my-4">
-                <Briefcase className="w-10 h-10 text-indigo-400 mx-auto mb-3 opacity-80" />
-                <h3 className="text-lg font-bold text-white">
+              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-10 text-center max-w-2xl mx-auto my-4">
+                <Briefcase className="w-10 h-10 text-emerald-700 mx-auto mb-3 opacity-80" />
+                <h3 className="text-lg font-bold text-stone-900">
                   {applications.length === 0
                     ? 'Ready for Your Real Job-Hunt Data (Zero Sample Entries)'
                     : 'No Applications Match Current Filters'}
                 </h3>
-                <p className="text-sm text-slate-400 mt-1.5 mb-5">
+                <p className="text-sm text-stone-500 mt-1.5 mb-5">
                   {applications.length === 0
                     ? 'All fictional sample records (Cred, Infosys, Razorpay, Postman, Swiggy, Zerodha) have been permanently removed. Paste your real JSON export via Import JSON or add your first real application.'
                     : 'Try clearing your search query, platform filter, or date range.'}
@@ -2360,7 +2363,7 @@ export default function App() {
                           setImportJsonText('');
                           setImportModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-800 hover:bg-emerald-800 text-white shadow-lg shadow-stone-300/25"
                       >
                         <Upload className="w-4 h-4" />
                         Import Real JSON Data
@@ -2368,7 +2371,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={openAddApplicationModal}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-stone-200 hover:bg-stone-300 text-stone-800 border border-stone-300"
                       >
                         <Plus className="w-4 h-4" />
                         Add First Application
@@ -2376,7 +2379,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('schema')}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-stone-200 hover:bg-stone-300 text-emerald-700 border border-emerald-800/30"
                       >
                         <Server className="w-4 h-4" />
                         View Seed JSON Schema
@@ -2386,7 +2389,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white"
+                      className="px-4 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-900"
                     >
                       Reset Search &amp; Filters
                     </button>
@@ -2411,47 +2414,47 @@ export default function App() {
                   return (
                     <article
                       key={app.id}
-                      className={`rounded-2xl bg-slate-900 border p-5 flex flex-col justify-between gap-4 shadow-lg ${
-                        needsFollowUp ? 'border-amber-500/50' : 'border-slate-800'
+                      className={`rounded-2xl bg-white border p-5 flex flex-col justify-between gap-4 shadow-lg ${
+                        needsFollowUp ? 'border-amber-500/50' : 'border-stone-200'
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-base font-bold text-white">
+                              <h3 className="text-base font-bold text-stone-900">
                                 {app.company}
                               </h3>
                               {needsFollowUp && (
-                                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
                                   Follow up ({days}d)
                                 </span>
                               )}
                             </div>
-                            <div className="text-sm text-slate-300 mt-0.5">
+                            <div className="text-sm text-stone-600 mt-0.5">
                               {app.role}
                             </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
                             {app.status}
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap gap-1.5 mt-3 text-xs text-slate-300">
-                          <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                        <div className="flex flex-wrap gap-1.5 mt-3 text-xs text-stone-600">
+                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
                             {app.location}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
                             {app.workType}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
                             Platform: {app.platform || app.source}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
                             {formatReadableDate(app.dateApplied)}
                           </span>
                           {app.salary && (
-                            <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono font-semibold">
+                            <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 font-mono font-semibold">
                               {app.salary}
                             </span>
                           )}
@@ -2459,10 +2462,10 @@ export default function App() {
                       </div>
 
                       {/* 1-Click Pipeline Switcher */}
-                      <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                        <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div className="bg-stone-50/80 border border-stone-200 rounded-xl p-3 space-y-2">
+                        <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-indigo-500 rounded-full transition-all"
+                            className="h-full bg-emerald-800 rounded-full transition-all"
                             style={{ width: progressWidth }}
                           />
                         </div>
@@ -2474,10 +2477,10 @@ export default function App() {
                               onClick={() => handleQuickStatusChange(app.id, st)}
                               className={`py-1 px-1 rounded text-[11px] font-semibold truncate border ${
                                 app.status === st
-                                  ? 'bg-indigo-600/30 text-white border-indigo-400'
+                                  ? 'bg-emerald-800/30 text-emerald-900 border-emerald-700'
                                   : stageIdx > idx
-                                  ? 'bg-indigo-500/10 text-slate-300 border-indigo-500/20'
-                                  : 'bg-slate-900 text-slate-400 border-transparent hover:bg-slate-800'
+                                  ? 'bg-emerald-800/10 text-stone-600 border-emerald-800/20'
+                                  : 'bg-white text-stone-500 border-transparent hover:bg-stone-200'
                               }`}
                             >
                               {st}
@@ -2493,8 +2496,8 @@ export default function App() {
                                 onClick={() => handleQuickStatusChange(app.id, term)}
                                 className={`py-1 rounded text-[11px] font-semibold border ${
                                   app.status === term
-                                    ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                                    : 'border-dashed border-slate-800 text-slate-400 hover:text-slate-200'
+                                    ? 'bg-rose-600/20 text-rose-700 border-rose-600/40'
+                                    : 'border-dashed border-stone-200 text-stone-500 hover:text-stone-800'
                                 }`}
                               >
                                 {term}
@@ -2505,30 +2508,30 @@ export default function App() {
                       </div>
 
                       {app.notes && (
-                        <p className="text-xs text-slate-300 bg-slate-950/60 border-l-2 border-indigo-500 pl-2.5 py-1.5 line-clamp-2">
+                        <p className="text-xs text-stone-600 bg-stone-50/60 border-l-2 border-emerald-800 pl-2.5 py-1.5 line-clamp-2">
                           {app.notes}
                         </p>
                       )}
 
-                      <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+                      <div className="flex items-center justify-between pt-2 border-t border-stone-200 text-xs">
                         {app.link || app.applicationLink ? (
                           <a
                             href={app.link || app.applicationLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-indigo-400 hover:underline font-semibold"
+                            className="inline-flex items-center gap-1 text-emerald-700 hover:underline font-semibold"
                           >
                             Posting <ExternalLink className="w-3 h-3" />
                           </a>
                         ) : (
-                          <span className="text-slate-500">No link</span>
+                          <span className="text-stone-400">No link</span>
                         )}
 
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => openEditApplicationModal(app)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold"
                           >
                             <Edit3 className="w-3 h-3" />
                             Edit / Prep
@@ -2536,7 +2539,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleDeleteApplication(app.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-semibold"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 font-semibold"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -2553,23 +2556,23 @@ export default function App() {
         {/* ==================== TAB 2: REFERRAL TRACKER ==================== */}
         {activeTab === 'referrals' && (
           <div className="space-y-5">
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-2xl bg-white border border-stone-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 flex-1">
                 <div className="relative flex-1 min-w-[220px]">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+                  <Search className="w-4 h-4 text-stone-500 absolute left-3 top-2.5 pointer-events-none" />
                   <input
                     type="search"
                     value={referralSearch}
                     onChange={(e) => setReferralSearch(e.target.value)}
                     placeholder="Search contact name, company, role..."
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <select
                   aria-label="Filter referrals by stage"
                   value={referralStageFilter}
                   onChange={(e) => setReferralStageFilter(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 >
                   <option value="ALL">All Stages</option>
                   <option value="NUDGE">Nudge Due (3+ days)</option>
@@ -2587,7 +2590,7 @@ export default function App() {
                       e.target.value as 'nudge-first' | 'recent' | 'company'
                     )
                   }
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 >
                   <option value="nudge-first">Sort: Nudge Due First</option>
                   <option value="recent">Sort: Recent Contact</option>
@@ -2597,7 +2600,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={openAddReferralModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-800 text-white"
               >
                 <Plus className="w-4 h-4" />
                 Add Referral Contact
@@ -2605,18 +2608,18 @@ export default function App() {
             </div>
 
             {filteredReferrals.length === 0 ? (
-              <div className="rounded-2xl bg-slate-900 border border-dashed border-slate-700 p-10 text-center max-w-xl mx-auto">
-                <Users className="w-10 h-10 text-indigo-400 mx-auto mb-3 opacity-80" />
-                <h3 className="text-lg font-bold text-white">
+              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-10 text-center max-w-xl mx-auto">
+                <Users className="w-10 h-10 text-emerald-700 mx-auto mb-3 opacity-80" />
+                <h3 className="text-lg font-bold text-stone-900">
                   No Referral Contacts Yet
                 </h3>
-                <p className="text-sm text-slate-400 mt-1 mb-4">
+                <p className="text-sm text-stone-500 mt-1 mb-4">
                   Add engineers or recruiters who can refer you, or import your seed JSON. Contacts stuck 3+ days automatically trigger a Nudge-due alert.
                 </p>
                 <button
                   type="button"
                   onClick={openAddReferralModal}
-                  className="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
+                  className="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
                 >
                   + Add Referral Contact
                 </button>
@@ -2631,40 +2634,40 @@ export default function App() {
                   return (
                     <article
                       key={ref.id}
-                      className={`rounded-2xl bg-slate-900 border p-5 flex flex-col justify-between gap-4 ${
-                        nudge ? 'border-amber-500/50' : 'border-slate-800'
+                      className={`rounded-2xl bg-white border p-5 flex flex-col justify-between gap-4 ${
+                        nudge ? 'border-amber-500/50' : 'border-stone-200'
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-base font-bold text-white">
+                              <h3 className="text-base font-bold text-stone-900">
                                 {ref.name}
                               </h3>
                               {nudge && (
-                                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
                                   🔔 Nudge due ({days}d)
                                 </span>
                               )}
                             </div>
-                            <div className="text-sm text-slate-300 mt-0.5">
-                              <strong className="text-indigo-200">{ref.company}</strong>{' '}
+                            <div className="text-sm text-stone-600 mt-0.5">
+                              <strong className="text-emerald-900">{ref.company}</strong>{' '}
                               · {ref.role}
                             </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
                             {stage}
                           </span>
                         </div>
 
-                        <div className="text-xs text-slate-400 mt-2">
+                        <div className="text-xs text-stone-500 mt-2">
                           Last contact: {formatReadableDate(ref.dateLastContact)} ({days}d
                           ago)
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-5 gap-1 bg-slate-950 p-2 rounded-xl border border-slate-800">
+                      <div className="grid grid-cols-5 gap-1 bg-stone-50 p-2 rounded-xl border border-stone-200">
                         {REFERRAL_STAGES.map((st) => (
                           <button
                             key={st}
@@ -2672,8 +2675,8 @@ export default function App() {
                             onClick={() => handleQuickReferralStage(ref.id, st, false)}
                             className={`py-1 px-1 rounded text-[10px] font-semibold truncate ${
                               stage === st
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-slate-900 text-slate-400 hover:bg-slate-800'
+                                ? 'bg-emerald-800 text-white'
+                                : 'bg-white text-stone-500 hover:bg-stone-200'
                             }`}
                           >
                             {st}
@@ -2682,23 +2685,23 @@ export default function App() {
                       </div>
 
                       {ref.notes && (
-                        <p className="text-xs text-slate-300 bg-slate-950/60 border-l-2 border-indigo-500 pl-2.5 py-1.5">
+                        <p className="text-xs text-stone-600 bg-stone-50/60 border-l-2 border-emerald-800 pl-2.5 py-1.5">
                           {ref.notes}
                         </p>
                       )}
 
-                      <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+                      <div className="flex items-center justify-between pt-2 border-t border-stone-200 text-xs">
                         {ref.contactLink ? (
                           <a
                             href={ref.contactLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-indigo-400 hover:underline font-semibold"
+                            className="text-emerald-700 hover:underline font-semibold"
                           >
                             Profile ↗
                           </a>
                         ) : (
-                          <span className="text-slate-500">No link</span>
+                          <span className="text-stone-400">No link</span>
                         )}
                         <div className="flex items-center gap-1.5">
                           {nudge && (
@@ -2707,7 +2710,7 @@ export default function App() {
                               onClick={() =>
                                 handleQuickReferralStage(ref.id, stage, true)
                               }
-                              className="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-semibold"
+                              className="px-2 py-1 rounded bg-amber-500/20 text-amber-700 font-semibold"
                             >
                               Log Nudge Today
                             </button>
@@ -2715,14 +2718,14 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => openEditReferralModal(ref)}
-                            className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"
+                            className="px-2.5 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold"
                           >
                             Edit
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteReferral(ref.id)}
-                            className="px-2 py-1 rounded bg-rose-500/15 text-rose-300"
+                            className="px-2 py-1 rounded bg-rose-600/15 text-rose-700"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -2739,9 +2742,9 @@ export default function App() {
         {/* ==================== TAB 3: REST API & SEED JSON SCHEMA ==================== */}
         {activeTab === 'schema' && (
           <div className="space-y-6">
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
+            <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-bold text-white">
+                <h2 className="text-lg font-bold text-stone-900">
                   Seed &amp; Import JSON Schema (Paste Your Real Data in This Exact Shape)
                 </h2>
                 <button
@@ -2751,15 +2754,15 @@ export default function App() {
                     setImportJsonText('');
                     setImportModalOpen(true);
                   }}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
                 >
                   Open Import JSON Modal
                 </button>
               </div>
-              <p className="text-sm text-slate-300">
-                You can pass either a top-level array of <code className="text-indigo-300">applications</code> OR a full seed object containing <code className="text-indigo-300">applications</code>, <code className="text-indigo-300">referrals</code>, and <code className="text-indigo-300">assessments</code> to <code className="text-emerald-300">POST /api/import</code> or the <strong>Import JSON</strong> button:
+              <p className="text-sm text-stone-600">
+                You can pass either a top-level array of <code className="text-emerald-700">applications</code> OR a full seed object containing <code className="text-emerald-700">applications</code>, <code className="text-emerald-700">referrals</code>, and <code className="text-emerald-700">assessments</code> to <code className="text-emerald-700">POST /api/import</code> or the <strong>Import JSON</strong> button:
               </p>
-              <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 overflow-x-auto">
+              <pre className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-800 overflow-x-auto">
 {`{
   "applications": [
     {
@@ -2801,111 +2804,111 @@ export default function App() {
               </pre>
             </div>
 
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3">
-              <h2 className="text-lg font-bold text-white">
+            <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-3">
+              <h2 className="text-lg font-bold text-stone-900">
                 Defined Node.js + Express REST API Endpoints
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
+                    <tr className="border-b border-stone-200 text-stone-500">
                       <th className="py-2 pr-4">Method</th>
                       <th className="py-2 pr-4">Endpoint</th>
                       <th className="py-2">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70 font-mono text-slate-200">
+                  <tbody className="divide-y divide-stone-200/70 font-mono text-stone-800">
                     <tr>
-                      <td className="py-2 pr-4 text-emerald-400">GET</td>
+                      <td className="py-2 pr-4 text-emerald-700">GET</td>
                       <td className="py-2 pr-4">/api/applications</td>
-                      <td className="py-2 font-sans text-slate-300">
+                      <td className="py-2 font-sans text-stone-600">
                         List applications with optional query filters (?search, ?status, ?platform, ?workType, ?dateFrom, ?dateTo, ?sort)
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-sky-400">POST</td>
+                      <td className="py-2 pr-4 text-sky-700">POST</td>
                       <td className="py-2 pr-4">/api/applications</td>
-                      <td className="py-2 font-sans text-slate-300">Create a new real job application in server DB</td>
+                      <td className="py-2 font-sans text-stone-600">Create a new real job application in server DB</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-amber-400">PUT</td>
+                      <td className="py-2 pr-4 text-amber-700">PUT</td>
                       <td className="py-2 pr-4">/api/applications/:id</td>
-                      <td className="py-2 font-sans text-slate-300">Update application details, prep notes, and next-step deadline</td>
+                      <td className="py-2 font-sans text-stone-600">Update application details, prep notes, and next-step deadline</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-purple-400">PATCH</td>
+                      <td className="py-2 pr-4 text-purple-700">PATCH</td>
                       <td className="py-2 pr-4">/api/applications/:id/status</td>
-                      <td className="py-2 font-sans text-slate-300">One-click pipeline status update</td>
+                      <td className="py-2 font-sans text-stone-600">One-click pipeline status update</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-rose-400">DELETE</td>
+                      <td className="py-2 pr-4 text-rose-700">DELETE</td>
                       <td className="py-2 pr-4">/api/applications/:id</td>
-                      <td className="py-2 font-sans text-slate-300">Delete an application</td>
+                      <td className="py-2 font-sans text-stone-600">Delete an application</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-emerald-400">GET</td>
+                      <td className="py-2 pr-4 text-emerald-700">GET</td>
                       <td className="py-2 pr-4">/api/referrals</td>
-                      <td className="py-2 font-sans text-slate-300">List all referral contacts</td>
+                      <td className="py-2 font-sans text-stone-600">List all referral contacts</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-sky-400">POST</td>
+                      <td className="py-2 pr-4 text-sky-700">POST</td>
                       <td className="py-2 pr-4">/api/referrals</td>
-                      <td className="py-2 font-sans text-slate-300">Create a new referral contact</td>
+                      <td className="py-2 font-sans text-stone-600">Create a new referral contact</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-amber-400">PUT</td>
+                      <td className="py-2 pr-4 text-amber-700">PUT</td>
                       <td className="py-2 pr-4">/api/referrals/:id</td>
-                      <td className="py-2 font-sans text-slate-300">Update a referral contact</td>
+                      <td className="py-2 font-sans text-stone-600">Update a referral contact</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-purple-400">PATCH</td>
+                      <td className="py-2 pr-4 text-purple-700">PATCH</td>
                       <td className="py-2 pr-4">/api/referrals/:id/stage</td>
-                      <td className="py-2 font-sans text-slate-300">Advance referral stage or log a follow-up nudge</td>
+                      <td className="py-2 font-sans text-stone-600">Advance referral stage or log a follow-up nudge</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-rose-400">DELETE</td>
+                      <td className="py-2 pr-4 text-rose-700">DELETE</td>
                       <td className="py-2 pr-4">/api/referrals/:id</td>
-                      <td className="py-2 font-sans text-slate-300">Delete a referral contact</td>
+                      <td className="py-2 font-sans text-stone-600">Delete a referral contact</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-emerald-400">GET</td>
+                      <td className="py-2 pr-4 text-emerald-700">GET</td>
                       <td className="py-2 pr-4">/api/assessments</td>
-                      <td className="py-2 font-sans text-slate-300">List standalone assessments, take-homes, and interview deadlines</td>
+                      <td className="py-2 font-sans text-stone-600">List standalone assessments, take-homes, and interview deadlines</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-sky-400">POST</td>
+                      <td className="py-2 pr-4 text-sky-700">POST</td>
                       <td className="py-2 pr-4">/api/assessments</td>
-                      <td className="py-2 font-sans text-slate-300">Create a timed assessment or interview deadline</td>
+                      <td className="py-2 font-sans text-stone-600">Create a timed assessment or interview deadline</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-amber-400">PUT</td>
+                      <td className="py-2 pr-4 text-amber-700">PUT</td>
                       <td className="py-2 pr-4">/api/assessments/:id</td>
-                      <td className="py-2 font-sans text-slate-300">Update assessment details or deadline</td>
+                      <td className="py-2 font-sans text-stone-600">Update assessment details or deadline</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-purple-400">PATCH</td>
+                      <td className="py-2 pr-4 text-purple-700">PATCH</td>
                       <td className="py-2 pr-4">/api/assessments/:id/done</td>
-                      <td className="py-2 font-sans text-slate-300">Toggle assessment Done / Reopen status</td>
+                      <td className="py-2 font-sans text-stone-600">Toggle assessment Done / Reopen status</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-rose-400">DELETE</td>
+                      <td className="py-2 pr-4 text-rose-700">DELETE</td>
                       <td className="py-2 pr-4">/api/assessments/:id</td>
-                      <td className="py-2 font-sans text-slate-300">Delete an assessment</td>
+                      <td className="py-2 font-sans text-stone-600">Delete an assessment</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-emerald-400">GET</td>
+                      <td className="py-2 pr-4 text-emerald-700">GET</td>
                       <td className="py-2 pr-4">/api/stats/summary</td>
-                      <td className="py-2 font-sans text-slate-300">Compute KPI counts, response rate, and This Week summary from server DB</td>
+                      <td className="py-2 font-sans text-stone-600">Compute KPI counts, response rate, and This Week summary from server DB</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-sky-400">POST</td>
+                      <td className="py-2 pr-4 text-sky-700">POST</td>
                       <td className="py-2 pr-4">/api/import</td>
-                      <td className="py-2 font-sans text-slate-300">Bulk merge applications, referrals, and assessments with duplicate detection</td>
+                      <td className="py-2 font-sans text-stone-600">Bulk merge applications, referrals, and assessments with duplicate detection</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4 text-emerald-400">GET</td>
+                      <td className="py-2 pr-4 text-emerald-700">GET</td>
                       <td className="py-2 pr-4">/api/export</td>
-                      <td className="py-2 font-sans text-slate-300">Export full persistent database as JSON</td>
+                      <td className="py-2 font-sans text-stone-600">Export full persistent database as JSON</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2918,15 +2921,15 @@ export default function App() {
       {/* ==================== MODAL 1: ADD / EDIT APPLICATION ==================== */}
       {appModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-slate-800/80 border-b border-slate-700">
-              <h2 className="text-base font-bold text-white">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
+              <h2 className="text-base font-bold text-stone-900">
                 {editingAppId ? 'Edit Application & Prep Notes' : 'Add Real Application'}
               </h2>
               <button
                 type="button"
                 onClick={() => setAppModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-stone-500 hover:text-stone-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2938,7 +2941,7 @@ export default function App() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Company Name *
                   </label>
                   <input
@@ -2948,11 +2951,11 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, company: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Role Title *
                   </label>
                   <input
@@ -2960,11 +2963,11 @@ export default function App() {
                     required
                     value={appForm.role}
                     onChange={(e) => setAppForm({ ...appForm, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Location *
                   </label>
                   <input
@@ -2974,11 +2977,11 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, location: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Work Type *
                   </label>
                   <select
@@ -2986,7 +2989,7 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, workType: e.target.value as WorkType })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   >
                     {WORK_TYPES.map((w) => (
                       <option key={w} value={w}>
@@ -2996,7 +2999,7 @@ export default function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Platform *
                   </label>
                   <select
@@ -3007,7 +3010,7 @@ export default function App() {
                         platform: e.target.value as PlatformType,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   >
                     {PLATFORMS.map((p) => (
                       <option key={p} value={p}>
@@ -3017,7 +3020,7 @@ export default function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Status *
                   </label>
                   <select
@@ -3028,7 +3031,7 @@ export default function App() {
                         status: e.target.value as ApplicationStatus,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   >
                     {ALL_STATUSES.map((st) => (
                       <option key={st} value={st}>
@@ -3038,7 +3041,7 @@ export default function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Date Applied *
                   </label>
                   <input
@@ -3048,11 +3051,11 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, dateApplied: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Salary / CTC (if known)
                   </label>
                   <input
@@ -3061,30 +3064,30 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, salary: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Application Link
                 </label>
                 <input
                   type="url"
                   value={appForm.link}
                   onChange={(e) => setAppForm({ ...appForm, link: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
 
               {/* Optional Next Step + Deadline inside Application */}
-              <div className="p-3.5 rounded-xl bg-sky-950/20 border border-sky-500/30 space-y-3">
+              <div className="p-3.5 rounded-xl bg-sky-50/20 border border-sky-600/30 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-300">
+                  <span className="text-xs font-bold text-sky-700">
                     Next Step + Deadline (Optional)
                   </span>
-                  <label className="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-xs text-stone-600 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={appForm.nextStepDone}
@@ -3104,7 +3107,7 @@ export default function App() {
                         nextStepType: e.target.value as AssessmentType | '',
                       })
                     }
-                    className="px-2.5 py-1.5 rounded bg-slate-950 border border-slate-800 text-xs text-white"
+                    className="px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs text-stone-900"
                   >
                     <option value="">None</option>
                     {ASSESSMENT_TYPES.map((t) => (
@@ -3119,7 +3122,7 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, nextStepDatetime: e.target.value })
                     }
-                    className="px-2.5 py-1.5 rounded bg-slate-950 border border-slate-800 text-xs text-white"
+                    className="px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs text-stone-900"
                   />
                   <input
                     type="url"
@@ -3128,27 +3131,27 @@ export default function App() {
                     onChange={(e) =>
                       setAppForm({ ...appForm, nextStepLink: e.target.value })
                     }
-                    className="px-2.5 py-1.5 rounded bg-slate-950 border border-slate-800 text-xs text-white"
+                    className="px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs text-stone-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Notes
                 </label>
                 <textarea
                   rows={2}
                   value={appForm.notes}
                   onChange={(e) => setAppForm({ ...appForm, notes: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
 
               {/* Interview Prep Notes */}
-              <div className="p-3.5 rounded-xl bg-purple-950/20 border border-purple-500/30 space-y-2.5">
+              <div className="p-3.5 rounded-xl bg-purple-50/20 border border-purple-700/30 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-purple-300">
+                  <span className="text-xs font-bold text-purple-800">
                     Interview Prep Notes
                   </span>
                   <div className="flex flex-wrap gap-1">
@@ -3164,7 +3167,7 @@ export default function App() {
                               : PREP_SNIPPETS[k],
                           }))
                         }
-                        className="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-500/20 text-purple-200 hover:bg-purple-500/30"
+                        className="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-700/20 text-purple-800 hover:bg-purple-700/30"
                       >
                         + {k}
                       </button>
@@ -3177,16 +3180,16 @@ export default function App() {
                   onChange={(e) =>
                     setAppForm({ ...appForm, prepNotes: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-900"
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
                 {editingAppId ? (
                   <button
                     type="button"
                     onClick={() => handleDeleteApplication(editingAppId)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
                   >
                     Delete Application
                   </button>
@@ -3197,13 +3200,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setAppModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
+                    className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
                   >
                     Save Application
                   </button>
@@ -3217,22 +3220,22 @@ export default function App() {
       {/* ==================== MODAL 2: ADD / EDIT ASSESSMENT DEADLINE ==================== */}
       {asmtModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-slate-800/80 border-b border-slate-700">
-              <h2 className="text-base font-bold text-white">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
+              <h2 className="text-base font-bold text-stone-900">
                 {editingAsmtId ? 'Edit Assessment / Deadline' : 'Add Assessment / Deadline'}
               </h2>
               <button
                 type="button"
                 onClick={() => setAsmtModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-stone-500 hover:text-stone-900"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSaveAssessment} className="p-5 space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Title *
                 </label>
                 <input
@@ -3243,12 +3246,12 @@ export default function App() {
                   onChange={(e) =>
                     setAsmtForm({ ...asmtForm, title: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Company *
                   </label>
                   <input
@@ -3258,11 +3261,11 @@ export default function App() {
                     onChange={(e) =>
                       setAsmtForm({ ...asmtForm, company: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Type *
                   </label>
                   <select
@@ -3273,7 +3276,7 @@ export default function App() {
                         type: e.target.value as AssessmentType,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   >
                     {ASSESSMENT_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -3284,7 +3287,7 @@ export default function App() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Deadline Date &amp; Time *
                 </label>
                 <input
@@ -3294,11 +3297,11 @@ export default function App() {
                   onChange={(e) =>
                     setAsmtForm({ ...asmtForm, deadline: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Link (Optional)
                 </label>
                 <input
@@ -3307,15 +3310,15 @@ export default function App() {
                   onChange={(e) =>
                     setAsmtForm({ ...asmtForm, link: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
                 {editingAsmtId ? (
                   <button
                     type="button"
                     onClick={() => handleDeleteAssessment(editingAsmtId)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
                   >
                     Delete
                   </button>
@@ -3326,13 +3329,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setAsmtModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
+                    className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
                   >
                     Save Deadline
                   </button>
@@ -3346,15 +3349,15 @@ export default function App() {
       {/* ==================== MODAL 3: ADD / EDIT REFERRAL ==================== */}
       {referralModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-slate-800/80 border-b border-slate-700">
-              <h2 className="text-base font-bold text-white">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
+              <h2 className="text-base font-bold text-stone-900">
                 {editingRefId ? 'Edit Referral Contact' : 'Add Referral Contact'}
               </h2>
               <button
                 type="button"
                 onClick={() => setReferralModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-stone-500 hover:text-stone-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -3362,7 +3365,7 @@ export default function App() {
             <form onSubmit={handleSaveReferral} className="p-5 space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Contact Name *
                   </label>
                   <input
@@ -3372,11 +3375,11 @@ export default function App() {
                     onChange={(e) =>
                       setRefForm({ ...refForm, name: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Company *
                   </label>
                   <input
@@ -3386,12 +3389,12 @@ export default function App() {
                     onChange={(e) =>
                       setRefForm({ ...refForm, company: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Role They Can Refer For *
                 </label>
                 <input
@@ -3399,12 +3402,12 @@ export default function App() {
                   required
                   value={refForm.role}
                   onChange={(e) => setRefForm({ ...refForm, role: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Pipeline Stage *
                   </label>
                   <select
@@ -3415,7 +3418,7 @@ export default function App() {
                         stage: e.target.value as ReferralStage,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   >
                     {REFERRAL_STAGES.map((st) => (
                       <option key={st} value={st}>
@@ -3425,7 +3428,7 @@ export default function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-stone-600 mb-1">
                     Date of Last Contact *
                   </label>
                   <input
@@ -3435,12 +3438,12 @@ export default function App() {
                     onChange={(e) =>
                       setRefForm({ ...refForm, dateLastContact: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   LinkedIn / Contact Link
                 </label>
                 <input
@@ -3449,11 +3452,11 @@ export default function App() {
                   onChange={(e) =>
                     setRefForm({ ...refForm, contactLink: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Notes
                 </label>
                 <textarea
@@ -3462,15 +3465,15 @@ export default function App() {
                   onChange={(e) =>
                     setRefForm({ ...refForm, notes: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                 />
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
                 {editingRefId ? (
                   <button
                     type="button"
                     onClick={() => handleDeleteReferral(editingRefId)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
                   >
                     Delete Contact
                   </button>
@@ -3481,13 +3484,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setReferralModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
+                    className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
                   >
                     Save Contact
                   </button>
@@ -3501,9 +3504,9 @@ export default function App() {
       {/* ==================== MODAL 4: IMPORT / EXPORT JSON ==================== */}
       {importModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-slate-800/80 border-b border-slate-700">
-              <h2 className="text-base font-bold text-white">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
+              <h2 className="text-base font-bold text-stone-900">
                 {importMode === 'export'
                   ? 'Export JSON Backup'
                   : 'Bulk Import Real Job-Hunt JSON Data'}
@@ -3511,15 +3514,15 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setImportModalOpen(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-stone-500 hover:text-stone-900"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="p-5 space-y-3.5">
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-stone-600">
                 Paste either a JSON array of applications OR an object with{' '}
-                <code className="text-indigo-300">
+                <code className="text-emerald-700">
                   {'{ "applications": [...], "referrals": [...], "assessments": [...] }'}
                 </code>
                 . Existing records are preserved and duplicates (same{' '}
@@ -3531,10 +3534,10 @@ export default function App() {
                 value={importJsonText}
                 onChange={(e) => setImportJsonText(e.target.value)}
                 placeholder='{"applications": [...], "referrals": [...], "assessments": [...]}'
-                className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-100"
+                className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-900"
               />
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
                 <button
                   type="button"
                   onClick={() => {
@@ -3545,7 +3548,7 @@ export default function App() {
                       showToast('Select and copy the JSON text.');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-200 text-stone-800"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   Copy JSON
@@ -3554,7 +3557,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setImportModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
                   >
                     Close
                   </button>
@@ -3562,7 +3565,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleBulkImportJson}
-                      className="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white"
+                      className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
                     >
                       Import JSON Data
                     </button>
@@ -3576,7 +3579,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 bg-slate-800 border border-slate-700 border-l-4 border-l-indigo-500 text-white px-4 py-3 rounded-xl shadow-2xl text-sm">
+        <div className="fixed bottom-5 right-5 z-50 bg-stone-200 border border-stone-300 border-l-4 border-l-emerald-800 text-stone-900 px-4 py-3 rounded-xl shadow-2xl text-sm">
           {toastMsg}
         </div>
       )}
