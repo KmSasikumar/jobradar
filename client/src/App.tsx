@@ -19,6 +19,8 @@ import {
   Server,
   Bell,
   Copy,
+  ChevronDown,
+  ChevronUp,
   X,
   LogOut,
 } from 'lucide-react';
@@ -432,6 +434,23 @@ export default function App() {
     'nudge-first'
   );
 
+  // Today-first lists: each list shows only today's items by default, with
+  // the rest hidden behind a "Show all" expander (arrow). The collapse does
+  // not apply to the follow-up / nudge filters, whose items are old by
+  // definition.
+  const [showAllApplications, setShowAllApplications] = useState<boolean>(false);
+  const [showAllReferrals, setShowAllReferrals] = useState<boolean>(false);
+  const [showAllDeadlines, setShowAllDeadlines] = useState<boolean>(false);
+  const [showAllRadar, setShowAllRadar] = useState<boolean>(false);
+
+  // Collapse back to today's items whenever the filters change.
+  useEffect(() => {
+    setShowAllApplications(false);
+  }, [searchQuery, filterStatus, filterPlatform, filterWorkType, filterDateFrom, filterDateTo, sortOrder]);
+  useEffect(() => {
+    setShowAllReferrals(false);
+  }, [referralSearch, referralStageFilter, referralSort]);
+
   // Modals State
   const [appModalOpen, setAppModalOpen] = useState<boolean>(false);
   const [editingAppId, setEditingAppId] = useState<string | null>(null);
@@ -658,12 +677,61 @@ export default function App() {
 
     const appliedThisWeek = applications.filter((a) => isThisWeek(a.dateApplied)).length;
     const appliedLastWeek = applications.filter((a) => isLastWeek(a.dateApplied)).length;
-    const inAssessment = applications.filter((a) => a.status === 'Assessment').length;
-    const interviews = applications.filter((a) => a.status === 'Interview').length;
+
+    // Stage counts are derived from ALL underlying stage evidence, not only
+    // from the manually flipped status field: an open next step, a linked
+    // standalone assessment, or a completed step all count, so the top cards
+    // move the moment the underlying data does.
+    const linkedAsmtsByApp = new Map<string, AssessmentItem[]>();
+    assessments.forEach((s) => {
+      if (!s.applicationId) return;
+      const arr = linkedAsmtsByApp.get(s.applicationId) || [];
+      arr.push(s);
+      linkedAsmtsByApp.set(s.applicationId, arr);
+    });
+    const hasOpenStage = (a: JobApplication, types: AssessmentType[]) => {
+      if (a.nextStepType && types.includes(a.nextStepType) && !a.nextStepDone) {
+        return true;
+      }
+      const linked = linkedAsmtsByApp.get(a.id) || [];
+      return linked.some((s) => types.includes(s.type) && !s.done);
+    };
+    const hasAnyStage = (a: JobApplication, types: AssessmentType[]) => {
+      if (hasOpenStage(a, types)) return true;
+      if (a.nextStepDone && a.nextStepType && types.includes(a.nextStepType)) {
+        return true;
+      }
+      if (
+        Array.isArray(a.completedSteps) &&
+        a.completedSteps.some((s) => types.includes(s.type))
+      ) {
+        return true;
+      }
+      const linked = linkedAsmtsByApp.get(a.id) || [];
+      return linked.some((s) => types.includes(s.type));
+    };
+    const ASSESS_STAGE: AssessmentType[] = ['Assessment', 'Take-home'];
+    const inAssessment =
+      applications.filter(
+        (a) => a.status === 'Assessment' || hasOpenStage(a, ASSESS_STAGE)
+      ).length +
+      assessments.filter(
+        (s) => !s.done && ASSESS_STAGE.includes(s.type) && !s.applicationId
+      ).length;
+    const interviews =
+      applications.filter(
+        (a) => a.status === 'Interview' || hasOpenStage(a, ['Interview'])
+      ).length +
+      assessments.filter(
+        (s) => !s.done && s.type === 'Interview' && !s.applicationId
+      ).length;
     const offers = applications.filter((a) => a.status === 'Offer').length;
 
     const isProgressed = (a: JobApplication) =>
-      a.status === 'Assessment' || a.status === 'Interview' || a.status === 'Offer';
+      a.status === 'Assessment' ||
+      a.status === 'Interview' ||
+      a.status === 'Offer' ||
+      hasAnyStage(a, ['Assessment', 'Take-home', 'Interview']);
 
     const movedPastApplied = applications.filter(isProgressed).length;
     const responseRate =
@@ -677,19 +745,23 @@ export default function App() {
         : 0;
     const responseDelta = Math.round((responseRate - lastWeekRate) * 10) / 10;
 
-    // Assessments completed this week
+    // Assessments completed this week. An item only counts when it carries a
+    // completion timestamp inside this week — a done item with no timestamp
+    // must not inflate "this week" forever.
     const standaloneAsmtsDone = assessments.filter(
       (s) =>
         s.done &&
         (s.type === 'Assessment' || s.type === 'Take-home') &&
-        (!s.completedAt || isTsThisWeek(s.completedAt))
+        !!s.completedAt &&
+        isTsThisWeek(s.completedAt)
     ).length;
 
     const appAsmtsDone = applications.filter((a) => {
       if (
         a.nextStepDone &&
         (a.nextStepType === 'Assessment' || a.nextStepType === 'Take-home') &&
-        (!a.nextStepCompletedAt || isTsThisWeek(a.nextStepCompletedAt))
+        !!a.nextStepCompletedAt &&
+        isTsThisWeek(a.nextStepCompletedAt)
       ) {
         return true;
       }
@@ -703,19 +775,23 @@ export default function App() {
       );
     }).length;
 
-    // Interviews attended this week
+    // Interviews attended this week. Same timestamp rule as above, and an
+    // application merely applied this week with Interview status does not
+    // count as an attended interview — only a recorded interview does.
     const standaloneInterviewsDone = assessments.filter(
       (s) =>
         s.done &&
         s.type === 'Interview' &&
-        (!s.completedAt || isTsThisWeek(s.completedAt))
+        !!s.completedAt &&
+        isTsThisWeek(s.completedAt)
     ).length;
 
     const appInterviewsDone = applications.filter((a) => {
       if (
         a.nextStepDone &&
         a.nextStepType === 'Interview' &&
-        (!a.nextStepCompletedAt || isTsThisWeek(a.nextStepCompletedAt))
+        !!a.nextStepCompletedAt &&
+        isTsThisWeek(a.nextStepCompletedAt)
       ) {
         return true;
       }
@@ -727,7 +803,7 @@ export default function App() {
       ) {
         return true;
       }
-      return isThisWeek(a.dateApplied) && (a.status === 'Interview' || a.status === 'Offer');
+      return false;
     }).length;
 
     return {
@@ -833,6 +909,27 @@ export default function App() {
         return msA !== msB ? msA - msB : a.createdAt - b.createdAt;
       });
   }, [applications]);
+
+  // Today-first deadlines: due today or overdue. Future deadlines hide
+  // behind the expander. (Empty-deadline items are not in this list at all.)
+  const todayDeadlines = useMemo(
+    () =>
+      combinedDeadlines.active.filter(
+        (item) => item.eval.isToday || item.eval.isOverdue
+      ),
+    [combinedDeadlines]
+  );
+  const visibleDeadlines = showAllDeadlines
+    ? combinedDeadlines.active
+    : todayDeadlines;
+  const hiddenDeadlinesCount =
+    combinedDeadlines.active.length - visibleDeadlines.length;
+
+  // Follow-up Radar: action items, all old by definition, so the list is
+  // capped at the 6 oldest with the rest behind the expander.
+  const visibleRadarApps = showAllRadar
+    ? followUpRadarApps
+    : followUpRadarApps.slice(0, 6);
 
   // Filtered & Sorted Applications (Search + Platform + Status + WorkType + Date Range)
   const filteredApplications = useMemo(() => {
@@ -955,6 +1052,36 @@ export default function App() {
 
     return list;
   }, [referrals, referralSearch, referralStageFilter, referralSort, isReferralNudgeDue]);
+
+  // Today-first applications: only today's applications show by default;
+  // everything else hides behind the "Show all" expander. The follow-up
+  // filter is exempt — its items are old by definition.
+  const todayStr = getLocalDateString(0);
+  const applicationsCollapseApplies = filterStatus !== 'FOLLOWUP';
+  const todayApplications = useMemo(
+    () => filteredApplications.filter((a) => a.dateApplied === todayStr),
+    [filteredApplications, todayStr]
+  );
+  const visibleApplications =
+    !applicationsCollapseApplies || showAllApplications
+      ? filteredApplications
+      : todayApplications;
+  const hiddenApplicationsCount =
+    filteredApplications.length - visibleApplications.length;
+
+  // Today-first referrals: only contacts touched today show by default.
+  // The nudge filter is exempt — its items are 3+ days old by definition.
+  const referralsCollapseApplies = referralStageFilter !== 'NUDGE';
+  const todayReferrals = useMemo(
+    () => filteredReferrals.filter((ref) => ref.dateLastContact === todayStr),
+    [filteredReferrals, todayStr]
+  );
+  const visibleReferrals =
+    !referralsCollapseApplies || showAllReferrals
+      ? filteredReferrals
+      : todayReferrals;
+  const hiddenReferralsCount =
+    filteredReferrals.length - visibleReferrals.length;
 
   // ==================== MUTATION HANDLERS (API + STATE) ====================
   const openAddApplicationModal = () => {
@@ -2293,6 +2420,23 @@ export default function App() {
                         : `Show Completed (${combinedDeadlines.completed.length})`}
                     </button>
                   )}
+                  {(hiddenDeadlinesCount > 0 || showAllDeadlines) && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllDeadlines((prev) => !prev)}
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-200 hover:bg-stone-300 text-stone-600 border border-stone-300"
+                    >
+                      {showAllDeadlines ? (
+                        <span className="inline-flex items-center gap-1">
+                          Today &amp; overdue only <ChevronUp className="w-3.5 h-3.5" />
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1">
+                          Show all {hiddenDeadlinesCount} future <ChevronDown className="w-3.5 h-3.5" />
+                        </span>
+                      )}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={openAddAssessmentModal}
@@ -2304,17 +2448,31 @@ export default function App() {
                 </div>
               </div>
 
-              {combinedDeadlines.active.length === 0 &&
+              {visibleDeadlines.length === 0 &&
               (!showCompletedDeadlines || combinedDeadlines.completed.length === 0) ? (
-                <div className="text-center py-6 px-4 rounded-xl border border-dashed border-stone-200 text-stone-500 text-sm">
-                  No active assessments or interview deadlines yet. Click{' '}
-                  <strong className="text-stone-800">+ Add Assessment / Deadline</strong>{' '}
-                  or import your seed JSON to see live countdowns here.
-                </div>
+                combinedDeadlines.active.length === 0 ? (
+                  <div className="text-center py-6 px-4 rounded-xl border border-dashed border-stone-200 text-stone-500 text-sm">
+                    No active assessments or interview deadlines yet. Click{' '}
+                    <strong className="text-stone-800">+ Add Assessment / Deadline</strong>{' '}
+                    or import your seed JSON to see live countdowns here.
+                  </div>
+                ) : (
+                  <div className="text-center py-6 px-4 rounded-xl border border-dashed border-stone-200 text-stone-500 text-sm">
+                    No deadlines due today or overdue. {hiddenDeadlinesCount}{' '}
+                    future deadline(s) hidden —{' '}
+                    <button
+                      type="button"
+                      onClick={() => setShowAllDeadlines(true)}
+                      className="font-bold text-sky-700 hover:underline"
+                    >
+                      Show all {hiddenDeadlinesCount} future ↓
+                    </button>
+                  </div>
+                )
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {[
-                    ...combinedDeadlines.active,
+                    ...visibleDeadlines,
                     ...(showCompletedDeadlines ? combinedDeadlines.completed : []),
                   ].map((item) => (
                     <div
@@ -2442,11 +2600,28 @@ export default function App() {
                     ? 'Zero applications stuck in Applied for 7+ days.'
                     : 'Applications stuck in Applied for 7+ days, sorted oldest first:'}
                 </span>
+                {followUpRadarApps.length > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllRadar((prev) => !prev)}
+                    className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-200 hover:bg-stone-300 text-stone-600 border border-stone-300"
+                  >
+                    {showAllRadar ? (
+                      <span className="inline-flex items-center gap-1">
+                        Show less <ChevronUp className="w-3.5 h-3.5" />
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1">
+                        Show all {followUpRadarApps.length} <ChevronDown className="w-3.5 h-3.5" />
+                      </span>
+                    )}
+                  </button>
+                )}
               </div>
 
               {followUpRadarApps.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3.5">
-                  {followUpRadarApps.map((app) => {
+                  {visibleRadarApps.map((app) => {
                     const days = getDaysSince(app.dateApplied);
                     return (
                       <div
@@ -2592,11 +2767,34 @@ export default function App() {
                   />
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 flex-wrap">
                   <span className="text-stone-500">
-                    Showing {filteredApplications.length} of {applications.length}{' '}
+                    Showing {visibleApplications.length} of {applications.length}{' '}
                     application(s)
+                    {applicationsCollapseApplies &&
+                    !showAllApplications &&
+                    filteredApplications.length > visibleApplications.length
+                      ? " — today's only"
+                      : ''}
                   </span>
+                  {applicationsCollapseApplies &&
+                    filteredApplications.length > todayApplications.length && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllApplications((prev) => !prev)}
+                        className="px-2.5 py-1 rounded bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-800 font-semibold"
+                      >
+                        {showAllApplications ? (
+                          <span className="inline-flex items-center gap-1">
+                            Show today only <ChevronUp className="w-3.5 h-3.5" />
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1">
+                            Show all {filteredApplications.length - todayApplications.length} <ChevronDown className="w-3.5 h-3.5" />
+                          </span>
+                        )}
+                      </button>
+                    )}
                   {hasActiveFilters && (
                     <button
                       type="button"
@@ -2667,9 +2865,23 @@ export default function App() {
                   )}
                 </div>
               </div>
+            ) : visibleApplications.length === 0 ? (
+              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-6 text-center max-w-2xl mx-auto my-4">
+                <p className="text-sm text-stone-600">
+                  No applications today. {hiddenApplicationsCount} older
+                  application(s) are hidden below.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowAllApplications(true)}
+                  className="mt-3 inline-flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 text-white"
+                >
+                  Show all {hiddenApplicationsCount} <ChevronDown className="w-4 h-4" />
+                </button>
+              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredApplications.map((app) => {
+                {visibleApplications.map((app) => {
                   const days = getDaysSince(app.dateApplied);
                   const needsFollowUp = app.status === 'Applied' && days >= 7;
                   const stageIdx = PIPELINE_STAGES.indexOf(app.status);
@@ -2868,6 +3080,24 @@ export default function App() {
                   <option value="company">Sort: Company (A–Z)</option>
                 </select>
               </div>
+              {referralsCollapseApplies &&
+                filteredReferrals.length > todayReferrals.length && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllReferrals((prev) => !prev)}
+                    className="px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-800"
+                  >
+                    {showAllReferrals ? (
+                      <span className="inline-flex items-center gap-1">
+                        Show today only <ChevronUp className="w-3.5 h-3.5" />
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1">
+                        Show all {filteredReferrals.length - todayReferrals.length} <ChevronDown className="w-3.5 h-3.5" />
+                      </span>
+                    )}
+                  </button>
+                )}
               <button
                 type="button"
                 onClick={openAddReferralModal}
@@ -2895,9 +3125,23 @@ export default function App() {
                   + Add Referral Contact
                 </button>
               </div>
+            ) : visibleReferrals.length === 0 ? (
+              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-6 text-center max-w-xl mx-auto">
+                <p className="text-sm text-stone-600">
+                  No referral contacts touched today. {hiddenReferralsCount} older
+                  contact(s) are hidden below.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowAllReferrals(true)}
+                  className="mt-3 inline-flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 text-white"
+                >
+                  Show all {hiddenReferralsCount} <ChevronDown className="w-4 h-4" />
+                </button>
+              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredReferrals.map((ref) => {
+                {visibleReferrals.map((ref) => {
                   const stage = ref.stage || ref.status;
                   const days = getDaysSince(ref.dateLastContact);
                   const nudge = isReferralNudgeDue(ref);

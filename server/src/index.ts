@@ -15,7 +15,13 @@ import {
   readDb,
   writeDb,
 } from './db';
-import { ImportReport, JobApplication, User } from './types';
+import {
+  AssessmentItem,
+  AssessmentType,
+  ImportReport,
+  JobApplication,
+  User,
+} from './types';
 
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
@@ -215,12 +221,58 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
   const totalApplications = apps.length;
   const appliedThisWeek = apps.filter(isAppliedThisWeek).length;
   const appliedLastWeek = apps.filter(isAppliedLastWeek).length;
-  const inAssessmentCount = apps.filter((a) => a.status === 'Assessment').length;
-  const interviewsCount = apps.filter((a) => a.status === 'Interview').length;
+  // Stage counts derive from ALL underlying stage evidence, not only the
+  // manually flipped status field (mirrors the client KPI computation).
+  const linkedByApp = new Map<string, AssessmentItem[]>();
+  asmts.forEach((s) => {
+    if (!s.applicationId) return;
+    const arr = linkedByApp.get(s.applicationId) || [];
+    arr.push(s);
+    linkedByApp.set(s.applicationId, arr);
+  });
+  const hasOpenStage = (a: JobApplication, types: AssessmentType[]) => {
+    if (a.nextStepType && types.includes(a.nextStepType) && !a.nextStepDone) {
+      return true;
+    }
+    const linked = linkedByApp.get(a.id) || [];
+    return linked.some((s) => types.includes(s.type) && !s.done);
+  };
+  const hasAnyStage = (a: JobApplication, types: AssessmentType[]) => {
+    if (hasOpenStage(a, types)) return true;
+    if (a.nextStepDone && a.nextStepType && types.includes(a.nextStepType)) {
+      return true;
+    }
+    if (
+      Array.isArray(a.completedSteps) &&
+      a.completedSteps.some((s) => types.includes(s.type))
+    ) {
+      return true;
+    }
+    const linked = linkedByApp.get(a.id) || [];
+    return linked.some((s) => types.includes(s.type));
+  };
+  const ASSESS_STAGE: AssessmentType[] = ['Assessment', 'Take-home'];
+  const inAssessmentCount =
+    apps.filter(
+      (a) => a.status === 'Assessment' || hasOpenStage(a, ASSESS_STAGE)
+    ).length +
+    asmts.filter(
+      (s) => !s.done && ASSESS_STAGE.includes(s.type) && !s.applicationId
+    ).length;
+  const interviewsCount =
+    apps.filter(
+      (a) => a.status === 'Interview' || hasOpenStage(a, ['Interview'])
+    ).length +
+    asmts.filter(
+      (s) => !s.done && s.type === 'Interview' && !s.applicationId
+    ).length;
   const offersCount = apps.filter((a) => a.status === 'Offer').length;
 
   const isProgressed = (a: JobApplication) =>
-    a.status === 'Assessment' || a.status === 'Interview' || a.status === 'Offer';
+    a.status === 'Assessment' ||
+    a.status === 'Interview' ||
+    a.status === 'Offer' ||
+    hasAnyStage(a, ['Assessment', 'Take-home', 'Interview']);
 
   const movedPastAppliedCount = apps.filter(isProgressed).length;
   const responseRate =
@@ -239,11 +291,14 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
     Math.round((responseRate - lastWeekResponseRate) * 10) / 10;
 
   // Assessments completed this week (from standalone assessments + app steps)
+  // A done item only counts for "this week" when it carries a completion
+  // timestamp inside this week — undated done items must not inflate it.
   const standaloneAsmtsDoneThisWeek = asmts.filter(
     (s) =>
       s.done &&
       (s.type === 'Assessment' || s.type === 'Take-home') &&
-      (!s.completedAt || isTimestampThisWeek(s.completedAt))
+      !!s.completedAt &&
+      isTimestampThisWeek(s.completedAt)
   ).length;
 
   const appAsmtsDoneThisWeek = apps.filter((appItem) => {
@@ -251,8 +306,8 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
       appItem.nextStepDone &&
       (appItem.nextStepType === 'Assessment' ||
         appItem.nextStepType === 'Take-home') &&
-      (!appItem.nextStepCompletedAt ||
-        isTimestampThisWeek(appItem.nextStepCompletedAt))
+      !!appItem.nextStepCompletedAt &&
+      isTimestampThisWeek(appItem.nextStepCompletedAt)
     ) {
       return true;
     }
@@ -274,15 +329,16 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
     (s) =>
       s.done &&
       s.type === 'Interview' &&
-      (!s.completedAt || isTimestampThisWeek(s.completedAt))
+      !!s.completedAt &&
+      isTimestampThisWeek(s.completedAt)
   ).length;
 
   const appInterviewsThisWeek = apps.filter((appItem) => {
     if (
       appItem.nextStepDone &&
       appItem.nextStepType === 'Interview' &&
-      (!appItem.nextStepCompletedAt ||
-        isTimestampThisWeek(appItem.nextStepCompletedAt))
+      !!appItem.nextStepCompletedAt &&
+      isTimestampThisWeek(appItem.nextStepCompletedAt)
     ) {
       return true;
     }
@@ -294,7 +350,7 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
     ) {
       return true;
     }
-    return isAppliedThisWeek(appItem) && (appItem.status === 'Interview' || appItem.status === 'Offer');
+    return false;
   }).length;
 
   const followUpRadarCount = apps.filter(
