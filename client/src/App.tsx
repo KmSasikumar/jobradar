@@ -1923,7 +1923,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
-      <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6">
+      <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-8">
         {/* Top Command Header */}
         <header className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white border border-stone-200 shadow-sm mb-5">
           <div className="space-y-2">
@@ -1954,7 +1954,7 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
               <span>{currentUser.headline || 'Job Hunt'}</span>
               <span className="text-stone-400">·</span>
-              <span className="text-stone-500">{currentUser.email}</span>
+              <span className="text-stone-500 break-all">{currentUser.email}</span>
             </div>
           </div>
 
@@ -2606,7 +2606,7 @@ export default function App() {
 
             {/* Applications Grid or Clean Empty State (Zero Samples) */}
             {filteredApplications.length === 0 ? (
-              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-10 text-center max-w-2xl mx-auto my-4">
+              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-6 sm:p-10 text-center max-w-2xl mx-auto my-4">
                 <Briefcase className="w-10 h-10 text-emerald-700 mx-auto mb-3 opacity-80" />
                 <h3 className="text-lg font-bold text-stone-900">
                   {applications.length === 0
@@ -2685,9 +2685,9 @@ export default function App() {
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <div>
+                          <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-base font-bold text-stone-900">
+                              <h3 className="text-base font-bold text-stone-900 break-words">
                                 {app.company}
                               </h3>
                               {needsFollowUp && (
@@ -2700,7 +2700,7 @@ export default function App() {
                               {app.role}
                             </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30 shrink-0">
                             {app.status}
                           </span>
                         </div>
@@ -2734,7 +2734,7 @@ export default function App() {
                             style={{ width: progressWidth }}
                           />
                         </div>
-                        <div className="grid grid-cols-4 gap-1">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
                           {PIPELINE_STAGES.map((st, idx) => (
                             <button
                               key={st}
@@ -2873,7 +2873,7 @@ export default function App() {
             </div>
 
             {filteredReferrals.length === 0 ? (
-              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-10 text-center max-w-xl mx-auto">
+              <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-6 sm:p-10 text-center max-w-xl mx-auto">
                 <Users className="w-10 h-10 text-emerald-700 mx-auto mb-3 opacity-80" />
                 <h3 className="text-lg font-bold text-stone-900">
                   No Referral Contacts Yet
@@ -2905,9 +2905,9 @@ export default function App() {
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <div>
+                          <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-base font-bold text-stone-900">
+                              <h3 className="text-base font-bold text-stone-900 break-words">
                                 {ref.name}
                               </h3>
                               {nudge && (
@@ -2921,7 +2921,7 @@ export default function App() {
                               · {ref.role}
                             </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30 shrink-0">
                             {stage}
                           </span>
                         </div>
@@ -2932,7 +2932,7 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-5 gap-1 bg-stone-50 p-2 rounded-xl border border-stone-200">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 bg-stone-50 p-2 rounded-xl border border-stone-200">
                         {REFERRAL_STAGES.map((st) => (
                           <button
                             key={st}
@@ -3186,7 +3186,7 @@ export default function App() {
       {/* ==================== MODAL 1: ADD / EDIT APPLICATION ==================== */}
       {appModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl my-auto overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
               <h2 className="text-base font-bold text-stone-900">
                 {editingAppId ? 'Edit Application & Prep Notes' : 'Add Real Application'}
@@ -3194,7 +3194,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setAppModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900"
+                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -3484,8 +3484,8 @@ export default function App() {
 
       {/* ==================== MODAL 2: ADD / EDIT ASSESSMENT DEADLINE ==================== */}
       {asmtModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
               <h2 className="text-base font-bold text-stone-900">
                 {editingAsmtId ? 'Edit Assessment / Deadline' : 'Add Assessment / Deadline'}
@@ -3493,12 +3493,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setAsmtModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900"
+                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSaveAssessment} className="p-5 space-y-3.5">
+            <form onSubmit={handleSaveAssessment} className="p-5 space-y-3.5 overflow-y-auto min-h-0">
               <div>
                 <label className="block text-xs font-semibold text-stone-600 mb-1">
                   Title *
@@ -3613,8 +3613,8 @@ export default function App() {
 
       {/* ==================== MODAL 3: ADD / EDIT REFERRAL ==================== */}
       {referralModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
               <h2 className="text-base font-bold text-stone-900">
                 {editingRefId ? 'Edit Referral Contact' : 'Add Referral Contact'}
@@ -3622,12 +3622,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setReferralModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900"
+                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSaveReferral} className="p-5 space-y-3.5">
+            <form onSubmit={handleSaveReferral} className="p-5 space-y-3.5 overflow-y-auto min-h-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-stone-600 mb-1">
@@ -3768,8 +3768,8 @@ export default function App() {
 
       {/* ==================== MODAL 4: IMPORT / EXPORT JSON ==================== */}
       {importModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
               <h2 className="text-base font-bold text-stone-900">
                 {importMode === 'export'
@@ -3779,12 +3779,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setImportModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900"
+                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-5 space-y-3.5">
+            <div className="p-5 space-y-3.5 overflow-y-auto min-h-0">
               <p className="text-xs text-stone-600">
                 Paste either a JSON array of applications OR an object with{' '}
                 <code className="text-emerald-700">
@@ -3844,7 +3844,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 bg-stone-200 border border-stone-300 border-l-4 border-l-emerald-800 text-stone-900 px-4 py-3 rounded-xl shadow-2xl text-sm">
+        <div className="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] bg-stone-200 border border-stone-300 border-l-4 border-l-emerald-800 text-stone-900 px-4 py-3 rounded-xl shadow-2xl text-sm">
           {toastMsg}
         </div>
       )}
