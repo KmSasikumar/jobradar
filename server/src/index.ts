@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
+import path from 'path';
 import {
   getApplicationDuplicateKey,
   getAssessmentDuplicateKey,
@@ -604,6 +605,20 @@ app.post('/api/import', (req: Request, res: Response) => {
     referrals: db.referrals,
     assessments: db.assessments,
   });
+});
+
+// Production: serve the built React client from the same origin so the
+// relative '/api' calls work on a single host (e.g. Render). API routes
+// above take precedence; unknown /api paths 404 as JSON, everything else
+// falls back to the SPA entry point.
+const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
+app.use(express.static(clientDist));
+app.get('*', (req: Request, res: Response) => {
+  if (req.path.startsWith('/api')) {
+    res.status(404).json({ error: 'Not found' });
+    return;
+  }
+  res.sendFile(path.join(clientDist, 'index.html'));
 });
 
 app.listen(PORT, () => {
