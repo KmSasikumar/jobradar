@@ -7,3 +7,18 @@ body {
   background-color: #fafaf9;
   color: #1c1917;
 }
+
+/* Mobile base: remove the grey tap flash on touch, and a utility to hide
+   horizontal scrollbars on the phone-only chip rows (desktop unaffected). */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
