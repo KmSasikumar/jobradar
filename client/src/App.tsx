@@ -4264,13 +4264,15 @@ export default function App() {
               onClick={() => setActiveTab('referrals')}
               className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
             >
-              <Users className="w-5 h-5" />
+              <span className="relative">
+                <Users className="w-5 h-5" />
+                {referralNudgeCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold flex items-center justify-center">{referralNudgeCount}</span>
+                )}
+              </span>
               <span className="text-[11px] font-semibold flex items-center gap-1">
                 Referrals
                 <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{referrals.length}</span>
-                {referralNudgeCount > 0 && (
-                  <span className="px-1.5 py-px rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">{referralNudgeCount} nudge</span>
-                )}
               </span>
             </button>
             <button
