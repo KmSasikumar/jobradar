@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Razorpay",
+    "website": "razorpay.com",
+    "ats": "greenhouse",
+    "atsToken": "razorpaysoftwareprivatelimited",
+    "city": "Bengaluru",
+    "lat": 12.939054,
+    "lon": 77.609513
+  },
+  {
+    "name": "PhonePe",
+    "website": "phonepe.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9298554,
+    "lon": 77.6867948
+  },
+  {
+    "name": "Swiggy",
+    "website": "swiggy.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9566703,
+    "lon": 77.7198705
+  },
+  {
+    "name": "Zepto",
+    "website": "zeptonow.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9123873,
+    "lon": 77.6406528
+  },
+  {
+    "name": "Meesho",
+    "website": "meesho.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9385117,
+    "lon": 77.6903051
+  },
+  {
+    "name": "Myntra",
+    "website": "myntra.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9437544,
+    "lon": 77.6987618
+  },
+  {
+    "name": "Flipkart",
+    "website": "flipkart.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9934269,
+    "lon": 77.6991357
+  },
+  {
+    "name": "CRED",
+    "website": "cred.club",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9873834,
+    "lon": 77.6473872
+  },
+  {
+    "name": "Groww",
+    "website": "groww.in",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Zerodha",
+    "website": "zerodha.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9045168,
+    "lon": 77.6014757
+  },
+  {
+    "name": "Urban Company",
+    "website": "urbancompany.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Chargebee",
+    "website": "chargebee.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Postman",
+    "website": "postman.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9738312,
+    "lon": 77.6444042
+  },
+  {
+    "name": "Hasura",
+    "website": "hasura.io",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Pratilipi",
+    "website": "pratilipi.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "smallcase",
+    "website": "smallcase.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9660676,
+    "lon": 77.6034676
+  },
+  {
+    "name": "Jupiter",
+    "website": "jupiter.money",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9421639,
+    "lon": 77.69469
+  },
+  {
+    "name": "Khatabook",
+    "website": "khatabook.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9117415,
+    "lon": 77.6442736
+  },
+  {
+    "name": "slice",
+    "website": "sliceit.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9287177,
+    "lon": 77.6330581
+  },
+  {
+    "name": "Rebel Foods",
+    "website": "rebelfoods.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Mindtickle",
+    "website": "mindtickle.com",
+    "ats": "lever",
+    "atsToken": "mindtickle",
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Whatfix",
+    "website": "whatfix.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9124437,
+    "lon": 77.6417882
+  },
+  {
+    "name": "Zenoti",
+    "website": "zenoti.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Simpl",
+    "website": "getsim.pl",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Ather Energy",
+    "website": "atherenergy.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9327115,
+    "lon": 77.6035964
+  },
+  {
+    "name": "dunzo",
+    "website": "dunzo.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Cult.fit",
+    "website": "cult.fit",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.987796,
+    "lon": 77.537777
+  },
+  {
+    "name": "Zoho",
+    "website": "zoho.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Chennai",
+    "lat": 12.8299205,
+    "lon": 80.050421
+  },
+  {
+    "name": "Freshworks",
+    "website": "freshworks.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Chennai",
+    "lat": 12.9695392,
+    "lon": 80.2439381
+  },
+  {
+    "name": "Juspay",
+    "website": "juspay.in",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": 12.9400088,
+    "lon": 77.6229245
+  }
+]

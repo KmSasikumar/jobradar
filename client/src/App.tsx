@@ -25,6 +25,7 @@ import {
   X,
   LogOut,
   MapPin,
+  Navigation,
 } from 'lucide-react';
 
 // ==================== JOBRADAR LOGO MARK ====================
@@ -130,6 +131,21 @@ export interface AssessmentItem {
 
 // Walk-in drive found by the engines going through companies (not a
 // job-board search). Served from GET /api/walkins (server/data/walkins.json).
+// Company near the user, with the openings found for it (ATS board + feed
+// mentions). Served from GET /api/companies/near (location-based search).
+export interface CompanyNear {
+  name: string;
+  website: string;
+  careersUrl: string;
+  city: string;
+  distanceKm: number | null;
+  isNear: boolean;
+  hasOpenings: boolean;
+  openings: Array<{ title: string; location: string; url: string; inUserCity: boolean; fresherFriendly: boolean }>;
+  openingCount: number;
+  feedMention: { count: number; latest: string } | null;
+}
+
 export interface Walkin {
   company: string;
   role: string;
@@ -472,6 +488,15 @@ export default function App() {
   const [walkinsRefreshing, setWalkinsRefreshing] = useState<boolean>(false);
   const [walkinsRefreshInfo, setWalkinsRefreshInfo] = useState<string>('');
   const [walkinsRefreshError, setWalkinsRefreshError] = useState<string>('');
+  // Companies near me: location-based search (GET /api/companies/near).
+  // Takes the user's location, finds companies near them, checks each for
+  // openings (ATS board + feed mentions), and shows near ones on top.
+  const [userLoc, setUserLoc] = useState<{ lat: number; lng: number; city: string } | null>(null);
+  const [nearCompanies, setNearCompanies] = useState<CompanyNear[]>([]);
+  const [farCompanies, setFarCompanies] = useState<CompanyNear[]>([]);
+  const [nearLoading, setNearLoading] = useState<boolean>(false);
+  const [nearError, setNearError] = useState<string>('');
+  const [nearFetched, setNearFetched] = useState<boolean>(false);
 
   // Referral Filters
   const [referralSearch, setReferralSearch] = useState<string>('');
@@ -1192,6 +1217,50 @@ export default function App() {
       setWalkinsRefreshing(false);
     }
   }, [apiFetch]);
+
+  // Companies near me: take the user's location, find companies near them,
+  // and check each for openings (ATS board + feed mentions). Near companies
+  // with openings come first; the rest go below. If the browser blocks
+  // location, fall back to his known stay (Bengaluru, Marathahalli).
+  const fetchCompaniesNear = useCallback(async (lat: number, lng: number) => {
+    setNearLoading(true);
+    setNearError('');
+    try {
+      const r = await apiFetch(`${API_BASE}/companies/near?lat=${lat}&lng=${lng}&radiusKm=30`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const d = await r.json();
+      setUserLoc({ lat, lng, city: d?.city || '' });
+      setNearCompanies(Array.isArray(d?.near) ? d.near : []);
+      setFarCompanies(Array.isArray(d?.far) ? d.far : []);
+      setNearFetched(true);
+    } catch {
+      setNearError('Could not load companies near you — check your connection and try again.');
+    } finally {
+      setNearLoading(false);
+    }
+  }, [apiFetch]);
+
+  const findCompaniesNearMe = useCallback(() => {
+    setNearError('');
+    if (!('geolocation' in navigator)) {
+      setNearError('Location is not available in this browser. Use Bengaluru instead.');
+      return;
+    }
+    setNearLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { fetchCompaniesNear(pos.coords.latitude, pos.coords.longitude); },
+      () => {
+        setNearLoading(false);
+        setNearError('Location was blocked. Tap "Use Bengaluru" to search from Marathahalli instead.');
+      },
+      { timeout: 15000, maximumAge: 60000 }
+    );
+  }, [fetchCompaniesNear]);
+
+  // Fallback: his known stay in Bengaluru (Marathahalli) when location is blocked.
+  const useBengaluruForNear = useCallback(() => {
+    fetchCompaniesNear(12.9506, 77.7020);
+  }, [fetchCompaniesNear]);
 
   // Walk-ins near me: Bengaluru first (he is in Bengaluru, Marathahalli),
   // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
@@ -4471,6 +4540,126 @@ export default function App() {
               {walkinsRefreshError && (
                 <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">{walkinsRefreshError}</p>
               )}
+
+              {/* ==================== COMPANIES NEAR ME ==================== */}
+              {/* Location-based: takes the user's location, finds companies near
+                  them, checks each for openings (ATS board + feed mentions),
+                  and shows near ones on top, the rest below. */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-slate-900 leading-tight">Companies near me</h3>
+                    <p className="text-xs text-slate-500 leading-tight">
+                      {nearFetched && userLoc
+                        ? `Around ${userLoc.city || 'your location'} · ${nearCompanies.length} near · ${farCompanies.length} farther away`
+                        : 'Find companies near you and check each for openings'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={findCompaniesNearMe}
+                    disabled={nearLoading}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
+                  >
+                    <Navigation className="w-4 h-4" />
+                    {nearLoading ? 'Locating…' : nearFetched ? 'Refresh' : 'Near me'}
+                  </button>
+                </div>
+                {nearError && (
+                  <div className="mt-3">
+                    <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{nearError}</p>
+                    <button
+                      type="button"
+                      onClick={useBengaluruForNear}
+                      disabled={nearLoading}
+                      className="mt-2 px-3 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold disabled:opacity-60"
+                    >
+                      Use Bengaluru (Marathahalli) instead
+                    </button>
+                  </div>
+                )}
+                {nearFetched && nearCompanies.length === 0 && farCompanies.length === 0 && (
+                  <p className="text-sm text-slate-500 mt-3">No companies found near you yet.</p>
+                )}
+                {nearFetched && nearCompanies.length > 0 && (
+                  <div className="mt-3 space-y-2">
+                    <p className="text-xs font-bold text-emerald-700 uppercase tracking-wide">Near you</p>
+                    {nearCompanies.map((c) => (
+                      <article key={c.name} className="border border-slate-200 rounded-xl p-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <h4 className="font-bold text-slate-900 leading-tight">{c.name}</h4>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              {c.city || 'Location unknown'}{c.distanceKm != null ? ` · ${c.distanceKm} km away` : ''}
+                            </p>
+                          </div>
+                          {c.hasOpenings && (
+                            <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                              {c.openingCount > 0 ? `${c.openingCount} opening${c.openingCount === 1 ? '' : 's'}` : 'Hiring signal'}
+                            </span>
+                          )}
+                        </div>
+                        {c.openings.length > 0 ? (
+                          <div className="mt-2 space-y-1">
+                            {c.openings.map((o, oi) => (
+                              <a key={oi} href={o.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 text-sm text-slate-700 hover:text-slate-900">
+                                <span className="min-w-0 truncate">{o.title}{o.fresherFriendly ? ' · Fresher-friendly' : ''}{o.inUserCity ? ' · In your city' : ''}</span>
+                                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                              </a>
+                            ))}
+                          </div>
+                        ) : c.feedMention ? (
+                          <p className="text-sm text-slate-600 mt-2">Mentioned in a recent walk-in post: {c.feedMention.latest}</p>
+                        ) : (
+                          <p className="text-sm text-slate-500 mt-2">No openings found — check the careers page.</p>
+                        )}
+                        <a href={c.careersUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-indigo-600">
+                          Careers page <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </article>
+                    ))}
+                  </div>
+                )}
+                {nearFetched && farCompanies.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Farther away</p>
+                    {farCompanies.map((c) => (
+                      <article key={c.name} className="border border-slate-200 rounded-xl p-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <h4 className="font-bold text-slate-900 leading-tight">{c.name}</h4>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              {c.city || 'Location unknown'}{c.distanceKm != null ? ` · ${c.distanceKm} km away` : ''}
+                            </p>
+                          </div>
+                          {c.hasOpenings && (
+                            <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                              {c.openingCount > 0 ? `${c.openingCount} opening${c.openingCount === 1 ? '' : 's'}` : 'Hiring signal'}
+                            </span>
+                          )}
+                        </div>
+                        {c.openings.length > 0 ? (
+                          <div className="mt-2 space-y-1">
+                            {c.openings.map((o, oi) => (
+                              <a key={oi} href={o.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 text-sm text-slate-700 hover:text-slate-900">
+                                <span className="min-w-0 truncate">{o.title}{o.fresherFriendly ? ' · Fresher-friendly' : ''}</span>
+                                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                              </a>
+                            ))}
+                          </div>
+                        ) : c.feedMention ? (
+                          <p className="text-sm text-slate-600 mt-2">Mentioned in a recent walk-in post: {c.feedMention.latest}</p>
+                        ) : (
+                          <p className="text-sm text-slate-500 mt-2">No openings found — check the careers page.</p>
+                        )}
+                        <a href={c.careersUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-indigo-600">
+                          Careers page <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               {sortedWalkins.length === 0 ? (
                 <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
