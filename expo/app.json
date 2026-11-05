@@ -1,1 +1,1 @@
-{"expo":{"android":{"package":"app.jobradar.tracker","versionCode":1},"name":"JobRadar","orientation":"portrait","scheme":"jobradar","slug":"jobradar","userInterfaceStyle":"light","version":"1.0.0","extra":{"eas":{"projectId":"e5d690df-cef2-4cd6-9a84-ebb266d93abd"}}}}
+{"expo":{"android":{"package":"app.jobradar.tracker","versionCode":2},"extra":{"eas":{"projectId":"e5d690df-cef2-4cd6-9a84-ebb266d93abd"}},"icon":"./assets/icon.png","name":"JobRadar","orientation":"portrait","scheme":"jobradar","slug":"jobradar","userInterfaceStyle":"light","version":"1.0.1"}}
