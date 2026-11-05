@@ -434,7 +434,7 @@ export default function App() {
     'nudge-first'
   );
 
-  // Today-first lists: each list shows only today's items by default, with
+  // Recent-first lists: each list shows the last 7 days by default, with
   // the rest hidden behind a "Show all" expander (arrow). The collapse does
   // not apply to the follow-up / nudge filters, whose items are old by
   // definition.
@@ -443,7 +443,7 @@ export default function App() {
   const [showAllDeadlines, setShowAllDeadlines] = useState<boolean>(false);
   const [showAllRadar, setShowAllRadar] = useState<boolean>(false);
 
-  // Collapse back to today's items whenever the filters change.
+  // Collapse back to the last 7 days whenever the filters change.
   useEffect(() => {
     setShowAllApplications(false);
   }, [searchQuery, filterStatus, filterPlatform, filterWorkType, filterDateFrom, filterDateTo, sortOrder]);
@@ -652,6 +652,28 @@ export default function App() {
       setApiConnected(false);
     }
   }, [fetchFromBackend, currentUser, authChecked]);
+
+  // Keep the tracker fresh every day: re-fetch in the background while the
+  // tab is open (every 10 minutes) and whenever the tab regains focus, so
+  // the nightly refresh shows up without a manual reload or re-sign-in.
+  useEffect(() => {
+    if (!currentUser) return;
+    const refresh = () => {
+      fetchFromBackend();
+    };
+    const id = window.setInterval(refresh, 10 * 60 * 1000);
+    const onFocus = () => refresh();
+    const onVisibility = () => {
+      if (!document.hidden) refresh();
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [fetchFromBackend, currentUser]);
 
   // ==================== COMPUTED DASHBOARD & WEEKLY STATS ====================
   const stats = useMemo(() => {
@@ -1053,33 +1075,43 @@ export default function App() {
     return list;
   }, [referrals, referralSearch, referralStageFilter, referralSort, isReferralNudgeDue]);
 
-  // Today-first applications: only today's applications show by default;
-  // everything else hides behind the "Show all" expander. The follow-up
-  // filter is exempt — its items are old by definition.
-  const todayStr = getLocalDateString(0);
+  // Recent-first applications: the last 7 days show by default (today +
+  // the previous 6 days), so the list is never empty while today's data is
+  // still being entered after the day's work completes. Older items hide
+  // behind the "Show all" expander. The follow-up filter is exempt —
+  // its items are old by definition.
   const applicationsCollapseApplies = filterStatus !== 'FOLLOWUP';
-  const todayApplications = useMemo(
-    () => filteredApplications.filter((a) => a.dateApplied === todayStr),
-    [filteredApplications, todayStr]
+  const recentApplications = useMemo(
+    () =>
+      filteredApplications.filter((a) => {
+        const days = getDaysSince(a.dateApplied);
+        return days >= 0 && days < 7;
+      }),
+    [filteredApplications]
   );
   const visibleApplications =
     !applicationsCollapseApplies || showAllApplications
       ? filteredApplications
-      : todayApplications;
+      : recentApplications;
   const hiddenApplicationsCount =
     filteredApplications.length - visibleApplications.length;
 
-  // Today-first referrals: only contacts touched today show by default.
-  // The nudge filter is exempt — its items are 3+ days old by definition.
+  // Recent-first referrals: contacts touched in the last 7 days show by
+  // default, so the list is never empty while today's data is still being
+  // entered. The nudge filter is exempt — its items are 3+ days old.
   const referralsCollapseApplies = referralStageFilter !== 'NUDGE';
-  const todayReferrals = useMemo(
-    () => filteredReferrals.filter((ref) => ref.dateLastContact === todayStr),
-    [filteredReferrals, todayStr]
+  const recentReferrals = useMemo(
+    () =>
+      filteredReferrals.filter((ref) => {
+        const days = getDaysSince(ref.dateLastContact);
+        return days >= 0 && days < 7;
+      }),
+    [filteredReferrals]
   );
   const visibleReferrals =
     !referralsCollapseApplies || showAllReferrals
       ? filteredReferrals
-      : todayReferrals;
+      : recentReferrals;
   const hiddenReferralsCount =
     filteredReferrals.length - visibleReferrals.length;
 
@@ -2774,11 +2806,11 @@ export default function App() {
                     {applicationsCollapseApplies &&
                     !showAllApplications &&
                     filteredApplications.length > visibleApplications.length
-                      ? " — today's only"
+                      ? " — last 7 days"
                       : ''}
                   </span>
                   {applicationsCollapseApplies &&
-                    filteredApplications.length > todayApplications.length && (
+                    filteredApplications.length > recentApplications.length && (
                       <button
                         type="button"
                         onClick={() => setShowAllApplications((prev) => !prev)}
@@ -2786,11 +2818,11 @@ export default function App() {
                       >
                         {showAllApplications ? (
                           <span className="inline-flex items-center gap-1">
-                            Show today only <ChevronUp className="w-3.5 h-3.5" />
+                            Show last 7 days <ChevronUp className="w-3.5 h-3.5" />
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1">
-                            Show all {filteredApplications.length - todayApplications.length} <ChevronDown className="w-3.5 h-3.5" />
+                            Show all {filteredApplications.length - recentApplications.length} <ChevronDown className="w-3.5 h-3.5" />
                           </span>
                         )}
                       </button>
@@ -2868,7 +2900,7 @@ export default function App() {
             ) : visibleApplications.length === 0 ? (
               <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-6 text-center max-w-2xl mx-auto my-4">
                 <p className="text-sm text-stone-600">
-                  No applications today. {hiddenApplicationsCount} older
+                  No applications in the last 7 days. {hiddenApplicationsCount} older
                   application(s) are hidden below.
                 </p>
                 <button
@@ -3081,7 +3113,7 @@ export default function App() {
                 </select>
               </div>
               {referralsCollapseApplies &&
-                filteredReferrals.length > todayReferrals.length && (
+                filteredReferrals.length > recentReferrals.length && (
                   <button
                     type="button"
                     onClick={() => setShowAllReferrals((prev) => !prev)}
@@ -3089,11 +3121,11 @@ export default function App() {
                   >
                     {showAllReferrals ? (
                       <span className="inline-flex items-center gap-1">
-                        Show today only <ChevronUp className="w-3.5 h-3.5" />
+                        Show last 7 days <ChevronUp className="w-3.5 h-3.5" />
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1">
-                        Show all {filteredReferrals.length - todayReferrals.length} <ChevronDown className="w-3.5 h-3.5" />
+                        Show all {filteredReferrals.length - recentReferrals.length} <ChevronDown className="w-3.5 h-3.5" />
                       </span>
                     )}
                   </button>
@@ -3128,7 +3160,7 @@ export default function App() {
             ) : visibleReferrals.length === 0 ? (
               <div className="rounded-2xl bg-white border border-dashed border-stone-300 p-6 text-center max-w-xl mx-auto">
                 <p className="text-sm text-stone-600">
-                  No referral contacts touched today. {hiddenReferralsCount} older
+                  No referral contacts touched in the last 7 days. {hiddenReferralsCount} older
                   contact(s) are hidden below.
                 </p>
                 <button
