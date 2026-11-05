@@ -4674,36 +4674,38 @@ export default function App() {
                 )}
               </div>
 
-              {/* Paper-plane loading animation (built in-house): a paper
-                  plane flies a dotted flight path while the live feed
-                  search runs, so it is clear more drives are loading. */}
+              {/* Paper-plane loading animation (built in-house): the plane
+                  flies a straight rising route left-to-right (no circling)
+                  while the live feed search runs. */}
               {walkinsRefreshing && (
                 <div className="flex flex-col items-center py-8 bg-white border border-slate-200 rounded-2xl mb-4 shadow-sm overflow-hidden">
-                  <div className="relative w-28 h-28">
-                    <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
-                      {/* Dotted flight path — slow orbit */}
-                      <circle cx="60" cy="60" r="44" fill="none" stroke="#c7d2fe" strokeWidth="2" strokeDasharray="1 10" strokeLinecap="round">
-                        <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="14s" repeatCount="indefinite" />
-                      </circle>
-                      {/* Soft centre beacon */}
-                      <circle cx="60" cy="60" r="10" fill="#e0e7ff" />
-                      <circle cx="60" cy="60" r="4" fill="#4f46e5">
-                        <animate attributeName="r" values="3.5;5;3.5" dur="1.6s" repeatCount="indefinite" />
+                  <div className="relative w-56 h-24">
+                    <svg viewBox="0 0 210 90" className="w-full h-full" aria-hidden="true">
+                      {/* Flight route — dotted, dashes flowing toward the destination */}
+                      <path d="M 10 68 Q 105 22 200 46" fill="none" stroke="#c7d2fe" strokeWidth="2" strokeDasharray="1 9" strokeLinecap="round">
+                        <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="0.8s" repeatCount="indefinite" />
+                      </path>
+                      {/* Destination beacon */}
+                      <circle cx="200" cy="46" r="9" fill="#e0e7ff" />
+                      <circle cx="200" cy="46" r="3.5" fill="#4f46e5">
+                        <animate attributeName="r" values="3;4.5;3" dur="1.6s" repeatCount="indefinite" />
                         <animate attributeName="opacity" values="1;0.55;1" dur="1.6s" repeatCount="indefinite" />
                       </circle>
                       {/* Drifting cloud dots */}
-                      <circle cx="28" cy="34" r="3" fill="#a5b4fc">
-                        <animate attributeName="opacity" values="0.35;0.9;0.35" dur="2.2s" repeatCount="indefinite" />
+                      <circle cx="52" cy="26" r="3" fill="#a5b4fc">
+                        <animate attributeName="opacity" values="0.3;0.85;0.3" dur="2.4s" repeatCount="indefinite" />
                       </circle>
-                      <circle cx="94" cy="88" r="2.5" fill="#a5b4fc">
-                        <animate attributeName="opacity" values="0.9;0.35;0.9" dur="2.2s" begin="0.7s" repeatCount="indefinite" />
+                      <circle cx="150" cy="66" r="2.5" fill="#a5b4fc">
+                        <animate attributeName="opacity" values="0.85;0.3;0.85" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
                       </circle>
-                      {/* Paper plane — flies the circular route, nose first */}
-                      <g>
-                        <animateMotion dur="3s" repeatCount="indefinite" rotate="auto" path="M 60 16 A 44 44 0 1 1 59.9 16" />
-                        <g transform="translate(-15,-10)">
-                          <path d="M 0 2 L 30 10 L 0 18 L 10 10 Z" fill="#6366f1" />
-                          <path d="M 10 10 L 30 10 L 0 18 Z" fill="#4338ca" />
+                      {/* Paper plane — flies the route left-to-right, nose first,
+                          fading in at take-off and out at landing, then loops */}
+                      <g opacity="0">
+                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.8s" repeatCount="indefinite" />
+                        <animateMotion dur="2.8s" repeatCount="indefinite" rotate="auto" path="M 10 68 Q 105 22 200 46" />
+                        <g transform="translate(-22,-11)">
+                          <path d="M 2 3 L 44 11 L 2 19 L 14 11 Z" fill="#ffffff" stroke="#6366f1" strokeWidth="1.2" strokeLinejoin="round" />
+                          <path d="M 14 11 L 44 11 L 2 19 Z" fill="#e0e7ff" stroke="#6366f1" strokeWidth="1.2" strokeLinejoin="round" />
                         </g>
                       </g>
                     </svg>
