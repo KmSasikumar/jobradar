@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   ArrowLeft,
   Briefcase,
@@ -1231,6 +1231,17 @@ export default function App() {
       refreshWalkins(false);
     }
   }, [showWalkins, refreshWalkins]);
+
+  // Preload the live walk-in search once on sign-in so the dashboard
+  // "Walk-ins near me" tile shows the real drive count (not 0) before the
+  // Walk-ins view is ever opened. Server caches for 30 min, so this is cheap.
+  const walkinsPreloaded = useRef(false);
+  useEffect(() => {
+    if (apiConnected && currentUser && !walkinsPreloaded.current) {
+      walkinsPreloaded.current = true;
+      refreshWalkins(false);
+    }
+  }, [apiConnected, currentUser, refreshWalkins]);
 
   // Companies near me: take the user's location, find companies near them,
   // and check each for openings (ATS board + feed mentions). Near companies
@@ -2501,7 +2512,7 @@ export default function App() {
                 </span>
               </span>
               <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-bold">
-                {walkins.length} {walkins.length === 1 ? 'drive' : 'drives'}
+                {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'}
               </span>
             </button>
 
@@ -3773,7 +3784,7 @@ export default function App() {
                 </span>
               </span>
               <span className="shrink-0 px-2 py-0.5 rounded-full bg-white/20 text-sm font-bold">
-                {walkins.length}
+                {sortedWalkins.length}
               </span>
             </button>
 
