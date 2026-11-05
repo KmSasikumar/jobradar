@@ -6,7 +6,8 @@
     "atsToken": "razorpaysoftwareprivatelimited",
     "city": "Bengaluru",
     "lat": 12.939054,
-    "lon": 77.609513
+    "lon": 77.609513,
+    "careersUrl": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited"
   },
   {
     "name": "PhonePe",
@@ -15,7 +16,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9298554,
-    "lon": 77.6867948
+    "lon": 77.6867948,
+    "careersUrl": "https://phonepe.com/careers"
   },
   {
     "name": "Swiggy",
@@ -24,7 +26,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9566703,
-    "lon": 77.7198705
+    "lon": 77.7198705,
+    "careersUrl": "https://swiggy.com/careers"
   },
   {
     "name": "Zepto",
@@ -33,7 +36,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9123873,
-    "lon": 77.6406528
+    "lon": 77.6406528,
+    "careersUrl": "https://zeptonow.com/careers"
   },
   {
     "name": "Meesho",
@@ -42,7 +46,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9385117,
-    "lon": 77.6903051
+    "lon": 77.6903051,
+    "careersUrl": "https://meesho.com/careers"
   },
   {
     "name": "Myntra",
@@ -51,7 +56,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9437544,
-    "lon": 77.6987618
+    "lon": 77.6987618,
+    "careersUrl": "https://myntra.com/careers"
   },
   {
     "name": "Flipkart",
@@ -60,7 +66,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9934269,
-    "lon": 77.6991357
+    "lon": 77.6991357,
+    "careersUrl": "https://www.flipkartcareers.com/"
   },
   {
     "name": "CRED",
@@ -69,7 +76,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9873834,
-    "lon": 77.6473872
+    "lon": 77.6473872,
+    "careersUrl": "https://careers.cred.club/allJob"
   },
   {
     "name": "Groww",
@@ -78,7 +86,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://groww.in/careers"
   },
   {
     "name": "Zerodha",
@@ -87,7 +96,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9045168,
-    "lon": 77.6014757
+    "lon": 77.6014757,
+    "careersUrl": "https://zerodha.com/careers"
   },
   {
     "name": "Urban Company",
@@ -96,7 +106,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://urbancompany.com/careers"
   },
   {
     "name": "Chargebee",
@@ -105,7 +116,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://chargebee.com/careers"
   },
   {
     "name": "Postman",
@@ -114,7 +126,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9738312,
-    "lon": 77.6444042
+    "lon": 77.6444042,
+    "careersUrl": "https://postman.com/hiring"
   },
   {
     "name": "Hasura",
@@ -123,7 +136,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://hasura.io/careers"
   },
   {
     "name": "Pratilipi",
@@ -132,7 +146,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://pratilipi.com/careers"
   },
   {
     "name": "smallcase",
@@ -141,7 +156,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9660676,
-    "lon": 77.6034676
+    "lon": 77.6034676,
+    "careersUrl": "https://smallcase.com/careers"
   },
   {
     "name": "Jupiter",
@@ -150,7 +166,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9421639,
-    "lon": 77.69469
+    "lon": 77.69469,
+    "careersUrl": "https://jupiter.money/careers"
   },
   {
     "name": "Khatabook",
@@ -159,7 +176,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9117415,
-    "lon": 77.6442736
+    "lon": 77.6442736,
+    "careersUrl": "https://khatabook.com/careers"
   },
   {
     "name": "slice",
@@ -168,7 +186,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9287177,
-    "lon": 77.6330581
+    "lon": 77.6330581,
+    "careersUrl": "https://sliceit.com/careers"
   },
   {
     "name": "Rebel Foods",
@@ -177,7 +196,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://rebelfoods.com/careers"
   },
   {
     "name": "Mindtickle",
@@ -186,7 +206,8 @@
     "atsToken": "mindtickle",
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://jobs.lever.co/mindtickle"
   },
   {
     "name": "Whatfix",
@@ -195,7 +216,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9124437,
-    "lon": 77.6417882
+    "lon": 77.6417882,
+    "careersUrl": "https://whatfix.com/careers"
   },
   {
     "name": "Zenoti",
@@ -204,7 +226,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://zenoti.com/careers"
   },
   {
     "name": "Simpl",
@@ -213,7 +236,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://getsim.pl/careers"
   },
   {
     "name": "Ather Energy",
@@ -222,7 +246,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9327115,
-    "lon": 77.6035964
+    "lon": 77.6035964,
+    "careersUrl": "https://atherenergy.com/careers"
   },
   {
     "name": "dunzo",
@@ -231,7 +256,8 @@
     "atsToken": null,
     "city": "",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "careersUrl": "https://dunzo.com/careers"
   },
   {
     "name": "Cult.fit",
@@ -240,7 +266,8 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.987796,
-    "lon": 77.537777
+    "lon": 77.537777,
+    "careersUrl": "https://cult.fit/careers"
   },
   {
     "name": "Zoho",
@@ -249,7 +276,8 @@
     "atsToken": null,
     "city": "Chennai",
     "lat": 12.8299205,
-    "lon": 80.050421
+    "lon": 80.050421,
+    "careersUrl": "https://zoho.com/careers"
   },
   {
     "name": "Freshworks",
@@ -258,7 +286,8 @@
     "atsToken": null,
     "city": "Chennai",
     "lat": 12.9695392,
-    "lon": 80.2439381
+    "lon": 80.2439381,
+    "careersUrl": "https://freshworks.com/careers"
   },
   {
     "name": "Juspay",
@@ -267,6 +296,7 @@
     "atsToken": null,
     "city": "Bengaluru",
     "lat": 12.9400088,
-    "lon": 77.6229245
+    "lon": 77.6229245,
+    "careersUrl": "https://juspay.in/careers"
   }
 ]

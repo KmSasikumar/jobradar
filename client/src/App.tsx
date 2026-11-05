@@ -4562,11 +4562,11 @@ export default function App() {
                   it shows ONLY the nearby companies — the farther ones are
                   not useful here, so they are not listed. */}
               <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-4">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => nearFetched && setNearExpanded(!nearExpanded)}
-                    className="min-w-0 text-left flex items-center gap-2"
+                    className="min-w-0 text-left flex items-center gap-2 flex-1"
                   >
                     <span className="min-w-0">
                       <h3 className="font-bold text-slate-900 leading-tight">Companies near me</h3>
@@ -4652,7 +4652,7 @@ export default function App() {
                         ) : (
                           <p className="text-sm text-slate-500 mt-2">No openings found — check the careers page.</p>
                         )}
-                        <a href={c.careersUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-indigo-600">
+                        <a href={c.careersUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold min-h-[44px]">
                           Careers page <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       </article>
@@ -4660,6 +4660,23 @@ export default function App() {
                   </div>
                 )}
               </div>
+
+              {/* Default walk-ins search animation: while the live feed search
+                  runs on opening this view, show a rotating map search so it
+                  is clear more drives are loading (the saved drive alone is
+                  not the whole list). */}
+              {walkinsRefreshing && (
+                <div className="flex flex-col items-center py-8 bg-white border border-slate-200 rounded-2xl mb-4 shadow-sm">
+                  <div className="relative w-16 h-16">
+                    <span className="absolute inset-0 rounded-full border-2 border-dashed border-indigo-400 animate-spin" />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <MapPin className="w-7 h-7 text-indigo-600" />
+                    </span>
+                  </div>
+                  <p className="text-sm font-bold text-slate-700 mt-4">Searching for walk-in drives across India…</p>
+                  <p className="text-xs text-slate-500 mt-1">Checking Bengaluru, Hyderabad, Chennai and more</p>
+                </div>
+              )}
 
               {sortedWalkins.length === 0 ? (
                 <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
@@ -4728,7 +4745,7 @@ export default function App() {
                           View post <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {w.city.trim().toLowerCase() !== 'bengaluru' && (
+                      {w.city.trim() && w.city.trim().toLowerCase() !== 'bengaluru' && (
                         <p className="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold">
                           Travel needed — {w.city} is outside Bengaluru. In-person attendance is your decision; travel is never booked for you.
                         </p>

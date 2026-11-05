@@ -904,7 +904,7 @@ app.post('/api/walkins/refresh', async (req: Request, res: Response) => {
 // nearby companies first (with openings at the top) and the rest below.
 // Companies whose office location is unknown are listed last, with a
 // careers link to check manually.
-type CompanyDir = { name: string; website: string; ats: string | null; atsToken: string | null; city: string; lat: number | null; lon: number | null };
+type CompanyDir = { name: string; website: string; ats: string | null; atsToken: string | null; city: string; lat: number | null; lon: number | null; careersUrl?: string };
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -1036,7 +1036,9 @@ app.get('/api/companies/near', async (req: Request, res: Response) => {
     return {
       name: c.name,
       website: c.website,
-      careersUrl: `https://${c.website}`,
+      // Careers page from the directory (verified real careers URL, or the
+      // ATS board for ATS companies) — never the company homepage.
+      careersUrl: c.careersUrl || `https://${c.website}/careers`,
       city: c.city || '',
       distanceKm,
       isNear,
