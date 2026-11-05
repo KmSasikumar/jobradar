@@ -1047,8 +1047,11 @@ app.get('/api/companies/near', async (req: Request, res: Response) => {
     };
   });
 
-  const near = built.filter((b) => b.isNear).sort((a, b) => (a.hasOpenings === b.hasOpenings ? (a.distanceKm == null ? 1 : b.distanceKm == null ? -1 : a.distanceKm - b.distanceKm) : a.hasOpenings ? -1 : 1));
-  const far = built.filter((b) => !b.isNear).sort((a, b) => (a.distanceKm == null ? 1 : b.distanceKm == null ? -1 : a.distanceKm - b.distanceKm));
+  // Only companies with an opening (ATS role or feed hiring signal) are
+  // returned — a nearby company with nothing open is not useful, so it is
+  // not listed. Openings first, then nearest.
+  const near = built.filter((b) => b.isNear && b.hasOpenings).sort((a, b) => (a.hasOpenings === b.hasOpenings ? (a.distanceKm == null ? 1 : b.distanceKm == null ? -1 : a.distanceKm - b.distanceKm) : a.hasOpenings ? -1 : 1));
+  const far = built.filter((b) => !b.isNear && b.hasOpenings).sort((a, b) => (a.distanceKm == null ? 1 : b.distanceKm == null ? -1 : a.distanceKm - b.distanceKm));
   res.json({ city: userCity, lat, lng, radiusKm, near, far, companiesChecked: companies.length });
 });
 

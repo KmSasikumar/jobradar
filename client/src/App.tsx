@@ -1238,6 +1238,7 @@ export default function App() {
   const fetchCompaniesNear = useCallback(async (lat: number, lng: number) => {
     setNearLoading(true);
     setNearError('');
+    setNearExpanded(true); // open the bar at once so the search animation shows
     try {
       const r = await apiFetch(`${API_BASE}/companies/near?lat=${lat}&lng=${lng}&radiusKm=30`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -4602,8 +4603,22 @@ export default function App() {
                     </button>
                   </div>
                 )}
-                {nearFetched && nearExpanded && nearCompanies.length === 0 && (
-                  <p className="text-sm text-slate-500 mt-3">No companies found near you yet.</p>
+                {/* Search animation while the nearby-companies search runs. */}
+                {nearLoading && nearExpanded && (
+                  <div className="mt-4 flex flex-col items-center py-6">
+                    <div className="relative w-16 h-16">
+                      <span className="absolute inset-0 rounded-full bg-indigo-200 animate-ping" />
+                      <span className="absolute inset-2 rounded-full bg-indigo-300 animate-ping" style={{ animationDelay: '0.4s' }} />
+                      <span className="relative flex items-center justify-center w-16 h-16 rounded-full bg-indigo-600 text-white">
+                        <Navigation className="w-7 h-7" />
+                      </span>
+                    </div>
+                    <p className="text-sm font-bold text-slate-700 mt-4">Searching for companies near you…</p>
+                    <p className="text-xs text-slate-500 mt-1">Checking each company for openings</p>
+                  </div>
+                )}
+                {nearFetched && !nearLoading && nearExpanded && nearCompanies.length === 0 && (
+                  <p className="text-sm text-slate-500 mt-3">No openings available near you right now — check back later.</p>
                 )}
                 {nearFetched && nearExpanded && nearCompanies.length > 0 && (
                   <div className="mt-3 space-y-2">
