@@ -493,10 +493,13 @@ export default function App() {
   // openings (ATS board + feed mentions), and shows near ones on top.
   const [userLoc, setUserLoc] = useState<{ lat: number; lng: number; city: string } | null>(null);
   const [nearCompanies, setNearCompanies] = useState<CompanyNear[]>([]);
-  const [farCompanies, setFarCompanies] = useState<CompanyNear[]>([]);
   const [nearLoading, setNearLoading] = useState<boolean>(false);
   const [nearError, setNearError] = useState<string>('');
   const [nearFetched, setNearFetched] = useState<boolean>(false);
+  // Collapsible: the near-me list opens as a bar below the header when the
+  // user taps "Near me" (or the arrow), and only the nearby companies show
+  // — the farther ones are not useful here, so they are not listed.
+  const [nearExpanded, setNearExpanded] = useState<boolean>(false);
 
   // Referral Filters
   const [referralSearch, setReferralSearch] = useState<string>('');
@@ -1196,11 +1199,11 @@ export default function App() {
   // (the Feed Radar idea) and returns fresh posts. Live results are shown
   // alongside the curated list, marked Live; a failed search leaves the
   // saved list untouched.
-  const refreshWalkins = useCallback(async () => {
+  const refreshWalkins = useCallback(async (force = false) => {
     setWalkinsRefreshing(true);
     setWalkinsRefreshError('');
     try {
-      const r = await apiFetch(`${API_BASE}/walkins/refresh`, { method: 'POST' });
+      const r = await apiFetch(`${API_BASE}/walkins/refresh${force ? '?force=true' : ''}`, { method: 'POST' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       const live: Walkin[] = Array.isArray(d?.results) ? d.results : [];
@@ -1218,6 +1221,16 @@ export default function App() {
     }
   }, [apiFetch]);
 
+  // Walk-ins from all over: when the Walk-ins view opens, load the live
+  // feed search automatically (cached on the server for 30 min, so repeat
+  // opens are fast) — so the view shows every available drive across all
+  // cities, not just the saved one. Reload forces a fresh fetch.
+  useEffect(() => {
+    if (showWalkins) {
+      refreshWalkins(false);
+    }
+  }, [showWalkins, refreshWalkins]);
+
   // Companies near me: take the user's location, find companies near them,
   // and check each for openings (ATS board + feed mentions). Near companies
   // with openings come first; the rest go below. If the browser blocks
@@ -1231,8 +1244,8 @@ export default function App() {
       const d = await r.json();
       setUserLoc({ lat, lng, city: d?.city || '' });
       setNearCompanies(Array.isArray(d?.near) ? d.near : []);
-      setFarCompanies(Array.isArray(d?.far) ? d.far : []);
       setNearFetched(true);
+      setNearExpanded(true); // open the bar below to show the nearby companies
     } catch {
       setNearError('Could not load companies near you — check your connection and try again.');
     } finally {
@@ -4521,12 +4534,12 @@ export default function App() {
                 <div className="min-w-0 flex-1">
                   <h2 className="font-bold text-slate-900 leading-tight">Walk-ins near me</h2>
                   <p className="text-xs text-slate-500 leading-tight">
-                    In-person drives near Bengaluru · {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'}
+                    Walk-in drives all over India · {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'} · Bengaluru first
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={refreshWalkins}
+                  onClick={() => refreshWalkins(true)}
                   disabled={walkinsRefreshing}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
                 >
@@ -4543,18 +4556,29 @@ export default function App() {
 
               {/* ==================== COMPANIES NEAR ME ==================== */}
               {/* Location-based: takes the user's location, finds companies near
-                  them, checks each for openings (ATS board + feed mentions),
-                  and shows near ones on top, the rest below. */}
+                  them, checks each for openings (ATS board + feed mentions).
+                  Collapsible bar: tap "Near me" (or the arrow) to open it;
+                  it shows ONLY the nearby companies — the farther ones are
+                  not useful here, so they are not listed. */}
               <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-4">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <h3 className="font-bold text-slate-900 leading-tight">Companies near me</h3>
-                    <p className="text-xs text-slate-500 leading-tight">
-                      {nearFetched && userLoc
-                        ? `Around ${userLoc.city || 'your location'} · ${nearCompanies.length} near · ${farCompanies.length} farther away`
-                        : 'Find companies near you and check each for openings'}
-                    </p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => nearFetched && setNearExpanded(!nearExpanded)}
+                    className="min-w-0 text-left flex items-center gap-2"
+                  >
+                    <span className="min-w-0">
+                      <h3 className="font-bold text-slate-900 leading-tight">Companies near me</h3>
+                      <p className="text-xs text-slate-500 leading-tight">
+                        {nearFetched && userLoc
+                          ? `Around ${userLoc.city || 'your location'} · ${nearCompanies.length} near you`
+                          : 'Find companies near you and check each for openings'}
+                      </p>
+                    </span>
+                    {nearFetched && (
+                      nearExpanded ? <ChevronUp className="w-5 h-5 text-slate-500 shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-500 shrink-0" />
+                    )}
+                  </button>
                   <button
                     type="button"
                     onClick={findCompaniesNearMe}
@@ -4578,10 +4602,10 @@ export default function App() {
                     </button>
                   </div>
                 )}
-                {nearFetched && nearCompanies.length === 0 && farCompanies.length === 0 && (
+                {nearFetched && nearExpanded && nearCompanies.length === 0 && (
                   <p className="text-sm text-slate-500 mt-3">No companies found near you yet.</p>
                 )}
-                {nearFetched && nearCompanies.length > 0 && (
+                {nearFetched && nearExpanded && nearCompanies.length > 0 && (
                   <div className="mt-3 space-y-2">
                     <p className="text-xs font-bold text-emerald-700 uppercase tracking-wide">Near you</p>
                     {nearCompanies.map((c) => (
@@ -4604,45 +4628,6 @@ export default function App() {
                             {c.openings.map((o, oi) => (
                               <a key={oi} href={o.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 text-sm text-slate-700 hover:text-slate-900">
                                 <span className="min-w-0 truncate">{o.title}{o.fresherFriendly ? ' · Fresher-friendly' : ''}{o.inUserCity ? ' · In your city' : ''}</span>
-                                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-                              </a>
-                            ))}
-                          </div>
-                        ) : c.feedMention ? (
-                          <p className="text-sm text-slate-600 mt-2">Mentioned in a recent walk-in post: {c.feedMention.latest}</p>
-                        ) : (
-                          <p className="text-sm text-slate-500 mt-2">No openings found — check the careers page.</p>
-                        )}
-                        <a href={c.careersUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-indigo-600">
-                          Careers page <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      </article>
-                    ))}
-                  </div>
-                )}
-                {nearFetched && farCompanies.length > 0 && (
-                  <div className="mt-4 space-y-2">
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Farther away</p>
-                    {farCompanies.map((c) => (
-                      <article key={c.name} className="border border-slate-200 rounded-xl p-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <h4 className="font-bold text-slate-900 leading-tight">{c.name}</h4>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                              {c.city || 'Location unknown'}{c.distanceKm != null ? ` · ${c.distanceKm} km away` : ''}
-                            </p>
-                          </div>
-                          {c.hasOpenings && (
-                            <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
-                              {c.openingCount > 0 ? `${c.openingCount} opening${c.openingCount === 1 ? '' : 's'}` : 'Hiring signal'}
-                            </span>
-                          )}
-                        </div>
-                        {c.openings.length > 0 ? (
-                          <div className="mt-2 space-y-1">
-                            {c.openings.map((o, oi) => (
-                              <a key={oi} href={o.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 text-sm text-slate-700 hover:text-slate-900">
-                                <span className="min-w-0 truncate">{o.title}{o.fresherFriendly ? ' · Fresher-friendly' : ''}</span>
                                 <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
                               </a>
                             ))}

@@ -799,7 +799,19 @@ async function fetchFeedText(url: string): Promise<string> {
   }
 }
 
-app.post('/api/walkins/refresh', async (_req: Request, res: Response) => {
+// Cache for the live walk-ins search (RSS feeds, all over India) so the
+// Walk-ins view can show every available drive on open without re-fetching
+// 11 feeds each time. TTL 30 min. Reload forces a fresh fetch (?force=true).
+// In-memory only — a server restart clears it and the next open re-fetches.
+let walkinsLiveCache: { at: number; payload: any } | null = null;
+const WALKINS_CACHE_TTL_MS = 30 * 60 * 1000;
+
+app.post('/api/walkins/refresh', async (req: Request, res: Response) => {
+  const force = String(req.query.force ?? '') === 'true';
+  if (!force && walkinsLiveCache && Date.now() - walkinsLiveCache.at < WALKINS_CACHE_TTL_MS) {
+    res.json(walkinsLiveCache.payload);
+    return;
+  }
   const now = new Date();
   const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
   const results: any[] = [];
@@ -871,14 +883,16 @@ app.post('/api/walkins/refresh', async (_req: Request, res: Response) => {
 
   // Soonest first; Bengaluru first within the same date.
   results.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.city === 'Bengaluru' ? 0 : 1) - (b.city === 'Bengaluru' ? 0 : 1)));
-  res.json({
+  const payload = {
     refreshedAt: now.toISOString(),
     feedsChecked: WALKIN_FEEDS.length,
     feedsOk: okFeeds,
     feedsFailed: failed,
     count: results.length,
     results: results.slice(0, 50),
-  });
+  };
+  walkinsLiveCache = { at: Date.now(), payload };
+  res.json(payload);
 });
 
 // ==================== COMPANIES NEAR ME ====================
