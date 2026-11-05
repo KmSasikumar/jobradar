@@ -26,6 +26,7 @@ import {
   LogOut,
   MapPin,
   Navigation,
+  Compass,
 } from 'lucide-react';
 
 // ==================== JOBRADAR LOGO MARK ====================
@@ -4661,16 +4662,27 @@ export default function App() {
                 )}
               </div>
 
-              {/* Default walk-ins search animation: while the live feed search
-                  runs on opening this view, show a rotating map search so it
-                  is clear more drives are loading (the saved drive alone is
-                  not the whole list). */}
+              {/* Default walk-ins search animation: a 3D compass + GPS
+                  search while the live feed search runs on opening this
+                  view, so it is clear more drives are loading. */}
               {walkinsRefreshing && (
-                <div className="flex flex-col items-center py-8 bg-white border border-slate-200 rounded-2xl mb-4 shadow-sm">
-                  <div className="relative w-16 h-16">
-                    <span className="absolute inset-0 rounded-full border-2 border-dashed border-indigo-400 animate-spin" />
+                <div className="flex flex-col items-center py-8 bg-white border border-slate-200 rounded-2xl mb-4 shadow-sm overflow-hidden">
+                  <div className="relative w-28 h-28" style={{ perspective: '700px' }}>
+                    {/* GPS signal rings — expanding outward */}
+                    <span className="absolute inset-0 rounded-full border-2 border-indigo-300 animate-ping" />
+                    <span className="absolute inset-0 rounded-full border-2 border-indigo-300 animate-ping" style={{ animationDelay: '0.8s' }} />
+                    <span className="absolute inset-3 rounded-full border border-indigo-200 animate-ping" style={{ animationDelay: '1.4s' }} />
+                    {/* Orbiting GPS satellite dot */}
+                    <div className="absolute inset-0 animate-spin" style={{ animationDuration: '2.4s' }}>
+                      <span className="absolute top-0 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-200" />
+                    </div>
+                    {/* 3D compass — tilted like a real compass lying flat, slowly turning as it searches */}
+                    <div className="absolute inset-0 flex items-center justify-center" style={{ transform: 'rotateX(55deg)' }}>
+                      <Compass className="w-16 h-16 text-indigo-600 animate-spin" style={{ animationDuration: '3s' }} />
+                    </div>
+                    {/* GPS centre fix dot */}
                     <span className="absolute inset-0 flex items-center justify-center">
-                      <MapPin className="w-7 h-7 text-indigo-600" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 ring-4 ring-indigo-200 animate-pulse" />
                     </span>
                   </div>
                   <p className="text-sm font-bold text-slate-700 mt-4">Searching for walk-in drives across India…</p>
