@@ -2512,7 +2512,7 @@ export default function App() {
                 </span>
               </span>
               <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-bold">
-                {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'}
+                {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : `${sortedWalkins.length} ${sortedWalkins.length === 1 ? 'drive' : 'drives'}`}
               </span>
             </button>
 
@@ -3784,7 +3784,7 @@ export default function App() {
                 </span>
               </span>
               <span className="shrink-0 px-2 py-0.5 rounded-full bg-white/20 text-sm font-bold">
-                {sortedWalkins.length}
+                {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : sortedWalkins.length}
               </span>
             </button>
 
