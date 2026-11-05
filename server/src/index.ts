@@ -22,6 +22,12 @@ import {
   JobApplication,
   User,
 } from './types';
+import {
+  createUser,
+  findUserByEmail,
+  findUserById,
+  listUsers,
+} from './userStore';
 
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
@@ -86,9 +92,14 @@ app.get('/api/health', (_req: Request, res: Response) => {
 
 // ==================== AUTH: multi-user accounts ====================
 // Passwords are stored only as bcrypt hashes. Sessions are JWTs (30 days).
+// Accounts live in Postgres when DATABASE_URL is set (durable across
+// deploys/restarts — the fix for logins being wiped on ephemeral disks);
+// otherwise they live in the JSON file DB (local dev, Render).
 // The FIRST account ever created claims any unclaimed legacy records
 // (userId null) — so the original owner's data moves to their account and
 // every later account starts empty. Each account sees only its own records.
+// The claim runs on sign-in too, because a redeploy re-seeds the JSON file
+// with userId null and the owner must re-claim the records.
 const JWT_SECRET =
   process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 if (!process.env.JWT_SECRET) {
@@ -123,6 +134,28 @@ function requireAuth(req: Request, res: Response, next: NextFunction) {
   }
 }
 
+// Self-healing claim: the first (owner) account claims any unclaimed legacy
+// records (userId null) in the JSON file. Runs on signup AND on sign-in —
+// after a redeploy the JSON file is re-seeded with userId null, so the owner
+// re-claims the records on the next sign-in instead of seeing an empty
+// tracker. Later accounts never claim, so they start empty.
+async function claimLegacyRecordsIfOwner(user: User): Promise<boolean> {
+  const users = await listUsers();
+  const isFirst = users.length > 0 && users[0].id === user.id;
+  if (!isFirst) return false;
+  const db = readDb();
+  const hasUnclaimed =
+    db.applications.some((a) => !a.userId) ||
+    db.referrals.some((r) => !r.userId) ||
+    db.assessments.some((s) => !s.userId);
+  if (!hasUnclaimed) return false;
+  for (const a of db.applications) if (!a.userId) a.userId = user.id;
+  for (const r of db.referrals) if (!r.userId) r.userId = user.id;
+  for (const s of db.assessments) if (!s.userId) s.userId = user.id;
+  writeDb(db);
+  return true;
+}
+
 app.post('/api/auth/signup', async (req: Request, res: Response) => {
   const name = String(req.body?.name || '').trim();
   const email = String(req.body?.email || '').trim().toLowerCase();
@@ -140,58 +173,63 @@ app.post('/api/auth/signup', async (req: Request, res: Response) => {
     res.status(400).json({ error: 'Password must be at least 8 characters' });
     return;
   }
-  const db = readDb();
-  const userId = (req as any).userId as string;
-  if (db.users.some((u) => u.email === email)) {
-    res.status(409).json({ error: 'An account with this email already exists' });
-    return;
+  try {
+    if (await findUserByEmail(email)) {
+      res.status(409).json({ error: 'An account with this email already exists' });
+      return;
+    }
+    const passwordHash = await bcrypt.hash(password, 10);
+    const user: User = {
+      id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name,
+      email,
+      headline,
+      passwordHash,
+      createdAt: Date.now(),
+    };
+    await createUser(user);
+    const claimedLegacy = await claimLegacyRecordsIfOwner(user);
+    res.status(201).json({
+      token: signToken(user),
+      user: publicUser(user),
+      claimedLegacy,
+    });
+  } catch (err) {
+    console.error('[auth] signup failed', err);
+    res.status(500).json({ error: 'Account creation failed — please try again' });
   }
-  const passwordHash = await bcrypt.hash(password, 10);
-  const user: User = {
-    id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    name,
-    email,
-    headline,
-    passwordHash,
-    createdAt: Date.now(),
-  };
-  const firstUser = db.users.length === 0;
-  db.users.push(user);
-  if (firstUser) {
-    for (const a of db.applications) if (!a.userId) a.userId = user.id;
-    for (const r of db.referrals) if (!r.userId) r.userId = user.id;
-    for (const s of db.assessments) if (!s.userId) s.userId = user.id;
-  }
-  writeDb(db);
-  res.status(201).json({
-    token: signToken(user),
-    user: publicUser(user),
-    claimedLegacy: firstUser,
-  });
 });
 
 app.post('/api/auth/signin', async (req: Request, res: Response) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
-  const db = readDb();
-  const userId = (req as any).userId as string;
-  const user = db.users.find((u) => u.email === email);
-  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-    res.status(401).json({ error: 'Invalid email or password' });
-    return;
+  try {
+    const user = await findUserByEmail(email);
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      res.status(401).json({ error: 'Invalid email or password' });
+      return;
+    }
+    // Re-claim legacy records after a redeploy re-seeded the JSON file.
+    await claimLegacyRecordsIfOwner(user);
+    res.json({ token: signToken(user), user: publicUser(user) });
+  } catch (err) {
+    console.error('[auth] signin failed', err);
+    res.status(500).json({ error: 'Sign-in failed — please try again' });
   }
-  res.json({ token: signToken(user), user: publicUser(user) });
 });
 
-app.get('/api/auth/me', requireAuth, (req: Request, res: Response) => {
-  const db = readDb();
-  const userId = (req as any).userId as string;
-  const user = db.users.find((u) => u.id === (req as any).userId);
-  if (!user) {
-    res.status(401).json({ error: 'Unauthorized' });
-    return;
+app.get('/api/auth/me', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const user = await findUserById((req as any).userId);
+    if (!user) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    res.json(publicUser(user));
+  } catch (err) {
+    console.error('[auth] me failed', err);
+    res.status(500).json({ error: 'Unable to load account' });
   }
-  res.json(publicUser(user));
 });
 
 // Everything below is per-account: health + auth above stay public.
