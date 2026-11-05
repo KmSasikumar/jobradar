@@ -426,6 +426,8 @@ export default function App() {
   const [filterDateFrom, setFilterDateFrom] = useState<string>('');
   const [filterDateTo, setFilterDateTo] = useState<string>('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest' | 'company'>('newest');
+  // Mobile-only: whether the collapsible Filters panel is open (phone layout).
+  const [showFilters, setShowFilters] = useState<boolean>(false);
 
   // Referral Filters
   const [referralSearch, setReferralSearch] = useState<string>('');
@@ -2086,8 +2088,49 @@ export default function App() {
     );
   }
 
+  // ---------- Mobile-only presentation helpers ----------
+  // Status chip colors for the phone layout (desktop keeps its own styling).
+  const STATUS_CHIP: Record<ApplicationStatus, string> = {
+    Applied: 'bg-sky-100 text-sky-700 border-sky-200',
+    Assessment: 'bg-amber-100 text-amber-700 border-amber-200',
+    Interview: 'bg-violet-100 text-violet-700 border-violet-200',
+    Offer: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+    Rejected: 'bg-rose-100 text-rose-700 border-rose-200',
+    Withdrawn: 'bg-slate-100 text-slate-600 border-slate-200',
+  };
+  const METHOD_CHIP: Record<string, string> = {
+    GET: 'bg-emerald-100 text-emerald-700',
+    POST: 'bg-sky-100 text-sky-700',
+    PUT: 'bg-amber-100 text-amber-700',
+    PATCH: 'bg-violet-100 text-violet-700',
+    DELETE: 'bg-rose-100 text-rose-700',
+  };
+  // API reference rows for the mobile API tab (same endpoints as the desktop table).
+  const MOBILE_API_ROWS: Array<{ method: string; endpoint: string; desc: string }> = [
+    { method: 'GET', endpoint: '/api/applications', desc: 'List applications (search, status, platform, workType, date, sort)' },
+    { method: 'POST', endpoint: '/api/applications', desc: 'Create a new job application' },
+    { method: 'PUT', endpoint: '/api/applications/:id', desc: 'Update application details, prep notes, next-step deadline' },
+    { method: 'PATCH', endpoint: '/api/applications/:id/status', desc: 'One-click pipeline status update' },
+    { method: 'DELETE', endpoint: '/api/applications/:id', desc: 'Delete an application' },
+    { method: 'GET', endpoint: '/api/referrals', desc: 'List all referral contacts' },
+    { method: 'POST', endpoint: '/api/referrals', desc: 'Create a new referral contact' },
+    { method: 'PUT', endpoint: '/api/referrals/:id', desc: 'Update a referral contact' },
+    { method: 'PATCH', endpoint: '/api/referrals/:id/stage', desc: 'Advance referral stage or log a follow-up nudge' },
+    { method: 'DELETE', endpoint: '/api/referrals/:id', desc: 'Delete a referral contact' },
+    { method: 'GET', endpoint: '/api/assessments', desc: 'List assessments, take-homes, interview deadlines' },
+    { method: 'POST', endpoint: '/api/assessments', desc: 'Create a timed assessment or interview deadline' },
+    { method: 'PUT', endpoint: '/api/assessments/:id', desc: 'Update assessment details or deadline' },
+    { method: 'PATCH', endpoint: '/api/assessments/:id/done', desc: 'Toggle assessment Done / Reopen' },
+    { method: 'DELETE', endpoint: '/api/assessments/:id', desc: 'Delete an assessment' },
+    { method: 'GET', endpoint: '/api/stats/summary', desc: 'KPI counts, response rate, This Week summary' },
+    { method: 'POST', endpoint: '/api/import', desc: 'Bulk merge with duplicate detection' },
+    { method: 'GET', endpoint: '/api/export', desc: 'Export full database as JSON' },
+  ];
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
+      {/* ==================== DESKTOP — UNCHANGED, md AND UP ONLY ==================== */}
+      <div className="hidden md:block">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-8">
         {/* Top Command Header */}
         <header className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white border border-stone-200 shadow-sm mb-5">
@@ -3464,7 +3507,798 @@ export default function App() {
           </div>
         )}
       </div>
+      </div>
+      {/* ==================== MOBILE — PHONE ONLY (below md) ==================== */}
+      <div className="md:hidden bg-[#f2f5f7] min-h-screen pb-28">
+        {/* Sticky slim top header */}
+        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+              <Briefcase className="w-5 h-5 text-white" />
+            </div>
+            <div className="min-w-0">
+              <div className="font-bold text-slate-900 leading-tight truncate">JobRadar</div>
+              <div className="text-[11px] text-slate-500 leading-tight truncate">{currentUser.name}</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${apiConnected ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
+              <span className={`w-1.5 h-1.5 rounded-full ${apiConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+              {apiConnected ? 'Live' : 'Offline'}
+            </span>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              aria-label="Sign out"
+              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        </header>
 
+        {/* Import report banner (mobile) */}
+        {lastImportReport && (
+          <div className="mx-4 mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+            <span className="min-w-0">{lastImportReport.message}</span>
+            <button
+              type="button"
+              onClick={() => setLastImportReport(null)}
+              className="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-emerald-200 text-slate-700 min-h-[36px]"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {/* ==================== MOBILE TAB: APPLICATIONS ==================== */}
+        {activeTab === 'applications' && (
+          <main className="px-4 pt-4 space-y-4">
+            <div className="text-xs font-medium text-slate-500">
+              {new Date(nowTick).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {formatTime12Hour(nowTick)}
+            </div>
+
+            {/* Stats — compact 2-column grid */}
+            <section aria-label="Application statistics">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total</div>
+                  <div className="text-3xl font-extrabold text-slate-900 mt-1">{stats.total}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">applications</div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">This week</div>
+                  <div className="text-3xl font-extrabold text-indigo-600 mt-1">{stats.appliedThisWeek}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">last 7 days</div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Offers</div>
+                  <div className="text-3xl font-extrabold text-emerald-600 mt-1">{stats.offers}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">full-time IT offers</div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Interviews</div>
+                  <div className="text-3xl font-extrabold text-violet-600 mt-1">{stats.interviews}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">tech &amp; HR rounds</div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">In assessment</div>
+                  <div className="text-3xl font-extrabold text-amber-600 mt-1">{stats.inAssessment}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">OA / coding / take-home</div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Response rate</div>
+                  <div className="text-3xl font-extrabold text-slate-900 mt-1">{stats.responseRate}%</div>
+                  <div className="text-xs text-slate-500 mt-0.5">{stats.movedPastApplied} of {stats.total} moved past Applied</div>
+                </div>
+              </div>
+            </section>
+
+            {/* This week momentum */}
+            <section aria-label="This week summary" className="bg-indigo-600 rounded-2xl p-4 text-white shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-bold">This week</h2>
+                <span className="text-xs text-indigo-100">
+                  {formatReadableDate(getLocalDateString(6))} – {formatReadableDate(getLocalDateString(0))}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 mt-3">
+                <div className="bg-white/10 rounded-xl p-3">
+                  <div className="text-2xl font-extrabold">{stats.appliedThisWeek}</div>
+                  <div className="text-xs text-indigo-100 mt-0.5">applied · vs {stats.appliedLastWeek} last week</div>
+                </div>
+                <div className="bg-white/10 rounded-xl p-3">
+                  <div className="text-2xl font-extrabold">{stats.assessmentsCompletedThisWeek}</div>
+                  <div className="text-xs text-indigo-100 mt-0.5">assessments done</div>
+                </div>
+                <div className="bg-white/10 rounded-xl p-3">
+                  <div className="text-2xl font-extrabold">{stats.interviewsAttendedThisWeek}</div>
+                  <div className="text-xs text-indigo-100 mt-0.5">interviews attended</div>
+                </div>
+                <div className="bg-white/10 rounded-xl p-3">
+                  <div className={`text-2xl font-extrabold ${stats.responseDelta > 0 ? 'text-emerald-300' : stats.responseDelta < 0 ? 'text-rose-300' : ''}`}>
+                    {stats.responseDelta > 0 ? '+' : ''}{stats.responseDelta}%
+                  </div>
+                  <div className="text-xs text-indigo-100 mt-0.5">response · now {stats.responseRate}% vs {stats.lastWeekRate}%</div>
+                </div>
+              </div>
+            </section>
+
+            {/* Deadlines */}
+            <section aria-label="Assessments and deadlines" className={`bg-white border rounded-2xl p-4 shadow-sm ${combinedDeadlines.overdueCount > 0 ? 'border-rose-300' : 'border-slate-200'}`}>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Clock className="w-5 h-5 text-sky-600 shrink-0" />
+                  <h2 className="font-bold text-slate-900">Deadlines</h2>
+                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${combinedDeadlines.overdueCount > 0 ? 'bg-rose-100 text-rose-700 border-rose-200' : 'bg-sky-100 text-sky-700 border-sky-200'}`}>
+                    {combinedDeadlines.active.length} active{combinedDeadlines.overdueCount > 0 ? ` · ${combinedDeadlines.overdueCount} overdue` : ''}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={openAddAssessmentModal}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-sky-100 text-sky-700 border border-sky-200 min-h-[40px] shrink-0"
+                >
+                  <Plus className="w-4 h-4" />
+                  Add
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2 mt-3">
+                {combinedDeadlines.completed.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCompletedDeadlines((prev) => !prev)}
+                    className="px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 min-h-[40px]"
+                  >
+                    {showCompletedDeadlines ? `Hide completed (${combinedDeadlines.completed.length})` : `Show completed (${combinedDeadlines.completed.length})`}
+                  </button>
+                )}
+                {(hiddenDeadlinesCount > 0 || showAllDeadlines) && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllDeadlines((prev) => !prev)}
+                    className="px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 min-h-[40px]"
+                  >
+                    {showAllDeadlines ? 'Today & overdue only' : `Show all ${hiddenDeadlinesCount} future`}
+                  </button>
+                )}
+              </div>
+              {visibleDeadlines.length === 0 &&
+              (!showCompletedDeadlines || combinedDeadlines.completed.length === 0) ? (
+                combinedDeadlines.active.length === 0 ? (
+                  <p className="text-sm text-slate-500 text-center py-4">
+                    No active assessments or deadlines yet. Tap + Add to add one.
+                  </p>
+                ) : (
+                  <p className="text-sm text-slate-500 text-center py-4">
+                    No deadlines due today or overdue. {hiddenDeadlinesCount} future hidden —{' '}
+                    <button type="button" onClick={() => setShowAllDeadlines(true)} className="font-bold text-sky-700">
+                      show all
+                    </button>
+                  </p>
+                )
+              ) : (
+                <div className="space-y-2.5 mt-3">
+                  {[
+                    ...visibleDeadlines,
+                    ...(showCompletedDeadlines ? combinedDeadlines.completed : []),
+                  ].map((item) => (
+                    <div
+                      key={item.uid}
+                      className={`rounded-xl p-3.5 border ${item.done ? 'bg-slate-50 border-slate-200 opacity-70' : item.eval.isOverdue ? 'bg-rose-50 border-rose-200' : 'bg-slate-50 border-slate-200'}`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-indigo-100 text-indigo-700">{item.type}</span>
+                            <span className="font-bold text-slate-900 text-sm">{item.company}</span>
+                          </div>
+                          <div className="text-xs text-slate-600 mt-1">{item.title}</div>
+                        </div>
+                        {item.done ? (
+                          <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Done</span>
+                        ) : (
+                          <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold border ${item.eval.isOverdue ? 'bg-rose-100 text-rose-700 border-rose-200' : item.eval.isToday ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-sky-100 text-sky-700 border-sky-200'}`}>
+                            {item.eval.badgeText}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-slate-200/70 text-xs text-slate-500">
+                        <span>Due: {item.eval.readableDateTime}</span>
+                        <div className="flex items-center gap-1.5">
+                          {item.link && (
+                            <a href={item.link} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-indigo-700 font-semibold min-h-[32px] inline-flex items-center">
+                              Link ↗
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleUnifiedDeadlineDone(item.sourceKind, item.sourceId)}
+                            className={`px-2.5 py-1.5 rounded-lg font-semibold min-h-[32px] ${item.done ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}`}
+                          >
+                            {item.done ? 'Reopen' : '✓ Done'}
+                          </button>
+                          {item.sourceKind === 'standalone' && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const found = assessments.find((s) => s.id === item.sourceId);
+                                if (found) openEditAssessmentModal(found);
+                              }}
+                              className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold min-h-[32px]"
+                            >
+                              Edit
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* Follow-up radar — only when something is stuck */}
+            {followUpRadarApps.length > 0 && (
+              <section aria-label="Follow-up radar" className="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                    <h2 className="font-bold text-slate-900">Follow-up radar</h2>
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 border border-amber-200">
+                      {followUpRadarApps.length} stuck 7+ days
+                    </span>
+                  </div>
+                  {followUpRadarApps.length > 6 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllRadar((prev) => !prev)}
+                      className="px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 min-h-[40px] shrink-0"
+                    >
+                      {showAllRadar ? 'Show less' : `Show all ${followUpRadarApps.length}`}
+                    </button>
+                  )}
+                </div>
+                <div className="space-y-2.5 mt-3">
+                  {visibleRadarApps.map((app) => {
+                    const days = getDaysSince(app.dateApplied);
+                    return (
+                      <div key={app.id} className="rounded-xl p-3.5 bg-amber-50/60 border border-amber-200">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-bold text-slate-900 text-sm">{app.company}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{app.role} · {app.platform || app.source}</div>
+                          </div>
+                          <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 border border-amber-200">
+                            Follow up · {days}d
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-amber-200/60 text-xs text-slate-500">
+                          <span>Applied {formatReadableDate(app.dateApplied)}</span>
+                          <div className="flex gap-1.5">
+                            <button type="button" onClick={() => handleQuickStatusChange(app.id, 'Assessment')} className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold min-h-[32px]">
+                              → Assessment
+                            </button>
+                            <button type="button" onClick={() => openEditApplicationModal(app)} className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold min-h-[32px]">
+                              Edit
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* Search + Filters (collapsible on mobile) */}
+            <section aria-label="Search and filters" className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex gap-2">
+                <div className="relative flex-1 min-w-0">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search company, role, location..."
+                    className="w-full min-h-[44px] pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowFilters((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showFilters || hasActiveFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
+                >
+                  <Filter className="w-4 h-4" />
+                  Filters
+                  {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
+              </div>
+              {showFilters && (
+                <div className="space-y-3 pt-1">
+                  <select aria-label="Filter by status" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
+                    <option value="ALL">All Statuses</option>
+                    <option value="FOLLOWUP">Needs Follow-up (7+ days)</option>
+                    {ALL_STATUSES.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                  <select aria-label="Filter by platform" value={filterPlatform} onChange={(e) => setFilterPlatform(e.target.value)} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
+                    <option value="ALL">All Platforms</option>
+                    {PLATFORMS.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
+                  <select aria-label="Filter by work type" value={filterWorkType} onChange={(e) => setFilterWorkType(e.target.value)} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
+                    <option value="ALL">All Work Types</option>
+                    {WORK_TYPES.map((w) => (
+                      <option key={w} value={w}>{w}</option>
+                    ))}
+                  </select>
+                  <select aria-label="Sort order" value={sortOrder} onChange={(e) => setSortOrder(e.target.value as 'newest' | 'oldest' | 'company')} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
+                    <option value="newest">Sort: Newest First</option>
+                    <option value="oldest">Sort: Oldest First</option>
+                    <option value="company">Sort: Company (A–Z)</option>
+                  </select>
+                  <div className="flex items-center gap-2">
+                    <input type="date" aria-label="Date applied from" value={filterDateFrom} onChange={(e) => setFilterDateFrom(e.target.value)} className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900" />
+                    <span className="text-slate-400 text-xs shrink-0">to</span>
+                    <input type="date" aria-label="Date applied to" value={filterDateTo} onChange={(e) => setFilterDateTo(e.target.value)} className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900" />
+                  </div>
+                  {hasActiveFilters && (
+                    <button type="button" onClick={resetAllFilters} className="w-full min-h-[44px] rounded-xl text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                      Reset filters
+                    </button>
+                  )}
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-500">
+                <span>
+                  Showing {visibleApplications.length} of {applications.length}
+                  {applicationsCollapseApplies && !showAllApplications && filteredApplications.length > visibleApplications.length ? ' — last 7 days' : ''}
+                </span>
+                {applicationsCollapseApplies && filteredApplications.length > recentApplications.length && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllApplications((prev) => !prev)}
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 min-h-[36px]"
+                  >
+                    {showAllApplications ? (
+                      <>Show last 7 days <ChevronUp className="w-3.5 h-3.5" /></>
+                    ) : (
+                      <>Show all {filteredApplications.length - recentApplications.length} <ChevronDown className="w-3.5 h-3.5" /></>
+                    )}
+                  </button>
+                )}
+              </div>
+            </section>
+
+            {/* Applications list */}
+            {filteredApplications.length === 0 ? (
+              <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+                <Briefcase className="w-10 h-10 text-indigo-600 mx-auto mb-3 opacity-80" />
+                <h3 className="text-base font-bold text-slate-900">
+                  {applications.length === 0 ? 'Ready for your real job-hunt data' : 'No applications match these filters'}
+                </h3>
+                <p className="text-sm text-slate-500 mt-1.5 mb-5">
+                  {applications.length === 0
+                    ? 'Paste your real JSON export via Import, or add your first application.'
+                    : 'Try clearing your search or filters.'}
+                </p>
+                {applications.length === 0 ? (
+                  <div className="flex flex-col gap-2.5">
+                    <button type="button" onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                      <Upload className="w-4 h-4" /> Import real JSON data
+                    </button>
+                    <button type="button" onClick={openAddApplicationModal} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 text-slate-800 border border-slate-200 min-h-[48px]">
+                      <Plus className="w-4 h-4" /> Add first application
+                    </button>
+                    <button type="button" onClick={() => setActiveTab('schema')} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 text-indigo-700 border border-indigo-200 min-h-[48px]">
+                      <Server className="w-4 h-4" /> View seed JSON schema
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" onClick={resetAllFilters} className="px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 text-slate-800 border border-slate-200 min-h-[48px]">
+                    Reset search &amp; filters
+                  </button>
+                )}
+              </div>
+            ) : visibleApplications.length === 0 ? (
+              <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+                <p className="text-sm text-slate-600">
+                  No applications in the last 7 days. {hiddenApplicationsCount} older application(s) are hidden.
+                </p>
+                <button type="button" onClick={() => setShowAllApplications(true)} className="mt-3 inline-flex items-center gap-1 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                  Show all {hiddenApplicationsCount} <ChevronDown className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {visibleApplications.map((app) => {
+                  const days = getDaysSince(app.dateApplied);
+                  const needsFollowUp = app.status === 'Applied' && days >= 7;
+                  const nextEval = app.nextStepType && app.nextStepDatetime ? evaluateDeadline(app.nextStepDatetime) : null;
+                  return (
+                    <article key={app.id} className={`bg-white rounded-2xl border p-4 shadow-sm ${needsFollowUp ? 'border-amber-300' : 'border-slate-200'}`}>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="text-[17px] font-bold text-slate-900 leading-snug break-words">{app.company}</h3>
+                            {needsFollowUp && (
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 border border-amber-200">
+                                Follow up ({days}d)
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-sm text-slate-600 mt-0.5">{app.role}</div>
+                        </div>
+                        <span className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-bold border ${STATUS_CHIP[app.status]}`}>
+                          {app.status}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 mt-2.5 text-xs text-slate-600">
+                        <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.location}</span>
+                        <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.workType}</span>
+                        <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.platform || app.source}</span>
+                        <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{formatReadableDate(app.dateApplied)}</span>
+                        {app.salary && (
+                          <span className="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">{app.salary}</span>
+                        )}
+                      </div>
+                      {nextEval && (
+                        <div className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-2">
+                          <Clock className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                          <span className="min-w-0 truncate">Next: {app.nextStepType} · {nextEval.readableDateTime}</span>
+                          <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${nextEval.isOverdue ? 'bg-rose-100 text-rose-700' : nextEval.isToday ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'}`}>
+                            {nextEval.badgeText}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 -mx-1 px-1 pb-0.5">
+                        {([...PIPELINE_STAGES, 'Rejected', 'Withdrawn'] as ApplicationStatus[]).map((st) => (
+                          <button
+                            key={st}
+                            type="button"
+                            onClick={() => handleQuickStatusChange(app.id, st)}
+                            className={`shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${app.status === st ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}`}
+                          >
+                            {st}
+                          </button>
+                        ))}
+                      </div>
+                      {app.notes && (
+                        <p className="text-xs text-slate-600 bg-slate-50 border-l-2 border-indigo-500 pl-2.5 py-1.5 mt-3 line-clamp-2">
+                          {app.notes}
+                        </p>
+                      )}
+                      <div className="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100 text-xs">
+                        {app.link || app.applicationLink ? (
+                          <a href={app.link || app.applicationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-indigo-700 font-semibold min-h-[36px]">
+                            Posting <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        ) : (
+                          <span className="text-slate-400">No link</span>
+                        )}
+                        <div className="flex items-center gap-1.5">
+                          <button type="button" onClick={() => openEditApplicationModal(app)} className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-100 text-slate-800 font-semibold min-h-[36px]">
+                            <Edit3 className="w-3.5 h-3.5" /> Edit
+                          </button>
+                          <button type="button" onClick={() => handleDeleteApplication(app.id)} aria-label="Delete application" className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </main>
+        )}
+
+        {/* ==================== MOBILE TAB: REFERRALS ==================== */}
+        {activeTab === 'referrals' && (
+          <main className="px-4 pt-4 space-y-4">
+            <section aria-label="Search and filters" className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex gap-2">
+                <div className="relative flex-1 min-w-0">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={referralSearch}
+                    onChange={(e) => setReferralSearch(e.target.value)}
+                    placeholder="Search name, company, role..."
+                    className="w-full min-h-[44px] pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowFilters((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
+                >
+                  <Filter className="w-4 h-4" />
+                  Filters
+                  {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
+              </div>
+              {showFilters && (
+                <div className="space-y-3 pt-1">
+                  <select aria-label="Filter referrals by stage" value={referralStageFilter} onChange={(e) => setReferralStageFilter(e.target.value)} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
+                    <option value="ALL">All Stages</option>
+                    <option value="NUDGE">Nudge Due (3+ days)</option>
+                    {REFERRAL_STAGES.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                  <select aria-label="Sort referrals" value={referralSort} onChange={(e) => setReferralSort(e.target.value as 'nudge-first' | 'recent' | 'company')} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
+                    <option value="nudge-first">Sort: Nudge Due First</option>
+                    <option value="recent">Sort: Recent Contact</option>
+                    <option value="company">Sort: Company (A–Z)</option>
+                  </select>
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-500">
+                <span>
+                  Showing {visibleReferrals.length} of {referrals.length}
+                  {referralsCollapseApplies && !showAllReferrals && filteredReferrals.length > visibleReferrals.length ? ' — last 7 days' : ''}
+                </span>
+                {referralsCollapseApplies && filteredReferrals.length > recentReferrals.length && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllReferrals((prev) => !prev)}
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 min-h-[36px]"
+                  >
+                    {showAllReferrals ? (
+                      <>Show last 7 days <ChevronUp className="w-3.5 h-3.5" /></>
+                    ) : (
+                      <>Show all {filteredReferrals.length - recentReferrals.length} <ChevronDown className="w-3.5 h-3.5" /></>
+                    )}
+                  </button>
+                )}
+              </div>
+            </section>
+
+            {filteredReferrals.length === 0 ? (
+              <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+                <Users className="w-10 h-10 text-indigo-600 mx-auto mb-3 opacity-80" />
+                <h3 className="text-base font-bold text-slate-900">No referral contacts yet</h3>
+                <p className="text-sm text-slate-500 mt-1 mb-5">
+                  Add engineers or recruiters who can refer you. Contacts stuck 3+ days trigger a nudge alert.
+                </p>
+                <button type="button" onClick={openAddReferralModal} className="px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                  + Add referral contact
+                </button>
+              </div>
+            ) : visibleReferrals.length === 0 ? (
+              <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+                <p className="text-sm text-slate-600">
+                  No referral contacts touched in the last 7 days. {hiddenReferralsCount} older contact(s) are hidden.
+                </p>
+                <button type="button" onClick={() => setShowAllReferrals(true)} className="mt-3 inline-flex items-center gap-1 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                  Show all {hiddenReferralsCount} <ChevronDown className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {visibleReferrals.map((ref) => {
+                  const stage = ref.stage || ref.status;
+                  const days = getDaysSince(ref.dateLastContact);
+                  const nudge = isReferralNudgeDue(ref);
+                  return (
+                    <article key={ref.id} className={`bg-white rounded-2xl border p-4 shadow-sm ${nudge ? 'border-amber-300' : 'border-slate-200'}`}>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="text-[17px] font-bold text-slate-900 leading-snug break-words">{ref.name}</h3>
+                            {nudge && (
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 border border-amber-200">
+                                🔔 Nudge due ({days}d)
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-sm text-slate-600 mt-0.5">
+                            <strong className="text-indigo-700">{ref.company}</strong> · {ref.role}
+                          </div>
+                        </div>
+                        <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                          {stage}
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-500 mt-2">
+                        Last contact: {formatReadableDate(ref.dateLastContact)} ({days}d ago)
+                      </div>
+                      <div className="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 -mx-1 px-1 pb-0.5">
+                        {REFERRAL_STAGES.map((st) => (
+                          <button
+                            key={st}
+                            type="button"
+                            onClick={() => handleQuickReferralStage(ref.id, st, false)}
+                            className={`shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${stage === st ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}`}
+                          >
+                            {st}
+                          </button>
+                        ))}
+                      </div>
+                      {ref.notes && (
+                        <p className="text-xs text-slate-600 bg-slate-50 border-l-2 border-indigo-500 pl-2.5 py-1.5 mt-3 line-clamp-2">
+                          {ref.notes}
+                        </p>
+                      )}
+                      <div className="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100 text-xs">
+                        {ref.contactLink ? (
+                          <a href={ref.contactLink} target="_blank" rel="noopener noreferrer" className="text-indigo-700 font-semibold min-h-[36px] inline-flex items-center">
+                            Profile ↗
+                          </a>
+                        ) : (
+                          <span className="text-slate-400">No link</span>
+                        )}
+                        <div className="flex items-center gap-1.5">
+                          {nudge && (
+                            <button type="button" onClick={() => handleQuickReferralStage(ref.id, stage, true)} className="px-3 py-2 rounded-lg bg-amber-100 text-amber-700 font-semibold min-h-[36px]">
+                              Log nudge today
+                            </button>
+                          )}
+                          <button type="button" onClick={() => openEditReferralModal(ref)} className="px-3 py-2 rounded-lg bg-slate-100 text-slate-800 font-semibold min-h-[36px]">
+                            Edit
+                          </button>
+                          <button type="button" onClick={() => handleDeleteReferral(ref.id)} aria-label="Delete referral" className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </main>
+        )}
+
+        {/* ==================== MOBILE TAB: API / SCHEMA ==================== */}
+        {activeTab === 'schema' && (
+          <main className="px-4 pt-4 space-y-4">
+            <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-bold text-slate-900">Import JSON schema</h2>
+                <button
+                  type="button"
+                  onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }}
+                  className="shrink-0 px-3 py-2 rounded-full text-xs font-bold bg-indigo-600 text-white min-h-[40px]"
+                >
+                  Import
+                </button>
+              </div>
+              <p className="text-sm text-slate-600">
+                Paste either a top-level array of <code className="text-indigo-700">applications</code> OR a full object with <code className="text-indigo-700">applications</code>, <code className="text-indigo-700">referrals</code> and <code className="text-indigo-700">assessments</code>.
+              </p>
+              <pre className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800 overflow-x-auto">
+{`{
+  "applications": [
+    {
+      "company": "string (required)",
+      "role": "string (required)",
+      "location": "string (default: 'Bengaluru')",
+      "workType": "'On-site' | 'Hybrid' | 'Remote'",
+      "platform": "'Naukri' | 'Indeed' | 'LinkedIn' | 'Referral' | 'Company site' | 'Instahyre' | 'Wellfound' | 'Other'",
+      "dateApplied": "YYYY-MM-DD (required)",
+      "status": "'Applied' | 'Assessment' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn'",
+      "link": "https://... (optional)",
+      "salary": "string (optional)",
+      "notes": "string (optional)",
+      "prepNotes": "string (optional)"
+    }
+  ],
+  "referrals": [
+    {
+      "name": "string (required)",
+      "company": "string (required)",
+      "role": "string (required)",
+      "stage": "'Invited' | 'Accepted' | 'Referred' | 'HR Contacted' | 'Closed'",
+      "dateLastContact": "YYYY-MM-DD (optional, defaults to today)",
+      "contactLink": "https://... (optional)",
+      "notes": "string (optional)"
+    }
+  ],
+  "assessments": [
+    {
+      "title": "string (required)",
+      "company": "string (required)",
+      "deadline": "YYYY-MM-DDTHH:mm (required, local time)",
+      "type": "'Assessment' | 'Take-home' | 'Interview' | 'Follow-up'",
+      "link": "https://... (optional)",
+      "done": false
+    }
+  ]
+}`}
+              </pre>
+            </section>
+            <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <h2 className="font-bold text-slate-900">REST API endpoints</h2>
+              <div className="space-y-2">
+                {MOBILE_API_ROWS.map((row) => (
+                  <div key={`${row.method} ${row.endpoint}`} className="rounded-xl border border-slate-200 p-3">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${METHOD_CHIP[row.method]}`}>{row.method}</span>
+                      <code className="text-xs font-mono text-slate-800 break-all">{row.endpoint}</code>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-1.5">{row.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="flex gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }}
+                  className="flex-1 min-h-[44px] rounded-xl text-sm font-bold bg-indigo-600 text-white"
+                >
+                  Import JSON
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExportJson}
+                  className="flex-1 min-h-[44px] rounded-xl text-sm font-bold bg-slate-100 text-slate-800 border border-slate-200"
+                >
+                  Export JSON
+                </button>
+              </div>
+            </section>
+          </main>
+        )}
+
+        {/* Bottom navigation (mobile) */}
+        <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+          <div className="grid grid-cols-3">
+            <button
+              type="button"
+              onClick={() => setActiveTab('applications')}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'applications' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+            >
+              <Briefcase className="w-5 h-5" />
+              <span className="text-[11px] font-semibold flex items-center gap-1">
+                Applications
+                <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{applications.length}</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('referrals')}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+            >
+              <Users className="w-5 h-5" />
+              <span className="text-[11px] font-semibold flex items-center gap-1">
+                Referrals
+                <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{referrals.length}</span>
+                {referralNudgeCount > 0 && (
+                  <span className="px-1.5 py-px rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">{referralNudgeCount} nudge</span>
+                )}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('schema')}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'schema' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+            >
+              <Server className="w-5 h-5" />
+              <span className="text-[11px] font-semibold">API</span>
+            </button>
+          </div>
+        </nav>
+
+        {/* Floating Add action (mobile, current tab) */}
+        {activeTab !== 'schema' && (
+          <button
+            type="button"
+            onClick={() => {
+              if (activeTab === 'referrals') openAddReferralModal();
+              else openAddApplicationModal();
+            }}
+            aria-label={activeTab === 'referrals' ? 'Add referral' : 'Add application'}
+            className="fixed bottom-[76px] right-4 z-40 w-14 h-14 rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 flex items-center justify-center"
+          >
+            <Plus className="w-6 h-6" />
+          </button>
+        )}
+      </div>
       {/* ==================== MODAL 1: ADD / EDIT APPLICATION ==================== */}
       {appModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
@@ -4126,7 +4960,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] bg-stone-200 border border-stone-300 border-l-4 border-l-emerald-800 text-stone-900 px-4 py-3 rounded-xl shadow-2xl text-sm">
+        <div className="fixed bottom-24 md:bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] bg-stone-200 border border-stone-300 border-l-4 border-l-emerald-800 text-stone-900 px-4 py-3 rounded-xl shadow-2xl text-sm">
           {toastMsg}
         </div>
       )}
