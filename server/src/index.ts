@@ -707,7 +707,12 @@ const WALKIN_FEEDS: FeedDef[] = [
 
 const WALKIN_RE = /walk[\s-]?in/i;
 const OUT_RE = /\b(bpo|voice|call\s*cent(re|er)|support executive|helpdesk|help\s*desk|telecaller|non[\s-]?voice|kpo|sales executive)\b/i;
-const IT_RE = /software|developer|full[\s-]?stack|qa|tester|testing|python|java\b|react|backend|front[\s-]?end|ai\b|machine learning|data|engineer/i;
+// IT roles that count as a software/QA/AI walk-in. A bare "engineer" is NOT
+// enough (Site Engineer, Civil Engineer are not software roles).
+const IT_ROLE_RE = /software|salesforce|full[\s-]?stack|backend|front[\s-]?end|\bqa\b|tester|testing|python|java\b|react|node\.?js|django|angular|vue|\bai\b|machine learning|\bml\b|data scientist|data engineer|devops|web developer|mobile developer|android|ios|flutter|mern|mean|\bsde\b|programmer|coder|developer/i;
+// Non-IT roles that must be rejected even if the post body mentions software
+// somewhere (e.g. "AR Caller" posts that mention billing software).
+const NON_IT_ROLE_RE = /\bar caller\b|medical coder|medical billing|marketing executive|marketing manager|sales representative|sales manager|business developer|property developer|real estate|customer service|customer support|site engineer|civil engineer|mechanical engineer|electrical engineer|pharmacist|nurse|accountant|hr executive|recruiter|content writer|graphic designer|telecaller|field executive|delivery executive|driver|security guard|housekeeping/i;
 const CITIES = ['Bengaluru', 'Bangalore', 'Chennai', 'Hyderabad', 'Pune', 'Mumbai', 'Delhi', 'Noida', 'Gurugram', 'Gurgaon', 'Kolkata', 'Visakhapatnam', 'Vizag', 'Kochi', 'Cochin', 'Coimbatore', 'Mysuru', 'Mysore', 'Thiruvananthapuram', 'Trivandrum', 'Jaipur', 'Indore', 'Nagpur', 'Ahmedabad', 'Lucknow', 'Bhubaneswar'];
 const MONTHS: Record<string, number> = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11, jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
 
@@ -815,15 +820,26 @@ app.post('/api/walkins/refresh', async (_req: Request, res: Response) => {
     for (const it of items) {
       if (!WALKIN_RE.test(it.title)) continue;
       if (OUT_RE.test(it.title)) continue; // BPO/voice/support — out of domain
-      // Must be an IT/software walk-in: an IT keyword in the title or the
-      // description. Without this, pharma/manufacturing walk-ins slip in.
-      if (!IT_RE.test(it.title) && !IT_RE.test(it.desc)) continue;
+      // Must be an IT/software walk-in, judged by the ROLE in the title.
+      // A non-IT role in the title is rejected even if the body mentions
+      // software somewhere (e.g. "AR Caller" posts that mention billing
+      // software). A title with no clear role falls back to the body, but
+      // only for a specific IT role — a bare "engineer" is not enough.
+      if (NON_IT_ROLE_RE.test(it.title)) continue;
+      const isRoundup = /walk[\s-]?in jobs|walk[\s-]?in drives|\d+\s+walk/i.test(it.title) && /\b(mumbai|pune|delhi|noida|gurugram|bengaluru|hyderabad|chennai)\b/i.test(it.title) && !/solutions|technologies|systems|labs|infotech/i.test(it.title.split('|')[0]);
+      // Must be an IT/software walk-in, judged by the ROLE in the title.
+      // A non-IT role in the title is rejected even if the body mentions
+      // software somewhere (e.g. "AR Caller" posts that mention billing
+      // software). A title with no clear role falls back to the body, but
+      // only for a specific IT role — a bare "engineer" is not enough.
+      // Roundups are aggregate posts (many walk-ins inside) — keep them so
+      // the user can open the post; the individual roles are inside.
+      if (!isRoundup && !IT_ROLE_RE.test(it.title) && !IT_ROLE_RE.test(it.desc)) continue;
       const pub = it.pubDate ? new Date(it.pubDate) : null;
       if (pub && !isNaN(pub.getTime()) && pub < sevenDaysAgo) continue; // stale post
       const key = it.link || it.title;
       if (seen.has(key)) continue;
       seen.add(key);
-      const isRoundup = /walk[\s-]?in jobs|walk[\s-]?in drives|\d+\s+walk/i.test(it.title) && /\b(mumbai|pune|delhi|noida|gurugram|bengaluru|hyderabad|chennai)\b/i.test(it.title) && !/solutions|technologies|systems|labs|infotech/i.test(it.title.split('|')[0]);
       const city = extractCity(it.title);
       const { date, explicit } = extractDate(it.title, it.pubDate);
       // Drop only when the post states an explicit walk-in date that has
