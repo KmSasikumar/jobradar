@@ -25,6 +25,20 @@ import {
   LogOut,
 } from 'lucide-react';
 
+// ==================== JOBRADAR LOGO MARK ====================
+// Radar mark: a radar ring + sweep wedge + centre dot + blip. Used in the
+// desktop + mobile headers (white on the header tile) and as the favicon.
+function JobRadarMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 12 L12 3.5 A8.5 8.5 0 0 1 20.5 12 Z" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+      <circle cx="6.5" cy="8" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
 // ==================== TYPES & INTERFACES ====================
 export type ApplicationStatus =
   | 'Applied'
@@ -2137,7 +2151,7 @@ export default function App() {
           <div className="space-y-2">
             <div className="flex items-center gap-3 flex-wrap">
               <div className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center">
-                <Briefcase className="w-5 h-5 text-white" />
+                <JobRadarMark className="w-5 h-5 text-white" />
               </div>
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
@@ -3514,7 +3528,7 @@ export default function App() {
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
-              <Briefcase className="w-5 h-5 text-white" />
+              <JobRadarMark className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
               <div className="font-bold text-slate-900 leading-tight truncate">JobRadar</div>
