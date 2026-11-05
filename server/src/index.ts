@@ -427,9 +427,13 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
 });
 
 // ==================== 3. APPLICATIONS CRUD ====================
-app.get('/api/applications', (req: Request, res: Response) => {
-  const db = readDb();
+app.get('/api/applications', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  // Claim any unclaimed nightly records so the daily refresh shows up
+  // without the owner having to sign out and back in.
+  const me = await findUserById(userId);
+  if (me) await claimLegacyRecordsIfOwner(me);
+  const db = readDb();
   const { search, status, platform, workType, dateFrom, dateTo, sort } = req.query;
 
   let list = db.applications.filter((a) => a.userId === userId);
@@ -581,9 +585,13 @@ app.delete('/api/applications/:id', (req: Request, res: Response) => {
 });
 
 // ==================== 4. REFERRALS CRUD ====================
-app.get('/api/referrals', (req: Request, res: Response) => {
-  const db = readDb();
+app.get('/api/referrals', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  // Claim any unclaimed nightly records so the daily refresh shows up
+  // without the owner having to sign out and back in.
+  const me = await findUserById(userId);
+  if (me) await claimLegacyRecordsIfOwner(me);
+  const db = readDb();
   res.json(db.referrals.filter((r) => r.userId === userId));
 });
 
@@ -648,9 +656,13 @@ app.delete('/api/referrals/:id', (req: Request, res: Response) => {
 });
 
 // ==================== 5. ASSESSMENTS / DEADLINES CRUD ====================
-app.get('/api/assessments', (req: Request, res: Response) => {
-  const db = readDb();
+app.get('/api/assessments', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  // Claim any unclaimed nightly records so the daily refresh shows up
+  // without the owner having to sign out and back in.
+  const me = await findUserById(userId);
+  if (me) await claimLegacyRecordsIfOwner(me);
+  const db = readDb();
   res.json(db.assessments.filter((s) => s.userId === userId));
 });
 
