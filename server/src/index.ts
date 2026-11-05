@@ -682,6 +682,184 @@ app.get('/api/walkins', (_req: Request, res: Response) => {
   }
 });
 
+// ==================== WALK-INS LIVE SEARCH (reload button) ====================
+// POST /api/walkins/refresh — live search: fetches the walk-in / hiring-drive
+// RSS feeds (the Phase 1 Feed Radar idea) every time the user taps Reload in
+// the app, and returns fresh walk-in posts. Best-effort: a feed that does not
+// respond is skipped and logged, never fails the whole refresh. Results are
+// NOT written to walkins.json (Render has no disk and cannot push to GitHub);
+// the nightly refresh owns the persisted list. Live results are returned to
+// the client to display immediately.
+type FeedDef = { name: string; url: string };
+const WALKIN_FEEDS: FeedDef[] = [
+  { name: 'FreshersNow', url: 'https://www.freshersnow.com/feed/' },
+  { name: 'FreshersIndia', url: 'https://freshersindia.in/feed/' },
+  { name: 'FreshersVoice', url: 'https://www.freshersvoice.com/feed/' },
+  { name: 'Job4Freshers', url: 'https://job4freshers.co.in/feed/' },
+  { name: 'ThePowerHunt', url: 'https://thepowerhunt.in/feed/' },
+  { name: 'JobsCoupe', url: 'https://www.jobscoupe.com/feed/' },
+  { name: 'FrontlinesMedia', url: 'https://frontlinesmedia.in/feed/' },
+  { name: 'PDTVJobs', url: 'https://pdtvjobs.com/feed/' },
+  { name: 'FreshersHunt', url: 'https://freshershunt.in/feed/' },
+  { name: 'FreshersCamp', url: 'https://www.fresherscamp.com/feed/' },
+  { name: 'Apuzz', url: 'https://www.apuzz.com/feed/' },
+];
+
+const WALKIN_RE = /walk[\s-]?in/i;
+const OUT_RE = /\b(bpo|voice|call\s*cent(re|er)|support executive|helpdesk|help\s*desk|telecaller|non[\s-]?voice|kpo|sales executive)\b/i;
+const IT_RE = /software|developer|full[\s-]?stack|qa|tester|testing|python|java\b|react|backend|front[\s-]?end|ai\b|machine learning|data|engineer/i;
+const CITIES = ['Bengaluru', 'Bangalore', 'Chennai', 'Hyderabad', 'Pune', 'Mumbai', 'Delhi', 'Noida', 'Gurugram', 'Gurgaon', 'Kolkata', 'Visakhapatnam', 'Vizag', 'Kochi', 'Cochin', 'Coimbatore', 'Mysuru', 'Mysore', 'Thiruvananthapuram', 'Trivandrum', 'Jaipur', 'Indore', 'Nagpur', 'Ahmedabad', 'Lucknow', 'Bhubaneswar'];
+const MONTHS: Record<string, number> = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11, jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
+
+function stripCdata(s: string): string {
+  return s
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(\d+);/g, (_m, n) => String.fromCharCode(parseInt(n, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_m, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").trim();
+}
+function tagText(block: string, tag: string): string {
+  const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
+  return m ? stripCdata(m[1]) : '';
+}
+function parseRssItems(xml: string): Array<{ title: string; link: string; pubDate: string; desc: string }> {
+  const items: Array<{ title: string; link: string; pubDate: string; desc: string }> = [];
+  const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
+  for (const b of blocks) {
+    const title = tagText(b, 'title');
+    const link = tagText(b, 'link');
+    if (!title || !link) continue;
+    items.push({ title, link, pubDate: tagText(b, 'pubDate'), desc: tagText(b, 'description') });
+  }
+  return items;
+}
+function extractCity(text: string): string {
+  for (const c of CITIES) {
+    if (new RegExp(`\\b${c}\\b`, 'i').test(text)) return c === 'Bangalore' ? 'Bengaluru' : c === 'Cochin' ? 'Kochi' : c === 'Vizag' ? 'Visakhapatnam' : c === 'Gurgaon' ? 'Gurugram' : c;
+  }
+  return '';
+}
+function extractDate(text: string, pubDate: string): { date: string; explicit: boolean } {
+  // "4-7 November 2026", "4th-7th November 2026", "7 November 2026",
+  // "November 4-7, 2026" — take the first day.
+  const rangeDayFirst = text.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/)
+    || text.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/);
+  const rangeMonthFirst = text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?,?\s+(\d{4})/)
+    || text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);
+  let y = 0, m = -1, d = 0;
+  if (rangeDayFirst) {
+    m = MONTHS[rangeDayFirst[2].toLowerCase()] ?? -1;
+    d = parseInt(rangeDayFirst[1], 10);
+    y = parseInt(rangeDayFirst[3], 10);
+  } else if (rangeMonthFirst) {
+    m = MONTHS[rangeMonthFirst[1].toLowerCase()] ?? -1;
+    d = parseInt(rangeMonthFirst[2], 10);
+    y = parseInt(rangeMonthFirst[3], 10);
+  }
+  if (m >= 0 && d > 0 && y > 0) {
+    const dt = new Date(Date.UTC(y, m, d));
+    if (!isNaN(dt.getTime())) return { date: dt.toISOString().slice(0, 10), explicit: true };
+  }
+  const pd = pubDate ? new Date(pubDate) : null;
+  if (pd && !isNaN(pd.getTime())) return { date: pd.toISOString().slice(0, 10), explicit: false };
+  return { date: new Date().toISOString().slice(0, 10), explicit: false };
+}
+const ROLE_KEYWORDS = ['Software Developer', 'Full Stack Developer', 'Full-Stack Developer', 'Backend Developer', 'Frontend Developer', 'Front-End Developer', 'Back-End Developer', 'QA Tester', 'QA Engineer', 'Software Tester', 'Test Engineer', 'Python Developer', 'Java Developer', 'React Developer', 'AI Engineer', 'ML Engineer', 'Data Engineer', 'Data Scientist', 'DevOps Engineer', 'Software Engineer', 'Web Developer', 'Mobile Developer', 'Android Developer'];
+function extractRole(text: string): string {
+  for (const rk of ROLE_KEYWORDS) {
+    if (new RegExp(rk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(text)) return rk;
+  }
+  return '';
+}
+async function fetchFeedText(url: string): Promise<string> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        Accept: 'application/rss+xml, application/xml, text/xml, */*',
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+app.post('/api/walkins/refresh', async (_req: Request, res: Response) => {
+  const now = new Date();
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
+  const results: any[] = [];
+  const failed: Array<{ feed: string; error: string }> = [];
+  let okFeeds = 0;
+  const seen = new Set<string>();
+
+  for (const feed of WALKIN_FEEDS) {
+    let xml = '';
+    try {
+      xml = await fetchFeedText(feed.url);
+    } catch (e: any) {
+      failed.push({ feed: feed.name, error: e?.message || String(e) });
+      continue;
+    }
+    okFeeds++;
+    let items: Array<{ title: string; link: string; pubDate: string; desc: string }> = [];
+    try {
+      items = parseRssItems(xml);
+    } catch {
+      continue;
+    }
+    for (const it of items) {
+      if (!WALKIN_RE.test(it.title)) continue;
+      if (OUT_RE.test(it.title)) continue; // BPO/voice/support — out of domain
+      // Must be an IT/software walk-in: an IT keyword in the title or the
+      // description. Without this, pharma/manufacturing walk-ins slip in.
+      if (!IT_RE.test(it.title) && !IT_RE.test(it.desc)) continue;
+      const pub = it.pubDate ? new Date(it.pubDate) : null;
+      if (pub && !isNaN(pub.getTime()) && pub < sevenDaysAgo) continue; // stale post
+      const key = it.link || it.title;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const isRoundup = /walk[\s-]?in jobs|walk[\s-]?in drives|\d+\s+walk/i.test(it.title) && /\b(mumbai|pune|delhi|noida|gurugram|bengaluru|hyderabad|chennai)\b/i.test(it.title) && !/solutions|technologies|systems|labs|infotech/i.test(it.title.split('|')[0]);
+      const city = extractCity(it.title);
+      const { date, explicit } = extractDate(it.title, it.pubDate);
+      // Drop only when the post states an explicit walk-in date that has
+      // already passed. A post with no explicit date is kept (it is fresh —
+      // published within the last 7 days — so the drive is likely upcoming).
+      if (explicit && date < now.toISOString().slice(0, 10)) continue;
+      const role = extractRole(it.title) || extractRole(it.desc);
+      results.push({
+        company: isRoundup ? 'Multiple employers' : (it.title.split(/walk[\s-]?in/i)[0].trim().replace(/[-|:,]+$/g, '').trim() || feed.name),
+        role: isRoundup ? 'Walk-in drives (roundup — open the post for individual drives)' : (role || 'Walk-in drive'),
+        city,
+        date,
+        time: '',
+        venue: '',
+        eligibility: '',
+        mustBring: '',
+        source: `${feed.name} (RSS, live search)`,
+        notes: it.title,
+        url: it.link,
+        live: true,
+      });
+    }
+  }
+
+  // Soonest first; Bengaluru first within the same date.
+  results.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.city === 'Bengaluru' ? 0 : 1) - (b.city === 'Bengaluru' ? 0 : 1)));
+  res.json({
+    refreshedAt: now.toISOString(),
+    feedsChecked: WALKIN_FEEDS.length,
+    feedsOk: okFeeds,
+    feedsFailed: failed,
+    count: results.length,
+    results: results.slice(0, 50),
+  });
+});
+
 app.post('/api/assessments', (req: Request, res: Response) => {
   const db = readDb();
   const userId = (req as any).userId as string;

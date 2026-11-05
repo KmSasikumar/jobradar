@@ -141,6 +141,8 @@ export interface Walkin {
   mustBring?: string;
   source: string;
   notes?: string;
+  url?: string; // source post link (live feed results)
+  live?: boolean; // true when this came from the live RSS search (Reload), not the curated list
 }
 
 export interface ImportReport {
@@ -463,6 +465,13 @@ export default function App() {
   const [showFilters, setShowFilters] = useState<boolean>(false);
   // Walk-ins near me: whether the full-screen Walk-ins view is open.
   const [showWalkins, setShowWalkins] = useState<boolean>(false);
+  // Live search results from the Reload button (POST /api/walkins/refresh).
+  // Kept separate from the curated list so a failed/empty live search never
+  // wipes the saved drives; merged into sortedWalkins below.
+  const [liveWalkins, setLiveWalkins] = useState<Walkin[]>([]);
+  const [walkinsRefreshing, setWalkinsRefreshing] = useState<boolean>(false);
+  const [walkinsRefreshInfo, setWalkinsRefreshInfo] = useState<string>('');
+  const [walkinsRefreshError, setWalkinsRefreshError] = useState<string>('');
 
   // Referral Filters
   const [referralSearch, setReferralSearch] = useState<string>('');
@@ -1157,17 +1166,49 @@ export default function App() {
       }),
     [filteredReferrals]
   );
+  // Walk-ins Reload: live search. Tapping Reload in the Walk-ins view calls
+  // POST /api/walkins/refresh, which fetches the walk-in RSS feeds right now
+  // (the Feed Radar idea) and returns fresh posts. Live results are shown
+  // alongside the curated list, marked Live; a failed search leaves the
+  // saved list untouched.
+  const refreshWalkins = useCallback(async () => {
+    setWalkinsRefreshing(true);
+    setWalkinsRefreshError('');
+    try {
+      const r = await apiFetch(`${API_BASE}/walkins/refresh`, { method: 'POST' });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const d = await r.json();
+      const live: Walkin[] = Array.isArray(d?.results) ? d.results : [];
+      setLiveWalkins(live);
+      const when = d?.refreshedAt ? new Date(d.refreshedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
+      setWalkinsRefreshInfo(
+        live.length > 0
+          ? `Live search · ${live.length} ${live.length === 1 ? 'drive' : 'drives'} found · ${d?.feedsOk ?? 0}/${d?.feedsChecked ?? 0} feeds ok${when ? ` · ${when}` : ''}`
+          : `Live search · no new drives found · ${d?.feedsOk ?? 0}/${d?.feedsChecked ?? 0} feeds ok${when ? ` · ${when}` : ''}`
+      );
+    } catch {
+      setWalkinsRefreshError('Live search failed — showing the saved list. Tap Reload to try again.');
+    } finally {
+      setWalkinsRefreshing(false);
+    }
+  }, [apiFetch]);
+
   // Walk-ins near me: Bengaluru first (he is in Bengaluru, Marathahalli),
   // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
-  // city means travel is his decision — never booked.
+  // city means travel is his decision — never booked. Live feed results are
+  // merged in and marked Live; a live result that duplicates a curated drive
+  // (same company + date) is dropped — the curated entry is the verified one.
   const sortedWalkins = useMemo(() => {
-    return [...walkins].sort((a, b) => {
+    const curatedKeys = new Set(walkins.map((w) => `${w.company.trim().toLowerCase()}|${w.date}`));
+    const live = liveWalkins.filter((w) => !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.date}`));
+    const merged = [...walkins, ...live];
+    return merged.sort((a, b) => {
       const aBlr = a.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
       const bBlr = b.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
       if (aBlr !== bBlr) return aBlr - bBlr;
       return a.date.localeCompare(b.date);
     });
-  }, [walkins]);
+  }, [walkins, liveWalkins]);
   const visibleReferrals =
     !referralsCollapseApplies || showAllReferrals
       ? filteredReferrals
@@ -4408,20 +4449,35 @@ export default function App() {
                   <ArrowLeft className="w-4 h-4" />
                   Back
                 </button>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <h2 className="font-bold text-slate-900 leading-tight">Walk-ins near me</h2>
                   <p className="text-xs text-slate-500 leading-tight">
                     In-person drives near Bengaluru · {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'}
                   </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={refreshWalkins}
+                  disabled={walkinsRefreshing}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
+                >
+                  <RefreshCw className={`w-4 h-4 ${walkinsRefreshing ? 'animate-spin' : ''}`} />
+                  {walkinsRefreshing ? 'Searching…' : 'Reload'}
+                </button>
               </div>
+              {walkinsRefreshInfo && (
+                <p className="text-xs text-slate-500 mb-3">{walkinsRefreshInfo}</p>
+              )}
+              {walkinsRefreshError && (
+                <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">{walkinsRefreshError}</p>
+              )}
 
               {sortedWalkins.length === 0 ? (
                 <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
                   <MapPin className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
                   <h3 className="text-base font-bold text-slate-900">No walk-ins near you right now</h3>
                   <p className="text-sm text-slate-500 mt-1.5">
-                    The engines scan companies daily — check back soon for new walk-in drives.
+                    The engines scan companies daily — or tap Reload above to search the walk-in feeds live right now.
                   </p>
                 </div>
               ) : (
@@ -4433,23 +4489,38 @@ export default function App() {
                           <h3 className="font-bold text-slate-900 leading-tight">{w.company}</h3>
                           <p className="text-sm text-slate-700 mt-0.5">{w.role}</p>
                         </div>
-                        <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
-                          {formatReadableDate(w.date)}
-                        </span>
+                        <div className="shrink-0 flex flex-col items-end gap-1">
+                          {w.live && (
+                            <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Live</span>
+                          )}
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                            {formatReadableDate(w.date)}
+                          </span>
+                        </div>
                       </div>
                       <div className="mt-3 space-y-1.5 text-sm text-slate-600">
                         <p className="flex items-start gap-2">
                           <Calendar className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-                          <span>{formatReadableDate(w.date)} · {w.time}</span>
+                          <span>{formatReadableDate(w.date)}{w.time ? ` · ${w.time}` : ''}</span>
                         </p>
-                        <p className="flex items-start gap-2">
-                          <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-                          <span>{w.venue}, {w.city}</span>
-                        </p>
-                        <p>
-                          <span className="font-semibold text-slate-700">Eligibility: </span>
-                          {w.eligibility}
-                        </p>
+                        {w.venue && (
+                          <p className="flex items-start gap-2">
+                            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
+                            <span>{w.venue}{w.city ? `, ${w.city}` : ''}</span>
+                          </p>
+                        )}
+                        {!w.venue && w.city && (
+                          <p className="flex items-start gap-2">
+                            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
+                            <span>{w.city}</span>
+                          </p>
+                        )}
+                        {w.eligibility && (
+                          <p>
+                            <span className="font-semibold text-slate-700">Eligibility: </span>
+                            {w.eligibility}
+                          </p>
+                        )}
                         {w.mustBring && (
                           <p>
                             <span className="font-semibold text-slate-700">Bring: </span>
@@ -4458,6 +4529,16 @@ export default function App() {
                         )}
                         <p className="text-xs text-slate-400">Source: {w.source}</p>
                       </div>
+                      {w.url && (
+                        <a
+                          href={w.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-3 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold"
+                        >
+                          View post <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                       {w.city.trim().toLowerCase() !== 'bengaluru' && (
                         <p className="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold">
                           Travel needed — {w.city} is outside Bengaluru. In-person attendance is your decision; travel is never booked for you.
