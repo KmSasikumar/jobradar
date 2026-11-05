@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
+  ArrowLeft,
   Briefcase,
   Plus,
   Download,
@@ -23,6 +24,7 @@ import {
   ChevronUp,
   X,
   LogOut,
+  MapPin,
 } from 'lucide-react';
 
 // ==================== JOBRADAR LOGO MARK ====================
@@ -124,6 +126,21 @@ export interface AssessmentItem {
   applicationId?: string;
   notes?: string;
   createdAt: number;
+}
+
+// Walk-in drive found by the engines going through companies (not a
+// job-board search). Served from GET /api/walkins (server/data/walkins.json).
+export interface Walkin {
+  company: string;
+  role: string;
+  venue: string;
+  city: string;
+  date: string; // YYYY-MM-DD
+  time: string;
+  eligibility: string;
+  mustBring?: string;
+  source: string;
+  notes?: string;
 }
 
 export interface ImportReport {
@@ -408,6 +425,8 @@ export default function App() {
   // Primary State (starts completely EMPTY — zero sample applications/referrals/assessments)
   const [applications, setApplications] = useState<JobApplication[]>([]);
   const [referrals, setReferrals] = useState<ReferralContact[]>([]);
+  // Walk-ins near me: shared list from GET /api/walkins (not per-user).
+  const [walkins, setWalkins] = useState<Walkin[]>([]);
   const [assessments, setAssessments] = useState<AssessmentItem[]>([]);
   const [apiConnected, setApiConnected] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<{
@@ -442,6 +461,8 @@ export default function App() {
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest' | 'company'>('newest');
   // Mobile-only: whether the collapsible Filters panel is open (phone layout).
   const [showFilters, setShowFilters] = useState<boolean>(false);
+  // Walk-ins near me: whether the full-screen Walk-ins view is open.
+  const [showWalkins, setShowWalkins] = useState<boolean>(false);
 
   // Referral Filters
   const [referralSearch, setReferralSearch] = useState<string>('');
@@ -585,6 +606,18 @@ export default function App() {
 
   // Initial fetch from Express REST API (with fallback to empty/cached state when previewed standalone)
   const fetchFromBackend = useCallback(async () => {
+    // Walk-ins are a shared list (not per-user); fetch them separately so a
+    // missing endpoint never blocks the applications/referrals/assessments load.
+    apiFetch(`${API_BASE}/walkins`)
+      .then(async (r) => {
+        if (r.ok) {
+          const d = await r.json();
+          if (Array.isArray(d)) setWalkins(d);
+        }
+      })
+      .catch(() => {
+        // Leave walk-ins empty; the empty state covers it.
+      });
     try {
       const [appsRes, refsRes, asmtsRes] = await Promise.all([
         apiFetch(`${API_BASE}/applications`),
@@ -1124,6 +1157,17 @@ export default function App() {
       }),
     [filteredReferrals]
   );
+  // Walk-ins near me: Bengaluru first (he is in Bengaluru, Marathahalli),
+  // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
+  // city means travel is his decision — never booked.
+  const sortedWalkins = useMemo(() => {
+    return [...walkins].sort((a, b) => {
+      const aBlr = a.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
+      const bBlr = b.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
+      if (aBlr !== bBlr) return aBlr - bBlr;
+      return a.date.localeCompare(b.date);
+    });
+  }, [walkins]);
   const visibleReferrals =
     !referralsCollapseApplies || showAllReferrals
       ? filteredReferrals
@@ -2318,6 +2362,24 @@ export default function App() {
         {/* ==================== TAB 1: APPLICATIONS & DASHBOARD ==================== */}
         {activeTab === 'applications' && (
           <div>
+            {/* Walk-ins near me — main feature: tap to see walk-in drives near Bengaluru */}
+            <button
+              type="button"
+              onClick={() => setShowWalkins(true)}
+              className="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl bg-emerald-600 text-white shadow-sm mb-5 min-h-[56px]"
+            >
+              <span className="flex items-center gap-3 min-w-0">
+                <MapPin className="w-5 h-5 shrink-0" />
+                <span className="text-left min-w-0">
+                  <span className="block font-bold leading-tight">Walk-ins near me</span>
+                  <span className="block text-xs text-emerald-100 leading-tight">In-person drives near Bengaluru, found company by company</span>
+                </span>
+              </span>
+              <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-bold">
+                {walkins.length} {walkins.length === 1 ? 'drive' : 'drives'}
+              </span>
+            </button>
+
             {/* Top 6 KPI Stats Cards */}
             <section
               aria-label="Application Statistics"
@@ -3572,6 +3634,24 @@ export default function App() {
               {new Date(nowTick).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {formatTime12Hour(nowTick)}
             </div>
 
+            {/* Walk-ins near me — main feature: tap to see walk-in drives near Bengaluru */}
+            <button
+              type="button"
+              onClick={() => setShowWalkins(true)}
+              className="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-emerald-600 text-white shadow-sm min-h-[56px]"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <MapPin className="w-5 h-5 shrink-0" />
+                <span className="text-left min-w-0">
+                  <span className="block font-bold leading-tight">Walk-ins near me</span>
+                  <span className="block text-xs text-emerald-100 leading-tight">In-person drives near Bengaluru</span>
+                </span>
+              </span>
+              <span className="shrink-0 px-2 py-0.5 rounded-full bg-white/20 text-sm font-bold">
+                {walkins.length}
+              </span>
+            </button>
+
             {/* Stats — compact 2-column grid */}
             <section aria-label="Application statistics">
               <div className="grid grid-cols-2 gap-3">
@@ -4315,6 +4395,85 @@ export default function App() {
           </button>
         )}
       </div>
+        {/* ==================== WALK-INS NEAR ME (full-screen view) ==================== */}
+        {showWalkins && (
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f2f5f7] md:bg-stone-50">
+            <div className="max-w-3xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
+              <div className="flex items-center gap-3 mb-4">
+                <button
+                  type="button"
+                  onClick={() => setShowWalkins(false)}
+                  className="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-700 min-h-[44px] shadow-sm"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Back
+                </button>
+                <div className="min-w-0">
+                  <h2 className="font-bold text-slate-900 leading-tight">Walk-ins near me</h2>
+                  <p className="text-xs text-slate-500 leading-tight">
+                    In-person drives near Bengaluru · {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'}
+                  </p>
+                </div>
+              </div>
+
+              {sortedWalkins.length === 0 ? (
+                <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+                  <MapPin className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
+                  <h3 className="text-base font-bold text-slate-900">No walk-ins near you right now</h3>
+                  <p className="text-sm text-slate-500 mt-1.5">
+                    The engines scan companies daily — check back soon for new walk-in drives.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {sortedWalkins.map((w, i) => (
+                    <article key={`${w.company}-${w.date}-${i}`} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h3 className="font-bold text-slate-900 leading-tight">{w.company}</h3>
+                          <p className="text-sm text-slate-700 mt-0.5">{w.role}</p>
+                        </div>
+                        <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                          {formatReadableDate(w.date)}
+                        </span>
+                      </div>
+                      <div className="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <p className="flex items-start gap-2">
+                          <Calendar className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
+                          <span>{formatReadableDate(w.date)} · {w.time}</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
+                          <span>{w.venue}, {w.city}</span>
+                        </p>
+                        <p>
+                          <span className="font-semibold text-slate-700">Eligibility: </span>
+                          {w.eligibility}
+                        </p>
+                        {w.mustBring && (
+                          <p>
+                            <span className="font-semibold text-slate-700">Bring: </span>
+                            {w.mustBring}
+                          </p>
+                        )}
+                        <p className="text-xs text-slate-400">Source: {w.source}</p>
+                      </div>
+                      {w.city.trim().toLowerCase() !== 'bengaluru' && (
+                        <p className="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold">
+                          Travel needed — {w.city} is outside Bengaluru. In-person attendance is your decision; travel is never booked for you.
+                        </p>
+                      )}
+                      {w.notes && (
+                        <p className="mt-2 text-sm text-slate-500">{w.notes}</p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
       {/* ==================== MODAL 1: ADD / EDIT APPLICATION ==================== */}
       {appModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
