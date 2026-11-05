@@ -1,5 +1,6 @@
 import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
+import fs from 'fs';
 import path from 'path';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -664,6 +665,21 @@ app.get('/api/assessments', async (req: Request, res: Response) => {
   if (me) await claimLegacyRecordsIfOwner(me);
   const db = readDb();
   res.json(db.assessments.filter((s) => s.userId === userId));
+});
+
+// ==================== WALK-INS (shared list, not per-user) ====================
+// Walk-in drives found by the engines going through companies. Served from
+// server/data/walkins.json (committed to the repo, refreshed from the ledger).
+// Returns [] if the file is missing or unreadable — never an error.
+app.get('/api/walkins', (_req: Request, res: Response) => {
+  try {
+    const file = path.join(__dirname, '..', 'data', 'walkins.json');
+    const raw = fs.readFileSync(file, 'utf8');
+    const list = JSON.parse(raw);
+    res.json(Array.isArray(list) ? list : []);
+  } catch {
+    res.json([]);
+  }
 });
 
 app.post('/api/assessments', (req: Request, res: Response) => {
