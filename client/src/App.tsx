@@ -26,7 +26,6 @@ import {
   LogOut,
   MapPin,
   Navigation,
-  Compass,
 } from 'lucide-react';
 
 // ==================== JOBRADAR LOGO MARK ====================
@@ -4675,28 +4674,39 @@ export default function App() {
                 )}
               </div>
 
-              {/* Default walk-ins search animation: a 3D compass + GPS
-                  search while the live feed search runs on opening this
-                  view, so it is clear more drives are loading. */}
+              {/* Paper-plane loading animation (built in-house): a paper
+                  plane flies a dotted flight path while the live feed
+                  search runs, so it is clear more drives are loading. */}
               {walkinsRefreshing && (
                 <div className="flex flex-col items-center py-8 bg-white border border-slate-200 rounded-2xl mb-4 shadow-sm overflow-hidden">
-                  <div className="relative w-28 h-28" style={{ perspective: '700px' }}>
-                    {/* GPS signal rings — expanding outward */}
-                    <span className="absolute inset-0 rounded-full border-2 border-indigo-300 animate-ping" />
-                    <span className="absolute inset-0 rounded-full border-2 border-indigo-300 animate-ping" style={{ animationDelay: '0.8s' }} />
-                    <span className="absolute inset-3 rounded-full border border-indigo-200 animate-ping" style={{ animationDelay: '1.4s' }} />
-                    {/* Orbiting GPS satellite dot */}
-                    <div className="absolute inset-0 animate-spin" style={{ animationDuration: '2.4s' }}>
-                      <span className="absolute top-0 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-200" />
-                    </div>
-                    {/* 3D compass — tilted like a real compass lying flat, slowly turning as it searches */}
-                    <div className="absolute inset-0 flex items-center justify-center" style={{ transform: 'rotateX(55deg)' }}>
-                      <Compass className="w-16 h-16 text-indigo-600 animate-spin" style={{ animationDuration: '3s' }} />
-                    </div>
-                    {/* GPS centre fix dot */}
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 ring-4 ring-indigo-200 animate-pulse" />
-                    </span>
+                  <div className="relative w-28 h-28">
+                    <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+                      {/* Dotted flight path — slow orbit */}
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="#c7d2fe" strokeWidth="2" strokeDasharray="1 10" strokeLinecap="round">
+                        <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="14s" repeatCount="indefinite" />
+                      </circle>
+                      {/* Soft centre beacon */}
+                      <circle cx="60" cy="60" r="10" fill="#e0e7ff" />
+                      <circle cx="60" cy="60" r="4" fill="#4f46e5">
+                        <animate attributeName="r" values="3.5;5;3.5" dur="1.6s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="1;0.55;1" dur="1.6s" repeatCount="indefinite" />
+                      </circle>
+                      {/* Drifting cloud dots */}
+                      <circle cx="28" cy="34" r="3" fill="#a5b4fc">
+                        <animate attributeName="opacity" values="0.35;0.9;0.35" dur="2.2s" repeatCount="indefinite" />
+                      </circle>
+                      <circle cx="94" cy="88" r="2.5" fill="#a5b4fc">
+                        <animate attributeName="opacity" values="0.9;0.35;0.9" dur="2.2s" begin="0.7s" repeatCount="indefinite" />
+                      </circle>
+                      {/* Paper plane — flies the circular route, nose first */}
+                      <g>
+                        <animateMotion dur="3s" repeatCount="indefinite" rotate="auto" path="M 60 16 A 44 44 0 1 1 59.9 16" />
+                        <g transform="translate(-15,-10)">
+                          <path d="M 0 2 L 30 10 L 0 18 L 10 10 Z" fill="#6366f1" />
+                          <path d="M 10 10 L 30 10 L 0 18 Z" fill="#4338ca" />
+                        </g>
+                      </g>
+                    </svg>
                   </div>
                   <p className="text-sm font-bold text-slate-700 mt-4">Searching for walk-in drives across India…</p>
                   <p className="text-xs text-slate-500 mt-1">Checking Bengaluru, Hyderabad, Chennai and more</p>
