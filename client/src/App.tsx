@@ -486,7 +486,9 @@ export default function App() {
   // Kept separate from the curated list so a failed/empty live search never
   // wipes the saved drives; merged into sortedWalkins below.
   const [liveWalkins, setLiveWalkins] = useState<Walkin[]>([]);
-  const [walkinsRefreshing, setWalkinsRefreshing] = useState<boolean>(false);
+  // Starts true so the dashboard tile shows "…" from the very first paint
+  // (never a "0 drives" flash) until the live search completes.
+  const [walkinsRefreshing, setWalkinsRefreshing] = useState<boolean>(true);
   const [walkinsRefreshInfo, setWalkinsRefreshInfo] = useState<string>('');
   const [walkinsRefreshError, setWalkinsRefreshError] = useState<string>('');
   // Companies near me: location-based search (GET /api/companies/near).
