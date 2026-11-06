@@ -1093,7 +1093,8 @@
       "location": "Unknown",
       "platform": "Other",
       "dateApplied": "2026-10-30",
-      "status": "Applied"
+      "status": "Rejected",
+      "notes": "REJECTED 5 Nov 2026 17:20 IST (mail id 1a1ab8bd7e65347e, Req 2022196, 'unable to move you forward'; resume kept for future consideration; do not re-apply)."
     },
     {
       "company": "Codilar Technologies Pvt. Ltd.",
@@ -3695,6 +3696,600 @@
       "dateApplied": "2026-11-06",
       "status": "Applied",
       "notes": "Main 00:17; Naukri 051126031980; on-screen \"You have successfully applied to 'AI Scientist'\"; 0-4 yrs; via Naukri route (LinkedIn Easy Apply route HELD \u2014 corrupted \"hugdf*\" question)."
+    },
+    {
+      "company": "Caterpillar",
+      "role": "IT Analyst (Applications) R0000377078",
+      "location": "Bengaluru",
+      "platform": "Other",
+      "dateApplied": "2026-10-19",
+      "status": "Applied",
+      "notes": "Workday official portal; on-screen 'Application Submitted', status In Process, submitted 2026-10-19. Pre-Oct-29 row, individually adjudicated this run."
+    },
+    {
+      "company": "Akamai",
+      "role": "Software Engineer",
+      "location": "India",
+      "platform": "Other",
+      "dateApplied": "2026-10-20",
+      "status": "Applied",
+      "notes": "Portal-verified 6 Nov 2026: jobs.akamai.com My Applications \u2014 Applied 10/20/2026, Status: Under Consideration; counts to submission date per main ruling 18:09 IST 6 Nov."
+    },
+    {
+      "company": "Akamai",
+      "role": "Software Engineer",
+      "location": "India (Remote)",
+      "platform": "Other",
+      "dateApplied": "2026-10-21",
+      "status": "Applied",
+      "notes": "Portal-verified 6 Nov 2026: jobs.akamai.com My Applications \u2014 Applied 10/21/2026, Status: Under Consideration; counts to submission date per main ruling 18:04 IST 6 Nov."
+    },
+    {
+      "company": "Linedata",
+      "role": "Specialist - Python",
+      "location": "Unknown",
+      "platform": "Other",
+      "dateApplied": "2026-10-25",
+      "status": "Applied",
+      "notes": "Acknowledgement mail received; location not stated in mail. Pre-Oct-29 row, individually adjudicated this run."
+    },
+    {
+      "company": "MiPrep AI",
+      "role": "Back End Developer",
+      "location": "Remote",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-04",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 01:53; on-screen + My Jobs + Gmail 01:58 IST id 1a1a31921087d4ce, triple-confirmed; distinct role from prior Wellfound MiPrep intern-class skip."
+    },
+    {
+      "company": "Ample Softech System",
+      "role": "Software Test Engineer",
+      "location": "Nagpur/Pune/Mumbai",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-04",
+      "status": "Applied",
+      "notes": "Main engine cycle 12:17; Naukri 041126013795; on-screen + Applied badge."
+    },
+    {
+      "company": "Webvory",
+      "role": "E-commerce Reverse Engineer & AI Research Developer",
+      "location": "Mohali, Punjab",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Rejected",
+      "notes": "Indeed Agent Cycle 23:53 Phase 2; on-screen + My Jobs + Gmail 00:34:53 IST id 1a1ad1990d1b4b19; My Jobs flipped to 'Not selected by employer' 02:27 IST 6 Nov \u2014 automated location screen-out; submission counts, outcome rejection."
+    },
+    {
+      "company": "Limitscale",
+      "role": "Junior MERN Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 23:53 Phase 2; company-site on-page 'Your application has been submitted.'; posting dated 5 July 2026, verified live; on-screen evidence only, no confirmation mail yet."
+    },
+    {
+      "company": "Kviss Apparels Pvt Ltd",
+      "role": "AI GENERALIST",
+      "location": "West District, New Delhi, Delhi",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 23:53 Phase 2; on-screen + My Jobs 'Applied' + Gmail 01:52:08 IST id 1a1ad6042a481edc; mixed-duty caveat noted."
+    },
+    {
+      "company": "CRUX",
+      "role": "Python Backend developer",
+      "location": "Chennai",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn Agent Cycle 23:52; SmartRecruiters 'Application submitted!' + Gmail 00:49:22 IST id 1a1ad26c6c2b1f21; LinkedIn 4488004728; JD 'Experience: Freshers to 2 Years'. Review-pending flag from 6 Nov run now closed by confirmation."
+    },
+    {
+      "company": "Konrad",
+      "role": "MERN developer",
+      "location": "Gurgaon",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn Agent Cycle 23:52; konrad.com 'Thank you for applying!' + Gmail 01:52:15 IST id 1a1ad605aab1dfc0; LinkedIn 4485844459; JD entry level."
+    },
+    {
+      "company": "Konrad",
+      "role": "Mobile Developer (Entry Level)",
+      "location": "Gurgaon",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4485847406; konrad.com 'Thank you for applying!' + Gmail 01:54:20 IST id 1a1ad6243de63e33; JD entry level, no floor."
+    },
+    {
+      "company": "Konrad",
+      "role": "QA Engineer",
+      "location": "Gurgaon",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4485846417; konrad.com 'Thank you for applying!' + Gmail 01:55:16 IST id 1a1ad6320a395c7d; JD no years floor."
+    },
+    {
+      "company": "Konrad",
+      "role": "Android Developer",
+      "location": "Gurgaon",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn Agent Cycle 01:52; Greenhouse 'Thank you for applying!' + Gmail 02:09:16 IST id 1a1ad6fee23fbecb; LinkedIn 4485836853; JD no years floor."
+    },
+    {
+      "company": "Primesoft Solutions",
+      "role": "Associate Engineer",
+      "location": "Hyderabad",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 02:17 cycle; Naukri 081026024918; on-screen 'You have successfully applied'; JD 0-1 yrs."
+    },
+    {
+      "company": "Upswing Cognitive Hospitality Solutions",
+      "role": "LLM Test Engineer",
+      "location": "Pune",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 02:17 cycle; Naukri 031126028850; on-screen 'You have successfully applied'."
+    },
+    {
+      "company": "eAspire Technolabs Inc.",
+      "role": "Junior Qa Tester",
+      "location": "Surat",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 02:17 cycle; Naukri 041126013995; on-screen 'You have successfully applied'; JD explicit fresher 0-1 yr."
+    },
+    {
+      "company": "Saguna Consulting Services",
+      "role": "AI Developer",
+      "location": "Remote",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 02:17 cycle; Naukri 021126503069; company-site 'Thank you! Your submission has been received!'; JD 0-2 yrs."
+    },
+    {
+      "company": "QualityKiosk Technologies",
+      "role": "Test Engineer Trainee",
+      "location": "Mumbai",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 02:17 cycle; Naukri 051126025705; on-screen 'You have successfully applied'; JD 0-1 yrs."
+    },
+    {
+      "company": "Tech Mahindra Ltd.",
+      "role": "Test Engineer - Ahmedabad",
+      "location": "Ahmedabad",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 02:17 cycle; Naukri 301026029241; on-screen 'You have successfully applied'; JD 0 yrs."
+    },
+    {
+      "company": "AxonStack",
+      "role": "Software Engineer",
+      "location": "Kozhikode",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486904472; Easy Apply; Gmail 03:59:15 IST id 1a1add49f9e072ee; JD Entry level / Full-time."
+    },
+    {
+      "company": "Axe Consultancy And Security Services LLC",
+      "role": "Front End Developer",
+      "location": "Work From Home",
+      "platform": "Internshala",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Internshala 1791541976; on-screen + My Applications."
+    },
+    {
+      "company": "Blazetrail Fintech Solutions Private Limited",
+      "role": "Front End Developer",
+      "location": "Work From Home",
+      "platform": "Internshala",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Internshala 1791534733; on-screen + My Applications."
+    },
+    {
+      "company": "Utthunga Technologies Pvt. Ltd.",
+      "role": "DD/EDDL Developer - Trainee / Freshers",
+      "location": "Bengaluru",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri 301026505678; History 420 \u2192 421."
+    },
+    {
+      "company": "NCR Atleos",
+      "role": "SW Engineer II",
+      "location": "Hyderabad, Telangana",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 05:53; Easy Apply; on-screen + Gmail 06:20:49 IST id 1a1ae563facb9abc + My Jobs."
+    },
+    {
+      "company": "GLOBAL AUTO COMPONENTS",
+      "role": "Full Stack Application Developer",
+      "location": "Medavakkam, Chennai",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 05:53; Easy Apply; on-screen + Gmail 06:19:15 IST id 1a1ae54d0baa9aae + My Jobs."
+    },
+    {
+      "company": "Bluechip Solutions PPlus Pvt. Ltd.",
+      "role": "SQL Developer",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 07:53; on-screen + My Jobs + Gmail 08:14:09 IST id 1a1aebe03761cf4f."
+    },
+    {
+      "company": "Outcome School",
+      "role": "Junior Java Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486949202; Easy Apply; Gmail 08:02:50 IST id 1a1aeb3a38c14401."
+    },
+    {
+      "company": "VIKRAM GENUINE TECHNOLOGIES PRIVATE LIMITED",
+      "role": "Web Developer",
+      "location": "Kota",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486784659; Easy Apply; Gmail 08:03:30 IST id 1a1aeb43f31f7721."
+    },
+    {
+      "company": "Arting Digital Private Limited",
+      "role": "Python Developer+AI/ML",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed; CONFIRMED 6 Nov."
+    },
+    {
+      "company": "Pcloudy",
+      "role": "Trainee Quality Engineer \u2013 Test Automation",
+      "location": "Bengaluru, Karnataka",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed company-site; CONFIRMED 6 Nov."
+    },
+    {
+      "company": "FrameIQ",
+      "role": "Computer Vision / AI Engineer",
+      "location": "Pune / Remote",
+      "platform": "Wellfound",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Wellfound 4995193; CONFIRMED 6 Nov."
+    },
+    {
+      "company": "SAVA INFO SYSTEMS PVT LTD",
+      "role": "JavaScript Developer (0-3 Years)",
+      "location": "Ahmedabad",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486213162; Easy Apply; on-screen 'Application submitted' + Gmail 12:03:57 IST; JD fresher-to-3-yrs, JD-stated salary \u20b912,000\u201330,000/month."
+    },
+    {
+      "company": "Corvia Consulting",
+      "role": "Platform Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486930602; Easy Apply via Zoho ATS; on-screen 'Application submitted' + Gmail 12:08:42 IST; JD no years floor."
+    },
+    {
+      "company": "AR ROBOTICS INDIA PRIVATE LIMITED",
+      "role": "Full Stack Developer (MERN) & Digital Media",
+      "location": "Bhubaneswar, Odisha",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed; CONFIRMED 6 Nov."
+    },
+    {
+      "company": "SLB",
+      "role": "Full Stack Software Engineer",
+      "location": "Pune",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4485884128; SLB portal; on-screen 'Thank you for your application, Sasikumar!' + Gmail 12:52:24 IST id 1a1afbcbf01a7e42."
+    },
+    {
+      "company": "CYANAQ SYSTEMS",
+      "role": "PHP Developer",
+      "location": "Nagpur",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486210342; Easy Apply; Gmail 12:57:13 IST."
+    },
+    {
+      "company": "SharyX Voice AI",
+      "role": "Quality Engineer",
+      "location": "Coimbatore",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486973104; Easy Apply; Gmail 13:01:28 IST."
+    },
+    {
+      "company": "Roboto Studio",
+      "role": "Backend Developer",
+      "location": "Remote",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486759294; portal robotostudio.com/careers/backend-developer; on-screen 'Thank you for your application'; no Gmail confirmation as of 14:43 IST."
+    },
+    {
+      "company": "2COMS",
+      "role": "Junior Agentic Developer",
+      "location": "Kolkata",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri on-screen 'You have successfully applied'; main-engine cycle 14:17; Naukri 061126014515."
+    },
+    {
+      "company": "Bachao Paisa Services",
+      "role": "Full-Stack Web & App Developer",
+      "location": "Mohali",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri on-screen 'You have successfully applied'; main-engine cycle 14:17; Naukri 061126013678."
+    },
+    {
+      "company": "Nadrel Technologies",
+      "role": "Software Developer",
+      "location": "Amritsar, Punjab",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 15:53; Easy Apply; on-screen + Gmail 16:06:56 IST id 1a1b06edb66e5aa0 + My Jobs."
+    },
+    {
+      "company": "Fugetron IT Services Pvt Ltd",
+      "role": "Junior Python Developer",
+      "location": "Mumbai, Maharashtra",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 15:53; Easy Apply; on-screen + Gmail 16:08:03 IST id 1a1b06fe4b7f41a4 + My Jobs."
+    },
+    {
+      "company": "Soul Ai",
+      "role": "Junior Frontend Engineer (HTML/CSS)",
+      "location": "Gurugram",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main-engine cycle 16:17; Naukri 061126916601; on-screen 'successfully applied'."
+    },
+    {
+      "company": "Gartner",
+      "role": "Associate Data Analyst",
+      "location": "Gurgaon",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486964929; Workday Req 115506; on-screen 'Application Submitted' ~16:44 IST; Candidate Home 'My Applications' Active, status 'In Process', Date Submitted November 6, 2026."
+    },
+    {
+      "company": "Kavya Infoweb",
+      "role": "Frontend Developer",
+      "location": "Nagpur / Pune",
+      "platform": "Company site",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Company site; on-screen confirmation 6 Nov."
+    },
+    {
+      "company": "KeeMakr AI (KeeMakr.ai)",
+      "role": "Junior AI Engineer",
+      "location": "Remote",
+      "platform": "Company site",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Company site; on-screen + Gmail 17:09:03 IST id 1a1b0a7cebd95449."
+    },
+    {
+      "company": "IIM SKILLS",
+      "role": "Junior Full Stack Developer",
+      "location": "Noida",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 17:53; on-screen + My Jobs + Gmail 18:07:53 IST id 1a1b0dd976b999c4."
+    },
+    {
+      "company": "ZORRRO DELIVERY",
+      "role": "Junior React Native Developer",
+      "location": "Kolkata",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 17:53; on-screen + My Jobs + Gmail 18:08:31 IST id 1a1b0de2b97fc083."
+    },
+    {
+      "company": "System Engineering",
+      "role": "Data Analyst",
+      "location": "Noida, Uttar Pradesh",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4486977497; Easy Apply; on-screen 'Your application was sent to System Engineering!' + Gmail 19:01:41 IST id 1a1b10ed653e12f6; JD full-time, no experience floor."
+    },
+    {
+      "company": "Adoraxe",
+      "role": "Junior Software Engineer / Intern",
+      "location": "Mumbai",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 19:53; on-screen + My Jobs 'Applied' + Gmail 20:14:39 IST id 1a1b151ac5a31b0e; JD full-time governs over '/ Intern' title (Speedum precedent)."
+    },
+    {
+      "company": "Sundaram Finance",
+      "role": "Developer",
+      "location": "Chennai",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri 061126024324; on-screen 'You have successfully applied'; 0-1 yrs, '2026 passed candidates are eligible', Full Time Permanent."
+    },
+    {
+      "company": "Automationedge",
+      "role": "Software Development Engineer in Test (SDET)",
+      "location": "Pune",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri 061126501380; on-screen 'You have successfully applied'; 0-1 yr, '2025 and 2026 pass-outs are encouraged to apply', Full Time Permanent."
+    },
+    {
+      "company": "Crisil",
+      "role": "Associate Engineer-Gen AI (Management Trainee, AI)",
+      "location": "Pune",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri 160926501939; Crisil careers confirm page 'Thank You \u2014 Your profile got submited sucessfully'; 0-3 yrs, Full Time Permanent."
+    },
+    {
+      "company": "Soul Ai",
+      "role": "Junior Frontend Engineer (HTML/CSS)",
+      "location": "Kolkata",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Main 21:17 cycle; Naukri 061126918516; on-screen 'You have successfully applied'; distinct posting/city from counted Gurugram 061126916601."
+    },
+    {
+      "company": "AlgoUniversity",
+      "role": "Software Engineer (Fullstack/AI) - Work from Office",
+      "location": "Bengaluru, Karnataka",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4452976913; Y Combinator Work at a Startup; on-screen 'Your application was sent to AlgoUniversity!'; JD full-time, fresh graduates welcome."
+    },
+    {
+      "company": "Vutto",
+      "role": "Software Developer",
+      "location": "Gurgaon",
+      "platform": "Internshala",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Internshala 1793966171; My Applications 'Applied on 6 Nov '26'."
+    },
+    {
+      "company": "Perfecter.ai",
+      "role": "Junior Software Engineer, AI-Native Development",
+      "location": "Chennai",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri 061126025131; on-screen 'successfully applied'."
+    },
+    {
+      "company": "BCG X (Boston Consulting Group)",
+      "role": "Junior Engineers",
+      "location": "Gurugram / Noida / Delhi NCR",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "Naukri NVite 041126826460; on-screen 'successfully applied'."
+    },
+    {
+      "company": "Schneider Electric",
+      "role": "Energy Tech Accelerator Graduate Program",
+      "location": "Bangalore",
+      "platform": "Other",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "iCIMS job 139400; on-screen 'Your application was submitted successfully'; Dashboard Submissions ID 2026-139400, Status 'Received Submission'; owner-directed application."
+    },
+    {
+      "company": "Celonis",
+      "role": "Associate Deployment Engineer - Galaxy Graduate Program",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-06",
+      "status": "Applied",
+      "notes": "LinkedIn 4482550069; Greenhouse job 7665962003; on-screen 'Thank you for applying' + Gmail 22:15:24 IST id 1a1b1c031b1041d4; Galaxy Graduate Program, full-time. Duplicate caveat (29 Oct unattributed Celonis mail) ruled out by fleet audit 7 Nov 00:10 IST \u2014 counts."
+    },
+    {
+      "company": "EXL Service",
+      "role": "AI Engineer",
+      "location": "Gurugram, Haryana",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-07",
+      "status": "Applied",
+      "notes": "Indeed Agent Cycle 23:53; EXL My Applications 'Applied on 11/07/2026' Status 'Application Under Review' + Gmail 00:11:01 IST id 1a1b22a063c73432; Job ID 22118."
+    },
+    {
+      "company": "eGov Foundation",
+      "role": "AI Engineer \u2014 Innovation Lab",
+      "location": "Bengaluru",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-07",
+      "status": "Applied",
+      "notes": "LinkedIn 4477501637; JD 'Experience 0\u20132 years (freshers welcome)', 'Position Type: Full Time'; applied via JD's Google Form; on-screen 'Your response has been recorded.'; resume uploaded."
+    },
+    {
+      "company": "WonderBotz",
+      "role": "Junior AI Engineer",
+      "location": "Ahmedabad",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-07",
+      "status": "Applied",
+      "notes": "LinkedIn 4469179012; JazzHR; on-screen 'Your application has been received.'; Gmail 00:12:04 IST id 1a1b22affcdbdfa4; JD 0-3 years, Full-time."
+    },
+    {
+      "company": "HCLTech",
+      "role": "Generative AI Engineer",
+      "location": "Noida",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-07",
+      "status": "Applied",
+      "notes": "LinkedIn 4482484987; Easy Apply; on-screen 'Application submitted' + Gmail 00:13:22 IST id 1a1b22c2e368a007; JD 1\u20134 yrs BUT explicit fresher pathway \u2014 counted per LinkedIn 23:52 cycle adjudication (Marmeto-class exception)."
+    },
+    {
+      "company": "SLB",
+      "role": "Early Careers - Digital Technology",
+      "location": "Magrahat-II",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-07",
+      "status": "Applied",
+      "notes": "LinkedIn 4401622290; SLB careers job EF12070-en_US; on-screen 'Thank you for your application, Sasikumar!' + Gmail 00:15:14 IST id 1a1b22de7fd8e596; graduate program, no experience floor; distinct from counted SLB Full Stack Software Engineer Pune."
     }
   ],
   "assessments": [
@@ -3734,7 +4329,8 @@
       "deadline": "2026-11-07T09:00",
       "done": false,
       "title": "Dreams Soft walk-in (Visakhapatnam)",
-      "type": "Interview"
+      "type": "Interview",
+      "notes": "POSTPONED per company's own post (user told 12:19 IST 6 Nov not to travel); LinkedIn agent's 7 Nov 9\u201311 AM listing is stale. Owner-excluded from walk-ins; do not re-add to walkins.json."
     },
     {
       "company": "Volkswagen",
@@ -3912,6 +4508,39 @@
       "done": false,
       "completedAt": null,
       "notes": "Invite mail 15:24 IST 5 Nov (Ref 136672); timed Coding Assessment + Recorded Competency Video (owner-only, face/voice) + timed English Language Assessment; NO deadline/link in mail yet; accommodation form first. Actual invites follow."
+    },
+    {
+      "title": "Innoknowvex AI video assessment",
+      "company": "Innoknowvex",
+      "deadline": "2026-11-07T09:27",
+      "type": "Assessment",
+      "done": false,
+      "link": "https://internshala.com/student/screening_interview/3325552/",
+      "notes": "AI video interview invite, camera + mic, 10 min, one attempt; mail 09:27 IST 6 Nov id 1a1af00c41065bc4; owner-only; score applies to future applications."
+    },
+    {
+      "title": "Tech Tantra Jr. Software Developer virtual interview",
+      "company": "Tech Tantra Solution",
+      "deadline": "2026-11-07T09:00",
+      "type": "Interview",
+      "done": false,
+      "notes": "Sanatan Ray (Indeed 13:50 IST 6 Nov); owner confirmed; resume emailed to hr@techtantrasolution.com 6 Nov 14:15 IST (Gmail 1a1b009719116ef0); meeting link awaited; owner to sit."
+    },
+    {
+      "title": "Solace AI assignment",
+      "company": "Humanity Founders",
+      "deadline": "2026-11-09T11:59",
+      "type": "Take-home",
+      "done": false,
+      "notes": "Nikunj Bansal / Humanity Founders; 5 Nov 02:50 msg: build 3-page Solace AI hackathon landing page, due 9 Nov; 6 Nov read describes a hackathon judging platform (Loom + Notion spec), due Tuesday 11:59 AM \u2014 description/deadline conflict unresolved; links not joined, no reply."
+    },
+    {
+      "title": "Tradexa AI video interview",
+      "company": "Tradexa",
+      "deadline": "2026-11-07T04:12",
+      "type": "Assessment",
+      "done": false,
+      "notes": "Internshala skills assessment; AI video interview token expires ~04:12 IST 7 Nov; owner-only, camera/mic; owner told in main chat before midnight 6 Nov."
     }
   ],
   "referrals": [
@@ -5514,6 +6143,94 @@
       "notes": "Acceptance + follow-up sent 5 Nov 2026; replied 22:45 IST 5 Nov (referral-positive, pointed to TPW careers portal tpwsaksham.odoo.com/jobs, WFO Lucknow, asked about relocating); thank-you (comfortable relocating) + opinion ask sent 00:28 IST 6 Nov. TPW portal application queued for main-chat/applications-engine decision.",
       "role": "GET Developer Trainee",
       "stage": "Accepted"
+    },
+    {
+      "name": "Aashish Kumar Nayak",
+      "company": "Coherent Corp. (NOT Coherent Lab)",
+      "role": "Driver Development Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "Acceptance + follow-up sent 4 Nov 2026; first nudge sent 7 Nov 00:32 IST; reply awaited."
+    },
+    {
+      "name": "Mayuri Soundalkar",
+      "company": "RTAC (Real Time Applications Center)",
+      "role": "Android Application Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-04",
+      "notes": "Acceptance + follow-up sent 4 Nov 2026; first nudge sent 7 Nov 00:33 IST; reply awaited."
+    },
+    {
+      "name": "Swetapadma Mohanty",
+      "company": "StayHappy Solutions (Private Limited)",
+      "role": "Python Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-05",
+      "notes": "Acceptance + follow-up sent 5 Nov 2026; reply awaited."
+    },
+    {
+      "name": "Neeharika Jha",
+      "company": "FactWise",
+      "role": "Junior Backend Engineer",
+      "stage": "Closed",
+      "dateLastContact": "2026-11-06",
+      "notes": "Accepted 6 Nov; follow-up sent 6 Nov; replied 23:25 IST 6 Nov \u2014 left FactWise, redirected to Gosiya Shaikh; thread CLOSED."
+    },
+    {
+      "name": "Varun Malhotra",
+      "company": "Michelin",
+      "role": "Data Scientist",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; reply awaited."
+    },
+    {
+      "name": "Peer Mohamed",
+      "company": "AutoSec NextGen Systems",
+      "role": "React Native Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; salary answer sent 6 Nov 16:44 IST; reply awaited."
+    },
+    {
+      "name": "Shiva Kanchanapelli",
+      "company": "Health Data Max",
+      "role": "Healthcare AI Data Scientist",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; reply awaited."
+    },
+    {
+      "name": "Sanu Shifan",
+      "company": "NIFAMA",
+      "role": "Full Stack Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; reply awaited."
+    },
+    {
+      "name": "Kalash Bheda",
+      "company": "CRUX",
+      "role": "Python Backend Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; reply awaited."
+    },
+    {
+      "name": "Harleen Kaur",
+      "company": "Arting Digital",
+      "role": "Python Developer+AI/ML",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; reply awaited."
+    },
+    {
+      "name": "Rishabh Mathur",
+      "company": "Upswing Cognitive Hospitality Solutions",
+      "role": "LLM Test Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-06",
+      "notes": "Acceptance + follow-up sent 6 Nov 2026; reply awaited."
     }
   ]
 }
