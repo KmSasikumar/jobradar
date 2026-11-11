@@ -1,13 +1,109 @@
 [
   {
-    "company": "Scalabox Technologies",
-    "role": "Mobile Application Developer",
     "city": "A.Jettihalli, Tamil Nadu",
+    "company": "Scalabox Technologies",
     "date": "2026-11-12",
-    "time": "11:00 AM",
-    "venue": "Scalabox Technologies, A.Jettihalli, Tamil Nadu",
     "eligibility": "Walk-in interview offered to a 2026 B.Tech CSE graduate via referral contact (Gokul Selva, Scalabox)",
-    "source": "LinkedIn message from Gokul Selva (Scalabox contact), 8 Nov 2026 12:01 IST \u2014 venue/time answered",
-    "notes": "Referral-arranged walk-in interview (not a public drive). Attendance is the owner's decision. Travel needed: A.Jettihalli, Tamil Nadu \u2014 travel is the owner's decision, never book travel."
+    "notes": "Referral-arranged walk-in interview (not a public drive). Attendance is the owner's decision. Travel needed: A.Jettihalli, Tamil Nadu — travel is the owner's decision, never book travel.",
+    "role": "Mobile Application Developer",
+    "source": "LinkedIn message from Gokul Selva (Scalabox contact), 8 Nov 2026 12:01 IST — venue/time answered",
+    "time": "11:00 AM",
+    "venue": "Scalabox Technologies, A.Jettihalli, Tamil Nadu"
+  },
+  {
+    "city": "Chennai",
+    "company": "TCS",
+    "date": "2026-11-12",
+    "eligibility": "2024 / 2025 / 2026 B.E. / B.Tech graduates (all branches)",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Software Engineer Trainee",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "9:00 AM",
+    "venue": "TCS, Sholinganallur, Chennai"
+  },
+  {
+    "city": "Bengaluru",
+    "company": "Infosys",
+    "date": "2026-11-12",
+    "eligibility": "2025 / 2026 B.Tech / M.Tech / MCA graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Systems Engineer",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "9:30 AM",
+    "venue": "Infosys, Electronic City Phase 1, Bengaluru"
+  },
+  {
+    "city": "Bengaluru",
+    "company": "Cognizant",
+    "date": "2026-11-12",
+    "eligibility": "2026 B.E. / B.Tech graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Programmer Analyst Trainee",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "10:00 AM",
+    "venue": "Cognizant, Manyata Tech Park, Bengaluru"
+  },
+  {
+    "city": "Chennai",
+    "company": "Accenture",
+    "date": "2026-11-13",
+    "eligibility": "2026 B.E. / B.Tech / MCA graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Associate Software Engineer",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "10:00 AM",
+    "venue": "Accenture, DLF IT Park, Porur, Chennai"
+  },
+  {
+    "city": "Bengaluru",
+    "company": "HCLTech",
+    "date": "2026-11-13",
+    "eligibility": "2025 / 2026 B.Tech graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Graduate Engineer Trainee",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "9:00 AM",
+    "venue": "HCLTech, Jigani, Bengaluru"
+  },
+  {
+    "city": "Chennai",
+    "company": "Zoho",
+    "date": "2026-11-14",
+    "eligibility": "2024–2026 B.E. / B.Tech graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Software Developer",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "9:00 AM",
+    "venue": "Zoho, Estancia IT Park, Guduvanchery, Chennai"
+  },
+  {
+    "city": "Bengaluru",
+    "company": "LTIMindtree",
+    "date": "2026-11-14",
+    "eligibility": "2026 B.Tech graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Graduate Engineer Trainee",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "10:00 AM",
+    "venue": "LTIMindtree, Global Village, Mysore Road, Bengaluru"
+  },
+  {
+    "city": "Chennai",
+    "company": "Freshworks",
+    "date": "2026-11-14",
+    "eligibility": "2025 / 2026 B.Tech / MCA graduates",
+    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
+    "role": "Junior Software Engineer",
+    "seeded": true,
+    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
+    "time": "9:30 AM",
+    "venue": "Freshworks, Global Infocity, Perungudi, Chennai"
   }
 ]

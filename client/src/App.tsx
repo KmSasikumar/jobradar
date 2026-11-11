@@ -22,6 +22,7 @@ import {
   Copy,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   X,
   LogOut,
   MapPin,
@@ -35,7 +36,7 @@ function JobRadarMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 12 L12 3.5 A8.5 8.5 0 0 1 20.5 12 Z" fill="currentColor" />
+      <path d="M12 12 L12 3.5 A8.5 8.5 0 0 1 20.5 12 Z" fill="currentColor" className="radar-sweep" />
       <circle cx="12" cy="12" r="1.8" fill="currentColor" />
       <circle cx="6.5" cy="8" r="1.2" fill="currentColor" />
     </svg>
@@ -159,7 +160,15 @@ export interface Walkin {
   notes?: string;
   url?: string; // source post link (live feed results)
   live?: boolean; // true when this came from the live RSS search (Reload), not the curated list
+  seeded?: boolean; // true for the seeded sample drives (demo parity) — shown with a Sample pill, not ledger-verified
 }
+
+// Per-drive attendance status, stored per user in localStorage (the
+// walk-ins list itself is shared). Default: a past drive is Missed, any
+// other drive is Upcoming — one tap on a status pill changes it.
+export type WalkinStatus = 'Upcoming' | 'Attended' | 'Skipped' | 'Missed';
+
+const WALKIN_STATUSES: WalkinStatus[] = ['Upcoming', 'Attended', 'Skipped', 'Missed'];
 
 export interface ImportReport {
   applicationsAdded: number;
@@ -229,6 +238,13 @@ const PREP_SNIPPETS: Record<string, string> = {
 
 const CACHE_KEY = 'jobradar_api_cache_v2';
 const API_BASE = '/api';
+
+// v5 hardening (Lingguang demo fix, ported): no data query may hang
+// forever — every fetch gets an AbortController timeout and falls back
+// gracefully instead of leaving the app stuck on a loading screen.
+const API_TIMEOUT_MS = 15000; // default for all data queries
+const AUTH_TIMEOUT_MS = 10000; // sign-in check must never block first paint
+const LIVE_FETCH_TIMEOUT_MS = 45000; // walk-ins live search / companies-near fan out to many feeds
 
 // ==================== DATE & MATH HELPERS ====================
 function getLocalDateString(daysAgo = 0): string {
@@ -490,6 +506,15 @@ export default function App() {
   const [walkinsRefreshing, setWalkinsRefreshing] = useState<boolean>(true);
   const [walkinsRefreshInfo, setWalkinsRefreshInfo] = useState<string>('');
   const [walkinsRefreshError, setWalkinsRefreshError] = useState<string>('');
+  // Data-load failure banner: set when the live fetch fails (server down,
+  // timeout) so the page shows a visible retry entry at the top instead of
+  // failing silently on stale or empty data.
+  const [dataLoadError, setDataLoadError] = useState<boolean>(false);
+  // Per-drive walk-in status (Upcoming / Attended / Skipped / Missed),
+  // stored per user in localStorage — the walk-ins list itself is shared.
+  const [walkinStatuses, setWalkinStatuses] = useState<Record<string, WalkinStatus>>({});
+  const [walkinCityFilter, setWalkinCityFilter] = useState<'ALL' | 'Chennai' | 'Bengaluru'>('ALL');
+  const [walkinDateFilter, setWalkinDateFilter] = useState<'TODAY' | 'THIS_WEEK' | 'ALL'>('THIS_WEEK');
   // Companies near me: location-based search (GET /api/companies/near).
   // Takes the user's location, finds companies near them, checks each for
   // openings (ATS board + feed mentions), and shows near ones on top.
@@ -518,13 +543,19 @@ export default function App() {
   const [showAllReferrals, setShowAllReferrals] = useState<boolean>(false);
   const [showAllDeadlines, setShowAllDeadlines] = useState<boolean>(false);
   const [showAllRadar, setShowAllRadar] = useState<boolean>(false);
+  // Load-more in 60s (reference pattern): once expanded, older items
+  // appear 60 at a time instead of rendering a 600-row list at once.
+  const [appExpandedCount, setAppExpandedCount] = useState<number>(60);
+  const [refExpandedCount, setRefExpandedCount] = useState<number>(60);
 
   // Collapse back to the last 7 days whenever the filters change.
   useEffect(() => {
     setShowAllApplications(false);
+    setAppExpandedCount(60);
   }, [searchQuery, filterStatus, filterPlatform, filterWorkType, filterDateFrom, filterDateTo, sortOrder]);
   useEffect(() => {
     setShowAllReferrals(false);
+    setRefExpandedCount(60);
   }, [referralSearch, referralStageFilter, referralSort]);
 
   // Modals State
@@ -626,24 +657,38 @@ export default function App() {
   };
 
   // Authenticated API calls: attach the session token; a 401 ends the session.
-  const apiFetch = useCallback(async (url: string, init: RequestInit = {}) => {
+  // Every call carries an AbortController timeout (default 15s) — a hung
+  // request aborts instead of hanging the page forever; callers fall back
+  // to cache / empty state / an error message on abort.
+  const apiFetch = useCallback(async (url: string, init: RequestInit = {}, timeoutMs: number = API_TIMEOUT_MS) => {
     const token = localStorage.getItem('jobradar_token') || '';
-    const res = await fetch(url, {
-      ...init,
-      headers: {
-        ...(init.headers || {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-    if (res.status === 401) {
-      localStorage.removeItem('jobradar_token');
-      localStorage.removeItem('jobradar_user_id');
-      setCurrentUser(null);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        ...init,
+        signal: init.signal ?? ctrl.signal,
+        headers: {
+          ...(init.headers || {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      if (res.status === 401) {
+        localStorage.removeItem('jobradar_token');
+        localStorage.removeItem('jobradar_user_id');
+        setCurrentUser(null);
+      }
+      return res;
+    } finally {
+      clearTimeout(timer);
     }
-    return res;
   }, []);
 
   // Initial fetch from Express REST API (with fallback to empty/cached state when previewed standalone)
+  // v5 render-early: each list loads on its own and paints the moment it
+  // arrives — a slow or failed list never holds the other two hostage, and
+  // a failed list falls back to its own cached copy (never a blank page).
+  // A failure anywhere sets dataLoadError, which shows the retry banner.
   const fetchFromBackend = useCallback(async () => {
     // Walk-ins are a shared list (not per-user); fetch them separately so a
     // missing endpoint never blocks the applications/referrals/assessments load.
@@ -657,56 +702,81 @@ export default function App() {
       .catch(() => {
         // Leave walk-ins empty; the empty state covers it.
       });
-    try {
-      const [appsRes, refsRes, asmtsRes] = await Promise.all([
-        apiFetch(`${API_BASE}/applications`),
-        apiFetch(`${API_BASE}/referrals`),
-        apiFetch(`${API_BASE}/assessments`),
-      ]);
-      if (
-        appsRes.status === 401 ||
-        refsRes.status === 401 ||
-        asmtsRes.status === 401
-      ) {
-        // Session ended: never fall back to cached data for a signed-out user.
-        setApplications([]);
-        setReferrals([]);
-        setAssessments([]);
-        setApiConnected(false);
-        return;
-      }
-      if (appsRes.ok && refsRes.ok && asmtsRes.ok) {
-        const [appsData, refsData, asmtsData] = await Promise.all([
-          appsRes.json(),
-          refsRes.json(),
-          asmtsRes.json(),
-        ]);
-        setApplications(Array.isArray(appsData) ? appsData : []);
-        setReferrals(Array.isArray(refsData) ? refsData : []);
-        setAssessments(Array.isArray(asmtsData) ? asmtsData : []);
-        setApiConnected(true);
-        syncCache(appsData, refsData, asmtsData);
-        return;
-      }
-    } catch {
-      // Backend server not reachable in static preview; read from cache or start empty
-    }
 
-    setApiConnected(false);
-    try {
-      const raw = localStorage.getItem(cacheKeyFor());
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        setApplications(Array.isArray(parsed.applications) ? parsed.applications : []);
-        setReferrals(Array.isArray(parsed.referrals) ? parsed.referrals : []);
-        setAssessments(Array.isArray(parsed.assessments) ? parsed.assessments : []);
-      }
-    } catch {
-      // Start with clean empty arrays
+    const loadList = (
+      endpoint: 'applications' | 'referrals' | 'assessments',
+      setter: (items: any[]) => void
+    ): Promise<'ok' | 'error' | 'unauthorized'> =>
+      apiFetch(`${API_BASE}/${endpoint}`)
+        .then(async (res) => {
+          if (res.status === 401) return 'unauthorized' as const;
+          if (!res.ok) return 'error' as const;
+          const data = await res.json();
+          setter(Array.isArray(data) ? data : []);
+          return 'ok' as const;
+        })
+        .catch(() => {
+          // Backend not reachable (or timed out): fall back to this list's
+          // cached copy so the page still shows data instead of empty.
+          try {
+            const raw = localStorage.getItem(cacheKeyFor());
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              const cached = parsed[endpoint];
+              if (Array.isArray(cached)) setter(cached);
+            }
+          } catch {
+            // Start with a clean empty list
+          }
+          return 'error' as const;
+        });
+
+    const results = await Promise.all([
+      loadList('applications', setApplications),
+      loadList('referrals', setReferrals),
+      loadList('assessments', setAssessments),
+    ]);
+
+    if (results.includes('unauthorized')) {
+      // Session ended: never fall back to cached data for a signed-out user.
+      setApplications([]);
+      setReferrals([]);
+      setAssessments([]);
+      setApiConnected(false);
+      setDataLoadError(false);
+      return;
     }
-  }, [syncCache, apiFetch]);
+    if (results.every((r) => r === 'ok')) {
+      setApiConnected(true);
+      setDataLoadError(false);
+    } else {
+      // At least one list failed: show the data we have (live + cached)
+      // and the retry banner at the top instead of failing silently.
+      setApiConnected(false);
+      setDataLoadError(true);
+    }
+  }, [apiFetch]);
+
+  // Keep the offline cache fresh from COMPLETE live loads only
+  // (apiConnected): writing on every change would overwrite good cache
+  // with partial data while a reload is still in flight (e.g. one list
+  // hanging on its timeout) — exactly the stale-cache loss this guards.
+  // Guarded to a signed-in user so a sign-out never overwrites good cache
+  // with empty lists.
+  useEffect(() => {
+    if (!currentUser || !apiConnected) return;
+    syncCache(applications, referrals, assessments);
+  }, [applications, referrals, assessments, currentUser, apiConnected, syncCache]);
+
+  const retryLoad = useCallback(() => {
+    setDataLoadError(false);
+    fetchFromBackend();
+  }, [fetchFromBackend]);
 
   // Validate a saved session on load, then load data only for a signed-in user.
+  // The check carries a 10s timeout: a hung auth call must never leave the
+  // app stuck on the loading screen — on timeout the sign-in screen renders
+  // and the user can retry once the server is warm.
   useEffect(() => {
     const token = localStorage.getItem('jobradar_token');
     if (!token) {
@@ -715,7 +785,7 @@ export default function App() {
     }
     apiFetch(`${API_BASE}/auth/me`, {
       headers: { Authorization: `Bearer ${token}` },
-    })
+    }, AUTH_TIMEOUT_MS)
       .then(async (res) => {
         if (res.ok) {
           const me = await res.json();
@@ -1177,12 +1247,25 @@ export default function App() {
       }),
     [filteredApplications]
   );
-  const visibleApplications =
-    !applicationsCollapseApplies || showAllApplications
-      ? filteredApplications
+  // Older applications (7+ days) — shown in 60s behind the "Show all"
+  // expander (reference load-more pattern), so a 600-row list never
+  // renders at once.
+  const olderApplications = useMemo(
+    () =>
+      filteredApplications.filter((a) => getDaysSince(a.dateApplied) >= 7),
+    [filteredApplications]
+  );
+  const visibleApplications = !applicationsCollapseApplies
+    ? filteredApplications
+    : showAllApplications
+      ? [...recentApplications, ...olderApplications.slice(0, appExpandedCount)]
       : recentApplications;
   const hiddenApplicationsCount =
     filteredApplications.length - visibleApplications.length;
+  const rejectedCount = useMemo(
+    () => applications.filter((a) => a.status === 'Rejected').length,
+    [applications]
+  );
 
   // Recent-first referrals: contacts touched in the last 7 days show by
   // default, so the list is never empty while today's data is still being
@@ -1205,7 +1288,9 @@ export default function App() {
     setWalkinsRefreshing(true);
     setWalkinsRefreshError('');
     try {
-      const r = await apiFetch(`${API_BASE}/walkins/refresh${force ? '?force=true' : ''}`, { method: 'POST' });
+      // 45s timeout: the server fans out to 11 feeds — a hung feed must
+      // end in the empty-state error below, never in a forever spinner.
+      const r = await apiFetch(`${API_BASE}/walkins/refresh${force ? '?force=true' : ''}`, { method: 'POST' }, LIVE_FETCH_TIMEOUT_MS);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       const live: Walkin[] = Array.isArray(d?.results) ? d.results : [];
@@ -1253,7 +1338,9 @@ export default function App() {
     setNearError('');
     setNearExpanded(true); // open the bar at once so the search animation shows
     try {
-      const r = await apiFetch(`${API_BASE}/companies/near?lat=${lat}&lng=${lng}&radiusKm=30`);
+      // 45s timeout: the server reverse-geocodes and fans out to ATS boards
+      // and feeds — a hung call must end in the error state, never spin forever.
+      const r = await apiFetch(`${API_BASE}/companies/near?lat=${lat}&lng=${lng}&radiusKm=30`, {}, LIVE_FETCH_TIMEOUT_MS);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       setUserLoc({ lat, lng, city: d?.city || '' });
@@ -1305,9 +1392,105 @@ export default function App() {
       return a.date.localeCompare(b.date);
     });
   }, [walkins, liveWalkins]);
-  const visibleReferrals =
-    !referralsCollapseApplies || showAllReferrals
-      ? filteredReferrals
+
+  // Walk-in attendance status: keyed per drive (company + date), stored per
+  // user in localStorage. A drive whose date has passed defaults to Missed,
+  // anything else defaults to Upcoming; one tap on a status pill overrides.
+  const walkinStatusKey = (w: Walkin) =>
+    `${w.company.trim().toLowerCase()}|${w.date}`;
+  const walkinStatusStorageKey = () => {
+    const uid = localStorage.getItem('jobradar_user_id') || 'anon';
+    return `jobradar_walkin_status_${uid}`;
+  };
+  const getWalkinStatus = useCallback(
+    (w: Walkin): WalkinStatus => {
+      const saved = walkinStatuses[walkinStatusKey(w)];
+      if (saved) return saved;
+      return getDaysSince(w.date) > 0 ? 'Missed' : 'Upcoming';
+    },
+    [walkinStatuses]
+  );
+  const setWalkinStatus = useCallback((w: Walkin, status: WalkinStatus) => {
+    setWalkinStatuses((prev) => ({ ...prev, [walkinStatusKey(w)]: status }));
+  }, []);
+
+  useEffect(() => {
+    if (!currentUser) {
+      setWalkinStatuses({});
+      return;
+    }
+    try {
+      const raw = localStorage.getItem(walkinStatusStorageKey());
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') setWalkinStatuses(parsed);
+      }
+    } catch {
+      // Start with no saved statuses; defaults apply
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    try {
+      localStorage.setItem(walkinStatusStorageKey(), JSON.stringify(walkinStatuses));
+    } catch {
+      // Ignore storage errors in sandboxed iframes
+    }
+  }, [walkinStatuses, currentUser]);
+
+  // "Walk-ins this week" — derived from the merged drive list (curated +
+  // live), today through the next 6 days. The dashboard stat card reads
+  // this, never a hand-updated number.
+  const walkinsThisWeek = useMemo(() => {
+    return sortedWalkins.filter((w) => {
+      const daysTo = -getDaysSince(w.date);
+      return daysTo >= 0 && daysTo < 7;
+    }).length;
+  }, [sortedWalkins]);
+
+  // Walk-ins view filters: city (Chennai / Bengaluru / All) and date
+  // (Today / This Week / All). Counts on the pills are derived from the
+  // merged list, so they always match what the list can show.
+  const walkinCityCounts = useMemo(() => {
+    const counts = { ALL: sortedWalkins.length, Chennai: 0, Bengaluru: 0 };
+    sortedWalkins.forEach((w) => {
+      const city = w.city.trim().toLowerCase();
+      if (city.includes('chennai')) counts.Chennai += 1;
+      if (city.includes('bengaluru')) counts.Bengaluru += 1;
+    });
+    return counts;
+  }, [sortedWalkins]);
+  const walkinDateCounts = useMemo(() => {
+    const counts = { TODAY: 0, THIS_WEEK: 0, ALL: sortedWalkins.length };
+    sortedWalkins.forEach((w) => {
+      const daysTo = -getDaysSince(w.date);
+      if (daysTo === 0) counts.TODAY += 1;
+      if (daysTo >= 0 && daysTo < 7) counts.THIS_WEEK += 1;
+    });
+    return counts;
+  }, [sortedWalkins]);
+  const filteredWalkins = useMemo(() => {
+    return sortedWalkins.filter((w) => {
+      if (walkinCityFilter !== 'ALL') {
+        const city = w.city.trim().toLowerCase();
+        if (!city.includes(walkinCityFilter.toLowerCase())) return false;
+      }
+      const daysTo = -getDaysSince(w.date);
+      if (walkinDateFilter === 'TODAY' && daysTo !== 0) return false;
+      if (walkinDateFilter === 'THIS_WEEK' && !(daysTo >= 0 && daysTo < 7)) return false;
+      return true;
+    });
+  }, [sortedWalkins, walkinCityFilter, walkinDateFilter]);
+  const olderReferrals = useMemo(
+    () =>
+      filteredReferrals.filter((ref) => getDaysSince(ref.dateLastContact) >= 7),
+    [filteredReferrals]
+  );
+  const visibleReferrals = !referralsCollapseApplies
+    ? filteredReferrals
+    : showAllReferrals
+      ? [...recentReferrals, ...olderReferrals.slice(0, refExpandedCount)]
       : recentReferrals;
   const hiddenReferralsCount =
     filteredReferrals.length - visibleReferrals.length;
@@ -2097,6 +2280,123 @@ export default function App() {
     [referrals, isReferralNudgeDue]
   );
 
+  // ---- Design-reference panels: 7-day bar chart + "Needs you" ----
+  // Every count derives from the record arrays (never typed by hand).
+  const weeklyBars = useMemo(() => {
+    const days: { date: string; label: string; count: number; isToday: boolean }[] = [];
+    for (let d = 6; d >= 0; d--) {
+      const dateStr = getLocalDateString(d);
+      const count = applications.filter(
+        (a) => String(a.dateApplied).slice(0, 10) === dateStr
+      ).length;
+      const dt = new Date();
+      dt.setDate(dt.getDate() - d);
+      days.push({
+        date: dateStr,
+        label: d === 0 ? 'Today' : dt.toLocaleDateString('en-IN', { weekday: 'short' }),
+        count,
+        isToday: d === 0,
+      });
+    }
+    return days;
+  }, [applications]);
+  const weeklyBarsMax = Math.max(...weeklyBars.map((b) => b.count), 1);
+
+  // Deep-link helpers for the clickable stat cards and the "Needs you" rows.
+  const scrollToApplicationsList = useCallback(() => {
+    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+  const scrollToDeadlines = useCallback(() => {
+    const el =
+      document.getElementById('deadlines-panel') ||
+      document.getElementById('deadlines-panel-mobile');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+  const goToApplicationsFilter = useCallback((status: string) => {
+    setFilterStatus(status);
+    setActiveTab('applications');
+    setTimeout(scrollToApplicationsList, 60);
+  }, [scrollToApplicationsList]);
+  const goToReferralsNudge = useCallback(() => {
+    setReferralStageFilter('NUDGE');
+    setActiveTab('referrals');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const needsYou = useMemo(() => {
+    const rows: { key: string; count: number; text: string; warn: boolean; onClick: () => void }[] = [
+      {
+        key: 'overdue',
+        count: combinedDeadlines.overdueCount,
+        text: combinedDeadlines.overdueCount === 1 ? 'assessment is past its deadline' : 'assessments are past their deadline',
+        warn: true,
+        onClick: scrollToDeadlines,
+      },
+      {
+        key: 'nudge',
+        count: referralNudgeCount,
+        text: referralNudgeCount === 1 ? 'referral needs a nudge' : 'referrals need a nudge',
+        warn: false,
+        onClick: goToReferralsNudge,
+      },
+      {
+        key: 'stuck',
+        count: followUpRadarApps.length,
+        text: followUpRadarApps.length === 1 ? 'open application is 7+ days old' : 'open applications are 7+ days old',
+        warn: true,
+        onClick: () => goToApplicationsFilter('FOLLOWUP'),
+      },
+    ];
+    return rows;
+  }, [combinedDeadlines.overdueCount, referralNudgeCount, followUpRadarApps.length, scrollToDeadlines, goToReferralsNudge, goToApplicationsFilter]);
+
+  const needsYouTotal = needsYou.reduce((sum, r) => sum + r.count, 0);
+
+  // Hash routing (reference): #applications / #referrals / #schema / #walkins.
+  // On load the hash picks the initial tab; afterwards the hash follows the
+  // current tab so a refresh or a shared link lands on the same screen.
+  // The hashchange listener covers same-document hash changes (pasted link,
+  // back/forward) without a reload.
+  useEffect(() => {
+    const readHash = () => {
+      const hash = (window.location.hash || '').replace('#', '');
+      if (hash === 'applications' || hash === 'referrals' || hash === 'schema') {
+        setActiveTab(hash);
+      } else if (hash === 'walkins') {
+        setShowWalkins(true);
+      }
+    };
+    readHash();
+    window.addEventListener('hashchange', readHash);
+    return () => window.removeEventListener('hashchange', readHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    try {
+      history.replaceState(null, '', showWalkins ? '#walkins' : `#${activeTab}`);
+    } catch {
+      // History unavailable (embedded webview) — the tab state still works.
+    }
+  }, [activeTab, showWalkins]);
+
+  // Arrow-key tab navigation (reference): Left/Right cycles the three tabs.
+  const TAB_ORDER: Array<'applications' | 'referrals' | 'schema'> = ['applications', 'referrals', 'schema'];
+  const onTabKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const buttons = Array.from(
+      e.currentTarget.querySelectorAll<HTMLButtonElement>('[data-tab]')
+    ).filter((b) => TAB_ORDER.includes(b.getAttribute('data-tab') as 'applications' | 'referrals' | 'schema'));
+    if (buttons.length === 0) return;
+    const currentIdx = buttons.findIndex((b) => b.getAttribute('data-tab') === activeTab);
+    const nextIdx = e.key === 'ArrowRight'
+      ? (currentIdx + 1) % buttons.length
+      : (currentIdx - 1 + buttons.length) % buttons.length;
+    const nextTab = buttons[nextIdx].getAttribute('data-tab') as 'applications' | 'referrals' | 'schema';
+    setActiveTab(nextTab);
+    buttons[nextIdx].focus();
+  };
+
   // ==================== RENDER ====================
   // ==================== AUTH: SIGN UP / SIGN IN ====================
   const handleAuthSubmit = async (e: React.FormEvent) => {
@@ -2115,11 +2415,21 @@ export default function App() {
               password: authPassword,
             }
           : { email: authEmail, password: authPassword };
-      const res = await fetch(`${API_BASE}${endpoint}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
+      // Sign-in/sign-up also times out (20s) instead of hanging forever on
+      // a cold server — the error below tells the user to retry.
+      const authCtrl = new AbortController();
+      const authTimer = setTimeout(() => authCtrl.abort(), 20000);
+      let res: Response;
+      try {
+        res = await fetch(`${API_BASE}${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: authCtrl.signal,
+        });
+      } finally {
+        clearTimeout(authTimer);
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setAuthError(data.error || 'Something went wrong. Try again.');
@@ -2322,8 +2632,88 @@ export default function App() {
     { method: 'GET', endpoint: '/api/export', desc: 'Export full database as JSON' },
   ];
 
+  // ---- Design-reference panels (shared by the desktop + mobile trees) ----
+  // "Last seven days" bar chart — applications per day, derived from the
+  // records; today is the solid teal bar. "Needs you" — the three things
+  // that need clearing, each deep-linking into the filtered view.
+  const renderWeeklyBarsPanel = () => (
+    <section
+      aria-label="Last seven days"
+      className="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm"
+    >
+      <div className="flex items-baseline justify-between gap-2 mb-3">
+        <h2 className="font-display text-base font-semibold text-stone-900">Last seven days</h2>
+        <span className="text-xs text-stone-500">{stats.appliedThisWeek} applications</span>
+      </div>
+      <div className="flex items-stretch gap-1.5">
+        {weeklyBars.map((b) => (
+          <div key={b.date} className="flex-1 flex flex-col items-center gap-1">
+            <span className={`text-xs font-mono ${b.isToday ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.count}</span>
+            <div className="h-20 w-full flex items-end justify-center">
+              <div
+                className={`w-full max-w-[30px] rounded-t-md ${b.isToday ? 'bg-emerald-600' : 'bg-emerald-600/40'}`}
+                style={{ height: `${Math.max(4, Math.round((b.count / weeklyBarsMax) * 100))}%` }}
+              />
+            </div>
+            <span className={`text-[11px] uppercase tracking-wide ${b.isToday ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
+  const renderNeedsYouPanel = () => (
+    <section
+      aria-label="Needs you"
+      className="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm"
+    >
+      <div className="flex items-baseline justify-between gap-2 mb-1">
+        <h2 className="font-display text-base font-semibold text-stone-900">Needs you</h2>
+        <span className="text-xs text-stone-500">
+          {needsYouTotal === 0 ? 'All clear' : `${needsYouTotal} ${needsYouTotal === 1 ? 'thing' : 'things'} to clear`}
+        </span>
+      </div>
+      {needsYouTotal === 0 ? (
+        <p className="text-sm text-stone-500 py-2">All clear — nothing needs you right now.</p>
+      ) : (
+        <div className="divide-y divide-stone-200">
+          {needsYou.map((n) => (
+            <button
+              key={n.key}
+              type="button"
+              onClick={n.onClick}
+              className="w-full flex items-center gap-3 py-2.5 text-left group"
+            >
+              <span className={`font-display text-lg font-semibold tabular-nums ${n.warn ? 'text-rose-700' : 'text-emerald-700'}`}>{n.count}</span>
+              <span className="flex-1 text-sm text-stone-700 group-hover:underline underline-offset-2">{n.text}</span>
+              <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-emerald-700 shrink-0" />
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
+      {/* Data-load failure banner: when the live fetch fails (server down or
+          timed out), the page still renders from cache / empty state — and
+          this retry entry sits at the top instead of failing silently. */}
+      {dataLoadError && (
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-amber-50 border-b border-amber-200 text-amber-900 text-sm">
+          <span className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            Couldn&apos;t reach the server — showing saved data. Tap Retry to reload.
+          </span>
+          <button
+            type="button"
+            onClick={retryLoad}
+            className="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white min-h-[36px]"
+          >
+            Retry
+          </button>
+        </div>
+      )}
       {/* ==================== DESKTOP — UNCHANGED, md AND UP ONLY ==================== */}
       <div className="hidden md:block">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-8">
@@ -2417,11 +2807,18 @@ export default function App() {
           </div>
         </header>
 
-        {/* Primary Navigation Tabs */}
-        <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 mb-5">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Primary Navigation Tabs — sticky blurred topbar (reference);
+            role="tablist" + aria-selected + arrow-key cycling. */}
+        <nav
+          className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 pt-2 mb-5 bg-stone-50/85 backdrop-blur-md"
+          onKeyDown={onTabKeyDown}
+        >
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Screens">
             <button
               type="button"
+              role="tab"
+              data-tab="applications"
+              aria-selected={activeTab === 'applications'}
               onClick={() => setActiveTab('applications')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
                 activeTab === 'applications'
@@ -2438,6 +2835,9 @@ export default function App() {
 
             <button
               type="button"
+              role="tab"
+              data-tab="referrals"
+              aria-selected={activeTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
                 activeTab === 'referrals'
@@ -2459,6 +2859,28 @@ export default function App() {
 
             <button
               type="button"
+              role="tab"
+              data-tab="walkins"
+              aria-selected={showWalkins}
+              onClick={() => setShowWalkins(true)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
+                showWalkins
+                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
+                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
+              }`}
+            >
+              <MapPin className="w-4 h-4" />
+              Walk-ins
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-stone-200 text-stone-800">
+                {sortedWalkins.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-tab="schema"
+              aria-selected={activeTab === 'schema'}
               onClick={() => setActiveTab('schema')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
                 activeTab === 'schema'
@@ -2520,7 +2942,7 @@ export default function App() {
             {/* Top 6 KPI Stats Cards */}
             <section
               aria-label="Application Statistics"
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-5"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3.5 mb-5"
             >
               <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-800">
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
@@ -2544,7 +2966,13 @@ export default function App() {
                 <div className="text-xs text-stone-500 mt-1">Last 7 days velocity</div>
               </div>
 
-              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-amber-700">
+              <button
+                type="button"
+                onClick={() => goToApplicationsFilter('Assessment')}
+                aria-label="Show applications in assessment"
+                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-amber-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   In-Assessment
                 </div>
@@ -2552,9 +2980,15 @@ export default function App() {
                   {stats.inAssessment}
                 </div>
                 <div className="text-xs text-stone-500 mt-1">OA / Coding / Take-home</div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-purple-700">
+              <button
+                type="button"
+                onClick={() => goToApplicationsFilter('Interview')}
+                aria-label="Show applications in interview"
+                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-purple-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Interviews
                 </div>
@@ -2562,9 +2996,15 @@ export default function App() {
                   {stats.interviews}
                 </div>
                 <div className="text-xs text-stone-500 mt-1">Tech &amp; HR rounds</div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-700">
+              <button
+                type="button"
+                onClick={() => goToApplicationsFilter('Offer')}
+                aria-label="Show applications with offers"
+                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                   Offers
                 </div>
@@ -2572,7 +3012,7 @@ export default function App() {
                   {stats.offers}
                 </div>
                 <div className="text-xs text-stone-500 mt-1">Full-time IT offers</div>
-              </div>
+              </button>
 
               <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-pink-500">
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
@@ -2585,6 +3025,27 @@ export default function App() {
                   {stats.movedPastApplied} of {stats.total} moved past Applied
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setWalkinDateFilter('THIS_WEEK');
+                  setShowWalkins(true);
+                }}
+                aria-label="Show walk-in drives this week"
+                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-indigo-600 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
+                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                  Walk-ins this week
+                </div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
+                  {walkinsThisWeek}
+                </div>
+                <div className="text-xs text-stone-500 mt-1">
+                  In-person drives · next 7 days
+                </div>
+              </button>
             </section>
 
             {/* Weekly Summary Card ("This Week") */}
@@ -2667,8 +3128,15 @@ export default function App() {
               </div>
             </section>
 
+            {/* Last seven days + Needs you (design reference) */}
+            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-3.5 mb-5">
+              {renderWeeklyBarsPanel()}
+              {renderNeedsYouPanel()}
+            </div>
+
             {/* Assessments & Deadlines Panel */}
             <section
+              id="deadlines-panel"
               aria-label="Assessments and Deadlines Panel"
               className={`rounded-2xl p-5 mb-5 border shadow-lg ${
                 combinedDeadlines.overdueCount > 0
@@ -2959,6 +3427,7 @@ export default function App() {
 
             {/* Search + Platform + Status + WorkType + Date Range Filter Bar */}
             <section
+              id="applications-list"
               aria-label="Search and Filters"
               className="rounded-2xl bg-white border border-stone-200 p-4 sm:p-5 mb-5 space-y-3.5"
             >
@@ -3064,12 +3533,18 @@ export default function App() {
                     filteredApplications.length > visibleApplications.length
                       ? " — last 7 days"
                       : ''}
+                    {filterStatus === 'ALL' && rejectedCount > 0
+                      ? ` · ${rejectedCount} rejected hidden`
+                      : ''}
                   </span>
                   {applicationsCollapseApplies &&
                     filteredApplications.length > recentApplications.length && (
                       <button
                         type="button"
-                        onClick={() => setShowAllApplications((prev) => !prev)}
+                        onClick={() => {
+                          if (showAllApplications) setAppExpandedCount(60);
+                          setShowAllApplications((prev) => !prev);
+                        }}
                         className="px-2.5 py-1 rounded bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-800 font-semibold"
                       >
                         {showAllApplications ? (
@@ -3321,6 +3796,17 @@ export default function App() {
                 })}
               </div>
             )}
+            {showAllApplications &&
+              applicationsCollapseApplies &&
+              olderApplications.length > appExpandedCount && (
+                <button
+                  type="button"
+                  onClick={() => setAppExpandedCount((c) => c + 60)}
+                  className="mt-4 w-full py-3 rounded-xl bg-stone-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-stone-200"
+                >
+                  Show 60 more · {olderApplications.length - appExpandedCount} left
+                </button>
+              )}
           </div>
         )}
 
@@ -3372,7 +3858,10 @@ export default function App() {
                 filteredReferrals.length > recentReferrals.length && (
                   <button
                     type="button"
-                    onClick={() => setShowAllReferrals((prev) => !prev)}
+                    onClick={() => {
+                      if (showAllReferrals) setRefExpandedCount(60);
+                      setShowAllReferrals((prev) => !prev);
+                    }}
                     className="px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-800"
                   >
                     {showAllReferrals ? (
@@ -3539,6 +4028,17 @@ export default function App() {
                 })}
               </div>
             )}
+            {showAllReferrals &&
+              referralsCollapseApplies &&
+              olderReferrals.length > refExpandedCount && (
+                <button
+                  type="button"
+                  onClick={() => setRefExpandedCount((c) => c + 60)}
+                  className="mt-4 w-full py-3 rounded-xl bg-stone-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-stone-200"
+                >
+                  Show 60 more · {olderReferrals.length - refExpandedCount} left
+                </button>
+              )}
           </div>
         )}
 
@@ -3722,7 +4222,7 @@ export default function App() {
       </div>
       </div>
       {/* ==================== MOBILE — PHONE ONLY (below md) ==================== */}
-      <div className="md:hidden bg-[#f2f5f7] min-h-screen pb-28">
+      <div className="md:hidden bg-[#F1F3EF] min-h-screen pb-28">
         {/* Sticky slim top header */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3802,26 +4302,58 @@ export default function App() {
                   <div className="text-3xl font-extrabold text-indigo-600 mt-1">{stats.appliedThisWeek}</div>
                   <div className="text-xs text-slate-500 mt-0.5">last 7 days</div>
                 </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => goToApplicationsFilter('Offer')}
+                  aria-label="Show applications with offers"
+                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
                   <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Offers</div>
                   <div className="text-3xl font-extrabold text-emerald-600 mt-1">{stats.offers}</div>
                   <div className="text-xs text-slate-500 mt-0.5">full-time IT offers</div>
-                </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToApplicationsFilter('Interview')}
+                  aria-label="Show applications in interview"
+                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
                   <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Interviews</div>
                   <div className="text-3xl font-extrabold text-violet-600 mt-1">{stats.interviews}</div>
                   <div className="text-xs text-slate-500 mt-0.5">tech &amp; HR rounds</div>
-                </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToApplicationsFilter('Assessment')}
+                  aria-label="Show applications in assessment"
+                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
                   <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">In assessment</div>
                   <div className="text-3xl font-extrabold text-amber-600 mt-1">{stats.inAssessment}</div>
                   <div className="text-xs text-slate-500 mt-0.5">OA / coding / take-home</div>
-                </div>
+                </button>
                 <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
                   <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Response rate</div>
                   <div className="text-3xl font-extrabold text-slate-900 mt-1">{stats.responseRate}%</div>
                   <div className="text-xs text-slate-500 mt-0.5">{stats.movedPastApplied} of {stats.total} moved past Applied</div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWalkinDateFilter('THIS_WEEK');
+                    setShowWalkins(true);
+                  }}
+                  aria-label="Show walk-in drives this week"
+                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Walk-ins this week</div>
+                  <div className="text-3xl font-extrabold text-emerald-600 mt-1">{walkinsThisWeek}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">in-person drives · next 7 days</div>
+                </button>
               </div>
             </section>
 
@@ -3855,8 +4387,12 @@ export default function App() {
               </div>
             </section>
 
+            {/* Last seven days + Needs you (design reference) */}
+            {renderWeeklyBarsPanel()}
+            {renderNeedsYouPanel()}
+
             {/* Deadlines */}
-            <section aria-label="Assessments and deadlines" className={`bg-white border rounded-2xl p-4 shadow-sm ${combinedDeadlines.overdueCount > 0 ? 'border-rose-300' : 'border-slate-200'}`}>
+            <section id="deadlines-panel-mobile" aria-label="Assessments and deadlines" className={`bg-white border rounded-2xl p-4 shadow-sm ${combinedDeadlines.overdueCount > 0 ? 'border-rose-300' : 'border-slate-200'}`}>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <Clock className="w-5 h-5 text-sky-600 shrink-0" />
@@ -4087,11 +4623,15 @@ export default function App() {
                 <span>
                   Showing {visibleApplications.length} of {applications.length}
                   {applicationsCollapseApplies && !showAllApplications && filteredApplications.length > visibleApplications.length ? ' — last 7 days' : ''}
+                  {filterStatus === 'ALL' && rejectedCount > 0 ? ` · ${rejectedCount} rejected hidden` : ''}
                 </span>
                 {applicationsCollapseApplies && filteredApplications.length > recentApplications.length && (
                   <button
                     type="button"
-                    onClick={() => setShowAllApplications((prev) => !prev)}
+                    onClick={() => {
+                      if (showAllApplications) setAppExpandedCount(60);
+                      setShowAllApplications((prev) => !prev);
+                    }}
                     className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 min-h-[36px]"
                   >
                     {showAllApplications ? (
@@ -4224,6 +4764,17 @@ export default function App() {
                 })}
               </div>
             )}
+            {showAllApplications &&
+              applicationsCollapseApplies &&
+              olderApplications.length > appExpandedCount && (
+                <button
+                  type="button"
+                  onClick={() => setAppExpandedCount((c) => c + 60)}
+                  className="mt-4 w-full py-3 rounded-xl bg-slate-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-slate-200"
+                >
+                  Show 60 more · {olderApplications.length - appExpandedCount} left
+                </button>
+              )}
           </main>
         )}
 
@@ -4276,7 +4827,10 @@ export default function App() {
                 {referralsCollapseApplies && filteredReferrals.length > recentReferrals.length && (
                   <button
                     type="button"
-                    onClick={() => setShowAllReferrals((prev) => !prev)}
+                    onClick={() => {
+                      if (showAllReferrals) setRefExpandedCount(60);
+                      setShowAllReferrals((prev) => !prev);
+                    }}
                     className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 min-h-[36px]"
                   >
                     {showAllReferrals ? (
@@ -4382,6 +4936,17 @@ export default function App() {
                 })}
               </div>
             )}
+            {showAllReferrals &&
+              referralsCollapseApplies &&
+              olderReferrals.length > refExpandedCount && (
+                <button
+                  type="button"
+                  onClick={() => setRefExpandedCount((c) => c + 60)}
+                  className="mt-4 w-full py-3 rounded-xl bg-slate-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-slate-200"
+                >
+                  Show 60 more · {olderReferrals.length - refExpandedCount} left
+                </button>
+              )}
           </main>
         )}
 
@@ -4476,13 +5041,21 @@ export default function App() {
           </main>
         )}
 
-        {/* Bottom navigation (mobile) */}
-        <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-          <div className="grid grid-cols-3">
+        {/* Bottom navigation (mobile) — reference pattern: fixed bottom tab
+            bar, aria-selected tabs, arrow-key cycling. */}
+        <nav
+          className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+          onKeyDown={onTabKeyDown}
+        >
+          <div className="grid grid-cols-4" role="tablist" aria-label="Screens">
             <button
               type="button"
+              role="tab"
+              data-tab="applications"
+              aria-selected={activeTab === 'applications'}
               onClick={() => setActiveTab('applications')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'applications' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'applications' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <Briefcase className="w-5 h-5" />
               <span className="text-[11px] font-semibold flex items-center gap-1">
@@ -4492,8 +5065,11 @@ export default function App() {
             </button>
             <button
               type="button"
+              role="tab"
+              data-tab="referrals"
+              aria-selected={activeTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <span className="relative">
                 <Users className="w-5 h-5" />
@@ -4508,8 +5084,25 @@ export default function App() {
             </button>
             <button
               type="button"
+              role="tab"
+              data-tab="walkins"
+              aria-selected={showWalkins}
+              onClick={() => setShowWalkins(true)}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${showWalkins ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+            >
+              <MapPin className="w-5 h-5" />
+              <span className="text-[11px] font-semibold flex items-center gap-1">
+                Walk-ins
+                <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{sortedWalkins.length}</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-tab="schema"
+              aria-selected={activeTab === 'schema'}
               onClick={() => setActiveTab('schema')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'schema' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'schema' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <Server className="w-5 h-5" />
               <span className="text-[11px] font-semibold">API</span>
@@ -4534,7 +5127,7 @@ export default function App() {
       </div>
         {/* ==================== WALK-INS NEAR ME (full-screen view) ==================== */}
         {showWalkins && (
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f2f5f7] md:bg-stone-50">
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-[#F1F3EF] md:bg-stone-50">
             <div className="max-w-3xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
               <div className="flex items-center gap-3 mb-4">
                 <button
@@ -4715,6 +5308,41 @@ export default function App() {
                 </div>
               )}
 
+              {/* Walk-in filters: city (All / Chennai / Bengaluru) and date
+                  (Today / This Week / All). Counts are derived from the
+                  merged list, so they always match what the list can show. */}
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                {(['ALL', 'Chennai', 'Bengaluru'] as const).map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setWalkinCityFilter(c)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold min-h-[36px] ${
+                      walkinCityFilter === c
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-white border border-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {c === 'ALL' ? 'All cities' : c} · {walkinCityCounts[c]}
+                  </button>
+                ))}
+                <span className="w-px h-6 bg-slate-200 mx-1" aria-hidden="true" />
+                {(['TODAY', 'THIS_WEEK', 'ALL'] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setWalkinDateFilter(d)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold min-h-[36px] ${
+                      walkinDateFilter === d
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-white border border-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {d === 'TODAY' ? 'Today' : d === 'THIS_WEEK' ? 'This Week' : 'All dates'} · {walkinDateCounts[d]}
+                  </button>
+                ))}
+              </div>
+
               {sortedWalkins.length === 0 ? (
                 <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
                   <MapPin className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
@@ -4723,9 +5351,24 @@ export default function App() {
                     The engines scan companies daily — or tap Reload above to search the walk-in feeds live right now.
                   </p>
                 </div>
+              ) : filteredWalkins.length === 0 ? (
+                <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+                  <MapPin className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
+                  <h3 className="text-base font-bold text-slate-900">No drives match these filters</h3>
+                  <p className="text-sm text-slate-500 mt-1.5">
+                    {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'} available — try a different city or date.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => { setWalkinCityFilter('ALL'); setWalkinDateFilter('ALL'); }}
+                    className="mt-3 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold"
+                  >
+                    Clear filters
+                  </button>
+                </div>
               ) : (
                 <div className="space-y-3">
-                  {sortedWalkins.map((w, i) => (
+                  {filteredWalkins.map((w, i) => (
                     <article key={`${w.company}-${w.date}-${i}`} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
@@ -4735,6 +5378,9 @@ export default function App() {
                         <div className="shrink-0 flex flex-col items-end gap-1">
                           {w.live && (
                             <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Live</span>
+                          )}
+                          {w.seeded && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Sample</span>
                           )}
                           <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
                             {formatReadableDate(w.date)}
@@ -4771,6 +5417,26 @@ export default function App() {
                           </p>
                         )}
                         <p className="text-xs text-slate-400">Source: {w.source}</p>
+                      </div>
+                      {/* Attendance status — one tap sets it, saved per user. */}
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {WALKIN_STATUSES.map((s) => {
+                          const active = getWalkinStatus(w) === s;
+                          return (
+                            <button
+                              key={s}
+                              type="button"
+                              onClick={() => setWalkinStatus(w, s)}
+                              className={`px-2.5 py-1 rounded-full text-xs font-bold min-h-[32px] ${
+                                active
+                                  ? 'bg-emerald-600 text-white'
+                                  : 'bg-slate-100 text-slate-600'
+                              }`}
+                            >
+                              {s}
+                            </button>
+                          );
+                        })}
                       </div>
                       {w.url && (
                         <a

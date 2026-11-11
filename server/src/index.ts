@@ -819,14 +819,24 @@ app.post('/api/walkins/refresh', async (req: Request, res: Response) => {
   let okFeeds = 0;
   const seen = new Set<string>();
 
-  for (const feed of WALKIN_FEEDS) {
-    let xml = '';
-    try {
-      xml = await fetchFeedText(feed.url);
-    } catch (e: any) {
-      failed.push({ feed: feed.name, error: e?.message || String(e) });
+  // Fetch all feeds IN PARALLEL (each already has a 12s abort): the old
+  // sequential loop took up to 12s x 11 feeds ≈ 2 minutes before answering,
+  // so the client's Reload spinner could run for minutes. Results are still
+  // processed in feed order below, so dedupe behaviour is unchanged.
+  const fetchedFeeds = await Promise.all(
+    WALKIN_FEEDS.map((feed) =>
+      fetchFeedText(feed.url)
+        .then((xml) => ({ feed, ok: true as const, xml }))
+        .catch((e: any) => ({ feed, ok: false as const, error: e?.message || String(e) }))
+    )
+  );
+  for (const entry of fetchedFeeds) {
+    if (!entry.ok) {
+      failed.push({ feed: entry.feed.name, error: entry.error });
       continue;
     }
+    const feed = entry.feed;
+    const xml = entry.xml;
     okFeeds++;
     let items: Array<{ title: string; link: string; pubDate: string; desc: string }> = [];
     try {
