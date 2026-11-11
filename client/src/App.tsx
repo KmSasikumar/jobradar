@@ -504,7 +504,15 @@ export default function App() {
   // Starts true so the dashboard tile shows "…" from the very first paint
   // (never a "0 drives" flash) until the live search completes.
   const [walkinsRefreshing, setWalkinsRefreshing] = useState<boolean>(true);
-  const [walkinsRefreshInfo, setWalkinsRefreshInfo] = useState<string>('');
+  // Live-search status (real-time): the last successful live fetch, kept as
+  // structured fields so the Walk-ins view can show "Live · updated HH:MM"
+  // (or "just now") + feed health. `walkinsRefreshSeq` guards against a
+  // stale reply (e.g. the sign-in preload, or a slow earlier fetch)
+  // overwriting a fresher one — only the latest refresh may set state.
+  const [walkinsLiveAtMs, setWalkinsLiveAtMs] = useState<number | null>(null);
+  const [walkinsFeedsOk, setWalkinsFeedsOk] = useState<number>(0);
+  const [walkinsFeedsChecked, setWalkinsFeedsChecked] = useState<number>(0);
+  const walkinsRefreshSeq = useRef<number>(0);
   const [walkinsRefreshError, setWalkinsRefreshError] = useState<string>('');
   // Data-load failure banner: set when the live fetch fails (server down,
   // timeout) so the page shows a visible retry entry at the top instead of
@@ -543,6 +551,12 @@ export default function App() {
   const [showAllReferrals, setShowAllReferrals] = useState<boolean>(false);
   const [showAllDeadlines, setShowAllDeadlines] = useState<boolean>(false);
   const [showAllRadar, setShowAllRadar] = useState<boolean>(false);
+  // Deadlines panel type filter, set by the In-Assessment / Interviews stat
+  // cards so the click lands on exactly what the card counts (deadline
+  // items, not applications — the old click filtered the applications list
+  // by status and showed 0 of 666). 'Assessment' covers Assessment +
+  // Take-home, matching the In-Assessment card's count.
+  const [deadlineTypeFilter, setDeadlineTypeFilter] = useState<'ALL' | 'Assessment' | 'Interview'>('ALL');
   // Load-more in 60s (reference pattern): once expanded, older items
   // appear 60 at a time instead of rendering a 600-row list at once.
   const [appExpandedCount, setAppExpandedCount] = useState<number>(60);
@@ -1020,9 +1034,38 @@ export default function App() {
 
     const active: UnifiedDeadline[] = [];
     const completed: UnifiedDeadline[] = [];
+    // No deadline set (the mail carried no date/link yet — e.g. the IBM
+    // invite, the HireX scheduling note): real records all the same. They
+    // live in their own group so the panel total agrees with the data
+    // instead of silently dropping them; they are never overdue/today.
+    const noDeadline: UnifiedDeadline[] = [];
+    const NO_DEADLINE_EVAL: DeadlineEval = {
+      deadlineMs: Number.POSITIVE_INFINITY,
+      isOverdue: false,
+      isToday: false,
+      badgeText: 'NO DEADLINE',
+      readableDateTime: '',
+    };
 
     assessments.forEach((asmt) => {
-      if (!asmt.deadline) return;
+      if (!asmt.deadline) {
+        const item: UnifiedDeadline = {
+          uid: `asmt-${asmt.id}`,
+          sourceKind: 'standalone',
+          sourceId: asmt.id,
+          title: asmt.title,
+          company: asmt.company,
+          role: asmt.role || '',
+          type: asmt.type,
+          deadline: '',
+          link: asmt.link || '',
+          done: asmt.done,
+          eval: NO_DEADLINE_EVAL,
+        };
+        if (asmt.done) completed.push(item);
+        else noDeadline.push(item);
+        return;
+      }
       const ev = evaluateDeadline(asmt.deadline, nowTick);
       if (!ev) return;
       const item: UnifiedDeadline = {
@@ -1043,7 +1086,25 @@ export default function App() {
     });
 
     applications.forEach((app) => {
-      if (!app.nextStepType || !app.nextStepDatetime) return;
+      if (!app.nextStepType) return;
+      if (!app.nextStepDatetime) {
+        const item: UnifiedDeadline = {
+          uid: `appstep-${app.id}`,
+          sourceKind: 'application',
+          sourceId: app.id,
+          title: `${app.nextStepType} — ${app.role}`,
+          company: app.company,
+          role: app.role,
+          type: app.nextStepType as AssessmentType,
+          deadline: '',
+          link: app.nextStepLink || app.link || '',
+          done: Boolean(app.nextStepDone),
+          eval: NO_DEADLINE_EVAL,
+        };
+        if (item.done) completed.push(item);
+        else noDeadline.push(item);
+        return;
+      }
       const ev = evaluateDeadline(app.nextStepDatetime, nowTick);
       if (!ev) return;
       const item: UnifiedDeadline = {
@@ -1074,6 +1135,7 @@ export default function App() {
     return {
       active,
       completed,
+      noDeadline,
       overdueCount: active.filter((x) => x.eval.isOverdue).length,
     };
   }, [assessments, applications, nowTick]);
@@ -1099,11 +1161,37 @@ export default function App() {
       ),
     [combinedDeadlines]
   );
+  // All not-done deadlines: dated ones + the no-deadline group (which can
+  // never be today/overdue, so it hides behind "Show all" with the future
+  // ones — and appears when a stat card deep-links here with showAll on).
+  const allActiveDeadlines = useMemo(
+    () => [...combinedDeadlines.active, ...combinedDeadlines.noDeadline],
+    [combinedDeadlines]
+  );
   const visibleDeadlines = showAllDeadlines
-    ? combinedDeadlines.active
+    ? allActiveDeadlines
     : todayDeadlines;
   const hiddenDeadlinesCount =
-    combinedDeadlines.active.length - visibleDeadlines.length;
+    allActiveDeadlines.length - visibleDeadlines.length;
+  // Type-filtered deadline lists (driven by the stat cards). 'Assessment'
+  // matches Assessment + Take-home, exactly what the In-Assessment card
+  // counts; 'Interview' matches Interview only.
+  const filteredVisibleDeadlines = useMemo(() => {
+    if (deadlineTypeFilter === 'ALL') return visibleDeadlines;
+    return visibleDeadlines.filter((d) =>
+      deadlineTypeFilter === 'Assessment'
+        ? d.type === 'Assessment' || d.type === 'Take-home'
+        : d.type === 'Interview'
+    );
+  }, [visibleDeadlines, deadlineTypeFilter]);
+  const filteredCompletedDeadlines = useMemo(() => {
+    if (deadlineTypeFilter === 'ALL') return combinedDeadlines.completed;
+    return combinedDeadlines.completed.filter((d) =>
+      deadlineTypeFilter === 'Assessment'
+        ? d.type === 'Assessment' || d.type === 'Take-home'
+        : d.type === 'Interview'
+    );
+  }, [combinedDeadlines.completed, deadlineTypeFilter]);
 
   // Follow-up Radar: action items, all old by definition, so the list is
   // capped at the 6 oldest with the rest behind the expander.
@@ -1285,6 +1373,10 @@ export default function App() {
   // alongside the curated list, marked Live; a failed search leaves the
   // saved list untouched.
   const refreshWalkins = useCallback(async (force = false) => {
+    // Real-time: a forced call fetches the 11 RSS feeds right now from the
+    // server (bypassing its 30-min cache); a cached call is only used for
+    // the sign-in preload that fills the dashboard tile cheaply.
+    const seq = ++walkinsRefreshSeq.current;
     setWalkinsRefreshing(true);
     setWalkinsRefreshError('');
     try {
@@ -1293,28 +1385,32 @@ export default function App() {
       const r = await apiFetch(`${API_BASE}/walkins/refresh${force ? '?force=true' : ''}`, { method: 'POST' }, LIVE_FETCH_TIMEOUT_MS);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
+      // A newer refresh started while this one was in flight — drop these
+      // results; the newer call owns the status line.
+      if (seq !== walkinsRefreshSeq.current) return;
       const live: Walkin[] = Array.isArray(d?.results) ? d.results : [];
       setLiveWalkins(live);
-      const when = d?.refreshedAt ? new Date(d.refreshedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
-      setWalkinsRefreshInfo(
-        live.length > 0
-          ? `Live search · ${live.length} ${live.length === 1 ? 'drive' : 'drives'} found · ${d?.feedsOk ?? 0}/${d?.feedsChecked ?? 0} feeds ok${when ? ` · ${when}` : ''}`
-          : `Live search · no new drives found · ${d?.feedsOk ?? 0}/${d?.feedsChecked ?? 0} feeds ok${when ? ` · ${when}` : ''}`
-      );
+      const atMs = d?.refreshedAt ? Date.parse(d.refreshedAt) : Date.now();
+      setWalkinsLiveAtMs(Number.isNaN(atMs) ? Date.now() : atMs);
+      setWalkinsFeedsOk(typeof d?.feedsOk === 'number' ? d.feedsOk : 0);
+      setWalkinsFeedsChecked(typeof d?.feedsChecked === 'number' ? d.feedsChecked : 0);
     } catch {
+      if (seq !== walkinsRefreshSeq.current) return;
       setWalkinsRefreshError('Live search failed — showing the saved list. Tap Reload to try again.');
     } finally {
-      setWalkinsRefreshing(false);
+      if (seq === walkinsRefreshSeq.current) setWalkinsRefreshing(false);
     }
   }, [apiFetch]);
 
-  // Walk-ins from all over: when the Walk-ins view opens, load the live
-  // feed search automatically (cached on the server for 30 min, so repeat
-  // opens are fast) — so the view shows every available drive across all
-  // cities, not just the saved one. Reload forces a fresh fetch.
+  // Real-time walk-ins: EVERY time the Walk-ins view opens, fetch the 11
+  // feeds live from the internet right now (forced — bypasses the server's
+  // 30-min cache), so the user sees fresh drives at that moment, not only
+  // the nightly-saved ones. The saved drives render immediately and the
+  // live results merge in as they arrive (sortedWalkins below); a failed
+  // fetch leaves the saved list untouched.
   useEffect(() => {
     if (showWalkins) {
-      refreshWalkins(false);
+      refreshWalkins(true);
     }
   }, [showWalkins, refreshWalkins]);
 
@@ -1380,10 +1476,10 @@ export default function App() {
   // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
   // city means travel is his decision — never booked. Live feed results are
   // merged in and marked Live; a live result that duplicates a curated drive
-  // (same company + date) is dropped — the curated entry is the verified one.
+  // (same company + role + date) is dropped — the curated entry is the verified one.
   const sortedWalkins = useMemo(() => {
-    const curatedKeys = new Set(walkins.map((w) => `${w.company.trim().toLowerCase()}|${w.date}`));
-    const live = liveWalkins.filter((w) => !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.date}`));
+    const curatedKeys = new Set(walkins.map((w) => `${w.company.trim().toLowerCase()}|${w.role.trim().toLowerCase()}|${w.date}`));
+    const live = liveWalkins.filter((w) => !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.role.trim().toLowerCase()}|${w.date}`));
     const merged = [...walkins, ...live];
     return merged.sort((a, b) => {
       const aBlr = a.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
@@ -2317,6 +2413,17 @@ export default function App() {
     setActiveTab('applications');
     setTimeout(scrollToApplicationsList, 60);
   }, [scrollToApplicationsList]);
+  // Stat-card deep-link for In-Assessment / Interviews: the cards count
+  // deadline items, so the click opens the Assessments & Deadlines panel
+  // filtered to that type (with "Show all" on, so filtered items never
+  // hide behind today-only) instead of the applications list.
+  const goToDeadlinesFilter = useCallback((type: 'Assessment' | 'Interview') => {
+    setDeadlineTypeFilter(type);
+    setShowAllDeadlines(true);
+    setShowWalkins(false);
+    setActiveTab('applications');
+    setTimeout(scrollToDeadlines, 60);
+  }, [scrollToDeadlines]);
   const goToReferralsNudge = useCallback(() => {
     setReferralStageFilter('NUDGE');
     setActiveTab('referrals');
@@ -2396,6 +2503,11 @@ export default function App() {
     setActiveTab(nextTab);
     buttons[nextIdx].focus();
   };
+
+  // The Walk-ins view is an overlay, not one of the three tabs: while it is
+  // open the underlying tab must NOT also carry the selected marker (a fresh
+  // #walkins load used to mark both Applications and Walk-ins selected).
+  const selectedTab = showWalkins ? 'walkins' : activeTab;
 
   // ==================== RENDER ====================
   // ==================== AUTH: SIGN UP / SIGN IN ====================
@@ -2818,10 +2930,10 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="applications"
-              aria-selected={activeTab === 'applications'}
+              aria-selected={selectedTab === 'applications'}
               onClick={() => setActiveTab('applications')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                activeTab === 'applications'
+                selectedTab === 'applications'
                   ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
                   : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
@@ -2837,10 +2949,10 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="referrals"
-              aria-selected={activeTab === 'referrals'}
+              aria-selected={selectedTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                activeTab === 'referrals'
+                selectedTab === 'referrals'
                   ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
                   : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
@@ -2861,10 +2973,10 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="walkins"
-              aria-selected={showWalkins}
+              aria-selected={selectedTab === 'walkins'}
               onClick={() => setShowWalkins(true)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                showWalkins
+                selectedTab === 'walkins'
                   ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
                   : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
@@ -2880,10 +2992,10 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="schema"
-              aria-selected={activeTab === 'schema'}
+              aria-selected={selectedTab === 'schema'}
               onClick={() => setActiveTab('schema')}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                activeTab === 'schema'
+                selectedTab === 'schema'
                   ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
                   : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
               }`}
@@ -2968,8 +3080,8 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => goToApplicationsFilter('Assessment')}
-                aria-label="Show applications in assessment"
+                onClick={() => goToDeadlinesFilter('Assessment')}
+                aria-label="Show assessments in the deadlines panel"
                 className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-amber-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
@@ -2984,8 +3096,8 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => goToApplicationsFilter('Interview')}
-                aria-label="Show applications in interview"
+                onClick={() => goToDeadlinesFilter('Interview')}
+                aria-label="Show interviews in the deadlines panel"
                 className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-purple-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
@@ -3157,7 +3269,7 @@ export default function App() {
                         : 'bg-sky-600/15 text-sky-700 border-sky-600/30'
                     }`}
                   >
-                    {combinedDeadlines.active.length} active
+                    {combinedDeadlines.active.length + combinedDeadlines.noDeadline.length} active · {combinedDeadlines.active.length + combinedDeadlines.completed.length + combinedDeadlines.noDeadline.length} total
                     {combinedDeadlines.overdueCount > 0
                       ? ` · ${combinedDeadlines.overdueCount} OVERDUE`
                       : ''}
@@ -3174,6 +3286,15 @@ export default function App() {
                       {showCompletedDeadlines
                         ? `Hide Completed (${combinedDeadlines.completed.length})`
                         : `Show Completed (${combinedDeadlines.completed.length})`}
+                    </button>
+                  )}
+                  {deadlineTypeFilter !== 'ALL' && (
+                    <button
+                      type="button"
+                      onClick={() => setDeadlineTypeFilter('ALL')}
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 border border-amber-500/40"
+                    >
+                      Showing: {deadlineTypeFilter === 'Assessment' ? 'Assessment / Take-home' : 'Interview'} ×
                     </button>
                   )}
                   {(hiddenDeadlinesCount > 0 || showAllDeadlines) && (
@@ -3204,9 +3325,20 @@ export default function App() {
                 </div>
               </div>
 
-              {visibleDeadlines.length === 0 &&
-              (!showCompletedDeadlines || combinedDeadlines.completed.length === 0) ? (
-                combinedDeadlines.active.length === 0 ? (
+              {filteredVisibleDeadlines.length === 0 &&
+              (!showCompletedDeadlines || filteredCompletedDeadlines.length === 0) ? (
+                deadlineTypeFilter !== 'ALL' ? (
+                  <div className="text-center py-6 px-4 rounded-xl border border-dashed border-stone-200 text-stone-500 text-sm">
+                    No {deadlineTypeFilter === 'Assessment' ? 'assessment / take-home' : 'interview'} deadlines.{' '}
+                    <button
+                      type="button"
+                      onClick={() => setDeadlineTypeFilter('ALL')}
+                      className="font-bold text-sky-700 hover:underline"
+                    >
+                      Show all deadlines
+                    </button>
+                  </div>
+                ) : allActiveDeadlines.length === 0 ? (
                   <div className="text-center py-6 px-4 rounded-xl border border-dashed border-stone-200 text-stone-500 text-sm">
                     No active assessments or interview deadlines yet. Click{' '}
                     <strong className="text-stone-800">+ Add Assessment / Deadline</strong>{' '}
@@ -3228,8 +3360,8 @@ export default function App() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {[
-                    ...visibleDeadlines,
-                    ...(showCompletedDeadlines ? combinedDeadlines.completed : []),
+                    ...filteredVisibleDeadlines,
+                    ...(showCompletedDeadlines ? filteredCompletedDeadlines : []),
                   ].map((item) => (
                     <div
                       key={item.uid}
@@ -3276,7 +3408,7 @@ export default function App() {
                       </div>
 
                       <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/80 text-xs text-stone-500">
-                        <span>Due: {item.eval.readableDateTime}</span>
+                        <span>{item.eval.readableDateTime ? `Due: ${item.eval.readableDateTime}` : 'No deadline set'}</span>
                         <div className="flex items-center gap-1.5">
                           {item.link && (
                             <a
@@ -4315,8 +4447,8 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => goToApplicationsFilter('Interview')}
-                  aria-label="Show applications in interview"
+                  onClick={() => goToDeadlinesFilter('Interview')}
+                  aria-label="Show interviews in the deadlines panel"
                   className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
@@ -4326,8 +4458,8 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => goToApplicationsFilter('Assessment')}
-                  aria-label="Show applications in assessment"
+                  onClick={() => goToDeadlinesFilter('Assessment')}
+                  aria-label="Show assessments in the deadlines panel"
                   className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
@@ -4398,7 +4530,7 @@ export default function App() {
                   <Clock className="w-5 h-5 text-sky-600 shrink-0" />
                   <h2 className="font-bold text-slate-900">Deadlines</h2>
                   <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${combinedDeadlines.overdueCount > 0 ? 'bg-rose-100 text-rose-700 border-rose-200' : 'bg-sky-100 text-sky-700 border-sky-200'}`}>
-                    {combinedDeadlines.active.length} active{combinedDeadlines.overdueCount > 0 ? ` · ${combinedDeadlines.overdueCount} overdue` : ''}
+                    {combinedDeadlines.active.length + combinedDeadlines.noDeadline.length} active · {combinedDeadlines.active.length + combinedDeadlines.completed.length + combinedDeadlines.noDeadline.length} total{combinedDeadlines.overdueCount > 0 ? ` · ${combinedDeadlines.overdueCount} overdue` : ''}
                   </span>
                 </div>
                 <button
@@ -4411,6 +4543,15 @@ export default function App() {
                 </button>
               </div>
               <div className="flex flex-wrap gap-2 mt-3">
+                {deadlineTypeFilter !== 'ALL' && (
+                  <button
+                    type="button"
+                    onClick={() => setDeadlineTypeFilter('ALL')}
+                    className="px-3 py-2 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 min-h-[40px]"
+                  >
+                    Showing: {deadlineTypeFilter === 'Assessment' ? 'Assessment / Take-home' : 'Interview'} ×
+                  </button>
+                )}
                 {combinedDeadlines.completed.length > 0 && (
                   <button
                     type="button"
@@ -4430,9 +4571,16 @@ export default function App() {
                   </button>
                 )}
               </div>
-              {visibleDeadlines.length === 0 &&
-              (!showCompletedDeadlines || combinedDeadlines.completed.length === 0) ? (
-                combinedDeadlines.active.length === 0 ? (
+              {filteredVisibleDeadlines.length === 0 &&
+              (!showCompletedDeadlines || filteredCompletedDeadlines.length === 0) ? (
+                deadlineTypeFilter !== 'ALL' ? (
+                  <p className="text-sm text-slate-500 text-center py-4">
+                    No {deadlineTypeFilter === 'Assessment' ? 'assessment / take-home' : 'interview'} deadlines.{' '}
+                    <button type="button" onClick={() => setDeadlineTypeFilter('ALL')} className="font-bold text-sky-700">
+                      Show all
+                    </button>
+                  </p>
+                ) : allActiveDeadlines.length === 0 ? (
                   <p className="text-sm text-slate-500 text-center py-4">
                     No active assessments or deadlines yet. Tap + Add to add one.
                   </p>
@@ -4447,8 +4595,8 @@ export default function App() {
               ) : (
                 <div className="space-y-2.5 mt-3">
                   {[
-                    ...visibleDeadlines,
-                    ...(showCompletedDeadlines ? combinedDeadlines.completed : []),
+                    ...filteredVisibleDeadlines,
+                    ...(showCompletedDeadlines ? filteredCompletedDeadlines : []),
                   ].map((item) => (
                     <div
                       key={item.uid}
@@ -4471,7 +4619,7 @@ export default function App() {
                         )}
                       </div>
                       <div className="flex items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-slate-200/70 text-xs text-slate-500">
-                        <span>Due: {item.eval.readableDateTime}</span>
+                        <span>{item.eval.readableDateTime ? `Due: ${item.eval.readableDateTime}` : 'No deadline set'}</span>
                         <div className="flex items-center gap-1.5">
                           {item.link && (
                             <a href={item.link} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-indigo-700 font-semibold min-h-[32px] inline-flex items-center">
@@ -5053,9 +5201,9 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="applications"
-              aria-selected={activeTab === 'applications'}
+              aria-selected={selectedTab === 'applications'}
               onClick={() => setActiveTab('applications')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'applications' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'applications' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <Briefcase className="w-5 h-5" />
               <span className="text-[11px] font-semibold flex items-center gap-1">
@@ -5067,9 +5215,9 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="referrals"
-              aria-selected={activeTab === 'referrals'}
+              aria-selected={selectedTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'referrals' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <span className="relative">
                 <Users className="w-5 h-5" />
@@ -5086,9 +5234,9 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="walkins"
-              aria-selected={showWalkins}
+              aria-selected={selectedTab === 'walkins'}
               onClick={() => setShowWalkins(true)}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${showWalkins ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'walkins' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <MapPin className="w-5 h-5" />
               <span className="text-[11px] font-semibold flex items-center gap-1">
@@ -5100,9 +5248,9 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="schema"
-              aria-selected={activeTab === 'schema'}
+              aria-selected={selectedTab === 'schema'}
               onClick={() => setActiveTab('schema')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'schema' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'schema' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <Server className="w-5 h-5" />
               <span className="text-[11px] font-semibold">API</span>
@@ -5154,8 +5302,19 @@ export default function App() {
                   {walkinsRefreshing ? 'Searching…' : 'Reload'}
                 </button>
               </div>
-              {walkinsRefreshInfo && (
-                <p className="text-xs text-slate-500 mb-3">{walkinsRefreshInfo}</p>
+              {walkinsLiveAtMs !== null && (
+                <p className="text-xs text-slate-500 mb-3">
+                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5 align-middle" aria-hidden="true" />
+                  Live · updated {nowTick - walkinsLiveAtMs < 60000 ? 'just now' : formatTime12Hour(walkinsLiveAtMs)}
+                  {walkinsRefreshing ? ' · updating…' : ''}
+                  {walkinsFeedsChecked > 0 ? ` · ${walkinsFeedsOk}/${walkinsFeedsChecked} feeds ok` : ''}
+                  {liveWalkins.length > 0
+                    ? ` · ${liveWalkins.length} new ${liveWalkins.length === 1 ? 'drive' : 'drives'} from the feeds`
+                    : ' · no new drives from the feeds'}
+                </p>
+              )}
+              {walkinsRefreshing && walkinsLiveAtMs === null && (
+                <p className="text-xs text-slate-500 mb-3">Searching the feeds live…</p>
               )}
               {walkinsRefreshError && (
                 <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">{walkinsRefreshError}</p>
