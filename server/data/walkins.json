@@ -1,18 +1,6 @@
 [
   {
     "city": "Bengaluru",
-    "company": "HCLTech",
-    "date": "2026-11-13",
-    "eligibility": "2025 / 2026 B.Tech graduates",
-    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
-    "role": "Graduate Engineer Trainee",
-    "seeded": true,
-    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
-    "time": "9:00 AM",
-    "venue": "HCLTech, Jigani, Bengaluru"
-  },
-  {
-    "city": "Bengaluru",
     "company": "LTIMindtree",
     "date": "2026-11-14",
     "eligibility": "2026 B.Tech graduates",
@@ -22,18 +10,6 @@
     "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
     "time": "10:00 AM",
     "venue": "LTIMindtree, Global Village, Mysore Road, Bengaluru"
-  },
-  {
-    "city": "Chennai",
-    "company": "Accenture",
-    "date": "2026-11-13",
-    "eligibility": "2026 B.E. / B.Tech / MCA graduates",
-    "mustBring": "Updated resume (2 copies), Aadhaar + PAN card, passport-size photos, college ID card",
-    "role": "Associate Software Engineer",
-    "seeded": true,
-    "source": "Seeded sample drive — JobRadar demo parity (not ledger-verified)",
-    "time": "10:00 AM",
-    "venue": "Accenture, DLF IT Park, Porur, Chennai"
   },
   {
     "city": "Chennai",

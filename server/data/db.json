@@ -1136,7 +1136,8 @@
       "location": "Gurugram, Haryana",
       "platform": "Other",
       "dateApplied": "2026-10-30",
-      "status": "Applied"
+      "status": "Rejected",
+      "notes": " REJECTED: position filled — x5 mails 12 Nov. Count stands; never re-apply."
     },
     {
       "company": "Genpact India Pvt. Ltd.",
@@ -1144,7 +1145,8 @@
       "location": "Bengaluru, Karnataka",
       "platform": "Other",
       "dateApplied": "2026-10-30",
-      "status": "Applied"
+      "status": "Rejected",
+      "notes": " REJECTED: position filled — x5 mails 12 Nov. Count stands; never re-apply."
     },
     {
       "company": "Hawk Aerospace Private Limited",
@@ -1382,7 +1384,8 @@
       "location": "Gurugram, Haryana, India",
       "platform": "Other",
       "dateApplied": "2026-10-30",
-      "status": "Applied"
+      "status": "Rejected",
+      "notes": " REJECTED: mail 13 Nov 12:40:11 IST (GGN00002194). Count stands; never re-apply."
     },
     {
       "company": "Wafer Technologies",
@@ -3712,8 +3715,8 @@
       "location": "India",
       "platform": "Other",
       "dateApplied": "2026-10-20",
-      "status": "Applied",
-      "notes": "Portal-verified 6 Nov 2026: jobs.akamai.com My Applications — Applied 10/20/2026, Status: Under Consideration; counts to submission date per main ruling 18:09 IST 6 Nov."
+      "status": "Rejected",
+      "notes": "Portal-verified 6 Nov 2026: jobs.akamai.com My Applications — Applied 10/20/2026, Status: Under Consideration; counts to submission date per main ruling 18:09 IST 6 Nov. REJECTED: hr-akamaijobs@akamai.com, 12 Nov 12:31 IST (portal job 3863). Count stands; never re-apply."
     },
     {
       "company": "Akamai",
@@ -5044,8 +5047,8 @@
       "location": "Bengaluru (remote-friendly)",
       "platform": "Indeed",
       "dateApplied": "2026-11-08",
-      "status": "Applied",
-      "notes": "Counted 8 Nov 2026. Indeed jk 3d8694d2dc82592b; TriNet Hire on-screen confirmation; JD '1+ years of overall fullstack developer experience' under 'What'll Help You Be Successful', not a Basic Qualification."
+      "status": "Rejected",
+      "notes": "Counted 8 Nov 2026. Indeed jk 3d8694d2dc82592b; TriNet Hire on-screen confirmation; JD '1+ years of overall fullstack developer experience' under 'What'll Help You Be Successful', not a Basic Qualification. REJECTED: TriNet Hire mail 13 Nov 07:10:43 IST id 1a1d29071ce2d543 — 'the team has decided to prioritize other candidates'; adjudicated by main 08:27 IST 13 Nov. Count stands; never re-apply."
     },
     {
       "company": "Wipro",
@@ -5314,8 +5317,8 @@
       "location": "Remote (worldwide)",
       "platform": "Other",
       "dateApplied": "2026-11-09",
-      "status": "Applied",
-      "notes": "Ashby on-screen 'Success: Your application was successfully submitted'; parent adjudication: counts (JD 1+ yrs entry signal 'SDE 1 explicitly invited' — HCLTech precedent)."
+      "status": "Rejected",
+      "notes": "Ashby on-screen 'Success: Your application was successfully submitted'; parent adjudication: counts (JD 1+ yrs entry signal 'SDE 1 explicitly invited' — HCLTech precedent). REJECTED: Ashby mail 12 Nov 14:37:50 IST id 1a1cf036f9dd26bc — 'we won't be progressing with your application'. Count stands; never re-apply."
     },
     {
       "company": "Counton Ace",
@@ -6538,8 +6541,8 @@
       "location": "Unknown",
       "platform": "LinkedIn",
       "dateApplied": "2026-11-12",
-      "status": "Applied",
-      "notes": "LinkedIn apply 12 Nov (4488368608); LinkedIn 'Your application was sent to Stock Bazaar' 15:46:19 IST id 1a1cf42234ef33b7. Counted 12 Nov (TRIGGER 12 Nov)."
+      "status": "Rejected",
+      "notes": "LinkedIn apply 12 Nov (4488368608); LinkedIn 'Your application was sent to Stock Bazaar' 15:46:19 IST id 1a1cf42234ef33b7. Counted 12 Nov (TRIGGER 12 Nov). REJECTED: mail 12 Nov 16:38:36 IST id 1a1cf7209d742f35, Aditi Mishra, Garg Ventures Pvt Ltd (recruiter behind the posting) — 'decided to move forward with a different candidate'. Count stands; never re-apply."
     },
     {
       "company": "CXO Events",
@@ -6549,15 +6552,6 @@
       "dateApplied": "2026-11-12",
       "status": "Applied",
       "notes": "LinkedIn apply 12 Nov (4490085274); LinkedIn 'Your application was sent to CXO Events' 16:12:50 IST id 1a1cf5a673c9eb56. Distinct from guarded CXO Inc 4487112853. Counted 12 Nov (TRIGGER 12 Nov)."
-    },
-    {
-      "company": "Proofpoint",
-      "role": "Backend Golang Developer",
-      "location": "Bengaluru",
-      "platform": "LinkedIn",
-      "dateApplied": "2026-11-12",
-      "status": "Applied",
-      "notes": "LinkedIn apply 12 Nov (4414942939); Proofpoint Workday 'We have received your application' 16:04:51 IST id 1a1cf531ce4bb5a1. OPEN CAVEAT: voids to RNC if the Workday req is R14189/R14192 (earlier duplicate submission); Workday was down at re-checks through 13 Nov 00:20 IST. Counted 12 Nov (TRIGGER 12 Nov)."
     },
     {
       "company": "Decentro",
@@ -6765,6 +6759,204 @@
       "dateApplied": "2026-11-13",
       "status": "Applied",
       "notes": "Indeed SmartApply 13 Nov 00:44 IST (jk a670be395aeccdc0); on-screen 'Your application has been submitted!' + My Jobs 'Applied today' + Gmail Indeed Apply id 1a1d12ee4f53ba3a. Rs 30,000-50,000/month. Counted 13 Nov (TRIGGER 13 Nov; first verified of 13 Nov)."
+    },
+    {
+      "company": "Decisions",
+      "role": "Junior Software Engineer",
+      "location": "Mumbai, Maharashtra",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Indeed Apply 13 Nov 02:29 IST (jk b414f56e73a23b2c); on-screen + My Jobs + Gmail Indeed Apply id 1a1d18eb1f67f86b. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Decisions",
+      "role": "Junior QA Analyst",
+      "location": "Mumbai, Maharashtra",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Indeed Apply 13 Nov 02:31 IST (jk ee33a9c366e4d6c5); on-screen + My Jobs + Gmail Indeed Apply id 1a1d190fc1361c9e. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "9Sprints",
+      "role": "Data Engineer",
+      "location": "Hyderabad (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4488299391); Easy Apply on-screen 'Your application was sent to 9Sprints!' + LinkedIn mail 02:41:19 IST id 1a1d199cdcfe85ae. Distinct from counted 10 Nov 9Sprints ML Engineer 4487192133. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "GeoServe",
+      "role": "DevOps Engineer",
+      "location": "Greater Bengaluru Area (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4486222438); Easy Apply on-screen + LinkedIn mail 06:48:06 IST id 1a1d27bba0dc9792; full JD read — no numeric floor, full-time confirmed. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "RazorThink",
+      "role": "Trainee Software Engineers – Freshers",
+      "location": "Bengaluru",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Naukri apply 13 Nov (121126915404); on-screen 'You have successfully applied' + history 'Applied 13 Nov '26'. JD Full Time Permanent, 0–2 yrs — JD type governs over the Trainee title. New ID; expired 5 Nov / dead 12 Nov listings were the old ID. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Superfan.ng",
+      "role": "Data Engineer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4489526358); Easy Apply on-screen + LinkedIn mail 08:22:15 IST id 1a1d2d1ec43fc631. Distinct from counted 10 Nov Platform Engineer 4487972947. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "PPStack",
+      "role": "AI Engineer",
+      "location": "Uttarakhand, India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4489516676); Easy Apply on-screen + LinkedIn mail 08:23:01 IST id 1a1d2d2a1070e7f6; full JD read, no numeric floor, full-time confirmed. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Nuvama Wealth and Investment",
+      "role": "AI-First Software Engineer",
+      "location": "Bengaluru/Mumbai",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Naukri apply 13 Nov (131126015036); on-screen 'You have successfully applied' + multiApplyResp 200; JD full-time permanent, 0-4 yrs, 12-16 LPA JD-stated. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "National Psychological Corporation",
+      "role": "Full Stack Web Developer",
+      "location": "Agra, Uttar Pradesh",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Indeed Apply 13 Nov 16:17 IST (jk d4fb4fa4f19d05e4); triple-confirmed (on-screen + My Jobs 3->4 + Gmail Indeed Apply id 1a1d4851e03b3a5f). JD 1–3 yrs + explicit fresher invitation. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "AMITY GROUP OF SCHOOLS",
+      "role": "Full Stack Developer",
+      "location": "Delhi (On-site; JD says Noida)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4489084746); Easy Apply on-screen + LinkedIn mail 16:17:36 IST id 1a1d4851e6683398. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Akamai Technologies",
+      "role": "Software Engineer",
+      "location": "Bengaluru (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4490704128 / portal job 4421); portal My Applications 'Status: Under Consideration, Applied on 11/13/2026'; Akamai mail 16:20:10 IST id 1a1d4878943f6a3e. Distinct from counted jobs 3863/4073. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "VySystems",
+      "role": "UI Developer",
+      "location": "Pune District (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4490706108); Easy Apply on-screen + LinkedIn mail 16:23:24 IST id 1a1d48a6f42435cf; full JD expanded — no requirements/experience section, no numeric floor, full-time confirmed. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Cummins India",
+      "role": "Data Engineer 1",
+      "location": "Pune Division (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4456053014 / ReqID 2435232); portal My Applications 'Status: Under Consideration, Applied on 11/13/2026'; Cummins mail 16:26:13 IST id 1a1d48d036abe1a9. ReqID 2435232 distinct from counted Cummins Oracle reqs 2440726/2440748. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Fugetron Corporation",
+      "role": "QA Engineer (Fresher)",
+      "location": "Mumbai (Saki Naka)",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Naukri apply 13 Nov (131126019749); on-screen 'Apply Confirmation' green check + multiApplyResp 200, ~16:43 IST. Distinct from counted 6 Nov Fugetron IT Services Junior Python Developer. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "FloMobility",
+      "role": "Embodied AI Engineer",
+      "location": "Bengaluru",
+      "platform": "Wellfound",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Wellfound apply 13 Nov (5061461); tracker Pending 16:56 IST. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Mobond Software Consultancy Services",
+      "role": "Software Developer (Fresher Job)",
+      "location": "Navi Mumbai",
+      "platform": "Internshala",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Internshala apply 13 Nov (1794567731); My Applications 'Applied on 13 Nov '26', status Applied. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Deltek",
+      "role": "Associate Cloud Site Reliability Engineer",
+      "location": "Bangalore Urban (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4490557860); Easy Apply, 0-2 yrs; LinkedIn mail 18:27:19 IST id 1a1d4fbe577bf9ab. Distinct from screened-out Deltek AI roles. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Crowe",
+      "role": "Junior Software Engineer 1",
+      "location": "",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4490718208); Crowe Careers portal; Crowe mail 18:39:02 IST id 1a1d506a0ed36e9c. Location not stated in ledger — left blank, never guessed. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Techkshetra Info Solutions",
+      "role": "PYTHON DEVELOPER",
+      "location": "Bengaluru",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Naukri apply 13 Nov (131126503288); company-site apply, Application ID ITP15007; on-screen 'Applied Successfully For Job Application'. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Mikky Softtech Solutions",
+      "role": "JavaScript Developer",
+      "location": "Bangalore City, Bengaluru, Karnataka",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "Indeed Apply 13 Nov 21:20 IST (jk 986c1a0cda319adb); SmartApply on-screen + My Jobs 4->5 + Gmail Indeed Apply id 1a1d59ae171bf863. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Crowe",
+      "role": "Junior Machine Learning Engineer",
+      "location": "Greater Hyderabad",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4490719084 / Crowe Careers Req R-52640); portal on-screen confirmation; Application ID 1fa73d7b54c290042bd54ea1bc6e0000; Crowe mail 21:11:02 IST id 1a1d591c6db687f7; full-time verified, no training fee/bond/payment at any step. Counted 13 Nov (TRIGGER 13 Nov)."
+    },
+    {
+      "company": "Arcadia",
+      "role": "Junior Data Scientist",
+      "location": "Chennai",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-13",
+      "status": "Applied",
+      "notes": "LinkedIn apply 13 Nov (4472977458 / Rippling ATS job 4627c615-382e-4c55-93ee-564307d04f9d); Arcadia ATS mail 21:15:18 IST id 1a1d595af5b8d3d4 — employer's receipt governs over the lane's Turnstile-block report; no prior Arcadia application exists. Counted 13 Nov (TRIGGER 13 Nov)."
     }
   ],
   "assessments": [
@@ -6824,10 +7016,11 @@
     },
     {
       "company": "Quest Global",
-      "deadline": "2026-11-16T23:59",
+      "deadline": "2026-11-17T23:59",
       "done": false,
       "title": "Quest Global screening complete-by",
-      "type": "Assessment"
+      "type": "Assessment",
+      "notes": "Reminder mail states deadline 17 Nov 11:59 PM IST (original invite 16 Nov); latest employer communication governs. 5-question self-paced screening; not yet submitted."
     },
     {
       "title": "Hydizo take-home",
@@ -7037,12 +7230,21 @@
     },
     {
       "company": "Joblet-AI (Micro1)",
-      "deadline": "2026-11-12T12:26",
+      "deadline": "2026-11-14T12:26",
       "done": false,
       "link": "",
-      "title": "micro1 AI Interview (Joblet-AI Fullstack SWE) — owner-only, mic+camera+screen, desktop only",
+      "title": "micro1 AI Interview (Joblet-AI Software Engineer, Data Platforms) — owner-only, mic+camera+screen, desktop only",
       "type": "Interview",
-      "notes": "Link expired ~12:26 IST 12 Nov 2026; no evidence he sat it (logged, not re-flagged)."
+      "notes": "Link expired ~12:26 IST 12 Nov; reopened 13 Nov 12:26:57 IST (mail id 1a1d3b1f7877158a), extended 24h — due ~12:26 IST 14 Nov 2026. Owner-only, desktop only."
+    },
+    {
+      "company": "Red Crystal",
+      "title": "Red Crystal AI video interview — Artificial Intelligence Specialist (Internshala)",
+      "deadline": "2026-11-14T00:00",
+      "done": false,
+      "link": "",
+      "type": "Interview",
+      "notes": "10-min AI video interview, camera + mic required, ONE attempt only. Invite mail id 1a1d106ab37f7046. Owner-only; role counted 12 Nov (Internshala 1794482670). Deadline 14 Nov 2026 12:00 a.m. IST."
     }
   ],
   "referrals": [
@@ -7331,8 +7533,8 @@
       "company": "Ace Micromatic",
       "role": "Software Engineer",
       "stage": "Accepted",
-      "dateLastContact": "2026-11-06",
-      "notes": "— none yet — FIRST NUDGE sent 2026-11-06 00:36 IST (tracker cycle)."
+      "dateLastContact": "2026-11-13",
+      "notes": "— none yet — FIRST NUDGE sent 2026-11-06 00:36 IST (tracker cycle). REPLIED 2026-11-13 16:21 IST asking where the opportunity was found — answered (online/LinkedIn), advice to stay prepared."
     },
     {
       "name": "Avanthikha Palanivelan",
@@ -9197,6 +9399,46 @@
       "notes": "Accepted 12 Nov 2026; Template B sent 12 Nov 22:51 IST (referrals Cycle 121), verified in-thread; reply awaited.",
       "role": "AI Developer",
       "stage": "Accepted"
+    },
+    {
+      "name": "Sudha Nair",
+      "company": "Vontier",
+      "role": "Java Back End Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-13",
+      "notes": "Accepted 13 Nov 2026; Template A sent 13 Nov 05:08 IST (referrals Cycle 122), verified in-thread; reply awaited."
+    },
+    {
+      "name": "Snehasish Ghosh Dastidar",
+      "company": "Opvia",
+      "role": "AI Automation Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-13",
+      "notes": "Accepted 13 Nov 2026; Template B sent 13 Nov 16:40 IST (referrals Cycle 124), verified in-thread; reply awaited."
+    },
+    {
+      "name": "Birva oza",
+      "company": "Infor",
+      "role": "Development Operations Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-13",
+      "notes": "Accepted 13 Nov 2026; Template B sent 13 Nov 16:34 IST (referrals Cycle 124), verified in-thread; reply awaited."
+    },
+    {
+      "name": "Kavya Rajpoot",
+      "company": "Stock Bazaar",
+      "role": "Backend & DevOps Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-13",
+      "notes": "Accepted 13 Nov 2026; Template B sent 13 Nov 16:32 IST (referrals Cycle 124), verified in-thread; reply awaited. Caveat: live headline reads 'Ui & UX Designer at Stock Bazaar' — watch for a clarifying reply."
+    },
+    {
+      "name": "Arpita Guha Neogi",
+      "company": "Ascendion",
+      "role": "Java Backend Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-11-13",
+      "notes": "Accepted 13 Nov 2026; Template B sent 13 Nov 16:33 IST (referrals Cycle 124), verified in-thread; reply awaited."
     }
   ]
 }
