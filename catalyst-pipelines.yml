@@ -1,14 +1,10 @@
 version: 1
 jobs:
-  deploy:
+  token:
     steps:
-      - npm install
-      - npm --prefix server install
-      - npm --prefix client install
-      - npm run build
       - npm install -g zcatalyst-cli@beta
-      - catalyst deploy appsail --name jobradar --build-path "$PWD" --stack "NodeJS 24" --command "npm run start" --dc in --verbose
+      - catalyst token:generate --dc in
 stages:
   - name: build
     jobs:
-      - deploy
+      - token
