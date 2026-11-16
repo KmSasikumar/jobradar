@@ -6,29 +6,33 @@ jobs:
       - npm --prefix server install
       - npm --prefix client install
       - npm run build
-      - ls -la
-      - ls dist || ls server/dist
-      - ls client/dist
-      - node -e "console.log(require.resolve('express'))"
+      - cat package.json
+      - cat server/package.json
+      - ls server/data
       - du -sh node_modules server/node_modules client/node_modules
       - python3 --version
       - |
         python3 - <<'PYEOF'
         import zipfile, os
         z = zipfile.ZipFile('jobradar.zip', 'w', zipfile.ZIP_DEFLATED)
-        def addpath(p):
-            if os.path.isfile(p):
-                z.write(p, p)
-            elif os.path.isdir(p):
-                for root, dirs, files in os.walk(p):
-                    dirs[:] = [d for d in dirs if d not in ('node_modules', '.git')]
-                    for f in files:
-                        fp = os.path.join(root, f)
-                        z.write(fp, fp)
-        for p in ['package.json', 'package-lock.json', 'dist', 'client', 'server', 'node_modules']:
+        def addtree(p, skip_top=()):
+            for root, dirs, files in os.walk(p):
+                if os.path.relpath(root, p) == '.':
+                    dirs[:] = [d for d in dirs if d not in skip_top]
+                for f in files:
+                    fp = os.path.join(root, f)
+                    z.write(fp, fp)
+        for p in ['package.json', 'package-lock.json']:
             if os.path.exists(p):
                 print('adding', p)
-                addpath(p)
+                z.write(p, p)
+            else:
+                print('missing', p)
+        for p in ['dist', 'client', 'server', 'node_modules', 'server/node_modules']:
+            if os.path.isdir(p):
+                skip = ('node_modules',) if p in ('client', 'server') else ()
+                print('adding', p)
+                addtree(p, skip_top=skip)
             else:
                 print('missing', p)
         z.close()
