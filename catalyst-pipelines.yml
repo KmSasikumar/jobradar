@@ -44,7 +44,7 @@ jobs:
         - type: file
           name: jobradar.zip
           file: jobradar.zip
-          location: stratus://buckets/
+          location: stratus://jobradar-artifacts/
 stages:
   - name: build
     jobs:
