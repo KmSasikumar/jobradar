@@ -3,8 +3,7 @@ jobs:
   token:
     steps:
       - npm install -g zcatalyst-cli@beta
-      - (echo n; echo IN) | env -u CI catalyst login --no-localhost --dc in
-      - catalyst token:generate --dc in
+      - (echo n; echo IN) | env -u CI catalyst token:generate --dc in
 stages:
   - name: build
     jobs:
