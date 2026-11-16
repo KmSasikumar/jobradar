@@ -1,0 +1,12 @@
+version: 1
+jobs:
+  deploy:
+    steps:
+      - npm install
+      - npm run build
+      - npm install -g zcatalyst-cli@beta
+      - catalyst deploy appsail --name jobradar --build-path "$PWD" --stack "NodeJS 24" --command "npm run start" --dc in --verbose
+stages:
+  - name: build
+    jobs:
+      - deploy
