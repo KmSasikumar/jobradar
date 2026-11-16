@@ -1,10 +1,47 @@
 version: 1
 jobs:
-  token:
+  package:
     steps:
-      - npm install -g zcatalyst-cli@beta
-      - (echo n; echo IN) | env -u CI catalyst token:generate --dc in
+      - npm install
+      - npm --prefix server install
+      - npm --prefix client install
+      - npm run build
+      - ls -la
+      - ls dist || ls server/dist
+      - ls client/dist
+      - node -e "console.log(require.resolve('express'))"
+      - du -sh node_modules server/node_modules client/node_modules
+      - python3 --version
+      - |
+        python3 - <<'PYEOF'
+        import zipfile, os
+        z = zipfile.ZipFile('jobradar.zip', 'w', zipfile.ZIP_DEFLATED)
+        def addpath(p):
+            if os.path.isfile(p):
+                z.write(p, p)
+            elif os.path.isdir(p):
+                for root, dirs, files in os.walk(p):
+                    dirs[:] = [d for d in dirs if d not in ('node_modules', '.git')]
+                    for f in files:
+                        fp = os.path.join(root, f)
+                        z.write(fp, fp)
+        for p in ['package.json', 'package-lock.json', 'dist', 'client', 'server', 'node_modules']:
+            if os.path.exists(p):
+                print('adding', p)
+                addpath(p)
+            else:
+                print('missing', p)
+        z.close()
+        print('zip size bytes:', os.path.getsize('jobradar.zip'))
+        PYEOF
+      - ls -lh jobradar.zip
+    artifacts:
+      upload:
+        - type: file
+          name: jobradar.zip
+          file: jobradar.zip
+          location: stratus://buckets/jobradar.zip
 stages:
   - name: build
     jobs:
-      - token
+      - package
