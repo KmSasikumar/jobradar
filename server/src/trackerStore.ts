@@ -552,3 +552,36 @@ export async function syncFromJson(): Promise<{
 }
 
 export { STATUS_RANK };
+
+// Delete assessments whose deadline has passed and which were never
+// completed. These are dead items (owner-skipped Internshala assessments,
+// missed windows with no live link) — the owner ordered them removed, not
+// left to rot in the tracker (20 Nov 2026: ProEducator / Stanza were
+// expired yet still listed). Runs on startup and once a day so the tracker
+// stays current without manual cleanup. Returns how many were removed.
+// Postgres rows are deleted; the JSON file is rewritten without them too,
+// and the exclusions file keeps the nightly refresh from re-adding them.
+export async function deleteExpiredAssessments(): Promise<number> {
+  const nowIso = new Date().toISOString();
+  let removed = 0;
+  const p = pool();
+  if (p) {
+    await ensureTrackerTables();
+    const res = await p.query(
+      `DELETE FROM assessments WHERE deadline IS NOT NULL AND deadline <> '' AND done = false AND deadline < $1`,
+      [nowIso]
+    );
+    removed = res.rowCount ?? 0;
+  }
+  // Keep the JSON file in sync (source of truth for the nightly refresh).
+  const db = readDb();
+  const before = db.assessments.length;
+  db.assessments = db.assessments.filter(
+    (s) => !(s.deadline && !s.done && new Date(s.deadline).toISOString() < nowIso)
+  );
+  const fileRemoved = before - db.assessments.length;
+  if (fileRemoved > 0) writeDb(db);
+  const total = Math.max(removed, fileRemoved);
+  if (total > 0) console.log(`[tracker] removed ${total} expired assessment(s)`);
+  return total;
+}

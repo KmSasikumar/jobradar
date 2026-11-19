@@ -43,6 +43,7 @@ import {
 } from './userStore';
 import {
   claimLegacyRecords,
+  deleteExpiredAssessments,
   loadTracker,
   saveTracker,
   syncFromJson,
@@ -1056,6 +1057,18 @@ syncFromJson()
   })
   .catch((err) => console.error('[tracker] syncFromJson failed (continuing)', err))
   .finally(() => {
+    // Expired-assessment cleanup: remove dead assessments (deadline passed,
+    // never done) on startup and once a day, so the tracker stays current.
+    deleteExpiredAssessments().catch((err) =>
+      console.error('[tracker] expired-assessment cleanup failed (continuing)', err)
+    );
+    setInterval(
+      () =>
+        deleteExpiredAssessments().catch((err) =>
+          console.error('[tracker] daily expired-assessment cleanup failed', err)
+        ),
+      24 * 60 * 60 * 1000
+    );
     app.listen(PORT, () => {
       console.log(`JobRadar REST API listening on http://localhost:${PORT}`);
     });
