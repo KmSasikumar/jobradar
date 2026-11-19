@@ -58,6 +58,9 @@ export interface JobApplication {
   nextStepCompletedAt?: number | null;
   completedSteps: CompletedStepRecord[];
   createdAt: number;
+  // Owner-set priority. Internshala-sourced rows are 'minor' by default
+  // (derived in normalizeApplication) — lower-priority source.
+  priority?: 'high' | 'normal' | 'minor';
 }
 
 export interface ReferralContact {

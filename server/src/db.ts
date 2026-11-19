@@ -227,6 +227,16 @@ export function normalizeApplication(
 
   const link = String(raw.link || raw.applicationLink || '').trim();
 
+  // Priority: an explicit value wins; Internshala-sourced rows default to
+  // 'minor' (owner rule, 20 Nov 2026); everything else is 'normal'.
+  const rawPriority = String(raw.priority || '').trim().toLowerCase();
+  const priority: 'high' | 'normal' | 'minor' =
+    rawPriority === 'minor' || rawPriority === 'high'
+      ? (rawPriority as 'high' | 'minor')
+      : platform === 'Internshala'
+        ? 'minor'
+        : 'normal';
+
   const rawNextType = String(raw.nextStepType || '').trim();
   const nextStepType: AssessmentType | '' = VALID_ASSESSMENT_TYPES.includes(
     rawNextType as AssessmentType
@@ -257,6 +267,7 @@ export function normalizeApplication(
     nextStepCompletedAt: toEpochMs(raw.nextStepCompletedAt),
     completedSteps: Array.isArray(raw.completedSteps) ? raw.completedSteps : [],
     createdAt: Number(raw.createdAt) || Date.now(),
+    priority,
   };
 }
 

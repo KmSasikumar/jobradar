@@ -103,6 +103,7 @@ export interface JobApplication {
   nextStepCompletedAt?: number | null;
   completedSteps: CompletedStepRecord[];
   createdAt: number;
+  priority?: 'high' | 'normal' | 'minor';
 }
 
 export interface ReferralContact {
@@ -4851,6 +4852,11 @@ export default function App() {
                         <span className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-bold border ${STATUS_CHIP[app.status]}`}>
                           {app.status}
                         </span>
+                        {app.priority === 'minor' && (
+                          <span title="Minor priority — Internshala source" className="shrink-0 px-2 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
+                            Minor
+                          </span>
+                        )}
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-2.5 text-xs text-slate-600">
                         <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.location}</span>
