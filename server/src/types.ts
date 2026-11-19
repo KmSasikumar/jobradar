@@ -16,6 +16,9 @@ export type PlatformType =
   | 'Company site'
   | 'Instahyre'
   | 'Wellfound'
+  | 'Internshala'
+  | 'Hirist'
+  | 'foundit'
   | 'Other';
 
 export type AssessmentType = 'Assessment' | 'Take-home' | 'Interview' | 'Follow-up';
@@ -38,7 +41,7 @@ export interface JobApplication {
   company: string;
   role: string;
   location: string;
-  workType: WorkType;
+  workType: WorkType | null; // null = unknown (never defaulted to On-site)
   platform: PlatformType;
   source: PlatformType; // backward-compatible alias for platform
   dateApplied: string; // YYYY-MM-DD

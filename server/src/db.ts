@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import {
@@ -12,7 +13,15 @@ import {
   WorkType,
 } from './types';
 
-const DB_FILE_PATH = path.join(__dirname, '..', 'data', 'db.json');
+// The JSON file is the local-dev / fallback store. Its path can be
+// overridden for tests (JOBRADAR_DB_FILE / JOBRADAR_DB_BAK); the Postgres
+// tracker store (trackerStore.ts) is used when DATABASE_URL is set.
+const DB_FILE_PATH =
+  (process.env.JOBRADAR_DB_FILE || '').trim() ||
+  path.join(__dirname, '..', 'data', 'db.json');
+const DB_BAK_PATH =
+  (process.env.JOBRADAR_DB_BAK || '').trim() || `${DB_FILE_PATH}.bak`;
+const DB_TMP_PATH = `${DB_FILE_PATH}.tmp`;
 
 const VALID_STATUSES: ApplicationStatus[] = [
   'Applied',
@@ -33,6 +42,9 @@ const VALID_PLATFORMS: PlatformType[] = [
   'Company site',
   'Instahyre',
   'Wellfound',
+  'Internshala',
+  'Hirist',
+  'foundit',
   'Other',
 ];
 
@@ -64,21 +76,121 @@ export function getLocalDateString(daysAgo = 0): string {
   return `${yyyy}-${mm}-${dd}`;
 }
 
+// ==================== stable ids ====================
+// Records in db.json carry NO id/createdAt/userId, so the old code minted an
+// id from Date.now() on every read: client-held ids went stale and
+// PUT/PATCH/DELETE 404'd. Ids are now DERIVED deterministically from the
+// record's own duplicate key (company+role+date), so the same row always
+// gets the same id on every read, on every machine. An explicit id (written
+// by the UI or by Postgres) is always kept. The derivation is exported so
+// the nightly ledger writer can mint the same ids when it writes
+// applicationId onto assessments.
+function stableId(prefix: string, key: string): string {
+  const hash = crypto
+    .createHash('sha1')
+    .update(key)
+    .digest('hex')
+    .slice(0, 16);
+  return `${prefix}-${hash}`;
+}
+
+function normPart(s: string): string {
+  return String(s || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+}
+
+export function deriveApplicationId(raw: {
+  company?: string;
+  role?: string;
+  dateApplied?: string;
+  date?: string;
+}): string {
+  const date = String(raw.dateApplied || raw.date || '').trim();
+  return stableId(
+    'app',
+    `${normPart(raw.company || '')}||${normPart(raw.role || '')}||${date}`
+  );
+}
+
+export function deriveReferralId(raw: {
+  name?: string;
+  company?: string;
+  role?: string;
+}): string {
+  return stableId(
+    'ref',
+    `${normPart(raw.name || '')}||${normPart(raw.company || '')}||${normPart(raw.role || '')}`
+  );
+}
+
+export function deriveAssessmentId(raw: {
+  title?: string;
+  company?: string;
+  deadline?: string;
+}): string {
+  return stableId(
+    'asmt',
+    `${normPart(raw.title || '')}||${normPart(raw.company || '')}||${String(raw.deadline || '').trim()}`
+  );
+}
+
+// Company names as written by the ledger vary ("Volkswagen Group Digital
+// Solutions" vs "Volkswagen", "Acme Technologies Pvt Ltd" vs "Acme").
+// Strip the corporate suffixes so the same employer matches itself.
+const COMPANY_SUFFIX_RE =
+  /\b(pvt|ltd|limited|technologies|technology|solutions|systems|labs|inc|llp|india|private|group|digital|consulting|services)\b/g;
+
+export function normalizeCompanyKey(name: string): string {
+  return String(name || '')
+    .trim()
+    .toLowerCase()
+    .replace(COMPANY_SUFFIX_RE, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Platform backfill: the ledger writes the channel into the notes
+// ("Applied via Internshala 1793810709", "Applied via Hirist 1668404",
+// "foundit Applied dashboard ..."). When the stored platform is missing or
+// 'Other', recover it from the notes (or source) instead of losing it.
+function backfillPlatform(raw: Record<string, any>): PlatformType | null {
+  const hay = `${String(raw.notes || '')} ${String(raw.source || '')}`;
+  if (/applied via internshala/i.test(hay)) return 'Internshala';
+  if (/applied via hirist/i.test(hay)) return 'Hirist';
+  if (/\bfoundit\b/i.test(hay)) return 'foundit';
+  return null;
+}
+
 export function normalizeApplication(
   raw: Record<string, any>,
   idx = 0
 ): JobApplication {
-  const rawPlatform = String(raw.platform || raw.source || 'Other').trim();
-  const platform: PlatformType = VALID_PLATFORMS.includes(
-    rawPlatform as PlatformType
-  )
-    ? (rawPlatform as PlatformType)
-    : 'Other';
+  const rawPlatform = String(raw.platform || raw.source || '').trim();
+  let platform: PlatformType;
+  // 'Other' means "unknown channel" — if the notes name the real channel,
+  // recover it instead of keeping the lossy value.
+  if (
+    rawPlatform &&
+    rawPlatform !== 'Other' &&
+    VALID_PLATFORMS.includes(rawPlatform as PlatformType)
+  ) {
+    platform = rawPlatform as PlatformType;
+  } else {
+    platform = backfillPlatform(raw) || 'Other';
+  }
 
-  const rawWorkType = String(raw.workType || 'On-site').trim();
-  const workType: WorkType = VALID_WORK_TYPES.includes(rawWorkType as WorkType)
+  // Work type is UNKNOWN when the ledger does not state it (803 of 962 rows
+  // carry no workType). It must stay null — defaulting it to 'On-site'
+  // invented a fact on most of the tracker.
+  const rawWorkType = String(raw.workType || '').trim();
+  const workType: WorkType | null = VALID_WORK_TYPES.includes(
+    rawWorkType as WorkType
+  )
     ? (rawWorkType as WorkType)
-    : 'On-site';
+    : null;
 
   const rawStatus = String(raw.status || 'Applied').trim();
   const status: ApplicationStatus = VALID_STATUSES.includes(
@@ -102,9 +214,7 @@ export function normalizeApplication(
     : '';
 
   return {
-    id: String(
-      raw.id || `app-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`
-    ),
+    id: String(raw.id || deriveApplicationId(raw)),
     userId: raw.userId ? String(raw.userId) : null,
     company: String(raw.company || 'Unnamed Company').trim(),
     role: String(raw.role || 'Full-Stack Developer').trim(),
@@ -146,9 +256,7 @@ export function normalizeReferral(
     : getLocalDateString(0);
 
   return {
-    id: String(
-      raw.id || `ref-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`
-    ),
+    id: String(raw.id || deriveReferralId(raw)),
     userId: raw.userId ? String(raw.userId) : null,
     name: String(raw.name || 'Unnamed Contact').trim(),
     company: String(raw.company || 'Unnamed Company').trim(),
@@ -174,9 +282,7 @@ export function normalizeAssessment(
     : 'Assessment';
 
   return {
-    id: String(
-      raw.id || `asmt-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`
-    ),
+    id: String(raw.id || deriveAssessmentId(raw)),
     userId: raw.userId ? String(raw.userId) : null,
     title: String(raw.title || `${type} Round`).trim(),
     company: String(raw.company || 'Unnamed Company').trim(),
@@ -247,19 +353,132 @@ export function getAssessmentDuplicateKey(asmt: {
   return `${title}||${company}||${deadline}`;
 }
 
-export function readDb(): DatabaseSchema {
-  try {
-    if (!fs.existsSync(DB_FILE_PATH)) {
-      const empty: DatabaseSchema = {
-        users: [],
-        applications: [],
-        referrals: [],
-        assessments: [],
-      };
-      writeDb(empty);
-      return empty;
+// ==================== assessment -> application linking ====================
+// The ledger is supposed to write applicationId onto assessments, but today
+// 0 of 50 carry one, so the evidence-based stage logic never fires. Until
+// the writer does, resolve the link on read — conservatively: only when
+// exactly ONE application matches the assessment's (normalised) company AND
+// the assessment deadline falls on/after that application's date. An
+// existing applicationId is always kept; ambiguous or unmatched assessments
+// stay unlinked rather than linked wrongly.
+export function resolveAssessmentLinks(
+  assessments: AssessmentItem[],
+  applications: JobApplication[]
+): AssessmentItem[] {
+  const byCompany = new Map<string, JobApplication[]>();
+  for (const a of applications) {
+    const key = normalizeCompanyKey(a.company);
+    if (!key) continue;
+    const arr = byCompany.get(key) || [];
+    arr.push(a);
+    byCompany.set(key, arr);
+  }
+  return assessments.map((s) => {
+    if (s.applicationId) return s;
+    const key = normalizeCompanyKey(s.company);
+    if (!key) return s;
+    const deadline = String(s.deadline || '').slice(0, 10);
+    const candidates = (byCompany.get(key) || []).filter(
+      (a) => !deadline || !a.dateApplied || deadline >= a.dateApplied
+    );
+    if (candidates.length !== 1) return s;
+    return { ...s, applicationId: candidates[0].id };
+  });
+}
+
+// ==================== response stats ====================
+// A reply is any employer response: progressed (Assessment / Interview /
+// Offer, or evidence of one) OR Rejected. The old code counted only the
+// progressed set, so a tracker with 58 rejections and no interviews read
+// 0.0%. Both figures are returned so the UI can show "responded" and
+// "progressed" separately.
+export interface ResponseStats {
+  total: number;
+  respondedCount: number;
+  respondedRate: number;
+  progressedCount: number;
+  progressedRate: number;
+  rejectedCount: number;
+}
+
+const PROGRESS_TYPES: AssessmentType[] = ['Assessment', 'Take-home', 'Interview'];
+
+export function computeResponseStats(
+  apps: Array<{
+    status?: string;
+    nextStepType?: string;
+    nextStepDone?: boolean;
+    completedSteps?: Array<{ type?: string }>;
+    id?: string;
+  }>,
+  assessments: Array<{ applicationId?: string; type?: string }>
+): ResponseStats {
+  const linkedByApp = new Map<string, Array<{ type?: string }>>();
+  for (const s of assessments || []) {
+    if (!s.applicationId) continue;
+    const arr = linkedByApp.get(s.applicationId) || [];
+    arr.push(s);
+    linkedByApp.set(s.applicationId, arr);
+  }
+  const isProgressed = (a: {
+    status?: string;
+    nextStepType?: string;
+    nextStepDone?: boolean;
+    completedSteps?: Array<{ type?: string }>;
+    id?: string;
+  }): boolean => {
+    if (
+      a.status === 'Assessment' ||
+      a.status === 'Interview' ||
+      a.status === 'Offer'
+    ) {
+      return true;
     }
-    const raw = fs.readFileSync(DB_FILE_PATH, 'utf-8');
+    if (
+      a.nextStepType &&
+      (PROGRESS_TYPES as string[]).includes(a.nextStepType)
+    ) {
+      return true;
+    }
+    if (
+      Array.isArray(a.completedSteps) &&
+      a.completedSteps.some((s) =>
+        (PROGRESS_TYPES as string[]).includes(String(s.type || ''))
+      )
+    ) {
+      return true;
+    }
+    const linked = (a.id && linkedByApp.get(a.id)) || [];
+    return linked.some((s) =>
+      (PROGRESS_TYPES as string[]).includes(String(s.type || ''))
+    );
+  };
+  const total = apps.length;
+  let progressedCount = 0;
+  let rejectedCount = 0;
+  for (const a of apps) {
+    if (isProgressed(a)) progressedCount++;
+    if (a.status === 'Rejected') rejectedCount++;
+  }
+  const respondedCount = apps.filter(
+    (a) => isProgressed(a) || a.status === 'Rejected'
+  ).length;
+  const rate = (n: number) =>
+    total > 0 ? Math.round((n / total) * 1000) / 10 : 0;
+  return {
+    total,
+    respondedCount,
+    respondedRate: rate(respondedCount),
+    progressedCount,
+    progressedRate: rate(progressedCount),
+    rejectedCount,
+  };
+}
+
+// ==================== file store (atomic + backed up) ====================
+function parseDbFile(file: string): DatabaseSchema | null {
+  try {
+    const raw = fs.readFileSync(file, 'utf-8');
     const parsed = JSON.parse(raw);
     return {
       users: Array.isArray(parsed.users)
@@ -282,6 +501,53 @@ export function readDb(): DatabaseSchema {
         ? parsed.assessments.map((s: any, i: number) => normalizeAssessment(s, i))
         : [],
     };
+  } catch {
+    return null;
+  }
+}
+
+export function readDb(): DatabaseSchema {
+  try {
+    if (!fs.existsSync(DB_FILE_PATH)) {
+      const empty: DatabaseSchema = {
+        users: [],
+        applications: [],
+        referrals: [],
+        assessments: [],
+      };
+      writeDb(empty);
+      return empty;
+    }
+    const parsed = parseDbFile(DB_FILE_PATH);
+    if (parsed) {
+      parsed.assessments = resolveAssessmentLinks(
+        parsed.assessments,
+        parsed.applications
+      );
+      return parsed;
+    }
+    // Corrupt primary file: restore the backup instead of silently
+    // returning an empty database (the old behaviour lost everything).
+    console.error(
+      '[db] db.json is unparseable — restoring from backup',
+      DB_BAK_PATH
+    );
+    const backup = fs.existsSync(DB_BAK_PATH)
+      ? parseDbFile(DB_BAK_PATH)
+      : null;
+    if (backup) {
+      try {
+        fs.copyFileSync(DB_BAK_PATH, DB_FILE_PATH);
+      } catch {
+        // leave the corrupt file in place; the parsed backup is returned
+      }
+      backup.assessments = resolveAssessmentLinks(
+        backup.assessments,
+        backup.applications
+      );
+      return backup;
+    }
+    return { users: [], applications: [], referrals: [], assessments: [] };
   } catch (err) {
     return { users: [], applications: [], referrals: [], assessments: [] };
   }
@@ -292,5 +558,17 @@ export function writeDb(data: DatabaseSchema): void {
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  fs.writeFileSync(DB_FILE_PATH, JSON.stringify(data, null, 2), 'utf-8');
+  // Atomic publish: write the temp file, then rename over the live file, so
+  // a crash mid-write never leaves a half-written db.json behind.
+  // (Node is single-threaded and writeDb is synchronous, so two writes in
+  // this process cannot interleave mid-call; the rename is the atomic step.)
+  fs.writeFileSync(DB_TMP_PATH, JSON.stringify(data, null, 2), 'utf-8');
+  fs.renameSync(DB_TMP_PATH, DB_FILE_PATH);
+  // Keep a copy of the last good state: if db.json is ever corrupted
+  // afterwards, readDb restores this instead of returning an empty DB.
+  try {
+    fs.copyFileSync(DB_FILE_PATH, DB_BAK_PATH);
+  } catch {
+    // A missing .bak is recoverable later; the write itself succeeded.
+  }
 }

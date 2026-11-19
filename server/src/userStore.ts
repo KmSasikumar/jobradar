@@ -5,9 +5,10 @@ import { User } from './types';
 // User accounts live in Postgres when DATABASE_URL is set (durable across
 // deploys/restarts — the fix for logins being wiped on ephemeral disks),
 // and fall back to the JSON file DB otherwise (local dev, Render).
-// Applications, referrals and assessments ALWAYS stay in the JSON file;
-// only the accounts move. The JSON file is seeded from the repo on deploy
-// and refreshed nightly from the ledger, so its records carry userId null
+// The tracker (applications / referrals / assessments) lives in Postgres
+// too when DATABASE_URL is set (see trackerStore.ts) and falls back to the
+// JSON file otherwise. The JSON file is seeded from the repo on deploy and
+// refreshed nightly from the ledger, so its records carry userId null
 // until the first (owner) account claims them — see claimLegacyRecordsIfOwner.
 
 const DATABASE_URL = (process.env.DATABASE_URL || '').trim();
@@ -15,7 +16,7 @@ const DATABASE_URL = (process.env.DATABASE_URL || '').trim();
 let pool: Pool | null = null;
 let tableReady: Promise<void> | null = null;
 
-function getPool(): Pool | null {
+export function getPool(): Pool | null {
   if (!DATABASE_URL) return null;
   if (!pool) {
     const ssl =

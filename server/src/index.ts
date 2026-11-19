@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import {
+  computeResponseStats,
   getApplicationDuplicateKey,
   getAssessmentDuplicateKey,
   getLocalDateString,
@@ -12,8 +13,6 @@ import {
   normalizeApplication,
   normalizeAssessment,
   normalizeReferral,
-  readDb,
-  writeDb,
 } from './db';
 import {
   checkForceAllowed,
@@ -42,6 +41,12 @@ import {
   findUserById,
   listUsers,
 } from './userStore';
+import {
+  claimLegacyRecords,
+  loadTracker,
+  saveTracker,
+  syncFromJson,
+} from './trackerStore';
 
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
@@ -157,17 +162,10 @@ async function claimLegacyRecordsIfOwner(user: User): Promise<boolean> {
   const users = await listUsers();
   const isFirst = users.length > 0 && users[0].id === user.id;
   if (!isFirst) return false;
-  const db = readDb();
-  const hasUnclaimed =
-    db.applications.some((a) => !a.userId) ||
-    db.referrals.some((r) => !r.userId) ||
-    db.assessments.some((s) => !s.userId);
-  if (!hasUnclaimed) return false;
-  for (const a of db.applications) if (!a.userId) a.userId = user.id;
-  for (const r of db.referrals) if (!r.userId) r.userId = user.id;
-  for (const s of db.assessments) if (!s.userId) s.userId = user.id;
-  writeDb(db);
-  return true;
+  // Postgres mode: UPDATE ... SET userId WHERE userId IS NULL.
+  // JSON mode: the same claim against the file store.
+  const claimed = await claimLegacyRecords(user.id);
+  return claimed > 0;
 }
 
 app.post('/api/auth/signup', async (req: Request, res: Response) => {
@@ -249,23 +247,23 @@ app.get('/api/auth/me', requireAuth, async (req: Request, res: Response) => {
 // Everything below is per-account: health + auth above stay public.
 app.use('/api', requireAuth);
 
-app.get('/api/export', (req: Request, res: Response) => {
-  const db = readDb();
+app.get('/api/export', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
-  const me = db.users.find((u) => u.id === userId);
+  const db = await loadTracker(userId);
+  const me = await findUserById(userId);
   res.json({
     exportedAt: new Date().toISOString(),
     candidate: me ? me.name : '',
-    applications: db.applications.filter((a) => a.userId === userId),
-    referrals: db.referrals.filter((r) => r.userId === userId),
-    assessments: db.assessments.filter((s) => s.userId === userId),
+    applications: db.applications,
+    referrals: db.referrals,
+    assessments: db.assessments,
   });
 });
 
 // ==================== 2. STATS & WEEKLY SUMMARY ====================
-app.get('/api/stats/summary', (req: Request, res: Response) => {
-  const db = readDb();
+app.get('/api/stats/summary', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const apps = db.applications.filter((a) => a.userId === userId);
   const refs = db.referrals.filter((r) => r.userId === userId);
   const asmts = db.assessments.filter((s) => s.userId === userId);
@@ -320,25 +318,18 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
     ).length;
   const offersCount = apps.filter((a) => a.status === 'Offer').length;
 
-  const isProgressed = (a: JobApplication) =>
-    a.status === 'Assessment' ||
-    a.status === 'Interview' ||
-    a.status === 'Offer' ||
-    hasAnyStage(a, ['Assessment', 'Take-home', 'Interview']);
-
-  const movedPastAppliedCount = apps.filter(isProgressed).length;
-  const responseRate =
-    totalApplications > 0
-      ? Math.round((movedPastAppliedCount / totalApplications) * 1000) / 10
-      : 0;
+  // A reply is any employer response — progressed (Assessment / Interview /
+  // Offer, or evidence of one) OR Rejected. The old code counted only the
+  // progressed set, so a tracker with 58 rejections and no interviews read
+  // 0.0%. responseRate is the responded rate; progressedCount stays separate.
+  const responseStats = computeResponseStats(apps, asmts);
+  const movedPastAppliedCount = responseStats.progressedCount;
+  const responseRate = responseStats.respondedRate;
 
   // Baseline response rate vs last week (applications applied 7+ days ago)
   const priorWeekApps = apps.filter((a) => getDaysSince(a.dateApplied) >= 7);
-  const priorProgressed = priorWeekApps.filter(isProgressed).length;
-  const lastWeekResponseRate =
-    priorWeekApps.length > 0
-      ? Math.round((priorProgressed / priorWeekApps.length) * 1000) / 10
-      : 0;
+  const priorResponseStats = computeResponseStats(priorWeekApps, asmts);
+  const lastWeekResponseRate = priorResponseStats.respondedRate;
   const responseRateDelta =
     Math.round((responseRate - lastWeekResponseRate) * 10) / 10;
 
@@ -421,6 +412,9 @@ app.get('/api/stats/summary', (req: Request, res: Response) => {
     interviewsCount,
     offersCount,
     movedPastAppliedCount,
+    respondedCount: responseStats.respondedCount,
+    progressedCount: responseStats.progressedCount,
+    rejectedCount: responseStats.rejectedCount,
     responseRate,
     lastWeekResponseRate,
     responseRateDelta,
@@ -447,7 +441,7 @@ app.get('/api/applications', async (req: Request, res: Response) => {
   // without the owner having to sign out and back in.
   const me = await findUserById(userId);
   if (me) await claimLegacyRecordsIfOwner(me);
-  const db = readDb();
+  const db = await loadTracker(userId);
   const { search, status, platform, workType, dateFrom, dateTo, sort } = req.query;
 
   let list = db.applications.filter((a) => a.userId === userId);
@@ -524,18 +518,18 @@ app.get('/api/applications', async (req: Request, res: Response) => {
   res.json(list);
 });
 
-app.post('/api/applications', (req: Request, res: Response) => {
-  const db = readDb();
+app.post('/api/applications', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const created = normalizeApplication({ ...(req.body || {}), userId }, db.applications.length);
   db.applications.unshift(created);
-  writeDb(db);
+  await saveTracker(userId, db);
   res.status(201).json(created);
 });
 
-app.put('/api/applications/:id', (req: Request, res: Response) => {
-  const db = readDb();
+app.put('/api/applications/:id', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.applications.findIndex((a) => a.id === req.params.id && a.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Application not found' });
@@ -554,13 +548,13 @@ app.put('/api/applications/:id', (req: Request, res: Response) => {
     ];
   }
   db.applications[idx] = merged;
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json(merged);
 });
 
-app.patch('/api/applications/:id/status', (req: Request, res: Response) => {
-  const db = readDb();
+app.patch('/api/applications/:id/status', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.applications.findIndex((a) => a.id === req.params.id && a.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Application not found' });
@@ -581,20 +575,20 @@ app.patch('/api/applications/:id/status', (req: Request, res: Response) => {
     ];
   }
   db.applications[idx] = updated;
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json(updated);
 });
 
-app.delete('/api/applications/:id', (req: Request, res: Response) => {
-  const db = readDb();
+app.delete('/api/applications/:id', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.applications.findIndex((a) => a.id === req.params.id && a.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Application not found' });
     return;
   }
   const [removed] = db.applications.splice(idx, 1);
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json({ deleted: removed });
 });
 
@@ -605,22 +599,22 @@ app.get('/api/referrals', async (req: Request, res: Response) => {
   // without the owner having to sign out and back in.
   const me = await findUserById(userId);
   if (me) await claimLegacyRecordsIfOwner(me);
-  const db = readDb();
+  const db = await loadTracker(userId);
   res.json(db.referrals.filter((r) => r.userId === userId));
 });
 
-app.post('/api/referrals', (req: Request, res: Response) => {
-  const db = readDb();
+app.post('/api/referrals', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const created = normalizeReferral({ ...(req.body || {}), userId }, db.referrals.length);
   db.referrals.unshift(created);
-  writeDb(db);
+  await saveTracker(userId, db);
   res.status(201).json(created);
 });
 
-app.put('/api/referrals/:id', (req: Request, res: Response) => {
-  const db = readDb();
+app.put('/api/referrals/:id', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.referrals.findIndex((r) => r.id === req.params.id && r.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Referral contact not found' });
@@ -632,13 +626,13 @@ app.put('/api/referrals/:id', (req: Request, res: Response) => {
     idx
   );
   db.referrals[idx] = updated;
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json(updated);
 });
 
-app.patch('/api/referrals/:id/stage', (req: Request, res: Response) => {
-  const db = readDb();
+app.patch('/api/referrals/:id/stage', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.referrals.findIndex((r) => r.id === req.params.id && r.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Referral contact not found' });
@@ -652,20 +646,20 @@ app.patch('/api/referrals/:id/stage', (req: Request, res: Response) => {
     idx
   );
   db.referrals[idx] = updated;
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json(updated);
 });
 
-app.delete('/api/referrals/:id', (req: Request, res: Response) => {
-  const db = readDb();
+app.delete('/api/referrals/:id', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.referrals.findIndex((r) => r.id === req.params.id && r.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Referral contact not found' });
     return;
   }
   const [removed] = db.referrals.splice(idx, 1);
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json({ deleted: removed });
 });
 
@@ -676,7 +670,7 @@ app.get('/api/assessments', async (req: Request, res: Response) => {
   // without the owner having to sign out and back in.
   const me = await findUserById(userId);
   if (me) await claimLegacyRecordsIfOwner(me);
-  const db = readDb();
+  const db = await loadTracker(userId);
   res.json(db.assessments.filter((s) => s.userId === userId));
 });
 
@@ -837,18 +831,18 @@ app.get('/api/companies/scan/:jobId', (req: Request, res: Response) => {
   });
 });
 
-app.post('/api/assessments', (req: Request, res: Response) => {
-  const db = readDb();
+app.post('/api/assessments', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const created = normalizeAssessment({ ...(req.body || {}), userId }, db.assessments.length);
   db.assessments.unshift(created);
-  writeDb(db);
+  await saveTracker(userId, db);
   res.status(201).json(created);
 });
 
-app.put('/api/assessments/:id', (req: Request, res: Response) => {
-  const db = readDb();
+app.put('/api/assessments/:id', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.assessments.findIndex((s) => s.id === req.params.id && s.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Assessment not found' });
@@ -865,13 +859,13 @@ app.put('/api/assessments/:id', (req: Request, res: Response) => {
     updated.completedAt = null;
   }
   db.assessments[idx] = updated;
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json(updated);
 });
 
-app.patch('/api/assessments/:id/done', (req: Request, res: Response) => {
-  const db = readDb();
+app.patch('/api/assessments/:id/done', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.assessments.findIndex((s) => s.id === req.params.id && s.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Assessment not found' });
@@ -889,27 +883,27 @@ app.patch('/api/assessments/:id/done', (req: Request, res: Response) => {
     idx
   );
   db.assessments[idx] = updated;
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json(updated);
 });
 
-app.delete('/api/assessments/:id', (req: Request, res: Response) => {
-  const db = readDb();
+app.delete('/api/assessments/:id', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const idx = db.assessments.findIndex((s) => s.id === req.params.id && s.userId === userId);
   if (idx === -1) {
     res.status(404).json({ error: 'Assessment not found' });
     return;
   }
   const [removed] = db.assessments.splice(idx, 1);
-  writeDb(db);
+  await saveTracker(userId, db);
   res.json({ deleted: removed });
 });
 
 // ==================== 6. BULK IMPORT / SEED ENDPOINT ====================
-app.post('/api/import', (req: Request, res: Response) => {
-  const db = readDb();
+app.post('/api/import', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  const db = await loadTracker(userId);
   const body = req.body;
 
   const incomingApps: any[] = Array.isArray(body)
@@ -999,7 +993,7 @@ app.post('/api/import', (req: Request, res: Response) => {
     }
   });
 
-  writeDb(db);
+  await saveTracker(userId, db);
 
   const report: ImportReport = {
     applicationsAdded,
@@ -1033,6 +1027,17 @@ app.get('*', (req: Request, res: Response) => {
   res.sendFile(path.join(clientDist, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`JobRadar REST API listening on http://localhost:${PORT}`);
-});
+// Seed the Postgres tracker tables from the committed db.json on startup
+// (no-op in JSON mode, and a no-op in Postgres mode when the file is
+// unchanged since the last sync). A sync failure must not prevent the
+// server from starting — the JSON fallback still serves.
+syncFromJson()
+  .then((r) => {
+    if (r.synced) console.log(`[tracker] synced ${r.upserted} rows from db.json into Postgres`);
+  })
+  .catch((err) => console.error('[tracker] syncFromJson failed (continuing)', err))
+  .finally(() => {
+    app.listen(PORT, () => {
+      console.log(`JobRadar REST API listening on http://localhost:${PORT}`);
+    });
+  });

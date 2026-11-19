@@ -62,6 +62,9 @@ export type PlatformType =
   | 'Company site'
   | 'Instahyre'
   | 'Wellfound'
+  | 'Internshala'
+  | 'Hirist'
+  | 'foundit'
   | 'Other';
 
 export type AssessmentType = 'Assessment' | 'Take-home' | 'Interview' | 'Follow-up';
@@ -83,7 +86,7 @@ export interface JobApplication {
   company: string;
   role: string;
   location: string;
-  workType: WorkType;
+  workType: WorkType | null; // null = unknown (never defaulted to On-site)
   platform: PlatformType;
   source: PlatformType;
   dateApplied: string;
@@ -237,10 +240,87 @@ const PLATFORMS: PlatformType[] = [
   'Company site',
   'Instahyre',
   'Wellfound',
+  'Internshala',
+  'Hirist',
+  'foundit',
   'Other',
 ];
 
 const WORK_TYPES: WorkType[] = ['On-site', 'Hybrid', 'Remote'];
+
+// Import JSON schema as a two-column field table (replaces the raw JSON
+// wall that used to sit on the API & Schema tab). One definition drives
+// both the desktop and the mobile schema views.
+const SCHEMA_FIELDS: { entity: string; fields: { name: string; type: string }[] }[] = [
+  {
+    entity: 'applications',
+    fields: [
+      { name: 'company', type: 'string — required' },
+      { name: 'role', type: 'string — required' },
+      { name: 'location', type: "string — default 'Bengaluru'" },
+      { name: 'workType', type: "'On-site' | 'Hybrid' | 'Remote' — blank = unknown" },
+      { name: 'platform', type: "'Naukri' | 'Indeed' | 'LinkedIn' | 'Referral' | 'Company site' | 'Instahyre' | 'Wellfound' | 'Internshala' | 'Hirist' | 'foundit' | 'Other'" },
+      { name: 'dateApplied', type: 'YYYY-MM-DD — required' },
+      { name: 'status', type: "'Applied' | 'Assessment' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn'" },
+      { name: 'link', type: 'https://… — optional' },
+      { name: 'salary', type: 'string — optional' },
+      { name: 'notes', type: 'string — optional' },
+      { name: 'prepNotes', type: 'string — optional' },
+    ],
+  },
+  {
+    entity: 'referrals',
+    fields: [
+      { name: 'name', type: 'string — required' },
+      { name: 'company', type: 'string — required' },
+      { name: 'role', type: 'string — required' },
+      { name: 'stage', type: "'Invited' | 'Accepted' | 'Referred' | 'HR Contacted' | 'Closed'" },
+      { name: 'dateLastContact', type: 'YYYY-MM-DD — optional, defaults to today' },
+      { name: 'contactLink', type: 'https://… — optional' },
+      { name: 'notes', type: 'string — optional' },
+    ],
+  },
+  {
+    entity: 'assessments',
+    fields: [
+      { name: 'title', type: 'string — required' },
+      { name: 'company', type: 'string — required' },
+      { name: 'deadline', type: 'YYYY-MM-DDTHH:mm — required, local time' },
+      { name: 'type', type: "'Assessment' | 'Take-home' | 'Interview' | 'Follow-up'" },
+      { name: 'link', type: 'https://… — optional' },
+      { name: 'done', type: 'boolean — default false' },
+    ],
+  },
+];
+
+function SchemaFieldTable() {
+  return (
+    <div className="space-y-4">
+      {SCHEMA_FIELDS.map((group) => (
+        <div key={group.entity}>
+          <h3 className="text-sm font-bold text-stone-900 mb-1 font-mono">{group.entity}</h3>
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-stone-200 text-stone-500">
+                <th className="py-1.5 pr-4 w-36 sm:w-44">Field</th>
+                <th className="py-1.5">Type / notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-200/70">
+              {group.fields.map((f) => (
+                <tr key={f.name}>
+                  <td className="py-1.5 pr-4 font-mono font-semibold text-stone-800 align-top">{f.name}</td>
+                  <td className="py-1.5 font-mono text-stone-600 break-words">{f.type}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 
 const REFERRAL_STAGES: ReferralStage[] = [
   'Invited',
@@ -360,6 +440,7 @@ interface DeadlineEval {
   isOverdue: boolean;
   isToday: boolean;
   badgeText: string;
+  badgeTitle: string; // full detail for the chip tooltip
   readableDateTime: string;
 }
 
@@ -390,12 +471,21 @@ function evaluateDeadline(datetimeStr?: string, nowMs = Date.now()): DeadlineEva
         : overdueHours > 0
         ? `${overdueHours}h ${overdueMins % 60}m ago`
         : `${overdueMins}m ago`;
+    // Compact chip: the full "OVERDUE (14d 9h ago)" text was oversized on
+    // cards — show just the magnitude, keep the detail in the tooltip.
+    const shortAgo =
+      overdueDays > 0
+        ? `${overdueDays}d`
+        : overdueHours > 0
+        ? `${overdueHours}h`
+        : `${overdueMins}m`;
 
     return {
       deadlineMs,
       isOverdue: true,
       isToday: isSameDay,
-      badgeText: `OVERDUE (${agoStr})`,
+      badgeText: `OVERDUE ${shortAgo}`,
+      badgeTitle: `OVERDUE (${agoStr})`,
       readableDateTime,
     };
   }
@@ -418,6 +508,7 @@ function evaluateDeadline(datetimeStr?: string, nowMs = Date.now()): DeadlineEva
       isOverdue: false,
       isToday: true,
       badgeText: `TODAY ${formatTime12Hour(deadlineMs)} · ${relativeStr}`,
+      badgeTitle: `Due today ${formatTime12Hour(deadlineMs)} (${relativeStr})`,
       readableDateTime,
     };
   }
@@ -427,6 +518,7 @@ function evaluateDeadline(datetimeStr?: string, nowMs = Date.now()): DeadlineEva
     isOverdue: false,
     isToday: false,
     badgeText: relativeStr,
+    badgeTitle: `Due ${relativeStr}`,
     readableDateTime,
   };
 }
@@ -620,7 +712,7 @@ export default function App() {
     company: '',
     role: '',
     location: 'Bengaluru',
-    workType: 'Hybrid' as WorkType,
+    workType: 'Hybrid' as WorkType | null,
     platform: 'Naukri' as PlatformType,
     status: 'Applied' as ApplicationStatus,
     dateApplied: getLocalDateString(0),
@@ -969,14 +1061,23 @@ export default function App() {
       hasAnyStage(a, ['Assessment', 'Take-home', 'Interview']);
 
     const movedPastApplied = applications.filter(isProgressed).length;
+    // A reply is any employer response — progressed OR Rejected. The old
+    // computation counted only progressed, so a tracker with rejections and
+    // no interviews read 0.0%.
+    const isResponded = (a: JobApplication) =>
+      isProgressed(a) || a.status === 'Rejected';
+    const respondedCount = applications.filter(isResponded).length;
+    const rejectedCount = applications.filter(
+      (a) => a.status === 'Rejected'
+    ).length;
     const responseRate =
-      total > 0 ? Math.round((movedPastApplied / total) * 1000) / 10 : 0;
+      total > 0 ? Math.round((respondedCount / total) * 1000) / 10 : 0;
 
     const priorWeekApps = applications.filter((a) => getDaysSince(a.dateApplied) >= 7);
-    const priorProgressed = priorWeekApps.filter(isProgressed).length;
+    const priorResponded = priorWeekApps.filter(isResponded).length;
     const lastWeekRate =
       priorWeekApps.length > 0
-        ? Math.round((priorProgressed / priorWeekApps.length) * 1000) / 10
+        ? Math.round((priorResponded / priorWeekApps.length) * 1000) / 10
         : 0;
     const responseDelta = Math.round((responseRate - lastWeekRate) * 10) / 10;
 
@@ -1049,6 +1150,8 @@ export default function App() {
       interviews,
       offers,
       movedPastApplied,
+      respondedCount,
+      rejectedCount,
       responseRate,
       lastWeekRate,
       responseDelta,
@@ -1085,6 +1188,7 @@ export default function App() {
       isOverdue: false,
       isToday: false,
       badgeText: 'NO DEADLINE',
+      badgeTitle: 'No deadline set',
       readableDateTime: '',
     };
 
@@ -2343,7 +2447,9 @@ export default function App() {
         company: String(item.company || 'Unnamed Company').trim(),
         role: String(item.role || 'Full-Stack Developer').trim(),
         location: String(item.location || 'Bengaluru').trim(),
-        workType: (item.workType || 'On-site') as WorkType,
+        workType: (['On-site', 'Hybrid', 'Remote'].includes(item.workType)
+          ? item.workType
+          : null) as WorkType | null,
         platform,
         source: platform,
         dateApplied,
@@ -3120,7 +3226,7 @@ export default function App() {
                 { label: 'In assessment', value: stats.inAssessment, note: 'OA / coding / take-home', dot: 'bg-amber-500' },
                 { label: 'Interviews', value: stats.interviews, note: 'tech and HR rounds', dot: 'bg-violet-500' },
                 { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600' },
-                { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.movedPastApplied} of ${stats.total} progressed`, dot: 'bg-rose-500' },
+                { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.respondedCount} of ${stats.total} responded · ${stats.movedPastApplied} progressed`, dot: 'bg-rose-500' },
               ].map((k) => (
                 <div key={k.label} className="jr-kpi">
                   <div className="jr-kpi-label">
@@ -3365,7 +3471,8 @@ export default function App() {
                           </span>
                         ) : (
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${
+                            title={item.eval.badgeTitle}
+                            className={`shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-bold border ${
                               item.eval.isOverdue
                                 ? 'bg-rose-600/20 text-rose-700 border-rose-600/50'
                                 : item.eval.isToday
@@ -3794,7 +3901,7 @@ export default function App() {
                             {app.location}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
-                            {app.workType}
+                            {app.workType ?? '—'}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
                             Platform: {app.platform || app.source}
@@ -4169,46 +4276,7 @@ export default function App() {
               <p className="text-sm text-stone-600">
                 You can pass either a top-level array of <code className="text-emerald-700">applications</code> OR a full seed object containing <code className="text-emerald-700">applications</code>, <code className="text-emerald-700">referrals</code>, and <code className="text-emerald-700">assessments</code> to <code className="text-emerald-700">POST /api/import</code> or the <strong>Import JSON</strong> button:
               </p>
-              <pre className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-800 overflow-x-auto">
-{`{
-  "applications": [
-    {
-      "company": "string (required)",
-      "role": "string (required)",
-      "location": "string (default: 'Bengaluru')",
-      "workType": "'On-site' | 'Hybrid' | 'Remote'",
-      "platform": "'Naukri' | 'Indeed' | 'LinkedIn' | 'Referral' | 'Company site' | 'Instahyre' | 'Wellfound' | 'Other'",
-      "dateApplied": "YYYY-MM-DD (required)",
-      "status": "'Applied' | 'Assessment' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn'",
-      "link": "https://... (optional)",
-      "salary": "string (optional)",
-      "notes": "string (optional)",
-      "prepNotes": "string (optional)"
-    }
-  ],
-  "referrals": [
-    {
-      "name": "string (required)",
-      "company": "string (required)",
-      "role": "string (required)",
-      "stage": "'Invited' | 'Accepted' | 'Referred' | 'HR Contacted' | 'Closed'",
-      "dateLastContact": "YYYY-MM-DD (optional, defaults to today)",
-      "contactLink": "https://... (optional)",
-      "notes": "string (optional)"
-    }
-  ],
-  "assessments": [
-    {
-      "title": "string (required)",
-      "company": "string (required)",
-      "deadline": "YYYY-MM-DDTHH:mm (required, local time)",
-      "type": "'Assessment' | 'Take-home' | 'Interview' | 'Follow-up'",
-      "link": "https://... (optional)",
-      "done": false
-    }
-  ]
-}`}
-              </pre>
+              <SchemaFieldTable />
             </div>
 
             <div className="jr-card p-6 space-y-3">
@@ -4405,7 +4473,7 @@ export default function App() {
                   { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600' },
                   { label: 'Interviews', value: stats.interviews, note: 'tech and HR', dot: 'bg-violet-500' },
                   { label: 'In assessment', value: stats.inAssessment, note: 'OA / take-home', dot: 'bg-amber-500' },
-                  { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.movedPastApplied} of ${stats.total} progressed`, dot: 'bg-rose-500' },
+                  { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.respondedCount} of ${stats.total} responded · ${stats.movedPastApplied} progressed`, dot: 'bg-rose-500' },
                 ].map((k) => (
                   <div key={k.label} className="jr-kpi">
                     <div className="jr-kpi-label">
@@ -4542,7 +4610,7 @@ export default function App() {
                         {item.done ? (
                           <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Done</span>
                         ) : (
-                          <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold border ${item.eval.isOverdue ? 'bg-rose-100 text-rose-700 border-rose-200' : item.eval.isToday ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-sky-100 text-sky-700 border-sky-200'}`}>
+                          <span title={item.eval.badgeTitle} className={`shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-bold border ${item.eval.isOverdue ? 'bg-rose-100 text-rose-700 border-rose-200' : item.eval.isToday ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-sky-100 text-sky-700 border-sky-200'}`}>
                             {item.eval.badgeText}
                           </span>
                         )}
@@ -4786,7 +4854,7 @@ export default function App() {
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-2.5 text-xs text-slate-600">
                         <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.location}</span>
-                        <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.workType}</span>
+                        <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.workType ?? '—'}</span>
                         <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{app.platform || app.source}</span>
                         <span className="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200">{formatReadableDate(app.dateApplied)}</span>
                         {app.salary && (
@@ -4797,7 +4865,7 @@ export default function App() {
                         <div className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-2">
                           <Clock className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                           <span className="min-w-0 truncate">Next: {app.nextStepType} · {nextEval.readableDateTime}</span>
-                          <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${nextEval.isOverdue ? 'bg-rose-100 text-rose-700' : nextEval.isToday ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'}`}>
+                          <span title={nextEval.badgeTitle} className={`shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-bold ${nextEval.isOverdue ? 'bg-rose-100 text-rose-700' : nextEval.isToday ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'}`}>
                             {nextEval.badgeText}
                           </span>
                         </div>
@@ -5044,46 +5112,7 @@ export default function App() {
               <p className="text-sm text-slate-600">
                 Paste either a top-level array of <code className="text-indigo-700">applications</code> OR a full object with <code className="text-indigo-700">applications</code>, <code className="text-indigo-700">referrals</code> and <code className="text-indigo-700">assessments</code>.
               </p>
-              <pre className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800 overflow-x-auto">
-{`{
-  "applications": [
-    {
-      "company": "string (required)",
-      "role": "string (required)",
-      "location": "string (default: 'Bengaluru')",
-      "workType": "'On-site' | 'Hybrid' | 'Remote'",
-      "platform": "'Naukri' | 'Indeed' | 'LinkedIn' | 'Referral' | 'Company site' | 'Instahyre' | 'Wellfound' | 'Other'",
-      "dateApplied": "YYYY-MM-DD (required)",
-      "status": "'Applied' | 'Assessment' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn'",
-      "link": "https://... (optional)",
-      "salary": "string (optional)",
-      "notes": "string (optional)",
-      "prepNotes": "string (optional)"
-    }
-  ],
-  "referrals": [
-    {
-      "name": "string (required)",
-      "company": "string (required)",
-      "role": "string (required)",
-      "stage": "'Invited' | 'Accepted' | 'Referred' | 'HR Contacted' | 'Closed'",
-      "dateLastContact": "YYYY-MM-DD (optional, defaults to today)",
-      "contactLink": "https://... (optional)",
-      "notes": "string (optional)"
-    }
-  ],
-  "assessments": [
-    {
-      "title": "string (required)",
-      "company": "string (required)",
-      "deadline": "YYYY-MM-DDTHH:mm (required, local time)",
-      "type": "'Assessment' | 'Take-home' | 'Interview' | 'Follow-up'",
-      "link": "https://... (optional)",
-      "done": false
-    }
-  ]
-}`}
-              </pre>
+              <SchemaFieldTable />
             </section>
             <section className="jr-card p-4 shadow-sm space-y-3">
               <h2 className="font-bold text-slate-900">REST API endpoints</h2>
@@ -5416,7 +5445,7 @@ export default function App() {
         )}
 
         {activeTab === 'walkins' && (
-          <section aria-label="Walk-in drives" className="jr-card shadow-sm">            <div className="max-w-3xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
+          <section aria-label="Walk-in drives" className="jr-card shadow-sm">            <div className="max-w-5xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
               <div className="flex items-center gap-3 mb-4">
                 <button
                   type="button"
@@ -5722,15 +5751,19 @@ export default function App() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Work Type *
+                    Work Type
                   </label>
                   <select
-                    value={appForm.workType}
+                    value={appForm.workType ?? ''}
                     onChange={(e) =>
-                      setAppForm({ ...appForm, workType: e.target.value as WorkType })
+                      setAppForm({
+                        ...appForm,
+                        workType: (e.target.value || null) as WorkType | null,
+                      })
                     }
                     className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
                   >
+                    <option value="">Not specified</option>
                     {WORK_TYPES.map((w) => (
                       <option key={w} value={w}>
                         {w}
