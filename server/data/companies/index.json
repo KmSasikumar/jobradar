@@ -1,75 +1,75 @@
 {
- "updatedAt": "2026-11-19",
- "cities": [
-  {
-   "slug": "bengaluru",
-   "city": "Bengaluru",
-   "aliases": [
-    "bengaluru",
-    "bangalore",
-    "blr",
-    "bengaluru urban"
-   ],
-   "count": 356
-  },
-  {
-   "slug": "hyderabad",
-   "city": "Hyderabad",
-   "aliases": [
-    "hyderabad",
-    "hyd",
-    "secunderabad",
-    "rangareddy"
-   ],
-   "count": 159
-  },
-  {
-   "slug": "chennai",
-   "city": "Chennai",
-   "aliases": [
-    "chennai",
-    "madras",
-    "tamil nadu"
-   ],
-   "count": 191
-  },
-  {
-   "slug": "pune",
-   "city": "Pune",
-   "aliases": [
-    "pune",
-    "pimpri",
-    "pimpri-chinchwad",
-    "hinjewadi"
-   ],
-   "count": 136
-  },
-  {
-   "slug": "mumbai",
-   "city": "Mumbai",
-   "aliases": [
-    "mumbai",
-    "bombay",
-    "navi mumbai",
-    "thane"
-   ],
-   "count": 541
-  },
-  {
-   "slug": "delhi-ncr",
-   "city": "Delhi NCR",
-   "aliases": [
-    "delhi",
-    "new delhi",
-    "noida",
-    "gurugram",
-    "gurgaon",
-    "faridabad",
-    "ghaziabad",
-    "ncr"
-   ],
-   "count": 92
-  }
- ],
- "verifiedAt": "2026-11-19"
+  "updatedAt": "2026-11-20",
+  "cities": [
+    {
+      "slug": "bengaluru",
+      "city": "Bengaluru",
+      "aliases": [
+        "bengaluru",
+        "bangalore",
+        "blr",
+        "bengaluru urban"
+      ],
+      "count": 355
+    },
+    {
+      "slug": "hyderabad",
+      "city": "Hyderabad",
+      "aliases": [
+        "hyderabad",
+        "hyd",
+        "secunderabad",
+        "rangareddy"
+      ],
+      "count": 158
+    },
+    {
+      "slug": "chennai",
+      "city": "Chennai",
+      "aliases": [
+        "chennai",
+        "madras",
+        "tamil nadu"
+      ],
+      "count": 191
+    },
+    {
+      "slug": "pune",
+      "city": "Pune",
+      "aliases": [
+        "pune",
+        "pimpri",
+        "pimpri-chinchwad",
+        "hinjewadi"
+      ],
+      "count": 135
+    },
+    {
+      "slug": "mumbai",
+      "city": "Mumbai",
+      "aliases": [
+        "mumbai",
+        "bombay",
+        "navi mumbai",
+        "thane"
+      ],
+      "count": 540
+    },
+    {
+      "slug": "delhi-ncr",
+      "city": "Delhi NCR",
+      "aliases": [
+        "delhi",
+        "new delhi",
+        "noida",
+        "gurugram",
+        "gurgaon",
+        "faridabad",
+        "ghaziabad",
+        "ncr"
+      ],
+      "count": 92
+    }
+  ],
+  "verifiedAt": "2026-11-20"
 }

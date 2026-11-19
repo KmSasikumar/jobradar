@@ -43,7 +43,7 @@ check('D2 Bangalore resolves to bengaluru', D.resolveCitySlug('Bangalore'), 'ben
 check('D3 Gurgaon resolves to delhi-ncr', D.resolveCitySlug('Gurgaon'), 'delhi-ncr');
 check('D4 unknown city -> null', D.resolveCitySlug('Nowhere City'), null);
 const blr = D.loadCityDirectory('bengaluru');
-check('D5 bengaluru directory has 356 companies', blr && blr.companies.length, 356);
+check('D5 bengaluru directory has 355 companies', blr && blr.companies.length, 355);
 check('D6 every bengaluru row has name, website and city', blr && blr.companies.every((c) => c.name && c.website && c.city), true);
 check('D7 haversine sane (same point 0; Bengaluru-Mumbai 800-900 km)', (() => {
   const d0 = D.haversineKm(12.9716, 77.5946, 12.9716, 77.5946);

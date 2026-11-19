@@ -18,7 +18,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Alok Equipments Pvt. Ltd.",
@@ -29,7 +31,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Archer Infotech",
@@ -40,7 +44,9 @@
    "lat": 18.5002215,
    "lon": 73.810452,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Automotive Research Association of India",
@@ -51,7 +57,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Baaslab",
@@ -62,7 +70,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bajaj Allianz General Insurance",
@@ -73,7 +83,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bajaj Auto",
@@ -84,7 +96,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bajaj Finserv",
@@ -95,7 +109,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bajaj Group",
@@ -106,7 +122,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bajaj Life Insurance",
@@ -117,7 +135,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bandish Studios",
@@ -128,7 +148,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bank of Maharashtra",
@@ -139,7 +161,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bharat Forge",
@@ -150,7 +174,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bharati Vidyapeeth",
@@ -161,7 +187,9 @@
    "lat": 18.458076,
    "lon": 73.855634,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bonn-Weiss Group",
@@ -172,7 +200,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Bright Organik",
@@ -183,7 +213,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Brihan Maharashtra Sugar Syndicate Ltd.",
@@ -194,7 +226,9 @@
    "lat": 18.518399992,
    "lon": 73.848221054,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Brihans Natural Products",
@@ -205,7 +239,9 @@
    "lat": 18.51846097,
    "lon": 73.848186155,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "BytePhase Technologies",
@@ -216,7 +252,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "CloudMoyo",
@@ -226,7 +264,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "COEP Technological University",
@@ -237,7 +277,9 @@
    "lat": 18.53056111,
    "lon": 73.85678611,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "CognityHire",
@@ -248,7 +290,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Computational Research Laboratories",
@@ -259,7 +303,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Cosmos Bank",
@@ -270,7 +316,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "CureMeAbroad",
@@ -281,7 +329,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "CVefy",
@@ -292,7 +342,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Cybage",
@@ -303,7 +355,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Cybernetik",
@@ -314,7 +368,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Cyrus Poonawalla Group",
@@ -325,7 +381,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "DesignTech Systems",
@@ -336,7 +394,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Driptech",
@@ -347,7 +407,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Druva",
@@ -357,7 +419,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "DSK Group",
@@ -368,7 +432,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Dynalec Controls Pvt. Ltd.",
@@ -379,17 +445,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
-  },
-  {
-   "name": "ElasticRun",
-   "website": "elasticrun.in",
-   "ats": null,
-   "atsToken": null,
-   "careersUrl": null,
-   "lat": null,
-   "lon": null,
-   "city": "Pune"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Elephant Strategy+Design",
@@ -400,7 +458,9 @@
    "lat": 18.516212996,
    "lon": 73.78193563,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "EntryKing",
@@ -411,7 +471,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "ETHX Softcon",
@@ -422,7 +484,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Event Flo",
@@ -433,7 +497,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Faasos",
@@ -444,7 +510,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Faber India",
@@ -455,7 +523,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "FEELPIXEL DESIGN PRIVATE LIMITED",
@@ -466,7 +536,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Fiat India",
@@ -477,7 +549,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Finolex Group",
@@ -488,7 +562,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "FirstCry",
@@ -499,7 +575,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "FITTR",
@@ -510,7 +588,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Football Synergy",
@@ -521,7 +601,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Force Motors",
@@ -532,7 +614,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Free Mind Consultancy",
@@ -543,7 +627,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "GCCPROs",
@@ -554,7 +640,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Genius IT Systems",
@@ -565,7 +653,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "GIIAVA Group",
@@ -576,7 +666,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Growell india",
@@ -587,7 +679,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Harbinger Knowledge Products",
@@ -598,7 +692,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Helpshift",
@@ -608,7 +704,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Hindustan Antibiotics",
@@ -619,7 +717,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "HOHO Goa",
@@ -630,7 +730,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "I-HUB Quantum Technology Foundation",
@@ -641,7 +743,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Icertis",
@@ -651,7 +755,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Idopia Services Private Limited",
@@ -662,7 +768,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Indiacom",
@@ -673,7 +781,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Indian Institute of Science Education and Research, Pune",
@@ -684,7 +794,9 @@
    "lat": 18.547694937,
    "lon": 73.807899201,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Indus Health Plus",
@@ -695,7 +807,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Intangles",
@@ -706,7 +820,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Inter-University Centre for Astronomy and Astrophysics",
@@ -717,7 +833,9 @@
    "lat": 18.559513086,
    "lon": 73.825320148,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "International Institute of Management Studies",
@@ -728,7 +846,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Jnana Prabodhini Prashala",
@@ -739,7 +859,9 @@
    "lat": 18.5118,
    "lon": 73.84556,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Jnana-Deepa Vidyapeeth",
@@ -750,7 +872,9 @@
    "lat": 18.5236,
    "lon": 73.8478,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kaavios",
@@ -761,7 +885,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kalayatan Logistics Private Limited",
@@ -772,7 +898,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kalyani Group",
@@ -783,7 +911,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kinetic Engineering Limited",
@@ -794,7 +924,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kirloskar Brothers Ltd",
@@ -805,7 +937,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kirloskar Group",
@@ -816,7 +950,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kirloskar Pneumatic Company Limited",
@@ -827,7 +963,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "KPIT",
@@ -837,7 +975,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Kumar Properties",
@@ -848,7 +988,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "MacLab",
@@ -859,7 +1001,9 @@
    "lat": 18.5365,
    "lon": 73.8295,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Magnut AI",
@@ -870,7 +1014,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Maharashtra Knowledge Corporation Limited",
@@ -881,7 +1027,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Mehta Publishing House",
@@ -892,7 +1040,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Mercedes-Benz India",
@@ -903,7 +1053,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Mindstix Software Labs",
@@ -914,7 +1066,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Mindtickle",
@@ -924,7 +1078,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Minorplayz Kids Corner LLP",
@@ -935,7 +1091,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "MIT World Peace University",
@@ -946,7 +1104,9 @@
    "lat": 18.517903893,
    "lon": 73.815102737,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Modular Infotech Pvt. Ltd.",
@@ -957,7 +1117,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Mylab Discovery Solutions",
@@ -968,7 +1130,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Net Access Internet India Pvt. Ltd.",
@@ -979,7 +1143,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "NovaLead Pharma",
@@ -990,7 +1156,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Pancharatna Ventures Private Limited",
@@ -1001,7 +1169,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Persistent Systems",
@@ -1011,7 +1181,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Pioneer Industrial Instruments",
@@ -1022,7 +1194,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Praj",
@@ -1033,7 +1207,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "PriMove Infrastructure Development Consultants",
@@ -1044,7 +1220,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "PubMatic",
@@ -1054,7 +1232,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Pune District Central Cooperative Bank",
@@ -1065,7 +1245,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Pune Mahanagar Parivahan Mahamandal Limited",
@@ -1076,7 +1258,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Pushcrew",
@@ -1087,7 +1271,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Qortle",
@@ -1098,7 +1284,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Quick Heal",
@@ -1109,7 +1297,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Reamer Labs",
@@ -1120,7 +1310,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Riskpro",
@@ -1131,7 +1323,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Rohera Emerging Energies Private Limited",
@@ -1142,7 +1336,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Rohera Healthcare & Technology Private Limited",
@@ -1153,7 +1349,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Rohera Industries (OPC) Private Limited",
@@ -1164,7 +1362,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Sakal Media Group",
@@ -1175,7 +1375,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Sarvatra Technologies",
@@ -1186,7 +1388,9 @@
    "lat": 18.557587777,
    "lon": 73.792078653,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Satmat Group",
@@ -1197,7 +1401,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Seagull BioSolutions",
@@ -1208,7 +1414,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Serum Institute of India",
@@ -1219,7 +1427,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "SG Analytics",
@@ -1230,7 +1440,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Shubham EPC",
@@ -1241,7 +1453,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Skoda Auto Volkswagen India",
@@ -1252,7 +1466,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "SoftDEL Systems",
@@ -1263,7 +1479,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "SourceKode",
@@ -1274,7 +1492,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Sterlite Technologies",
@@ -1285,7 +1505,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Suncon Engineers",
@@ -1296,7 +1518,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "SuperGaming",
@@ -1307,7 +1531,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "SuZi Associates",
@@ -1318,7 +1544,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Suzlon Group",
@@ -1329,7 +1557,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "TantrShell",
@@ -1340,7 +1570,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Tasty Bite",
@@ -1351,7 +1583,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Tata Research Development and Design Centre",
@@ -1362,7 +1596,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Tata Technologies",
@@ -1373,7 +1609,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "The Shamrao Vithal Co-operative Bank Ltd.",
@@ -1384,7 +1622,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Thermax",
@@ -1395,7 +1635,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "blocked",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "TopSMM",
@@ -1406,7 +1648,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Ubisoft Pune",
@@ -1417,7 +1661,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Unolabs Technologies Private Limited",
@@ -1428,7 +1674,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "V H Group",
@@ -1439,7 +1687,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Vizabyte LLP",
@@ -1450,7 +1700,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Voizematic AI",
@@ -1461,7 +1713,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Volkswagen India",
@@ -1472,7 +1726,9 @@
    "lat": null,
    "lon": null,
    "city": "Pune",
-   "source": "wikidata"
+   "source": "wikidata",
+   "websiteStatus": "unreachable",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Xoriant",
@@ -1482,7 +1738,9 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   },
   {
    "name": "Zensar",
@@ -1492,8 +1750,11 @@
    "careersUrl": null,
    "lat": null,
    "lon": null,
-   "city": "Pune"
+   "city": "Pune",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-19"
   }
  ],
- "source": "curated seed + Wikidata (CC0)"
+ "source": "curated seed + Wikidata (CC0)",
+ "verifiedAt": "2026-11-19"
 }
