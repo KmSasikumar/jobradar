@@ -34,6 +34,7 @@ import {
   normalizeReferral,
   readDb,
   resolveAssessmentLinks,
+  toEpochMs,
   writeDb,
 } from './db';
 import {
@@ -214,7 +215,7 @@ function appParams(a: JobApplication): unknown[] {
     a.nextStepDatetime,
     a.nextStepLink,
     a.nextStepDone,
-    a.nextStepCompletedAt,
+    toEpochMs(a.nextStepCompletedAt),
     JSON.stringify(a.completedSteps || []),
     a.createdAt,
   ];
@@ -247,7 +248,7 @@ function asmtParams(s: AssessmentItem): unknown[] {
     s.type,
     s.link,
     s.done,
-    s.completedAt,
+    toEpochMs(s.completedAt),
     s.applicationId || null,
     s.notes,
     s.createdAt,

@@ -164,6 +164,27 @@ function backfillPlatform(raw: Record<string, any>): PlatformType | null {
   return null;
 }
 
+// BIGINT datetime columns (createdAt, completedAt, nextStepCompletedAt) must
+// receive epoch millis, but db.json / UI payloads sometimes carry ISO strings
+// ("2026-11-09T21:38"). Passing one raw to Postgres aborts the whole sync
+// transaction (22P02) and leaves the tables empty, so the dashboard reads 0.
+// Coerce here, once, at the normalize choke point every inbound record
+// passes through.
+export function toEpochMs(v: unknown): number | null {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number' && Number.isFinite(v)) return Math.trunc(v);
+  if (typeof v === 'string') {
+    const t = v.trim();
+    if (t === '') return null;
+    const asNum = Number(t);
+    if (Number.isFinite(asNum)) return Math.trunc(asNum);
+    const parsed = Date.parse(t);
+    if (Number.isFinite(parsed)) return parsed;
+    return null;
+  }
+  return null;
+}
+
 export function normalizeApplication(
   raw: Record<string, any>,
   idx = 0
@@ -233,7 +254,7 @@ export function normalizeApplication(
     nextStepDatetime: nextStepType ? String(raw.nextStepDatetime || '').trim() : '',
     nextStepLink: nextStepType ? String(raw.nextStepLink || '').trim() : '',
     nextStepDone: nextStepType ? Boolean(raw.nextStepDone) : false,
-    nextStepCompletedAt: raw.nextStepCompletedAt || null,
+    nextStepCompletedAt: toEpochMs(raw.nextStepCompletedAt),
     completedSteps: Array.isArray(raw.completedSteps) ? raw.completedSteps : [],
     createdAt: Number(raw.createdAt) || Date.now(),
   };
@@ -291,7 +312,7 @@ export function normalizeAssessment(
     type,
     link: String(raw.link || '').trim(),
     done: Boolean(raw.done),
-    completedAt: raw.completedAt || null,
+    completedAt: toEpochMs(raw.completedAt),
     applicationId: raw.applicationId ? String(raw.applicationId) : undefined,
     notes: String(raw.notes || '').trim(),
     createdAt: Number(raw.createdAt) || Date.now(),

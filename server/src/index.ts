@@ -168,6 +168,25 @@ async function claimLegacyRecordsIfOwner(user: User): Promise<boolean> {
   return claimed > 0;
 }
 
+// Claim for an already-authenticated request (dashboard loads). Unlike the
+// sign-in path, the caller's user record may be gone (the store was wiped
+// by a redeploy) while their JWT is still valid — findUserById then returns
+// undefined and the claim above never runs, so the tracker reads 0 even
+// though the rows are seeded. If the store holds no users at all, the
+// caller is the owner by elimination: claim the unclaimed legacy rows to
+// their token id so the tracker heals without a fresh sign-up.
+async function claimForRequest(userId: string): Promise<void> {
+  const me = await findUserById(userId);
+  if (me) {
+    await claimLegacyRecordsIfOwner(me);
+    return;
+  }
+  const users = await listUsers();
+  if (users.length === 0) {
+    await claimLegacyRecords(userId);
+  }
+}
+
 app.post('/api/auth/signup', async (req: Request, res: Response) => {
   const name = String(req.body?.name || '').trim();
   const email = String(req.body?.email || '').trim().toLowerCase();
@@ -263,6 +282,9 @@ app.get('/api/export', async (req: Request, res: Response) => {
 // ==================== 2. STATS & WEEKLY SUMMARY ====================
 app.get('/api/stats/summary', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
+  // Claim unclaimed nightly records here too — the dashboard's KPI cards
+  // read this endpoint, and it must heal the same way the list endpoints do.
+  await claimForRequest(userId);
   const db = await loadTracker(userId);
   const apps = db.applications.filter((a) => a.userId === userId);
   const refs = db.referrals.filter((r) => r.userId === userId);
@@ -439,8 +461,7 @@ app.get('/api/applications', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
   // Claim any unclaimed nightly records so the daily refresh shows up
   // without the owner having to sign out and back in.
-  const me = await findUserById(userId);
-  if (me) await claimLegacyRecordsIfOwner(me);
+  await claimForRequest(userId);
   const db = await loadTracker(userId);
   const { search, status, platform, workType, dateFrom, dateTo, sort } = req.query;
 
@@ -597,8 +618,7 @@ app.get('/api/referrals', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
   // Claim any unclaimed nightly records so the daily refresh shows up
   // without the owner having to sign out and back in.
-  const me = await findUserById(userId);
-  if (me) await claimLegacyRecordsIfOwner(me);
+  await claimForRequest(userId);
   const db = await loadTracker(userId);
   res.json(db.referrals.filter((r) => r.userId === userId));
 });
@@ -668,8 +688,7 @@ app.get('/api/assessments', async (req: Request, res: Response) => {
   const userId = (req as any).userId as string;
   // Claim any unclaimed nightly records so the daily refresh shows up
   // without the owner having to sign out and back in.
-  const me = await findUserById(userId);
-  if (me) await claimLegacyRecordsIfOwner(me);
+  await claimForRequest(userId);
   const db = await loadTracker(userId);
   res.json(db.assessments.filter((s) => s.userId === userId));
 });
