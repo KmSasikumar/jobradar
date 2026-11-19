@@ -8725,13 +8725,6 @@
   ],
   "assessments": [
     {
-      "company": "Axlero",
-      "deadline": "2026-11-05T23:59",
-      "done": false,
-      "title": "Axlero intern offer accept/decline deadline",
-      "type": "Follow-up"
-    },
-    {
       "company": "MB Learning",
       "deadline": "2026-11-08T23:59",
       "done": false,
@@ -8740,35 +8733,11 @@
       "type": "Interview"
     },
     {
-      "company": "Dreams Soft Solutions",
-      "deadline": "2026-11-07T09:00",
-      "done": false,
-      "title": "Dreams Soft walk-in (Visakhapatnam)",
-      "type": "Interview",
-      "notes": "POSTPONED per company's own post (user told 12:19 IST 6 Nov not to travel); LinkedIn agent's 7 Nov 9–11 AM listing is stale. Owner-excluded from walk-ins; do not re-add to walkins.json."
-    },
-    {
       "company": "Volkswagen",
       "deadline": "2026-11-09T23:59",
       "done": false,
       "title": "Volkswagen HR feedback expected",
       "type": "Follow-up"
-    },
-    {
-      "company": "TCS",
-      "deadline": "2026-11-12T23:59",
-      "done": false,
-      "title": "TCS NQT last date (HOLD: his decision only, not registered)",
-      "type": "Follow-up",
-      "notes": "Owner SKIPPED 12 Nov 2026 — paid iON test, not the free drive; closed permanently, never re-raise."
-    },
-    {
-      "company": "Quest Global",
-      "deadline": "2026-11-17T23:59",
-      "done": false,
-      "title": "Quest Global screening complete-by",
-      "type": "Assessment",
-      "notes": "Reminder mail states deadline 17 Nov 11:59 PM IST (original invite 16 Nov); latest employer communication governs. 5-question self-paced screening; not yet submitted. Deadline PASSED 23:59 IST 17 Nov 2026; outcome unknown — screening not sat on file (owner-only). P-124230."
     },
     {
       "title": "Hydizo take-home",
