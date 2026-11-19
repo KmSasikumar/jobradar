@@ -8725,22 +8725,6 @@
   ],
   "assessments": [
     {
-      "company": "ProEducator",
-      "deadline": "2026-11-05T09:21",
-      "done": false,
-      "link": "https://internshala.com/student/screening_interview/3317443/",
-      "title": "ProEducator AI skills assessment",
-      "type": "Assessment"
-    },
-    {
-      "company": "Stanza Shipping",
-      "deadline": "2026-11-05T12:34",
-      "done": false,
-      "link": "https://internshala.com/student/screening_interview/3327975/",
-      "title": "Stanza AI video assessment",
-      "type": "Assessment"
-    },
-    {
       "company": "Axlero",
       "deadline": "2026-11-05T23:59",
       "done": false,
@@ -8943,15 +8927,6 @@
       "notes": "Invite mail 15:24 IST 5 Nov (Ref 136672); timed Coding Assessment + Recorded Competency Video (owner-only, face/voice) + timed English Language Assessment; NO deadline/link in mail yet; accommodation form first. Actual invites follow."
     },
     {
-      "title": "Innoknowvex AI video assessment",
-      "company": "Innoknowvex",
-      "deadline": "2026-11-07T09:27",
-      "type": "Assessment",
-      "done": false,
-      "link": "https://internshala.com/student/screening_interview/3325552/",
-      "notes": "AI video interview invite, camera + mic, 10 min, one attempt; mail 09:27 IST 6 Nov id 1a1af00c41065bc4; owner-only; score applies to future applications."
-    },
-    {
       "title": "Tech Tantra Jr. Software Developer virtual interview",
       "company": "Tech Tantra Solution",
       "deadline": "2026-11-07T09:00",
@@ -8967,14 +8942,6 @@
       "done": true,
       "notes": "Nikunj Bansal / Humanity Founders; 5 Nov 02:50 msg: build 3-page Solace AI hackathon landing page, due 9 Nov; 6 Nov read describes a hackathon judging platform (Loom + Notion spec), due Tuesday 11:59 AM — description/deadline conflict unresolved; links not joined, no reply. SUBMITTED 9 Nov 21:38 IST via Final Submission Form (forms.gle/eKptwCbydRoBHGiT7), ahead of the 10 Nov 11:59 AM deadline; confirmation received from Team Humanity Founders. Submitted on both routes (Internshala thread + this form).",
       "completedAt": "2026-11-09T21:38"
-    },
-    {
-      "title": "Tradexa AI video interview",
-      "company": "Tradexa",
-      "deadline": "2026-11-07T04:12",
-      "type": "Assessment",
-      "done": false,
-      "notes": "Internshala skills assessment; AI video interview token expires ~04:12 IST 7 Nov; owner-only, camera/mic; owner told in main chat before midnight 6 Nov."
     },
     {
       "company": "Chausar",
@@ -9000,15 +8967,6 @@
       "title": "micro1 AI Interview (Joblet-AI Software Engineer, Data Platforms) — owner-only, mic+camera+screen, desktop only",
       "type": "Interview",
       "notes": "Link expired ~12:26 IST 12 Nov; reopened 13 Nov 12:26:57 IST (mail id 1a1d3b1f7877158a), extended 24h — due ~12:26 IST 14 Nov 2026. Owner-only, desktop only."
-    },
-    {
-      "company": "Red Crystal",
-      "title": "Red Crystal AI video interview — Artificial Intelligence Specialist (Internshala)",
-      "deadline": "2026-11-14T00:00",
-      "done": false,
-      "link": "",
-      "type": "Interview",
-      "notes": "10-min AI video interview, camera + mic required, ONE attempt only. Invite mail id 1a1d106ab37f7046. Owner-only; role counted 12 Nov (Internshala 1794482670). Deadline 14 Nov 2026 12:00 a.m. IST."
     },
     {
       "title": "BIZTELAI interview with Pugazh N",
@@ -9041,13 +8999,6 @@
       "notes": "QA repo (Wisecow on K8s with TLS + CI + 2 scripts) built, CI green; Google Form submitted 16 Nov 2026 08:34 IST; receipt confirmed. Relates to counted AccuKnox QA Trainee application (9 Nov 2026)."
     },
     {
-      "title": "Assignment from Humanity Founders",
-      "company": "Humanity Founders",
-      "deadline": "2026-11-17T23:59",
-      "status": null,
-      "notes": "Internshala mail 14 Nov 2026 22:42 IST 'Assignment from Humanity Founders', due 17 Nov 2026; owner-decision item (flagged to main chat). Brief/details not on file — do not sit without owner decision. Distinct from the Solace AI assignment (submitted 9 Nov 2026)."
-    },
-    {
       "title": "Infosys SP/DSE in-person assessment",
       "company": "Infosys",
       "deadline": "2026-11-29T08:45",
@@ -9070,14 +9021,6 @@
       "type": "Assessment",
       "done": true,
       "notes": "QA Trainee assignment (shortlisted 9 Nov): test-case docs + repo built; Google Form submitted 08:34 IST 16 Nov 2026, receipt confirmed. Self-healing add (missed by 16 Nov run). Note: QA repo CI 'Validate manifests & scripts' was failing at the 16 Nov check — flagged to main chat, repo untouched."
-    },
-    {
-      "title": "Vaultedge Python assessment",
-      "company": "Vaultedge",
-      "deadline": "2026-11-19T19:00",
-      "type": "Assessment",
-      "done": false,
-      "notes": "Python assessment on equip.co, owner-only (proctored/video-recorded, helper tools prohibited). Start window Thu 19 Nov 19:00-19:15 IST only; link in registered email; demo to complete beforehand. Same day as PariStay interview 12:30 IST — no clash. Reminder set 18:30 IST 19 Nov. MISSED — Equip page showed 'Applications Closed'; registration was never completed (the 6 Nov Sajeev link was never acted on), no assessment link was ever emailed, and the Thu 19 Nov 19:00-19:15 IST window passed. Late-link request sent to Sajeev Aravindan on the Internshala chat 21:05 IST 19 Nov; reply awaited."
     },
     {
       "title": "eternal.ag screening (CriteriaCorp video interview + assessments)",
