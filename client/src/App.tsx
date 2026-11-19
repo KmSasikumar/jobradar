@@ -3895,6 +3895,11 @@ export default function App() {
                           <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30 shrink-0">
                             {app.status}
                           </span>
+                          {app.priority === 'minor' && (
+                            <span title="Minor priority — Internshala source" className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-500 border border-stone-300 shrink-0">
+                              Minor
+                            </span>
+                          )}
                         </div>
 
                         <div className="flex flex-wrap gap-1.5 mt-3 text-xs text-stone-600">
