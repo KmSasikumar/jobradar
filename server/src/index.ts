@@ -1,6 +1,5 @@
 import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
-import fs from 'fs';
 import path from 'path';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -17,17 +16,19 @@ import {
   writeDb,
 } from './db';
 import {
-  OPENING_ROLE_RE,
-  NON_IT_ROLE_RE,
-  WALKIN_FEEDS,
   checkForceAllowed,
-  fetchFeedText,
   getStoredWalkins,
   noteForceRefresh,
-  parseRssItems,
   readCuratedWalkinsFile,
   refreshWalkinsLive,
 } from './walkins';
+import {
+  cityFromCoords,
+  listCities,
+  loadCityDirectory,
+  resolveCitySlug,
+} from './companyDirectory';
+import { findRecentJob, getJob, scanSummary, startScan } from './companyScan';
 import {
   AssessmentItem,
   AssessmentType,
@@ -721,166 +722,119 @@ app.post('/api/walkins/refresh', async (req: Request, res: Response) => {
   }
 });
 
-// ==================== COMPANIES NEAR ME ====================
-// GET /api/companies/near?lat=..&lng=..&radiusKm=..
-// Location-based company search: reverse-geocodes the user's coordinates to
-// a city, then checks every company in server/data/companies.json for
-// openings — via its ATS board (Greenhouse/Lever/Ashby/SmartRecruiters
-// public APIs, no key) and via recent walk-in-feed mentions — and returns
-// nearby companies first (with openings at the top) and the rest below.
-// Companies whose office location is unknown are listed last, with a
-// careers link to check manually.
-type CompanyDir = { name: string; website: string; ats: string | null; atsToken: string | null; city: string; lat: number | null; lon: number | null; careersUrl?: string };
-function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(a));
-}
-function atsJobsUrl(ats: string, token: string): string {
-  if (ats === 'greenhouse') return `https://boards-api.greenhouse.io/v1/boards/${token}/jobs`;
-  if (ats === 'lever') return `https://api.lever.co/v0/postings/${token}?mode=json`;
-  if (ats === 'ashby') return `https://api.ashbyhq.com/posting-api/job-board/${token}`;
-  if (ats === 'smartrecruiters') return `https://api.smartrecruiters.com/v1/companies/${token}/postings`;
-  return '';
-}
-function normalizeAtsJobs(ats: string, json: any): Array<{ title: string; location: string; url: string; postedAt: string }> {
-  try {
-    if (ats === 'greenhouse') {
-      return (json?.jobs ?? []).map((j: any) => ({ title: j.title ?? '', location: j.location?.name ?? '', url: j.absolute_url ?? '', postedAt: j.updated_at ?? '' }));
-    }
-    if (ats === 'lever') {
-      const arr = Array.isArray(json) ? json : [];
-      return arr.map((p: any) => ({ title: p.text ?? '', location: p.categories?.location ?? '', url: p.hostedUrl ?? '', postedAt: p.createdAt ? new Date(p.createdAt).toISOString() : '' }));
-    }
-    if (ats === 'ashby') {
-      return (json?.jobs ?? []).map((j: any) => ({ title: j.title ?? '', location: j.location ?? '', url: j.jobUrl ?? '', postedAt: j.publishedAt ?? '' }));
-    }
-    if (ats === 'smartrecruiters') {
-      return (json?.content ?? []).map((j: any) => ({ title: j.name ?? '', location: [j.location?.city, j.location?.region, j.location?.country].filter(Boolean).join(', '), url: `https://jobs.smartrecruiters.com/${j.id}`, postedAt: j.releasedDate ?? '' }));
-    }
-  } catch { /* fall through */ }
-  return [];
-}
-const FRESHER_RE = /fresher|freshers|entry[\s-]?level|trainee|graduate|0[\s-]*1\s*(yr|year)|0[\s-]*2\s*(yr|year)|intern/i;
+// ==================== COMPANY DIRECTORY & NEAR-ME SCAN ====================
+// The client downloads the company list for its city (GET /directory), then
+// asks for a scan of every company in that list (POST /scan) and polls the job
+// (GET /scan/:jobId) so companies appear as each one is checked. The scan
+// looks for a live ATS board for each company - stored token, or one
+// discovered on the spot - and attaches recent walk-in feed mentions.
 
-app.get('/api/companies/near', async (req: Request, res: Response) => {
-  const lat = parseFloat(String(req.query.lat ?? ''));
-  const lng = parseFloat(String(req.query.lng ?? ''));
-  const radiusKm = Math.max(5, Math.min(200, parseFloat(String(req.query.radiusKm ?? '30')) || 30));
-  if (isNaN(lat) || isNaN(lng)) {
-    res.status(400).json({ error: 'lat and lng query params are required' });
+app.get('/api/companies/cities', (_req: Request, res: Response) => {
+  res.json({ cities: listCities() });
+});
+
+// Resolve the city from ?city= or ?lat=&lng=, then return that city's whole
+// company directory. This is the "download the company DB for my city" call.
+app.get('/api/companies/directory', async (req: Request, res: Response) => {
+  const cityQ = String(req.query.city ?? '').trim();
+  let resolvedCity = cityQ;
+  let lat: number | null = null;
+  let lng: number | null = null;
+  if (!resolvedCity) {
+    lat = parseFloat(String(req.query.lat ?? ''));
+    lng = parseFloat(String(req.query.lng ?? ''));
+    if (isNaN(lat) || isNaN(lng)) {
+      res.status(400).json({ error: 'city, or both lat and lng, are required' });
+      return;
+    }
+    resolvedCity = await cityFromCoords(lat, lng);
+  }
+  const slug = resolveCitySlug(resolvedCity);
+  if (!slug) {
+    res.json({ resolvedCity, city: null, count: 0, companies: [], available: listCities() });
     return;
   }
-
-  // 1. Reverse-geocode the user's coordinates to a city (Nominatim, free, no key).
-  let userCity = '';
-  try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 10000);
-    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`, {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': 'JobRadar/0.1 (personal job intelligence)' },
-    });
-    clearTimeout(timer);
-    if (r.ok) {
-      const j: any = await r.json();
-      userCity = j?.address?.city || j?.address?.town || j?.address?.village || j?.address?.state_district || '';
-      if (userCity.toLowerCase() === 'bangalore') userCity = 'Bengaluru';
-    }
-  } catch { /* city stays empty; distance still works */ }
-
-  // 2. Load the company directory.
-  let companies: CompanyDir[] = [];
-  try {
-    const file = path.join(__dirname, '..', 'data', 'companies.json');
-    companies = JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {
-    res.json({ city: userCity, lat, lng, radiusKm, near: [], far: [], companiesChecked: 0, note: 'Company directory unavailable.' });
+  const dir = loadCityDirectory(slug);
+  if (!dir) {
+    res.status(404).json({ error: 'No company directory for that city yet', available: listCities() });
     return;
   }
-
-  // 3. Fetch ATS jobs for companies that have an ATS token (in parallel),
-  // and fetch the walk-in RSS feeds once to check for company mentions.
-  const atsResults = new Map<string, Array<{ title: string; location: string; url: string; postedAt: string }>>();
-  await Promise.all(companies.filter((c) => c.ats && c.atsToken).map(async (c) => {
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 12000);
-      const r = await fetch(atsJobsUrl(c.ats as string, c.atsToken as string), {
-        signal: ctrl.signal,
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', Accept: 'application/json' },
-      });
-      clearTimeout(timer);
-      if (!r.ok) return;
-      const j = await r.json();
-      atsResults.set(c.name, normalizeAtsJobs(c.ats as string, j));
-    } catch { /* ATS fetch failed; openings stay empty for this company */ }
-  }));
-
-  // RSS feed mentions (company name in a recent walk-in/opening post title).
-  const feedMentions = new Map<string, { count: number; latest: string }>();
-  try {
-    const feedItems: Array<{ title: string }> = [];
-    await Promise.all(WALKIN_FEEDS.map(async (feed) => {
-      try {
-        const xml = await fetchFeedText(feed.url);
-        for (const it of parseRssItems(xml)) feedItems.push({ title: it.title });
-      } catch { /* skip dead feed */ }
-    }));
-    for (const c of companies) {
-      const nameRe = new RegExp(c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-      const hits = feedItems.filter((it) => nameRe.test(it.title));
-      if (hits.length > 0) feedMentions.set(c.name, { count: hits.length, latest: hits[0].title });
-    }
-  } catch { /* feed mentions stay empty */ }
-
-  // 4. Build per-company results.
-  const cityRe = userCity ? new RegExp(userCity.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') : null;
-  const built = companies.map((c) => {
-    const distanceKm = c.lat != null && c.lon != null ? Math.round(haversineKm(lat, lng, c.lat, c.lon) * 10) / 10 : null;
-    const sameCity = !!cityRe && !!c.city && cityRe.test(c.city);
-    const isNear = distanceKm != null ? distanceKm <= radiusKm : sameCity;
-    const rawJobs = atsResults.get(c.name) ?? [];
-    // Openings: IT/software roles only, non-IT roles rejected. Fresher-friendly
-    // first; cap at 5 per company. A job counts as "in your city" when its
-    // location names the user's city or is Remote/India-wide.
-    const openings = rawJobs
-      .filter((j) => OPENING_ROLE_RE.test(j.title) && !NON_IT_ROLE_RE.test(j.title))
-      .map((j) => ({
-        title: j.title,
-        location: j.location,
-        url: j.url,
-        inUserCity: !!cityRe && (cityRe.test(j.location) || /\bremote\b/i.test(j.location) || /\bindia\b/i.test(j.location)),
-        fresherFriendly: FRESHER_RE.test(j.title),
-      }))
-      .sort((a, b) => (a.fresherFriendly === b.fresherFriendly ? (a.inUserCity === b.inUserCity ? 0 : a.inUserCity ? -1 : 1) : a.fresherFriendly ? -1 : 1))
-      .slice(0, 5);
-    const mention = feedMentions.get(c.name);
-    const hasOpenings = openings.length > 0 || !!mention;
-    return {
-      name: c.name,
-      website: c.website,
-      // Careers page from the directory (verified real careers URL, or the
-      // ATS board for ATS companies) — never the company homepage.
-      careersUrl: c.careersUrl || `https://${c.website}/careers`,
-      city: c.city || '',
-      distanceKm,
-      isNear,
-      hasOpenings,
-      openings,
-      openingCount: openings.length,
-      feedMention: mention ? { count: mention.count, latest: mention.latest } : null,
-    };
+  res.json({
+    resolvedCity: resolvedCity || dir.city,
+    slug: dir.slug,
+    city: dir.city,
+    count: dir.companies.length,
+    updatedAt: dir.updatedAt,
+    lat,
+    lng,
+    companies: dir.companies,
+    available: listCities(),
   });
+});
 
-  // Only companies with an opening (ATS role or feed hiring signal) are
-  // returned — a nearby company with nothing open is not useful, so it is
-  // not listed. Openings first, then nearest.
-  const near = built.filter((b) => b.isNear && b.hasOpenings).sort((a, b) => (a.hasOpenings === b.hasOpenings ? (a.distanceKm == null ? 1 : b.distanceKm == null ? -1 : a.distanceKm - b.distanceKm) : a.hasOpenings ? -1 : 1));
-  const far = built.filter((b) => !b.isNear && b.hasOpenings).sort((a, b) => (a.distanceKm == null ? 1 : b.distanceKm == null ? -1 : a.distanceKm - b.distanceKm));
-  res.json({ city: userCity, lat, lng, radiusKm, near, far, companiesChecked: companies.length });
+// Start (or reuse) a scan of every company in the resolved city.
+app.post('/api/companies/scan', async (req: Request, res: Response) => {
+  const userId = (req as any).userId as string;
+  const body = req.body || {};
+  let cityName = String(body.city ?? '').trim();
+  const lat = body.lat != null ? Number(body.lat) : null;
+  const lng = body.lng != null ? Number(body.lng) : null;
+  if (!cityName && lat != null && lng != null && !isNaN(lat) && !isNaN(lng)) {
+    cityName = await cityFromCoords(lat, lng);
+  }
+  const slug = resolveCitySlug(cityName);
+  if (!slug) {
+    res.status(400).json({
+      error: 'City not recognised — no company directory for it yet.',
+      resolvedCity: cityName,
+      available: listCities(),
+    });
+    return;
+  }
+  const dir = loadCityDirectory(slug);
+  if (!dir) {
+    res.status(404).json({ error: 'No company directory for that city yet', available: listCities() });
+    return;
+  }
+  // A scan that is still running, or finished in the last 15 seconds, is
+  // reused instead of probing every board again.
+  const existing = findRecentJob(userId, slug);
+  if (existing) {
+    res.json({ jobId: existing.id, reused: true, city: existing.city, total: existing.total, status: existing.status });
+    return;
+  }
+  const job = startScan({
+    userId,
+    directory: dir,
+    userCity: dir.city,
+    lat: lat != null && !isNaN(lat) ? lat : null,
+    lng: lng != null && !isNaN(lng) ? lng : null,
+  });
+  res.status(202).json({ jobId: job.id, reused: false, city: job.city, total: job.total, status: job.status });
+});
+
+// Progress and results of a scan: poll this while the job runs.
+app.get('/api/companies/scan/:jobId', (req: Request, res: Response) => {
+  const userId = (req as any).userId as string;
+  const job = getJob(req.params.jobId);
+  if (!job || job.userId !== userId) {
+    res.status(404).json({ error: 'Scan not found' });
+    return;
+  }
+  res.json({
+    jobId: job.id,
+    city: job.city,
+    citySlug: job.citySlug,
+    directoryCount: job.directoryCount,
+    total: job.total,
+    scanned: job.scanned,
+    status: job.status,
+    startedAt: job.startedAt,
+    finishedAt: job.finishedAt,
+    feeds: job.feeds,
+    summary: scanSummary(job),
+    results: job.results,
+  });
 });
 
 app.post('/api/assessments', (req: Request, res: Response) => {

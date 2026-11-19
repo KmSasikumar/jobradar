@@ -2,16 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design language (JobRadar design reference, 11 Nov 2026): DM Sans body
-   + Space Grotesk display, sage/teal accent #0E6E6B on pale green-grey. */
-body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f1f3ef;
-  color: #101c18;
+/* ==================== JobRadar design tokens ==================== */
+:root {
+  --jr-ink: #1c1917;
+  --jr-muted: #78716c;
+  --jr-line: #e7e5e4;
+  --jr-brand: #047857;
+  --jr-brand-ink: #065f46;
+  --jr-page: #f7f7f5;
+  --jr-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 14px 30px -22px rgba(28, 25, 23, 0.35);
+  --jr-shadow-lift: 0 2px 4px rgba(28, 25, 23, 0.06), 0 18px 36px -20px rgba(28, 25, 23, 0.3);
 }
 
-/* Mobile base: remove the grey tap flash on touch, and a utility to hide
-   horizontal scrollbars on the phone-only chip rows (desktop unaffected). */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--jr-page);
+  background-image:
+    radial-gradient(1100px 380px at 12% -8%, rgba(4, 120, 87, 0.07), transparent 65%),
+    radial-gradient(900px 320px at 96% 0%, rgba(245, 158, 11, 0.06), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--jr-ink);
+  -webkit-font-smoothing: antialiased;}
+
 * {
   -webkit-tap-highlight-color: transparent;
 }
@@ -23,6 +35,195 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@layer components {
+  /* ---------- surfaces ---------- */
+  .jr-card {
+    @apply rounded-2xl border border-stone-200/80 bg-white;
+    box-shadow: var(--jr-shadow);
+  }
+
+  .jr-card-hover {
+    @apply transition;
+    box-shadow: var(--jr-shadow);
+  }
+
+  .jr-card-hover:hover {
+    box-shadow: var(--jr-shadow-lift);
+    transform: translateY(-1px);
+  }
+
+  /* ---------- type ---------- */
+  .jr-eyebrow {
+    @apply text-[10px] font-bold uppercase text-stone-400;
+    letter-spacing: 0.16em;
+  }
+
+  .jr-wordmark {
+    font-family: 'Fraunces', Georgia, serif;
+    @apply text-[26px] font-semibold leading-none text-stone-900;
+    letter-spacing: -0.01em;
+  }
+
+  .jr-h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    @apply text-[19px] font-semibold leading-snug text-stone-900;
+    letter-spacing: -0.005em;
+  }
+
+  .jr-h3 {
+    @apply text-[15px] font-bold leading-snug text-stone-900;
+  }
+
+  .jr-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- buttons ---------- */
+  .jr-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition;
+    height: 38px;
+    padding: 0 13px;
+    white-space: nowrap;
+  }
+
+  .jr-btn:focus-visible {
+    outline: 2px solid var(--jr-brand);
+    outline-offset: 2px;
+  }
+
+  .jr-btn-primary {
+    @apply bg-emerald-700 text-white;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px -10px rgba(4, 120, 87, 0.85);
+  }
+
+  .jr-btn-primary:hover {
+    @apply bg-emerald-800;
+  }
+
+  .jr-btn-soft {
+    @apply border border-emerald-200 bg-emerald-50 text-emerald-800;
+  }
+
+  .jr-btn-soft:hover {
+    @apply border-emerald-300 bg-emerald-100;
+  }
+
+  .jr-btn-ghost {
+    @apply border border-stone-200 bg-white text-stone-700;
+  }
+
+  .jr-btn-ghost:hover {
+    @apply border-stone-300 bg-stone-50;
+  }
+
+  .jr-btn-sm {
+    height: 32px;
+    padding: 0 10px;
+    @apply rounded-lg text-xs;
+  }
+
+  /* ---------- tabs ---------- */
+  .jr-tabs {
+    @apply mb-4 flex items-center gap-3 overflow-x-auto pb-1;
+  }
+
+  .jr-tab {
+    @apply inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition;
+    height: 40px;
+  }
+
+  .jr-tab-idle {
+    @apply border-transparent bg-white/70 text-stone-600;
+  }
+
+  .jr-tab-idle:hover {
+    @apply border-stone-200 bg-white text-stone-900;
+  }
+
+  .jr-tab-active {
+    @apply border-emerald-700 bg-emerald-700 text-white;
+    box-shadow: 0 8px 18px -12px rgba(4, 120, 87, 0.9);
+  }
+
+  .jr-tab-count {
+    @apply rounded-md px-1.5 py-0.5 text-[11px] font-bold;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* ---------- chips ---------- */
+  .jr-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold;
+  }
+
+  .jr-chip-ok {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+  }
+
+  .jr-chip-warn {
+    @apply border-amber-200 bg-amber-50 text-amber-800;
+  }
+
+  .jr-chip-danger {
+    @apply border-rose-200 bg-rose-50 text-rose-700;
+  }
+
+  .jr-chip-mute {
+    @apply border-stone-200 bg-stone-100 text-stone-600;
+  }
+
+  .jr-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full;
+  }
+
+  /* ---------- KPI ---------- */
+  .jr-kpi {
+    @apply relative overflow-hidden rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5;
+    box-shadow: var(--jr-shadow);
+  }
+
+  .jr-kpi-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    @apply mt-1.5 text-[27px] font-bold leading-none tracking-tight text-stone-900;
+  }
+
+  .jr-kpi-label {
+    @apply flex items-center gap-1.5 text-[10px] font-bold uppercase text-stone-400;
+    letter-spacing: 0.12em;
+  }
+
+  .jr-kpi-note {
+    @apply mt-1.5 text-[11px] leading-snug text-stone-500;
+  }
+
+  /* ---------- section header ---------- */
+  .jr-section-head {
+    @apply mb-3 flex flex-wrap items-center justify-between gap-2;
+  }
+
+  /* ---------- inputs ---------- */
+  .jr-input {
+    @apply w-full rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-sm text-stone-900 transition;
+  }
+
+  .jr-input:focus {
+    @apply border-emerald-600 bg-white outline-none;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+  }
+}
+
+/* soft scrollbar for the tab strip and long lists */
+.jr-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.jr-scroll::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 999px;
 }
 
 /* Radar-sweep logo mark: the sweep wedge rotates slowly (7s), as in the
@@ -66,5 +267,4 @@ body {
   @page {
     size: A4;
     margin: 16mm;
-  }
-}
+  }}

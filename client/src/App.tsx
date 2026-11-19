@@ -132,19 +132,50 @@ export interface AssessmentItem {
 
 // Walk-in drive found by the engines going through companies (not a
 // job-board search). Served from GET /api/walkins (server/data/walkins.json).
-// Company near the user, with the openings found for it (ATS board + feed
-// mentions). Served from GET /api/companies/near (location-based search).
-export interface CompanyNear {
+export interface NearbyOpening {
+  title: string;
+  location: string;
+  url: string;
+  inUserCity: boolean;
+  fresherFriendly: boolean;
+}
+
+export interface NearbyCompany {
   name: string;
   website: string;
   careersUrl: string;
   city: string;
   distanceKm: number | null;
-  isNear: boolean;
-  hasOpenings: boolean;
-  openings: Array<{ title: string; location: string; url: string; inUserCity: boolean; fresherFriendly: boolean }>;
+  ats: string | null;
+  atsSource: 'stored' | 'discovered' | 'none';
+  openings: NearbyOpening[];
   openingCount: number;
+  fresherCount: number;
   feedMention: { count: number; latest: string } | null;
+  status: 'openings' | 'board-empty' | 'no-board' | 'error';
+  error?: string;
+}
+
+export interface NearbyScanJob {
+  jobId: string;
+  city: string;
+  citySlug: string;
+  directoryCount: number;
+  total: number;
+  scanned: number;
+  status: 'running' | 'done';
+  startedAt: number;
+  finishedAt: number | null;
+  feeds: { ok: number; checked: number; failed: Array<{ feed: string; error: string }> };
+  summary: {
+    companies: number;
+    scanned: number;
+    withOpenings: number;
+    fresherOpenings: number;
+    mentionedInWalkins: number;
+    boardsFound: number;
+  };
+  results: NearbyCompany[];
 }
 
 export interface Walkin {
@@ -481,7 +512,7 @@ export default function App() {
   const [nowTick, setNowTick] = useState<number>(Date.now());
 
   // Navigation & UI Tabs
-  const [activeTab, setActiveTab] = useState<'applications' | 'referrals' | 'schema'>(
+  const [activeTab, setActiveTab] = useState<'applications' | 'referrals' | 'walkins' | 'nearby' | 'schema'>(
     'applications'
   );
   const [showCompletedDeadlines, setShowCompletedDeadlines] = useState<boolean>(false);
@@ -497,7 +528,27 @@ export default function App() {
   // Mobile-only: whether the collapsible Filters panel is open (phone layout).
   const [showFilters, setShowFilters] = useState<boolean>(false);
   // Walk-ins near me: whether the full-screen Walk-ins view is open.
-  const [showWalkins, setShowWalkins] = useState<boolean>(false);
+  // Companies near me: the city's company list is downloaded first, then every
+  // company in it is scanned live (POST /api/companies/scan + polling).
+  const [online, setOnline] = useState<boolean>(
+    typeof navigator === 'undefined' ? true : navigator.onLine
+  );
+  const [nearbyCity, setNearbyCity] = useState<string>('');
+  const [nearbyDirectoryCount, setNearbyDirectoryCount] = useState<number>(0);
+  const [nearbyStatus, setNearbyStatus] = useState<
+    'idle' | 'locating' | 'downloading' | 'scanning' | 'done' | 'error'
+  >('idle');
+  const [nearbyError, setNearbyError] = useState<string>('');
+  const [nearbyJob, setNearbyJob] = useState<NearbyScanJob | null>(null);
+  const [nearbyLastRun, setNearbyLastRun] = useState<number>(0);
+  const [nearbyCities, setNearbyCities] = useState<
+    Array<{ slug: string; city: string; count: number }>
+  >([]);
+  // A city the user picked by hand; retries and Scan now reuse it instead of
+  // falling back to geolocation.
+  const [nearbyPickedCity, setNearbyPickedCity] = useState<string>('');
+  const nearbyPollRef = useRef<number | null>(null);
+
   // Live search results from the Reload button (POST /api/walkins/refresh).
   // Kept separate from the curated list so a failed/empty live search never
   // wipes the saved drives; merged into sortedWalkins below.
@@ -525,19 +576,7 @@ export default function App() {
   const [walkinStatuses, setWalkinStatuses] = useState<Record<string, WalkinStatus>>({});
   const [walkinCityFilter, setWalkinCityFilter] = useState<'ALL' | 'Chennai' | 'Bengaluru'>('ALL');
   const [walkinDateFilter, setWalkinDateFilter] = useState<'TODAY' | 'THIS_WEEK' | 'ALL'>('THIS_WEEK');
-  // Companies near me: location-based search (GET /api/companies/near).
-  // Takes the user's location, finds companies near them, checks each for
-  // openings (ATS board + feed mentions), and shows near ones on top.
-  const [userLoc, setUserLoc] = useState<{ lat: number; lng: number; city: string } | null>(null);
-  const [nearCompanies, setNearCompanies] = useState<CompanyNear[]>([]);
-  const [nearLoading, setNearLoading] = useState<boolean>(false);
-  const [nearError, setNearError] = useState<string>('');
-  const [nearFetched, setNearFetched] = useState<boolean>(false);
-  // Collapsible: the near-me list opens as a bar below the header when the
-  // user taps "Near me" (or the arrow), and only the nearby companies show
-  // — the farther ones are not useful here, so they are not listed.
-  const [nearExpanded, setNearExpanded] = useState<boolean>(false);
-
+  // Companies near me state lives with the per-city scan (nearbyJob etc.).
   // Referral Filters
   const [referralSearch, setReferralSearch] = useState<string>('');
   const [referralStageFilter, setReferralStageFilter] = useState<string>('ALL');
@@ -1405,17 +1444,143 @@ export default function App() {
     }
   }, [apiFetch]);
 
-  // Real-time walk-ins: EVERY time the Walk-ins view opens, fetch the 11
-  // feeds live from the internet right now (forced — bypasses the server's
-  // 30-min cache), so the user sees fresh drives at that moment, not only
-  // the nightly-saved ones. The saved drives render immediately and the
-  // live results merge in as they arrive (sortedWalkins below); a failed
-  // fetch leaves the saved list untouched.
+  // ==================== COMPANIES NEAR ME: live per-city scan ====================
+  // 1. resolve the user's city, 2. download that city's whole company list,
+  // 3. scan every company in it (ATS board or careers link), 4. show companies
+  // as they come back. Nothing is cached on the client: opening the section or
+  // reloading the page runs it again.
+  const pollNearbyJob = useCallback(
+    async (jobId: string) => {
+      try {
+        const r = await apiFetch(`${API_BASE}/companies/scan/${jobId}`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d: NearbyScanJob = await r.json();
+        setNearbyJob(d);
+        if (d.status === 'done') {
+          setNearbyStatus('done');
+          setNearbyLastRun(Date.now());
+          return;
+        }
+        nearbyPollRef.current = window.setTimeout(() => {
+          pollNearbyJob(jobId);
+        }, 900);
+      } catch {
+        setNearbyStatus('error');
+        setNearbyError('Lost the scan — check your connection, then press Scan now.');
+      }
+    },
+    [apiFetch]
+  );
+
+  const runNearbyScan = useCallback(
+    async (lat?: number, lng?: number, city?: string) => {
+      if (nearbyPollRef.current) {
+        window.clearTimeout(nearbyPollRef.current);
+        nearbyPollRef.current = null;
+      }
+      setNearbyError('');
+      setNearbyJob(null);
+      // No location permission? Use the saved Bengaluru stay.
+      const coords =
+        lat != null && lng != null ? { lat, lng } : { lat: 12.9506, lng: 77.702 };
+      setNearbyStatus('downloading');
+      try {
+        // An explicit city skips geolocation and downloads that city's list.
+        const dirUrl = city
+          ? `${API_BASE}/companies/directory?city=${encodeURIComponent(city)}`
+          : `${API_BASE}/companies/directory?lat=${coords.lat}&lng=${coords.lng}`;
+        const dr = await apiFetch(dirUrl);
+        const dd = await dr.json();
+        if (Array.isArray(dd?.available)) setNearbyCities(dd.available);
+        if (!dr.ok) throw new Error(dd?.error || 'Company list download failed');
+        if (!dd?.slug) {
+          setNearbyCity(dd?.resolvedCity || '');
+          setNearbyStatus('error');
+          setNearbyError(
+            `No company list for ${dd?.resolvedCity || 'your city'} yet — the directory covers ${(
+              dd?.available || []
+            )
+              .map((c: any) => c.city)
+              .join(', ')}.`
+          );
+          return;
+        }
+        setNearbyCity(dd.city);
+        setNearbyDirectoryCount(Number(dd.count) || 0);
+        setNearbyStatus('scanning');
+        const sr = await apiFetch(`${API_BASE}/companies/scan`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(city ? { city } : { lat: coords.lat, lng: coords.lng }),
+        });
+        const sd = await sr.json();
+        if (!sr.ok) throw new Error(sd?.error || 'Scan could not start');
+        pollNearbyJob(sd.jobId);
+      } catch (e: any) {
+        setNearbyStatus('error');
+        setNearbyError(e?.message || 'Nearby scan failed');
+      }
+    },
+    [apiFetch, pollNearbyJob]
+  );
+
+  const scanNearby = useCallback(
+    (city?: string) => {
+      const target = city || nearbyPickedCity;
+      if (target) {
+        if (city) setNearbyPickedCity(city);
+        runNearbyScan(undefined, undefined, target);
+        return;
+      }
+      setNearbyStatus('locating');
+      if (typeof navigator === 'undefined' || !navigator.geolocation) {
+        runNearbyScan();
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => runNearbyScan(pos.coords.latitude, pos.coords.longitude),
+        () => runNearbyScan(),
+        { timeout: 8000, maximumAge: 60000 }
+      );
+    },
+    [runNearbyScan, nearbyPickedCity]
+  );
+
+  // Connection state, so the UI can say whether the numbers are live.
   useEffect(() => {
-    if (showWalkins) {
-      refreshWalkins(true);
-    }
-  }, [showWalkins, refreshWalkins]);
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => {
+      window.removeEventListener('online', up);
+      window.removeEventListener('offline', down);
+    };
+  }, []);
+
+  // Scan when the section opens (and again after a reload), and retry once the
+  // connection comes back.
+  useEffect(() => {
+    if (!currentUser || !apiConnected) return;
+    if (activeTab !== 'nearby') return;
+    if (online && nearbyStatus === 'idle') scanNearby();
+  }, [currentUser, apiConnected, activeTab, online, nearbyStatus, scanNearby]);
+
+  useEffect(
+    () => () => {
+      if (nearbyPollRef.current) window.clearTimeout(nearbyPollRef.current);
+    },
+    []
+  );
+
+  // Walk-ins from all over: when the Walk-ins view opens, load the live
+  // feed search automatically (cached on the server for 30 min, so repeat
+  // opens are fast) — so the view shows every available drive across all
+  // cities, not just the saved one. Reload forces a fresh fetch.
+  useEffect(() => {
+    if (activeTab === 'walkins') {
+      refreshWalkins(false);    }
+  }, [activeTab, refreshWalkins]);
 
   // Preload the live walk-in search once on sign-in so the dashboard
   // "Walk-ins near me" tile shows the real drive count (not 0) before the
@@ -1427,53 +1592,6 @@ export default function App() {
       refreshWalkins(false);
     }
   }, [apiConnected, currentUser, refreshWalkins]);
-
-  // Companies near me: take the user's location, find companies near them,
-  // and check each for openings (ATS board + feed mentions). Near companies
-  // with openings come first; the rest go below. If the browser blocks
-  // location, fall back to his known stay (Bengaluru, Marathahalli).
-  const fetchCompaniesNear = useCallback(async (lat: number, lng: number) => {
-    setNearLoading(true);
-    setNearError('');
-    setNearExpanded(true); // open the bar at once so the search animation shows
-    try {
-      // 45s timeout: the server reverse-geocodes and fans out to ATS boards
-      // and feeds — a hung call must end in the error state, never spin forever.
-      const r = await apiFetch(`${API_BASE}/companies/near?lat=${lat}&lng=${lng}&radiusKm=30`, {}, LIVE_FETCH_TIMEOUT_MS);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const d = await r.json();
-      setUserLoc({ lat, lng, city: d?.city || '' });
-      setNearCompanies(Array.isArray(d?.near) ? d.near : []);
-      setNearFetched(true);
-      setNearExpanded(true); // open the bar below to show the nearby companies
-    } catch {
-      setNearError('Could not load companies near you — check your connection and try again.');
-    } finally {
-      setNearLoading(false);
-    }
-  }, [apiFetch]);
-
-  const findCompaniesNearMe = useCallback(() => {
-    setNearError('');
-    if (!('geolocation' in navigator)) {
-      setNearError('Location is not available in this browser. Use Bengaluru instead.');
-      return;
-    }
-    setNearLoading(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => { fetchCompaniesNear(pos.coords.latitude, pos.coords.longitude); },
-      () => {
-        setNearLoading(false);
-        setNearError('Location was blocked. Tap "Use Bengaluru" to search from Marathahalli instead.');
-      },
-      { timeout: 15000, maximumAge: 60000 }
-    );
-  }, [fetchCompaniesNear]);
-
-  // Fallback: his known stay in Bengaluru (Marathahalli) when location is blocked.
-  const useBengaluruForNear = useCallback(() => {
-    fetchCompaniesNear(12.9506, 77.7020);
-  }, [fetchCompaniesNear]);
 
   // Walk-ins near me: Bengaluru first (he is in Bengaluru, Marathahalli),
   // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
@@ -2430,7 +2548,6 @@ export default function App() {
   const goToDeadlinesFilter = useCallback((type: 'Assessment' | 'Interview') => {
     setDeadlineTypeFilter(type);
     setShowAllDeadlines(true);
-    setShowWalkins(false);
     setActiveTab('applications');
     setTimeout(scrollToDeadlines, 60);
   }, [scrollToDeadlines]);
@@ -2477,10 +2594,8 @@ export default function App() {
   useEffect(() => {
     const readHash = () => {
       const hash = (window.location.hash || '').replace('#', '');
-      if (hash === 'applications' || hash === 'referrals' || hash === 'schema') {
+      if (hash === 'applications' || hash === 'referrals' || hash === 'schema' || hash === 'walkins' || hash === 'nearby') {
         setActiveTab(hash);
-      } else if (hash === 'walkins') {
-        setShowWalkins(true);
       }
     };
     readHash();
@@ -2490,11 +2605,11 @@ export default function App() {
   }, []);
   useEffect(() => {
     try {
-      history.replaceState(null, '', showWalkins ? '#walkins' : `#${activeTab}`);
+      history.replaceState(null, '', `#${activeTab}`);
     } catch {
       // History unavailable (embedded webview) — the tab state still works.
     }
-  }, [activeTab, showWalkins]);
+  }, [activeTab]);
 
   // Arrow-key tab navigation (reference): Left/Right cycles the three tabs.
   const TAB_ORDER: Array<'applications' | 'referrals' | 'schema'> = ['applications', 'referrals', 'schema'];
@@ -2513,11 +2628,6 @@ export default function App() {
     setActiveTab(nextTab);
     buttons[nextIdx].focus();
   };
-
-  // The Walk-ins view is an overlay, not one of the three tabs: while it is
-  // open the underlying tab must NOT also carry the selected marker (a fresh
-  // #walkins load used to mark both Applications and Walk-ins selected).
-  const selectedTab = showWalkins ? 'walkins' : activeTab;
 
   // ==================== RENDER ====================
   // ==================== AUTH: SIGN UP / SIGN IN ====================
@@ -2591,7 +2701,7 @@ export default function App() {
   if (!currentUser) {
     return (
       <div className="min-h-screen bg-stone-50 text-stone-900 flex items-center justify-center px-4">
-        <div className="w-full max-w-md bg-white border border-stone-200 rounded-xl shadow-sm p-6 sm:p-8">
+        <div className="w-full max-w-md jr-card shadow-sm p-6 sm:p-8">
           <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
             JobRadar — Job Hunt Command Center
           </div>
@@ -2840,44 +2950,33 @@ export default function App() {
       <div className="hidden md:block">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-8">
         {/* Top Command Header */}
-        <header className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white border border-stone-200 shadow-sm mb-5">
-          <div className="space-y-2">
-            <div className="flex items-center gap-3 flex-wrap">
-              <div className="w-10 h-10 rounded-lg bg-emerald-800 flex items-center justify-center">
-                <JobRadarMark className="w-5 h-5 text-white" />
+        <header className="jr-card mb-4 flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-800 shadow-sm">
+                <JobRadarMark className="h-6 w-6 text-white" />
               </div>
-              <div>
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
-                  JobRadar — Job Hunt Command Center
-                </div>
-                <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900 leading-tight">
-                  {currentUser.name}
-                </h1>
+              <div className="min-w-0">
+                <p className="jr-eyebrow">JobRadar · Job hunt command center</p>
+                <h1 className="jr-wordmark mt-0.5">{currentUser.name}</h1>
               </div>
-              <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
-                  apiConnected
-                    ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30'
-                    : 'bg-emerald-800/10 text-emerald-700 border-emerald-800/30'
-                }`}
-              >
-                <Server className="w-3 h-3" />
-                {apiConnected ? 'REST API Connected' : 'Ready for Seed / Import'}
-              </span>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
-              <span>{currentUser.headline || 'Job Hunt'}</span>
-              <span className="text-stone-400">·</span>
-              <span className="text-stone-500 break-all">{currentUser.email}</span>
-            </div>
+            <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] text-stone-600">
+              <span className="font-medium">{currentUser.headline || 'Job hunt'}</span>
+              <span className="text-stone-300">·</span>
+              <span className="truncate text-stone-500">{currentUser.email}</span>
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <span className={`jr-chip mr-1 hidden lg:inline-flex ${apiConnected ? 'jr-chip-ok' : 'jr-chip-warn'}`}>
+              <span className={`jr-dot ${apiConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+              {apiConnected ? 'API connected' : 'Ready to import'}
+            </span>
             <button
               type="button"
               onClick={openAddApplicationModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-800 text-white shadow-md shadow-stone-300/25 transition"
+              className="jr-btn jr-btn-primary"
             >
               <Plus className="w-4 h-4" />
               Add Application
@@ -2885,7 +2984,7 @@ export default function App() {
             <button
               type="button"
               onClick={openAddAssessmentModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-sky-700 border border-sky-600/30 transition"
+              className="jr-btn jr-btn-ghost"
             >
               <Clock className="w-4 h-4" />
               Add Deadline
@@ -2893,7 +2992,7 @@ export default function App() {
             <button
               type="button"
               onClick={openAddReferralModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-800 border border-stone-300 transition"
+              className="jr-btn jr-btn-ghost"
             >
               <Users className="w-4 h-4" />
               Add Referral
@@ -2905,7 +3004,7 @@ export default function App() {
                 setImportJsonText('');
                 setImportModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-700 border border-emerald-500/40 transition"
+              className="jr-btn jr-btn-soft"
             >
               <Upload className="w-4 h-4" />
               Import JSON
@@ -2921,7 +3020,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 transition"
+              className="jr-btn jr-btn-ghost"
             >
               <LogOut className="w-4 h-4" />
               Sign out
@@ -2929,102 +3028,51 @@ export default function App() {
           </div>
         </header>
 
-        {/* Primary Navigation Tabs — sticky blurred topbar (reference);
-            role="tablist" + aria-selected + arrow-key cycling. */}
-        <nav
-          className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3 pt-2 mb-5 bg-stone-50/85 backdrop-blur-md"
-          onKeyDown={onTabKeyDown}
-        >
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Screens">
-            <button
+        {/* Primary Navigation Tabs */}
+        <nav className="jr-tabs jr-scroll no-scrollbar" aria-label="Sections">
+          {[
+            { id: 'applications', label: 'Applications', icon: Briefcase, count: applications.length },
+            { id: 'referrals', label: 'Referrals', icon: Users, count: referrals.length, badge: referralNudgeCount > 0 ? `${referralNudgeCount} due` : '' },
+            { id: 'walkins', label: 'Walk-ins', icon: MapPin, count: walkinsRefreshing && sortedWalkins.length === 0 ? '…' : sortedWalkins.length },
+            { id: 'nearby', label: 'Near me', icon: Navigation, count: nearbyJob?.summary?.withOpenings ?? (nearbyStatus === 'scanning' ? '…' : nearbyDirectoryCount) },
+            { id: 'schema', label: 'API & Schema', icon: Server, count: null },
+          ].map((t) => (            <button
+              key={t.id}
               type="button"
-              role="tab"
-              data-tab="applications"
-              aria-selected={selectedTab === 'applications'}
-              onClick={() => setActiveTab('applications')}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                selectedTab === 'applications'
-                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
-                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
-              }`}
+              onClick={() =>
+                setActiveTab(t.id as 'applications' | 'referrals' | 'walkins' | 'nearby' | 'schema')
+              }
+              className={`jr-tab ${activeTab === t.id ? 'jr-tab-active' : 'jr-tab-idle'}`}
+              aria-current={activeTab === t.id ? 'page' : undefined}
             >
-              <Briefcase className="w-4 h-4" />
-              Applications &amp; Deadlines
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-stone-200 text-stone-800">
-                {applications.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              data-tab="referrals"
-              aria-selected={selectedTab === 'referrals'}
-              onClick={() => setActiveTab('referrals')}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                selectedTab === 'referrals'
-                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
-                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              Referral Tracker
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-stone-200 text-stone-800">
-                {referrals.length}
-              </span>
-              {referralNudgeCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-amber-500/20 text-amber-700 border border-amber-500/40">
-                  {referralNudgeCount} nudge due
-                </span>
+              {React.createElement(t.icon, { className: 'h-4 w-4' })}
+              {t.label}
+              {t.count !== null && t.count !== undefined && (
+                <span
+                  className={`jr-tab-count ${
+                    activeTab === t.id ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-600'
+                  }`}
+                >
+                  {t.count}                </span>
               )}
+              {t.badge ? (
+                <span
+                  className={`jr-tab-count ${
+                    activeTab === t.id ? 'bg-amber-300 text-amber-950' : 'bg-amber-100 text-amber-800'
+                  }`}
+                >
+                  {t.badge}
+                </span>
+              ) : null}
             </button>
-
-            <button
-              type="button"
-              role="tab"
-              data-tab="walkins"
-              aria-selected={selectedTab === 'walkins'}
-              onClick={() => setShowWalkins(true)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                selectedTab === 'walkins'
-                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
-                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
-              }`}
-            >
-              <MapPin className="w-4 h-4" />
-              Walk-ins
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono bg-stone-200 text-stone-800">
-                {sortedWalkins.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              data-tab="schema"
-              aria-selected={selectedTab === 'schema'}
-              onClick={() => setActiveTab('schema')}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition ${
-                selectedTab === 'schema'
-                  ? 'bg-emerald-800/25 text-emerald-900 border-emerald-800 shadow-md shadow-stone-300/15'
-                  : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-200'
-              }`}
-            >
-              <Server className="w-4 h-4" />
-              REST API &amp; Seed JSON Schema
-            </button>
-          </div>
-
-          <div className="text-xs font-mono text-stone-500">
-            Live Clock:{' '}
-            {new Date(nowTick).toLocaleDateString('en-IN', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            })}{' '}
-            · {formatTime12Hour(nowTick)}
-          </div>
-        </nav>
+          ))}
+          <span className="ml-auto hidden shrink-0 items-center gap-2 pl-2 md:flex">
+            <span className={`jr-chip ${online ? 'jr-chip-ok' : 'jr-chip-danger'}`}>
+              <span className={`jr-dot ${online ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+              {online ? 'Online' : 'Offline'}
+            </span>
+            <span className="jr-mono text-[11px] text-stone-400">{formatTime12Hour(nowTick)}</span>
+          </span>        </nav>
 
         {/* Last Import Report Banner */}
         {lastImportReport && (
@@ -3046,17 +3094,17 @@ export default function App() {
             {/* Walk-ins near me — main feature: tap to see walk-in drives near Bengaluru */}
             <button
               type="button"
-              onClick={() => setShowWalkins(true)}
-              className="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl bg-emerald-600 text-white shadow-sm mb-5 min-h-[56px]"
+              onClick={() => setActiveTab('walkins')}
+              className="mb-4 flex w-full items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-emerald-900 transition hover:bg-emerald-100/80 min-h-[56px]"
             >
               <span className="flex items-center gap-3 min-w-0">
                 <MapPin className="w-5 h-5 shrink-0" />
                 <span className="text-left min-w-0">
                   <span className="block font-bold leading-tight">Walk-ins near me</span>
-                  <span className="block text-xs text-emerald-100 leading-tight">In-person drives near Bengaluru, found company by company</span>
+                  <span className="block text-xs leading-tight text-emerald-700/80">In-person drives near Bengaluru, found company by company</span>
                 </span>
               </span>
-              <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-white/20 text-sm font-bold">
+              <span className="jr-tab-count shrink-0 bg-emerald-700 text-white">
                 {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : `${sortedWalkins.length} ${sortedWalkins.length === 1 ? 'drive' : 'drives'}`}
               </span>
             </button>
@@ -3064,125 +3112,38 @@ export default function App() {
             {/* Top 6 KPI Stats Cards */}
             <section
               aria-label="Application Statistics"
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3.5 mb-5"
+              className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6"
             >
-              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-800">
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Total Applications
+              {[
+                { label: 'Total', value: stats.total, note: 'applications tracked', dot: 'bg-stone-400' },
+                { label: 'This week', value: stats.appliedThisWeek, note: 'last 7 days', dot: 'bg-sky-500' },
+                { label: 'In assessment', value: stats.inAssessment, note: 'OA / coding / take-home', dot: 'bg-amber-500' },
+                { label: 'Interviews', value: stats.interviews, note: 'tech and HR rounds', dot: 'bg-violet-500' },
+                { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600' },
+                { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.movedPastApplied} of ${stats.total} progressed`, dot: 'bg-rose-500' },
+              ].map((k) => (
+                <div key={k.label} className="jr-kpi">
+                  <div className="jr-kpi-label">
+                    <span className={`jr-dot ${k.dot}`} />
+                    {k.label}
+                  </div>
+                  <div className="jr-kpi-num">{k.value}</div>
+                  <div className="jr-kpi-note">{k.note}</div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {stats.total}
-                </div>
-                <div className="text-xs text-stone-500 mt-1">
-                  Real persistent records
-                </div>
-              </div>
-
-              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-sky-700">
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Applied This Week
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {stats.appliedThisWeek}
-                </div>
-                <div className="text-xs text-stone-500 mt-1">Last 7 days velocity</div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => goToDeadlinesFilter('Assessment')}
-                aria-label="Show assessments in the deadlines panel"
-                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-amber-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  In-Assessment
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {stats.inAssessment}
-                </div>
-                <div className="text-xs text-stone-500 mt-1">OA / Coding / Take-home</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => goToDeadlinesFilter('Interview')}
-                aria-label="Show interviews in the deadlines panel"
-                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-purple-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Interviews
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {stats.interviews}
-                </div>
-                <div className="text-xs text-stone-500 mt-1">Tech &amp; HR rounds</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => goToApplicationsFilter('Offer')}
-                aria-label="Show applications with offers"
-                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-emerald-700 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Offers
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {stats.offers}
-                </div>
-                <div className="text-xs text-stone-500 mt-1">Full-time IT offers</div>
-              </button>
-
-              <div className="bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-pink-500">
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Response Rate
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {stats.responseRate}%
-                </div>
-                <div className="text-xs text-stone-500 mt-1">
-                  {stats.movedPastApplied} of {stats.total} moved past Applied
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setWalkinDateFilter('THIS_WEEK');
-                  setShowWalkins(true);
-                }}
-                aria-label="Show walk-in drives this week"
-                className="relative bg-white border border-stone-200 rounded-xl p-4 border-t-2 border-t-indigo-600 text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-stone-300" />
-                <div className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                  Walk-ins this week
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-stone-900 mt-1">
-                  {walkinsThisWeek}
-                </div>
-                <div className="text-xs text-stone-500 mt-1">
-                  In-person drives · next 7 days
-                </div>
-              </button>
-            </section>
+              ))}            </section>
 
             {/* Weekly Summary Card ("This Week") */}
             <section
               aria-label="This Week Summary"
-              className="rounded-2xl bg-gradient-to-br from-white via-white to-emerald-50/30 border border-emerald-800/30 p-5 mb-5 shadow-lg"
+              className="jr-card mb-4 p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-800/20 text-emerald-700 border border-emerald-800/40">
-                    This Week
+                  <span className="jr-chip jr-chip-ok">
+                    <span className="jr-dot bg-emerald-500" />
+                    This week
                   </span>
-                  <h2 className="text-base font-bold text-stone-900">
-                    7-Day Momentum &amp; Conversion Summary
-                  </h2>
+                  <h2 className="jr-h2">7-day momentum &amp; conversion</h2>
                 </div>
                 <span className="text-xs font-mono text-stone-500">
                   {formatReadableDate(getLocalDateString(6))} –{' '}
@@ -3191,7 +3152,7 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
                   <div className="text-xs font-semibold text-stone-500">
                     Applications Added This Week
                   </div>
@@ -3203,7 +3164,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
                   <div className="text-xs font-semibold text-stone-500">
                     Assessments Completed
                   </div>
@@ -3215,7 +3176,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
                   <div className="text-xs font-semibold text-stone-500">
                     Interviews Attended
                   </div>
@@ -3227,7 +3188,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-3.5">
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
                   <div className="text-xs font-semibold text-stone-500">
                     Response Rate Change vs Last Week
                   </div>
@@ -3571,7 +3532,7 @@ export default function App() {
             <section
               id="applications-list"
               aria-label="Search and Filters"
-              className="rounded-2xl bg-white border border-stone-200 p-4 sm:p-5 mb-5 space-y-3.5"
+              className="jr-card p-4 sm:p-5 mb-5 space-y-3.5"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 <div className="sm:col-span-2 relative flex items-center">
@@ -3785,7 +3746,7 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {visibleApplications.map((app) => {
                   const days = getDaysSince(app.dateApplied);
                   const needsFollowUp = app.status === 'Applied' && days >= 7;
@@ -3955,7 +3916,7 @@ export default function App() {
         {/* ==================== TAB 2: REFERRAL TRACKER ==================== */}
         {activeTab === 'referrals' && (
           <div className="space-y-5">
-            <div className="rounded-2xl bg-white border border-stone-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="jr-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 flex-1">
                 <div className="relative flex-1 min-w-[220px]">
                   <Search className="w-4 h-4 text-stone-500 absolute left-3 top-2.5 pointer-events-none" />
@@ -4068,8 +4029,8 @@ export default function App() {
                   return (
                     <article
                       key={ref.id}
-                      className={`rounded-2xl bg-white border p-5 flex flex-col justify-between gap-4 ${
-                        nudge ? 'border-amber-500/50' : 'border-stone-200'
+                      className={`jr-card jr-card-hover flex flex-col gap-3 p-5 ${
+                        nudge ? 'border-amber-300' : ''
                       }`}
                     >
                       <div>
@@ -4080,8 +4041,9 @@ export default function App() {
                                 {ref.name}
                               </h3>
                               {nudge && (
-                                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
-                                  🔔 Nudge due ({days}d)
+                                <span className="jr-chip jr-chip-warn">
+                                  <span className="jr-dot bg-amber-500" />
+                                  Nudge due · {days}d
                                 </span>
                               )}
                             </div>
@@ -4187,7 +4149,7 @@ export default function App() {
         {/* ==================== TAB 3: REST API & SEED JSON SCHEMA ==================== */}
         {activeTab === 'schema' && (
           <div className="space-y-6">
-            <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-4">
+            <div className="jr-card p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-bold text-stone-900">
                   Seed &amp; Import JSON Schema (Paste Your Real Data in This Exact Shape)
@@ -4249,7 +4211,7 @@ export default function App() {
               </pre>
             </div>
 
-            <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-3">
+            <div className="jr-card p-6 space-y-3">
               <h2 className="text-lg font-bold text-stone-900">
                 Defined Node.js + Express REST API Endpoints
               </h2>
@@ -4364,8 +4326,11 @@ export default function App() {
       </div>
       </div>
       {/* ==================== MOBILE — PHONE ONLY (below md) ==================== */}
-      <div className="md:hidden bg-[#F1F3EF] min-h-screen pb-28">
-        {/* Sticky slim top header */}
+      <div
+        className={`md:hidden bg-[#f2f5f7] pb-28 ${
+          ['applications', 'referrals', 'schema'].includes(activeTab) ? 'min-h-screen' : ''
+        }`}
+      >        {/* Sticky slim top header */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
@@ -4416,17 +4381,17 @@ export default function App() {
             {/* Walk-ins near me — main feature: tap to see walk-in drives near Bengaluru */}
             <button
               type="button"
-              onClick={() => setShowWalkins(true)}
-              className="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-emerald-600 text-white shadow-sm min-h-[56px]"
+              onClick={() => setActiveTab('walkins')}
+              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3.5 text-emerald-900 min-h-[56px]"
             >
               <span className="flex items-center gap-2.5 min-w-0">
                 <MapPin className="w-5 h-5 shrink-0" />
                 <span className="text-left min-w-0">
                   <span className="block font-bold leading-tight">Walk-ins near me</span>
-                  <span className="block text-xs text-emerald-100 leading-tight">In-person drives near Bengaluru</span>
+                  <span className="block text-xs leading-tight text-emerald-700/80">In-person drives near Bengaluru</span>
                 </span>
               </span>
-              <span className="shrink-0 px-2 py-0.5 rounded-full bg-white/20 text-sm font-bold">
+              <span className="jr-tab-count shrink-0 bg-emerald-700 text-white">
                 {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : sortedWalkins.length}
               </span>
             </button>
@@ -4434,97 +4399,51 @@ export default function App() {
             {/* Stats — compact 2-column grid */}
             <section aria-label="Application statistics">
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total</div>
-                  <div className="text-3xl font-extrabold text-slate-900 mt-1">{stats.total}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">applications</div>
-                </div>
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">This week</div>
-                  <div className="text-3xl font-extrabold text-indigo-600 mt-1">{stats.appliedThisWeek}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">last 7 days</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => goToApplicationsFilter('Offer')}
-                  aria-label="Show applications with offers"
-                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Offers</div>
-                  <div className="text-3xl font-extrabold text-emerald-600 mt-1">{stats.offers}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">full-time IT offers</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goToDeadlinesFilter('Interview')}
-                  aria-label="Show interviews in the deadlines panel"
-                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Interviews</div>
-                  <div className="text-3xl font-extrabold text-violet-600 mt-1">{stats.interviews}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">tech &amp; HR rounds</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goToDeadlinesFilter('Assessment')}
-                  aria-label="Show assessments in the deadlines panel"
-                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">In assessment</div>
-                  <div className="text-3xl font-extrabold text-amber-600 mt-1">{stats.inAssessment}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">OA / coding / take-home</div>
-                </button>
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Response rate</div>
-                  <div className="text-3xl font-extrabold text-slate-900 mt-1">{stats.responseRate}%</div>
-                  <div className="text-xs text-slate-500 mt-0.5">{stats.movedPastApplied} of {stats.total} moved past Applied</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setWalkinDateFilter('THIS_WEEK');
-                    setShowWalkins(true);
-                  }}
-                  aria-label="Show walk-in drives this week"
-                  className="relative bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-left cursor-pointer transition hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <ChevronRight className="absolute top-3 right-3 w-4 h-4 text-slate-300" />
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Walk-ins this week</div>
-                  <div className="text-3xl font-extrabold text-emerald-600 mt-1">{walkinsThisWeek}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">in-person drives · next 7 days</div>
-                </button>
-              </div>
+                {[
+                  { label: 'Total', value: stats.total, note: 'applications', dot: 'bg-stone-400' },
+                  { label: 'This week', value: stats.appliedThisWeek, note: 'last 7 days', dot: 'bg-sky-500' },
+                  { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600' },
+                  { label: 'Interviews', value: stats.interviews, note: 'tech and HR', dot: 'bg-violet-500' },
+                  { label: 'In assessment', value: stats.inAssessment, note: 'OA / take-home', dot: 'bg-amber-500' },
+                  { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.movedPastApplied} of ${stats.total} progressed`, dot: 'bg-rose-500' },
+                ].map((k) => (
+                  <div key={k.label} className="jr-kpi">
+                    <div className="jr-kpi-label">
+                      <span className={`jr-dot ${k.dot}`} />
+                      {k.label}
+                    </div>
+                    <div className="jr-kpi-num">{k.value}</div>
+                    <div className="jr-kpi-note">{k.note}</div>
+                  </div>
+                ))}              </div>
             </section>
 
             {/* This week momentum */}
-            <section aria-label="This week summary" className="bg-indigo-600 rounded-2xl p-4 text-white shadow-sm">
+            <section aria-label="This week summary" className="jr-card p-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-bold">This week</h2>
-                <span className="text-xs text-indigo-100">
+                <h2 className="jr-h3">This week</h2>
+                <span className="jr-mono text-[11px] text-stone-400">
                   {formatReadableDate(getLocalDateString(6))} – {formatReadableDate(getLocalDateString(0))}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3 mt-3">
-                <div className="bg-white/10 rounded-xl p-3">
-                  <div className="text-2xl font-extrabold">{stats.appliedThisWeek}</div>
-                  <div className="text-xs text-indigo-100 mt-0.5">applied · vs {stats.appliedLastWeek} last week</div>
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
+                  <div className="jr-mono text-[22px] font-bold text-stone-900">{stats.appliedThisWeek}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">applied · vs {stats.appliedLastWeek} last week</div>
                 </div>
-                <div className="bg-white/10 rounded-xl p-3">
-                  <div className="text-2xl font-extrabold">{stats.assessmentsCompletedThisWeek}</div>
-                  <div className="text-xs text-indigo-100 mt-0.5">assessments done</div>
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
+                  <div className="jr-mono text-[22px] font-bold text-stone-900">{stats.assessmentsCompletedThisWeek}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">assessments done</div>
                 </div>
-                <div className="bg-white/10 rounded-xl p-3">
-                  <div className="text-2xl font-extrabold">{stats.interviewsAttendedThisWeek}</div>
-                  <div className="text-xs text-indigo-100 mt-0.5">interviews attended</div>
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
+                  <div className="jr-mono text-[22px] font-bold text-stone-900">{stats.interviewsAttendedThisWeek}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">interviews attended</div>
                 </div>
-                <div className="bg-white/10 rounded-xl p-3">
-                  <div className={`text-2xl font-extrabold ${stats.responseDelta > 0 ? 'text-emerald-300' : stats.responseDelta < 0 ? 'text-rose-300' : ''}`}>
+                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
+                  <div className={`jr-mono text-[22px] font-bold ${stats.responseDelta > 0 ? 'text-emerald-700' : stats.responseDelta < 0 ? 'text-rose-600' : 'text-stone-900'}`}>
                     {stats.responseDelta > 0 ? '+' : ''}{stats.responseDelta}%
                   </div>
-                  <div className="text-xs text-indigo-100 mt-0.5">response · now {stats.responseRate}% vs {stats.lastWeekRate}%</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">response · now {stats.responseRate}% vs {stats.lastWeekRate}%</div>
                 </div>
               </div>
             </section>
@@ -4717,7 +4636,7 @@ export default function App() {
             )}
 
             {/* Search + Filters (collapsible on mobile) */}
-            <section aria-label="Search and filters" className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+            <section aria-label="Search and filters" className="jr-card p-4 shadow-sm space-y-3">
               <div className="flex gap-2">
                 <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -4939,7 +4858,7 @@ export default function App() {
         {/* ==================== MOBILE TAB: REFERRALS ==================== */}
         {activeTab === 'referrals' && (
           <main className="px-4 pt-4 space-y-4">
-            <section aria-label="Search and filters" className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+            <section aria-label="Search and filters" className="jr-card p-4 shadow-sm space-y-3">
               <div className="flex gap-2">
                 <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -5028,7 +4947,7 @@ export default function App() {
                   const days = getDaysSince(ref.dateLastContact);
                   const nudge = isReferralNudgeDue(ref);
                   return (
-                    <article key={ref.id} className={`bg-white rounded-2xl border p-4 shadow-sm ${nudge ? 'border-amber-300' : 'border-slate-200'}`}>
+                    <article key={ref.id} className={`jr-card p-4 ${nudge ? 'border-amber-300' : ''}`}>
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -5111,7 +5030,7 @@ export default function App() {
         {/* ==================== MOBILE TAB: API / SCHEMA ==================== */}
         {activeTab === 'schema' && (
           <main className="px-4 pt-4 space-y-4">
-            <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+            <section className="jr-card p-4 shadow-sm space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-bold text-slate-900">Import JSON schema</h2>
                 <button
@@ -5166,7 +5085,7 @@ export default function App() {
 }`}
               </pre>
             </section>
-            <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+            <section className="jr-card p-4 shadow-sm space-y-3">
               <h2 className="font-bold text-slate-900">REST API endpoints</h2>
               <div className="space-y-2">
                 {MOBILE_API_ROWS.map((row) => (
@@ -5199,25 +5118,19 @@ export default function App() {
           </main>
         )}
 
-        {/* Bottom navigation (mobile) — reference pattern: fixed bottom tab
-            bar, aria-selected tabs, arrow-key cycling. */}
-        <nav
-          className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200"
-          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-          onKeyDown={onTabKeyDown}
-        >
-          <div className="grid grid-cols-4" role="tablist" aria-label="Screens">
-            <button
+        {/* Bottom navigation (mobile) */}
+        <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+          <div className="grid grid-cols-5">            <button
               type="button"
               role="tab"
               data-tab="applications"
-              aria-selected={selectedTab === 'applications'}
+              aria-selected={activeTab === 'applications'}
               onClick={() => setActiveTab('applications')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'applications' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'applications' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <Briefcase className="w-5 h-5" />
               <span className="text-[11px] font-semibold flex items-center gap-1">
-                Applications
+                Apps
                 <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{applications.length}</span>
               </span>
             </button>
@@ -5225,9 +5138,9 @@ export default function App() {
               type="button"
               role="tab"
               data-tab="referrals"
-              aria-selected={selectedTab === 'referrals'}
+              aria-selected={activeTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'referrals' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <span className="relative">
                 <Users className="w-5 h-5" />
@@ -5242,25 +5155,23 @@ export default function App() {
             </button>
             <button
               type="button"
-              role="tab"
-              data-tab="walkins"
-              aria-selected={selectedTab === 'walkins'}
-              onClick={() => setShowWalkins(true)}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'walkins' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              onClick={() => setActiveTab('walkins')}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'walkins' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
             >
               <MapPin className="w-5 h-5" />
-              <span className="text-[11px] font-semibold flex items-center gap-1">
-                Walk-ins
-                <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{sortedWalkins.length}</span>
-              </span>
+              <span className="text-[11px] font-semibold">Walk-ins</span>
             </button>
             <button
               type="button"
-              role="tab"
-              data-tab="schema"
-              aria-selected={selectedTab === 'schema'}
-              onClick={() => setActiveTab('schema')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${selectedTab === 'schema' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              onClick={() => setActiveTab('nearby')}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'nearby' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+            >
+              <Navigation className="w-5 h-5" />
+              <span className="text-[11px] font-semibold">Nearby</span>
+            </button>
+            <button
+              type="button"              onClick={() => setActiveTab('schema')}
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'schema' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
             >
               <Server className="w-5 h-5" />
               <span className="text-[11px] font-semibold">API</span>
@@ -5269,7 +5180,7 @@ export default function App() {
         </nav>
 
         {/* Floating Add action (mobile, current tab) */}
-        {activeTab !== 'schema' && (
+        {['applications', 'referrals'].includes(activeTab) && (
           <button
             type="button"
             onClick={() => {
@@ -5284,17 +5195,236 @@ export default function App() {
         )}
       </div>
         {/* ==================== WALK-INS NEAR ME (full-screen view) ==================== */}
-        {showWalkins && (
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-[#F1F3EF] md:bg-stone-50">
-            <div className="max-w-3xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
+        {/* Both new tabs sit outside the desktop/mobile layout wrappers, so they
+            carry the same page container (and mobile bottom-nav clearance). */}
+        <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-2 pb-28 md:pb-8">
+        {/* ==================== TAB: COMPANIES NEAR ME (live per-city scan) ==================== */}
+        {activeTab === 'nearby' && (
+          <section aria-label="Companies near me" className="jr-card shadow-sm">
+            <div className="max-w-3xl mx-auto px-4 py-4 md:py-5">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-bold text-slate-900 leading-tight">Companies near me</h2>
+                  <p className="text-xs text-slate-500 leading-tight">
+                    {nearbyCity
+                      ? `${nearbyCity} · ${nearbyDirectoryCount} companies in the list · scanned live`
+                      : 'Resolving your city, then downloading its company list…'}
+                  </p>
+                </div>
+                <span
+                  className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${
+                    online ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
+                  }`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-500' : 'bg-red-500'}`} />
+                  {online ? 'Live' : 'Offline'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => scanNearby()}
+                  disabled={
+                    !online ||
+                    nearbyStatus === 'locating' ||
+                    nearbyStatus === 'downloading' ||
+                    nearbyStatus === 'scanning'
+                  }
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
+                >
+                  <RefreshCw
+                    className={`w-4 h-4 ${
+                      nearbyStatus === 'scanning' || nearbyStatus === 'downloading' || nearbyStatus === 'locating'
+                        ? 'animate-spin'
+                        : ''
+                    }`}
+                  />
+                  {nearbyStatus === 'scanning' || nearbyStatus === 'downloading' || nearbyStatus === 'locating'
+                    ? 'Scanning…'
+                    : 'Scan now'}
+                </button>
+              </div>
+
+              {nearbyCities.length > 0 && (
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <label htmlFor="nearby-city" className="text-xs font-bold text-slate-600">
+                    City list
+                  </label>
+                  <select
+                    id="nearby-city"
+                    value={
+                      nearbyCities.find((c) => c.city === (nearbyPickedCity || nearbyCity))?.slug || ''
+                    }
+                    onChange={(e) => {
+                      const picked = nearbyCities.find((c) => c.slug === e.target.value);
+                      if (picked) scanNearby(picked.city);
+                    }}
+                    disabled={nearbyStatus === 'scanning' || nearbyStatus === 'downloading' || nearbyStatus === 'locating'}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900"
+                  >
+                    {!nearbyCity && !nearbyPickedCity && <option value="">Detecting…</option>}
+                    {nearbyCities.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.city} ({c.count})
+                      </option>
+                    ))}
+                  </select>
+                  <span className="text-xs text-slate-400">downloads that city's company list, then scans it</span>
+                </div>
+              )}
+
+              <p className="text-xs text-slate-500 mb-3">
+                {nearbyStatus === 'locating' && 'Finding your city from your location…'}
+                {nearbyStatus === 'downloading' && 'Downloading the company list for your city…'}
+                {nearbyStatus === 'scanning' &&
+                  nearbyJob &&
+                  `Scanning ${nearbyJob.scanned}/${nearbyJob.total} companies — results appear as they arrive.`}
+                {nearbyStatus === 'done' &&
+                  nearbyJob &&
+                  `Scan finished ${nearbyLastRun ? new Date(nearbyLastRun).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : ''} · ${nearbyJob.feeds.ok}/${nearbyJob.feeds.checked} walk-in feeds ok · ${nearbyJob.summary.boardsFound} live ATS boards found`}
+                {nearbyStatus === 'idle' && 'Press Scan now to check every company in your city.'}
+                {!online && ' · You are offline.'}
+              </p>
+
+              {nearbyError && (
+                <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">
+                  {nearbyError}
+                </p>
+              )}
+
+              {nearbyJob && (
+                <div className="mb-4">
+                  <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-500 transition-all"
+                      style={{
+                        width: `${Math.round((nearbyJob.scanned / Math.max(1, nearbyJob.total)) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mt-1.5">
+                    <span>
+                      {nearbyJob.scanned}/{nearbyJob.total} companies checked
+                    </span>
+                    <span className="flex flex-wrap gap-2">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+                        {nearbyJob.summary.withOpenings} with openings
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 font-bold">
+                        {nearbyJob.summary.fresherOpenings} fresher roles
+                      </span>
+                      {nearbyJob.summary.mentionedInWalkins > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">
+                          {nearbyJob.summary.mentionedInWalkins} in walk-in posts
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {nearbyJob && nearbyJob.results.filter((r) => r.openingCount > 0).length > 0 && (
+                <div className="space-y-3">
+                  {nearbyJob.results
+                    .filter((r) => r.openingCount > 0)
+                    .map((r) => (
+                      <article key={r.name} className="border border-slate-200 rounded-2xl p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <h3 className="font-bold text-slate-900 leading-tight">{r.name}</h3>
+                            <p className="text-xs text-slate-500">
+                              {r.city}
+                              {r.distanceKm != null ? ` · ${r.distanceKm} km away` : ''}
+                              {r.ats ? ` · ${r.ats} board` : ''}
+                              {r.atsSource === 'discovered' ? ' (found live)' : ''}
+                            </p>
+                          </div>
+                          <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                            {r.openingCount} open
+                          </span>
+                        </div>
+                        <ul className="mt-2 space-y-1">
+                          {r.openings.map((o) => (
+                            <li key={o.url || o.title} className="text-sm text-slate-700 flex items-start gap-2">
+                              <span className="mt-1.5 w-1 h-1 rounded-full bg-slate-400 shrink-0" />
+                              <a
+                                href={o.url || r.careersUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="hover:underline"
+                              >
+                                {o.title}
+                                {o.fresherFriendly && (
+                                  <span className="ml-1.5 px-1.5 py-px rounded bg-sky-100 text-sky-700 text-[10px] font-bold">
+                                    fresher
+                                  </span>
+                                )}
+                                {o.location && <span className="text-slate-400"> · {o.location}</span>}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {r.careersUrl && (
+                            <a
+                              href={r.careersUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
+                            >
+                              Careers page <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                          {r.feedMention && (
+                            <span className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                              {r.feedMention.count} recent walk-in post{r.feedMention.count === 1 ? '' : 's'}
+                            </span>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                </div>
+              )}
+
+              {nearbyJob && nearbyJob.results.filter((r) => r.openingCount === 0).length > 0 && (
+                <details className="mt-4">
+                  <summary className="cursor-pointer text-sm font-bold text-slate-700">
+                    {nearbyJob.results.filter((r) => r.openingCount === 0).length} companies checked with nothing open
+                  </summary>
+                  <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {nearbyJob.results
+                      .filter((r) => r.openingCount === 0)
+                      .map((r) => (
+                        <li key={r.name} className="text-sm text-slate-600 flex items-center justify-between gap-2 border border-slate-100 rounded-lg px-2.5 py-1.5">
+                          <span className="truncate">{r.name}</span>
+                          {r.careersUrl ? (
+                            <a href={r.careersUrl} target="_blank" rel="noreferrer" className="text-xs text-emerald-700 font-bold shrink-0">
+                              check
+                            </a>
+                          ) : (
+                            <span className="text-xs text-slate-400 shrink-0">no board</span>
+                          )}
+                        </li>
+                      ))}
+                  </ul>
+                </details>
+              )}
+
+              {nearbyJob && nearbyJob.results.length === 0 && nearbyStatus === 'scanning' && (
+                <p className="text-sm text-slate-500 py-6 text-center">Checking the first companies…</p>
+              )}
+            </div>
+          </section>
+        )}
+
+        {activeTab === 'walkins' && (
+          <section aria-label="Walk-in drives" className="jr-card shadow-sm">            <div className="max-w-3xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
               <div className="flex items-center gap-3 mb-4">
                 <button
                   type="button"
-                  onClick={() => setShowWalkins(false)}
-                  className="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-700 min-h-[44px] shadow-sm"
+                  onClick={() => setActiveTab('applications')}
+                  className="flex items-center gap-1 px-3 py-2 jr-card text-sm font-bold text-slate-700 min-h-[44px] shadow-sm"
                 >
                   <ArrowLeft className="w-4 h-4" />
-                  Back
+                  Dashboard
                 </button>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-bold text-slate-900 leading-tight">Walk-ins near me</h2>
@@ -5331,117 +5461,8 @@ export default function App() {
                 <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">{walkinsRefreshError}</p>
               )}
 
-              {/* ==================== COMPANIES NEAR ME ==================== */}
-              {/* Location-based: takes the user's location, finds companies near
-                  them, checks each for openings (ATS board + feed mentions).
-                  Collapsible bar: tap "Near me" (or the arrow) to open it;
-                  it shows ONLY the nearby companies — the farther ones are
-                  not useful here, so they are not listed. */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-4">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => nearFetched && setNearExpanded(!nearExpanded)}
-                    className="min-w-0 text-left flex items-center gap-2 flex-1"
-                  >
-                    <span className="min-w-0">
-                      <h3 className="font-bold text-slate-900 leading-tight">Companies near me</h3>
-                      <p className="text-xs text-slate-500 leading-tight">
-                        {nearFetched && userLoc
-                          ? `Around ${userLoc.city || 'your location'} · ${nearCompanies.length} near you`
-                          : 'Find companies near you and check each for openings'}
-                      </p>
-                    </span>
-                    {nearFetched && (
-                      nearExpanded ? <ChevronUp className="w-5 h-5 text-slate-500 shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-500 shrink-0" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={findCompaniesNearMe}
-                    disabled={nearLoading}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
-                  >
-                    <Navigation className="w-4 h-4" />
-                    {nearLoading ? 'Locating…' : nearFetched ? 'Refresh' : 'Near me'}
-                  </button>
-                </div>
-                {nearError && (
-                  <div className="mt-3">
-                    <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{nearError}</p>
-                    <button
-                      type="button"
-                      onClick={useBengaluruForNear}
-                      disabled={nearLoading}
-                      className="mt-2 px-3 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold disabled:opacity-60"
-                    >
-                      Use Bengaluru (Marathahalli) instead
-                    </button>
-                  </div>
-                )}
-                {/* Search animation while the nearby-companies search runs. */}
-                {nearLoading && nearExpanded && (
-                  <div className="mt-4 flex flex-col items-center py-6">
-                    <div className="relative w-16 h-16">
-                      <span className="absolute inset-0 rounded-full bg-indigo-200 animate-ping" />
-                      <span className="absolute inset-2 rounded-full bg-indigo-300 animate-ping" style={{ animationDelay: '0.4s' }} />
-                      <span className="relative flex items-center justify-center w-16 h-16 rounded-full bg-indigo-600 text-white">
-                        <Navigation className="w-7 h-7" />
-                      </span>
-                    </div>
-                    <p className="text-sm font-bold text-slate-700 mt-4">Searching for companies near you…</p>
-                    <p className="text-xs text-slate-500 mt-1">Checking each company for openings</p>
-                  </div>
-                )}
-                {nearFetched && !nearLoading && nearExpanded && nearCompanies.length === 0 && (
-                  <p className="text-sm text-slate-500 mt-3">No openings available near you right now — check back later.</p>
-                )}
-                {nearFetched && nearExpanded && nearCompanies.length > 0 && (
-                  <div className="mt-3 space-y-2">
-                    <p className="text-xs font-bold text-emerald-700 uppercase tracking-wide">Near you</p>
-                    {nearCompanies.map((c) => (
-                      <article key={c.name} className="border border-slate-200 rounded-xl p-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <h4 className="font-bold text-slate-900 leading-tight">{c.name}</h4>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                              {c.city || 'Location unknown'}{c.distanceKm != null ? ` · ${c.distanceKm} km away` : ''}
-                            </p>
-                          </div>
-                          {c.hasOpenings && (
-                            <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
-                              {c.openingCount > 0 ? `${c.openingCount} opening${c.openingCount === 1 ? '' : 's'}` : 'Hiring signal'}
-                            </span>
-                          )}
-                        </div>
-                        {c.openings.length > 0 ? (
-                          <div className="mt-2 space-y-1">
-                            {c.openings.map((o, oi) => (
-                              <a key={oi} href={o.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 text-sm text-slate-700 hover:text-slate-900">
-                                <span className="min-w-0 truncate">{o.title}{o.fresherFriendly ? ' · Fresher-friendly' : ''}{o.inUserCity ? ' · In your city' : ''}</span>
-                                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-                              </a>
-                            ))}
-                          </div>
-                        ) : c.feedMention ? (
-                          <p className="text-sm text-slate-600 mt-2">Mentioned in a recent walk-in post: {c.feedMention.latest}</p>
-                        ) : (
-                          <p className="text-sm text-slate-500 mt-2">No openings found — check the careers page.</p>
-                        )}
-                        <a href={c.careersUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold min-h-[44px]">
-                          Careers page <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Paper-plane loading animation (built in-house): the plane
-                  flies a straight rising route left-to-right (no circling)
-                  while the live feed search runs. */}
               {walkinsRefreshing && (
-                <div className="flex flex-col items-center py-8 bg-white border border-slate-200 rounded-2xl mb-4 shadow-sm overflow-hidden">
+                <div className="flex flex-col items-center py-8 jr-card mb-4 shadow-sm overflow-hidden">
                   <div className="relative w-56 h-24">
                     <svg viewBox="0 0 210 90" className="w-full h-full" aria-hidden="true">
                       {/* Flight route — dotted, dashes flowing toward the destination */}
@@ -5539,8 +5560,7 @@ export default function App() {
               ) : (
                 <div className="space-y-3">
                   {filteredWalkins.map((w, i) => (
-                    <article key={`${w.company}-${w.date}-${i}`} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                      <div className="flex items-start justify-between gap-2">
+                    <article key={`${w.company}-${w.date}-${i}`} className="jr-card p-4 shadow-sm">                      <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <h3 className="font-bold text-slate-900 leading-tight">{w.company}</h3>
                           <p className="text-sm text-slate-700 mt-0.5">{w.role}</p>
@@ -5634,8 +5654,9 @@ export default function App() {
                 </div>
               )}
             </div>
-          </div>
+          </section>
         )}
+        </div>
 
       {/* ==================== MODAL 1: ADD / EDIT APPLICATION ==================== */}
       {appModalOpen && (
