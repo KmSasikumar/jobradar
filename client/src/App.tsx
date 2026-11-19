@@ -159,6 +159,7 @@ export interface Walkin {
   source: string;
   notes?: string;
   url?: string; // source post link (live feed results)
+  roundup?: boolean; // one post listing many drives/employers
   live?: boolean; // true when this came from the live RSS search (Reload), not the curated list
   seeded?: boolean; // true for the seeded sample drives (demo parity) — shown with a Sample pill, not ledger-verified
 }
@@ -510,6 +511,7 @@ export default function App() {
   // stale reply (e.g. the sign-in preload, or a slow earlier fetch)
   // overwriting a fresher one — only the latest refresh may set state.
   const [walkinsLiveAtMs, setWalkinsLiveAtMs] = useState<number | null>(null);
+  const [walkinsKeptFromEarlier, setWalkinsKeptFromEarlier] = useState(0); // drives kept from earlier refreshes (server payload)
   const [walkinsFeedsOk, setWalkinsFeedsOk] = useState<number>(0);
   const [walkinsFeedsChecked, setWalkinsFeedsChecked] = useState<number>(0);
   const walkinsRefreshSeq = useRef<number>(0);
@@ -1394,6 +1396,7 @@ export default function App() {
       setWalkinsLiveAtMs(Number.isNaN(atMs) ? Date.now() : atMs);
       setWalkinsFeedsOk(typeof d?.feedsOk === 'number' ? d.feedsOk : 0);
       setWalkinsFeedsChecked(typeof d?.feedsChecked === 'number' ? d.feedsChecked : 0);
+      setWalkinsKeptFromEarlier(Number(d?.keptFromEarlier ?? 0));
     } catch {
       if (seq !== walkinsRefreshSeq.current) return;
       setWalkinsRefreshError('Live search failed — showing the saved list. Tap Reload to try again.');
@@ -1478,9 +1481,16 @@ export default function App() {
   // merged in and marked Live; a live result that duplicates a curated drive
   // (same company + role + date) is dropped — the curated entry is the verified one.
   const sortedWalkins = useMemo(() => {
-    const curatedKeys = new Set(walkins.map((w) => `${w.company.trim().toLowerCase()}|${w.role.trim().toLowerCase()}|${w.date}`));
-    const live = liveWalkins.filter((w) => !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.role.trim().toLowerCase()}|${w.date}`));
-    const merged = [...walkins, ...live];
+    // Only drives that have not happened yet: the server keeps upcoming drives
+    // across refreshes, and a stale saved entry must not outlive its date.
+    const todayStr = getLocalDateString(0);
+    const upcoming = (w: Walkin) => !w.date || w.date >= todayStr;
+    const curated = walkins.filter(upcoming);
+    const curatedKeys = new Set(curated.map((w) => `${w.company.trim().toLowerCase()}|${w.date}`));
+    const live = liveWalkins.filter(
+      (w) => upcoming(w) && !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.date}`)
+    );
+    const merged = [...curated, ...live];
     return merged.sort((a, b) => {
       const aBlr = a.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
       const bBlr = b.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
@@ -5308,6 +5318,7 @@ export default function App() {
                   Live · updated {nowTick - walkinsLiveAtMs < 60000 ? 'just now' : formatTime12Hour(walkinsLiveAtMs)}
                   {walkinsRefreshing ? ' · updating…' : ''}
                   {walkinsFeedsChecked > 0 ? ` · ${walkinsFeedsOk}/${walkinsFeedsChecked} feeds ok` : ''}
+                  {walkinsKeptFromEarlier > 0 ? ` · ${walkinsKeptFromEarlier} kept from earlier` : ''}
                   {liveWalkins.length > 0
                     ? ` · ${liveWalkins.length} new ${liveWalkins.length === 1 ? 'drive' : 'drives'} from the feeds`
                     : ' · no new drives from the feeds'}
@@ -5541,6 +5552,9 @@ export default function App() {
                           {w.seeded && (
                             <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Sample</span>
                           )}
+                          {w.roundup && (
+                            <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">Roundup</span>
+                          )}
                           <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
                             {formatReadableDate(w.date)}
                           </span>
@@ -5607,7 +5621,7 @@ export default function App() {
                           View post <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {w.city.trim() && w.city.trim().toLowerCase() !== 'bengaluru' && (
+                      {w.city.trim() && !['bengaluru', 'remote'].includes(w.city.trim().toLowerCase()) && (
                         <p className="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold">
                           Travel needed — {w.city} is outside Bengaluru. In-person attendance is your decision; travel is never booked for you.
                         </p>

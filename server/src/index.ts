@@ -17,6 +17,18 @@ import {
   writeDb,
 } from './db';
 import {
+  OPENING_ROLE_RE,
+  NON_IT_ROLE_RE,
+  WALKIN_FEEDS,
+  checkForceAllowed,
+  fetchFeedText,
+  getStoredWalkins,
+  noteForceRefresh,
+  parseRssItems,
+  readCuratedWalkinsFile,
+  refreshWalkinsLive,
+} from './walkins';
+import {
   AssessmentItem,
   AssessmentType,
   ImportReport,
@@ -668,241 +680,45 @@ app.get('/api/assessments', async (req: Request, res: Response) => {
 });
 
 // ==================== WALK-INS (shared list, not per-user) ====================
-// Walk-in drives found by the engines going through companies. Served from
-// server/data/walkins.json (committed to the repo, refreshed from the ledger).
-// Returns [] if the file is missing or unreadable — never an error.
+// Walk-in drives found by scanning the freshers-job RSS feeds. The list is not
+// a stored file: it is rebuilt from the feeds on refresh (POST
+// /api/walkins/refresh) and kept in memory, including drives seen on earlier
+// refreshes that are still upcoming. GET /api/walkins serves that in-memory
+// list, falling back to the curated server/data/walkins.json (committed to the
+// repo) when this process has not refreshed yet. Filters live in walkins.ts.
 app.get('/api/walkins', (_req: Request, res: Response) => {
-  try {
-    const file = path.join(__dirname, '..', 'data', 'walkins.json');
-    const raw = fs.readFileSync(file, 'utf8');
-    const list = JSON.parse(raw);
-    res.json(Array.isArray(list) ? list : []);
-  } catch {
-    res.json([]);
-  }
+  const stored = getStoredWalkins();
+  res.json(stored.length > 0 ? stored : readCuratedWalkinsFile());
 });
 
-// ==================== WALK-INS LIVE SEARCH (reload button) ====================
-// POST /api/walkins/refresh — live search: fetches the walk-in / hiring-drive
-// RSS feeds (the Phase 1 Feed Radar idea) every time the user taps Reload in
-// the app, and returns fresh walk-in posts. Best-effort: a feed that does not
-// respond is skipped and logged, never fails the whole refresh. Results are
-// NOT written to walkins.json (Render has no disk and cannot push to GitHub);
-// the nightly refresh owns the persisted list. Live results are returned to
-// the client to display immediately.
-type FeedDef = { name: string; url: string };
-const WALKIN_FEEDS: FeedDef[] = [
-  { name: 'FreshersNow', url: 'https://www.freshersnow.com/feed/' },
-  { name: 'FreshersIndia', url: 'https://freshersindia.in/feed/' },
-  { name: 'FreshersVoice', url: 'https://www.freshersvoice.com/feed/' },
-  { name: 'Job4Freshers', url: 'https://job4freshers.co.in/feed/' },
-  { name: 'ThePowerHunt', url: 'https://thepowerhunt.in/feed/' },
-  { name: 'JobsCoupe', url: 'https://www.jobscoupe.com/feed/' },
-  { name: 'FrontlinesMedia', url: 'https://frontlinesmedia.in/feed/' },
-  { name: 'PDTVJobs', url: 'https://pdtvjobs.com/feed/' },
-  { name: 'FreshersHunt', url: 'https://freshershunt.in/feed/' },
-  { name: 'FreshersCamp', url: 'https://www.fresherscamp.com/feed/' },
-  { name: 'Apuzz', url: 'https://www.apuzz.com/feed/' },
-];
-
-const WALKIN_RE = /walk[\s-]?in/i;
-const OUT_RE = /\b(bpo|voice|call\s*cent(re|er)|support executive|helpdesk|help\s*desk|telecaller|non[\s-]?voice|kpo|sales executive)\b/i;
-// IT roles that count as a software/QA/AI walk-in. A bare "engineer" is NOT
-// enough (Site Engineer, Civil Engineer are not software roles).
-const IT_ROLE_RE = /software|salesforce|full[\s-]?stack|backend|front[\s-]?end|\bqa\b|tester|testing|python|java\b|react|node\.?js|django|angular|vue|\bai\b|machine learning|\bml\b|data scientist|data engineer|devops|web developer|mobile developer|android|ios|flutter|mern|mean|\bsde\b|programmer|coder|developer/i;
-// Openings filter for ATS jobs: the title must name a technical IC role
-// (Developer / Engineer / QA / Data / DevOps / SDE / Programmer). A bare
-// tech buzzword is not enough — "AI Builder (Senior Product Designer)" is
-// a design role, not a software opening, even though it contains "AI".
-const OPENING_ROLE_RE = /developer|software engineer|\bsde\b|qa engineer|test engineer|data engineer|data scientist|devops|backend|frontend|full[\s-]?stack|mobile developer|android developer|ios developer|web developer|ai engineer|ml engineer|python|java\b|react|node\.?js|django|programmer/i;
-// Non-IT roles that must be rejected even if the post body mentions software
-// somewhere (e.g. "AR Caller" posts that mention billing software).
-const NON_IT_ROLE_RE = /\bar caller\b|medical coder|medical billing|marketing executive|marketing manager|sales representative|sales manager|business developer|property developer|real estate|customer service|customer support|site engineer|civil engineer|mechanical engineer|electrical engineer|pharmacist|nurse|accountant|hr executive|recruiter|content writer|graphic designer|telecaller|field executive|delivery executive|driver|security guard|housekeeping/i;
-const CITIES = ['Bengaluru', 'Bangalore', 'Chennai', 'Hyderabad', 'Pune', 'Mumbai', 'Delhi', 'Noida', 'Gurugram', 'Gurgaon', 'Kolkata', 'Visakhapatnam', 'Vizag', 'Kochi', 'Cochin', 'Coimbatore', 'Mysuru', 'Mysore', 'Thiruvananthapuram', 'Trivandrum', 'Jaipur', 'Indore', 'Nagpur', 'Ahmedabad', 'Lucknow', 'Bhubaneswar'];
-const MONTHS: Record<string, number> = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11, jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
-
-function stripCdata(s: string): string {
-  return s
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&#(\d+);/g, (_m, n) => String.fromCharCode(parseInt(n, 10)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_m, n) => String.fromCharCode(parseInt(n, 16)))
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").trim();
-}
-function tagText(block: string, tag: string): string {
-  const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
-  return m ? stripCdata(m[1]) : '';
-}
-function parseRssItems(xml: string): Array<{ title: string; link: string; pubDate: string; desc: string }> {
-  const items: Array<{ title: string; link: string; pubDate: string; desc: string }> = [];
-  const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
-  for (const b of blocks) {
-    const title = tagText(b, 'title');
-    const link = tagText(b, 'link');
-    if (!title || !link) continue;
-    items.push({ title, link, pubDate: tagText(b, 'pubDate'), desc: tagText(b, 'description') });
-  }
-  return items;
-}
-function extractCity(text: string): string {
-  for (const c of CITIES) {
-    if (new RegExp(`\\b${c}\\b`, 'i').test(text)) return c === 'Bangalore' ? 'Bengaluru' : c === 'Cochin' ? 'Kochi' : c === 'Vizag' ? 'Visakhapatnam' : c === 'Gurgaon' ? 'Gurugram' : c;
-  }
-  return '';
-}
-function extractDate(text: string, pubDate: string): { date: string; explicit: boolean } {
-  // "4-7 November 2026", "4th-7th November 2026", "7 November 2026",
-  // "November 4-7, 2026" — take the first day.
-  const rangeDayFirst = text.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/)
-    || text.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/);
-  const rangeMonthFirst = text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?,?\s+(\d{4})/)
-    || text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);
-  let y = 0, m = -1, d = 0;
-  if (rangeDayFirst) {
-    m = MONTHS[rangeDayFirst[2].toLowerCase()] ?? -1;
-    d = parseInt(rangeDayFirst[1], 10);
-    y = parseInt(rangeDayFirst[3], 10);
-  } else if (rangeMonthFirst) {
-    m = MONTHS[rangeMonthFirst[1].toLowerCase()] ?? -1;
-    d = parseInt(rangeMonthFirst[2], 10);
-    y = parseInt(rangeMonthFirst[3], 10);
-  }
-  if (m >= 0 && d > 0 && y > 0) {
-    const dt = new Date(Date.UTC(y, m, d));
-    if (!isNaN(dt.getTime())) return { date: dt.toISOString().slice(0, 10), explicit: true };
-  }
-  const pd = pubDate ? new Date(pubDate) : null;
-  if (pd && !isNaN(pd.getTime())) return { date: pd.toISOString().slice(0, 10), explicit: false };
-  return { date: new Date().toISOString().slice(0, 10), explicit: false };
-}
-const ROLE_KEYWORDS = ['Software Developer', 'Full Stack Developer', 'Full-Stack Developer', 'Backend Developer', 'Frontend Developer', 'Front-End Developer', 'Back-End Developer', 'QA Tester', 'QA Engineer', 'Software Tester', 'Test Engineer', 'Python Developer', 'Java Developer', 'React Developer', 'AI Engineer', 'ML Engineer', 'Data Engineer', 'Data Scientist', 'DevOps Engineer', 'Software Engineer', 'Web Developer', 'Mobile Developer', 'Android Developer'];
-function extractRole(text: string): string {
-  for (const rk of ROLE_KEYWORDS) {
-    if (new RegExp(rk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(text)) return rk;
-  }
-  return '';
-}
-async function fetchFeedText(url: string): Promise<string> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        Accept: 'application/rss+xml, application/xml, text/xml, */*',
-      },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-// Cache for the live walk-ins search (RSS feeds, all over India) so the
-// Walk-ins view can show every available drive on open without re-fetching
-// 11 feeds each time. TTL 30 min. Reload forces a fresh fetch (?force=true).
-// In-memory only — a server restart clears it and the next open re-fetches.
-let walkinsLiveCache: { at: number; payload: any } | null = null;
-const WALKINS_CACHE_TTL_MS = 30 * 60 * 1000;
-
+// POST /api/walkins/refresh — live search: fetches all the walk-in RSS feeds at
+// once and returns the drives, merged with the still-upcoming drives from
+// earlier refreshes. Best-effort: a feed that does not respond is skipped and
+// reported, never fails the whole refresh. Cached for 30 minutes; ?force=true
+// bypasses the cache and is rate-limited, because it costs eleven outbound
+// fetches.
 app.post('/api/walkins/refresh', async (req: Request, res: Response) => {
   const force = String(req.query.force ?? '') === 'true';
-  if (!force && walkinsLiveCache && Date.now() - walkinsLiveCache.at < WALKINS_CACHE_TTL_MS) {
-    res.json(walkinsLiveCache.payload);
-    return;
-  }
-  const now = new Date();
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
-  const results: any[] = [];
-  const failed: Array<{ feed: string; error: string }> = [];
-  let okFeeds = 0;
-  const seen = new Set<string>();
-
-  // Fetch all feeds IN PARALLEL (each already has a 12s abort): the old
-  // sequential loop took up to 12s x 11 feeds ≈ 2 minutes before answering,
-  // so the client's Reload spinner could run for minutes. Results are still
-  // processed in feed order below, so dedupe behaviour is unchanged.
-  const fetchedFeeds = await Promise.all(
-    WALKIN_FEEDS.map((feed) =>
-      fetchFeedText(feed.url)
-        .then((xml) => ({ feed, ok: true as const, xml }))
-        .catch((e: any) => ({ feed, ok: false as const, error: e?.message || String(e) }))
-    )
-  );
-  for (const entry of fetchedFeeds) {
-    if (!entry.ok) {
-      failed.push({ feed: entry.feed.name, error: entry.error });
-      continue;
-    }
-    const feed = entry.feed;
-    const xml = entry.xml;
-    okFeeds++;
-    let items: Array<{ title: string; link: string; pubDate: string; desc: string }> = [];
-    try {
-      items = parseRssItems(xml);
-    } catch {
-      continue;
-    }
-    for (const it of items) {
-      if (!WALKIN_RE.test(it.title)) continue;
-      if (OUT_RE.test(it.title)) continue; // BPO/voice/support — out of domain
-      // Must be an IT/software walk-in, judged by the ROLE in the title.
-      // A non-IT role in the title is rejected even if the body mentions
-      // software somewhere (e.g. "AR Caller" posts that mention billing
-      // software). A title with no clear role falls back to the body, but
-      // only for a specific IT role — a bare "engineer" is not enough.
-      if (NON_IT_ROLE_RE.test(it.title)) continue;
-      const isRoundup = /walk[\s-]?in jobs|walk[\s-]?in drives|\d+\s+walk/i.test(it.title) && /\b(mumbai|pune|delhi|noida|gurugram|bengaluru|hyderabad|chennai)\b/i.test(it.title) && !/solutions|technologies|systems|labs|infotech/i.test(it.title.split('|')[0]);
-      // Must be an IT/software walk-in, judged by the ROLE in the title.
-      // A non-IT role in the title is rejected even if the body mentions
-      // software somewhere (e.g. "AR Caller" posts that mention billing
-      // software). A title with no clear role falls back to the body, but
-      // only for a specific IT role — a bare "engineer" is not enough.
-      // Roundups are aggregate posts (many walk-ins inside) — keep them so
-      // the user can open the post; the individual roles are inside.
-      if (!isRoundup && !IT_ROLE_RE.test(it.title) && !IT_ROLE_RE.test(it.desc)) continue;
-      const pub = it.pubDate ? new Date(it.pubDate) : null;
-      if (pub && !isNaN(pub.getTime()) && pub < sevenDaysAgo) continue; // stale post
-      const key = it.link || it.title;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const city = extractCity(it.title);
-      const { date, explicit } = extractDate(it.title, it.pubDate);
-      // Drop only when the post states an explicit walk-in date that has
-      // already passed. A post with no explicit date is kept (it is fresh —
-      // published within the last 7 days — so the drive is likely upcoming).
-      if (explicit && date < now.toISOString().slice(0, 10)) continue;
-      const role = extractRole(it.title) || extractRole(it.desc);
-      results.push({
-        company: isRoundup ? 'Multiple employers' : (it.title.split(/walk[\s-]?in/i)[0].trim().replace(/[-|:,]+$/g, '').trim() || feed.name),
-        role: isRoundup ? 'Walk-in drives (roundup — open the post for individual drives)' : (role || 'Walk-in drive'),
-        city,
-        date,
-        time: '',
-        venue: '',
-        eligibility: '',
-        mustBring: '',
-        source: `${feed.name} (RSS, live search)`,
-        notes: it.title,
-        url: it.link,
-        live: true,
+  const userId = (req as any).userId as string;
+  if (force) {
+    const allowed = checkForceAllowed(userId);
+    if (!allowed.ok) {
+      res.status(429).json({
+        error: 'Too many refreshes — the walk-in feeds are checked at most once a minute.',
+        retryAfterSec: allowed.retryAfterSec,
+        scope: allowed.reason,
       });
+      return;
     }
+    noteForceRefresh(userId);
   }
-
-  // Soonest first; Bengaluru first within the same date.
-  results.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.city === 'Bengaluru' ? 0 : 1) - (b.city === 'Bengaluru' ? 0 : 1)));
-  const payload = {
-    refreshedAt: now.toISOString(),
-    feedsChecked: WALKIN_FEEDS.length,
-    feedsOk: okFeeds,
-    feedsFailed: failed,
-    count: results.length,
-    results: results.slice(0, 50),
-  };
-  walkinsLiveCache = { at: Date.now(), payload };
-  res.json(payload);
+  try {
+    const payload = await refreshWalkinsLive(force);
+    res.json(payload);
+  } catch (err) {
+    console.error('[walkins] refresh failed', err);
+    res.status(500).json({ error: 'Walk-in search failed — try again in a minute.' });
+  }
 });
 
 // ==================== COMPANIES NEAR ME ====================
