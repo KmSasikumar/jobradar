@@ -268,7 +268,14 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
   if (explicitDate && explicitDate < todayStr) return null;
 
   const city = cityFromText(title) || cityFromText(desc);
-  const date = explicitDate || (pubValid ? (pub as Date).toISOString().slice(0, 10) : todayStr);
+  // Drive date: the explicit date when the post names one. When it does not,
+  // use today, not the publish date — the publish date is not the drive date,
+  // and pruneStore() drops anything dated before today, so a dateless post
+  // would vanish from the store the moment it was added even though the
+  // drive is still upcoming. The post stays visible while it is fresh
+  // (classifyItem already rejects posts published >7 days ago), and each
+  // fresh scan re-stamps it to today.
+  const date = explicitDate || todayStr;
   const role = extractRole(title) || extractRole(desc) || 'Walk-in drive';
 
   return {
