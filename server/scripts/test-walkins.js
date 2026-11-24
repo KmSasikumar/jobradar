@@ -22,11 +22,12 @@ check('A1 company = Infosys', a1 && a1.company, 'Infosys');
 check('A1 date = 2026-11-25', a1 && a1.date, '2026-11-25');
 check('A1 city = Bengaluru', a1 && a1.city, 'Bengaluru');
 
-// A2: published 1 Nov, drive on 24 Nov -> must be kept (staleness exemption)
-const a2 = W.classifyItem(item('Walk-in Interview | Python Developer | Bengaluru | 24 Nov 2026',
-  'Walk-in on 24 Nov 2026, 10 AM.', '2026-11-01T08:00:00Z'), 'FreshersIndia');
+// A2: published 1 Nov, drive on 15 Dec -> must be kept (staleness exemption)
+// (Drive date kept in the future so the case does not expire at midnight.)
+const a2 = W.classifyItem(item('Walk-in Interview | Python Developer | Bengaluru | 15 Dec 2026',
+  'Walk-in on 15 Dec 2026, 10 AM.', '2026-11-01T08:00:00Z'), 'FreshersIndia');
 check('A2 kept despite 18-day-old pubDate', a2 !== null, true);
-check('A2 date = 2026-11-24', a2 && a2.date, '2026-11-24');
+check('A2 date = 2026-12-15', a2 && a2.date, '2026-12-15');
 check('A2 role = Python Developer', a2 && a2.role, 'Python Developer');
 
 // A3: remote drive -> city Remote, not blank

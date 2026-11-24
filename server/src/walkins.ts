@@ -50,6 +50,11 @@ export interface WalkinDrive {
   url: string;
   live: boolean;
   roundup?: boolean;
+  // Last day this drive stays listed (YYYY-MM-DD). For an explicit drive
+  // date it equals `date`; for a dateless post it is the end of the
+  // 7-day freshness window (pub date + 7 days), so the drive survives
+  // past midnight instead of expiring the day after it was classified.
+  validUntil?: string;
 }
 
 export interface WalkinRefreshPayload {
@@ -269,13 +274,21 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
 
   const city = cityFromText(title) || cityFromText(desc);
   // Drive date: the explicit date when the post names one. When it does not,
-  // use today, not the publish date — the publish date is not the drive date,
-  // and pruneStore() drops anything dated before today, so a dateless post
-  // would vanish from the store the moment it was added even though the
-  // drive is still upcoming. The post stays visible while it is fresh
-  // (classifyItem already rejects posts published >7 days ago), and each
-  // fresh scan re-stamps it to today.
+  // use today, not the publish date — the publish date is not the drive date.
   const date = explicitDate || todayStr;
+  // Expiry: an explicit drive date expires on that day; a dateless post
+  // stays listed until the end of its 7-day freshness window (pub date +
+  // 7 days), so it survives past midnight instead of vanishing the day
+  // after it was classified. Without this, pruneStore() (which keys on
+  // `date`) would drop every dateless drive at midnight.
+  const validUntil = explicitDate || (() => {
+    const base = pubValid ? (pub as Date) : now;
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 7);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  })();
   const role = extractRole(title) || extractRole(desc) || 'Walk-in drive';
 
   return {
@@ -283,6 +296,7 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
     role: roundup ? 'Walk-in drives (roundup — open the post for individual drives)' : role,
     city,
     date,
+    validUntil,
     time: '',
     venue: '',
     eligibility: '',
@@ -342,7 +356,11 @@ export function walkinStoreKey(w: WalkinDrive): string {
 function pruneStore(): void {
   const todayStr = getLocalDateString(0);
   for (const [k, w] of upcomingStore) {
-    if (!w.date || w.date < todayStr) upcomingStore.delete(k);
+    // Expire by validUntil when present (dateless posts live to the end of
+    // their freshness window); fall back to `date` for drives stored before
+    // validUntil existed.
+    const until = w.validUntil || w.date;
+    if (!until || until < todayStr) upcomingStore.delete(k);
   }
 }
 
