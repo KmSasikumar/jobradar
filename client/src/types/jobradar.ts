@@ -149,6 +149,10 @@ export interface Walkin {
   roundup?: boolean;
   live?: boolean;
   seeded?: boolean;
+  // Last day this drive stays listed (YYYY-MM-DD). For a dateless post it
+  // is the end of the 7-day freshness window, so the drive survives past
+  // midnight and across the server (UTC) / browser (IST) date boundary.
+  validUntil?: string;
 }
 
 export interface WalkinScanJob {

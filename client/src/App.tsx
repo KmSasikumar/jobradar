@@ -1378,8 +1378,15 @@ export default function App() {
   const sortedWalkins = useMemo(() => {
     // Only drives that have not happened yet: the server keeps upcoming drives
     // across refreshes, and a stale saved entry must not outlive its date.
+    // Judge by validUntil (the drive's expiry) when present, not by `date`:
+    // `date` is the server-stamped display date (UTC), while the browser
+    // runs in IST — from midnight to 05:30 IST the two disagree by a day,
+    // and a date-only check would hide every drive overnight.
     const todayStr = getLocalDateString(0);
-    const upcoming = (w: Walkin) => !w.date || w.date >= todayStr;
+    const upcoming = (w: Walkin) => {
+      const until = w.validUntil || w.date;
+      return !until || until >= todayStr;
+    };
     const curated = walkins.filter(upcoming);
     const curatedKeys = new Set(curated.map((w) => `${w.company.trim().toLowerCase()}|${w.date}`));
     const live = liveWalkins.filter(
@@ -1488,7 +1495,9 @@ export default function App() {
   const walkinDateCounts = useMemo(() => {
     const counts = { TODAY: 0, THIS_WEEK: 0, ALL: sortedWalkins.length };
     sortedWalkins.forEach((w) => {
-      const daysTo = -getDaysSince(w.date);
+      // Relevance date: validUntil (expiry) when present, else the drive
+      // date — same UTC/IST reasoning as the `upcoming` check above.
+      const daysTo = -getDaysSince(w.validUntil || w.date);
       if (daysTo === 0) counts.TODAY += 1;
       if (daysTo >= 0 && daysTo < 7) counts.THIS_WEEK += 1;
     });
@@ -1500,7 +1509,7 @@ export default function App() {
         const city = w.city.trim().toLowerCase();
         if (!city.includes(walkinCityFilter.toLowerCase())) return false;
       }
-      const daysTo = -getDaysSince(w.date);
+      const daysTo = -getDaysSince(w.validUntil || w.date);
       if (walkinDateFilter === 'TODAY' && daysTo !== 0) return false;
       if (walkinDateFilter === 'THIS_WEEK' && !(daysTo >= 0 && daysTo < 7)) return false;
       return true;
