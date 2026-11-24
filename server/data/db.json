@@ -9456,14 +9456,15 @@
     {
       "company": "MB Learning",
       "deadline": "2026-11-08T23:59",
-      "done": false,
+      "done": true,
       "link": "https://meet.google.com/vrf-yhqy-yit",
       "title": "MB Learning walkthrough interview with Taaran",
-      "type": "Interview"
+      "type": "Interview",
+      "note": "MB Learning closed — rejection 21 Nov 2026; interview will not happen."
     },
     {
       "company": "Volkswagen",
-      "deadline": "2026-11-09T23:59",
+      "deadline": "2026-11-27T10:00",
       "done": false,
       "title": "Volkswagen HR feedback expected",
       "type": "Follow-up"
@@ -9594,8 +9595,9 @@
       "company": "TCS",
       "deadline": "2026-11-24T23:59",
       "type": "Follow-up",
-      "done": false,
-      "notes": "Exam 24 Nov; HOLD: his decision only, not registered. Registration last date 12 Nov is already in the app."
+      "done": true,
+      "notes": "Exam 24 Nov; HOLD: his decision only, not registered. Registration last date 12 Nov is already in the app.",
+      "note": "TCS NQT 2026 skipped — closed permanently (owner decision)."
     },
     {
       "title": "HireX first interview scheduling",
@@ -9671,16 +9673,19 @@
       "company": "BIZTELAI",
       "deadline": "2026-11-16T14:00",
       "notes": "Interview Mon 16 Nov 2026, 2:00–3:00 PM IST, Google Meet dww-yptv-uux (Pugazh N, founder). Owner attends. Fathom transcription-consent request outstanding — owner decision, not clicked by agent. Interview held Mon 16 Nov 2026 14:00–15:00 IST, Google Meet dww-yptv-uux; went well per owner; outcome awaited.",
-      "done": false,
+      "done": true,
       "link": "https://meet.google.com/dww-yptv-uux",
-      "type": "Interview"
+      "type": "Interview",
+      "note": "Interview held Mon 16 Nov 2026 ~14:27 IST, went well; outcome awaited."
     },
     {
       "title": "PariStay interview with Vinay B",
       "company": "PariStay",
       "deadline": "2026-11-19T12:30",
       "status": null,
-      "notes": "Interview Thu 19 Nov 2026, 12:30–1:00 PM IST, Google Meet meet.google.com/nfw-hvwm-ozr (Vinay B, Founder, PariStay); Full-Stack Developer role, application accepted 13 Nov 2026. Calendar invite accepted; check-in set 12:00 PM that day. Owner attends."
+      "notes": "Interview Thu 19 Nov 2026, 12:30–1:00 PM IST, Google Meet meet.google.com/nfw-hvwm-ozr (Vinay B, Founder, PariStay); Full-Stack Developer role, application accepted 13 Nov 2026. Calendar invite accepted; check-in set 12:00 PM that day. Owner attends.",
+      "done": true,
+      "note": "Interview held Thu 19 Nov 2026 12:30-13:00 IST on Google Meet; outcome awaited."
     },
     {
       "title": "AccuKnox FE dashboard assignment",
@@ -9767,8 +9772,9 @@
       "company": "Somewhere.com",
       "deadline": "2026-11-21T19:26",
       "type": "Assessment",
-      "done": false,
-      "notes": "1-2 min LANDSCAPE intro video, upload to forms.somewhere.com/r/Y5QzBN, application 2015819; contact Cha Anunciado (canunciado@somewhere.com). Deadline Sat 21 Nov 19:26 IST. Owner-only (face/voice). Told to user 20:33 IST 19 Nov."
+      "done": true,
+      "notes": "1-2 min LANDSCAPE intro video, upload to forms.somewhere.com/r/Y5QzBN, application 2015819; contact Cha Anunciado (canunciado@somewhere.com). Deadline Sat 21 Nov 19:26 IST. Owner-only (face/voice). Told to user 20:33 IST 19 Nov.",
+      "note": "Application rejected 23 Nov 2026; video intro moot."
     },
     {
       "title": "Quest Global screening (P-124459)",
@@ -9798,7 +9804,9 @@
       "title": "CosmicPort Tech R1 interview",
       "deadline": "2026-11-22T14:00",
       "status": null,
-      "notes": "R1 interview Sun 22 Nov 2026, 14:00-14:30 IST (mail 14:03 IST 21 Nov, id 1a1fd3cff3addef3; hr@cosmicport.com, Teams meet/2407070576956867, passcode sA24ZQ3J; also Naveen TS Velayudham + Liwaans Amuthan). Follows counted 22 Oct Wellfound application (Technical Generalist, Thoothukudi). Owner-only (live interview). CANCELLED 22 Nov: no interviewer joined the 14:00 slot; cancellation mail from hr@cosmicport.com 14:34:23 IST 22 Nov ('Canceled: Komma Sasi Kumar <> Cosmic - Tech - R1', no reason, no new time). Owner declined a 3:30 PM same-day reschedule, asked for tomorrow; reschedule pending their ping."
+      "notes": "R1 interview Sun 22 Nov 2026, 14:00-14:30 IST (mail 14:03 IST 21 Nov, id 1a1fd3cff3addef3; hr@cosmicport.com, Teams meet/2407070576956867, passcode sA24ZQ3J; also Naveen TS Velayudham + Liwaans Amuthan). Follows counted 22 Oct Wellfound application (Technical Generalist, Thoothukudi). Owner-only (live interview). CANCELLED 22 Nov: no interviewer joined the 14:00 slot; cancellation mail from hr@cosmicport.com 14:34:23 IST 22 Nov ('Canceled: Komma Sasi Kumar <> Cosmic - Tech - R1', no reason, no new time). Owner declined a 3:30 PM same-day reschedule, asked for tomorrow; reschedule pending their ping.",
+      "done": true,
+      "note": "Round 1 cancelled 22 Nov 2026 (he declined the 3:30 PM slot; they will ping if slots open)."
     },
     {
       "company": "Gradiante (via RapidVue)",
@@ -9821,6 +9829,14 @@
       "deadline": "2026-11-26T23:59",
       "done": false,
       "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time."
+    },
+    {
+      "company": "Intellibooks",
+      "deadline": "2026-11-25T15:00",
+      "done": false,
+      "title": "Intellibooks Final Round — code walkthrough of take-home (Contract Review Assistant)",
+      "type": "Interview",
+      "link": "https://contract-review-frontend-455t.onrender.com"
     }
   ],
   "referrals": [
