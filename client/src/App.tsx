@@ -3462,7 +3462,7 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {visibleApplications.map((app) => {
                   const days = getDaysSince(app.dateApplied);
                   const needsFollowUp = app.status === 'Applied' && days >= 7;
