@@ -578,5 +578,83 @@
     "lat": null,
     "lon": null,
     "careersUrl": null
+  },
+  {
+    "name": "Track3D",
+    "website": "track3d.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "careersUrl": null,
+    "source": "broadening-2026-11-25",
+    "websiteStatus": "ok",
+    "websiteCheckedAt": "2026-11-25"
+  },
+  {
+    "name": "Paasa",
+    "website": "paasa.com",
+    "ats": null,
+    "atsToken": null,
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "careersUrl": null,
+    "source": "broadening-2026-11-25",
+    "websiteStatus": "ok",
+    "websiteCheckedAt": "2026-11-25"
+  },
+  {
+    "name": "Penguin AI",
+    "website": "penguin.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "careersUrl": null,
+    "source": "broadening-2026-11-25",
+    "websiteStatus": "ok",
+    "websiteCheckedAt": "2026-11-25"
+  },
+  {
+    "name": "UNLOQ",
+    "website": "unloq.io",
+    "ats": null,
+    "atsToken": null,
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "careersUrl": null,
+    "source": "broadening-2026-11-25",
+    "websiteStatus": "ok",
+    "websiteCheckedAt": "2026-11-25"
+  },
+  {
+    "name": "Soranova",
+    "website": "soranova.com",
+    "ats": null,
+    "atsToken": null,
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "careersUrl": null,
+    "source": "broadening-2026-11-25",
+    "websiteStatus": "ok",
+    "websiteCheckedAt": "2026-11-25"
+  },
+  {
+    "name": "UniApply",
+    "website": "uniapply.com",
+    "ats": null,
+    "atsToken": null,
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "careersUrl": null,
+    "source": "broadening-2026-11-25",
+    "websiteStatus": "ok",
+    "websiteCheckedAt": "2026-11-25"
   }
 ]

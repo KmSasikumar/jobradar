@@ -23,6 +23,7 @@ export const WALKIN_FEEDS: FeedDef[] = [
   { name: 'FreshersHunt', url: 'https://freshershunt.in/feed/' },
   { name: 'FreshersCamp', url: 'https://www.fresherscamp.com/feed/' },
   { name: 'Apuzz', url: 'https://www.apuzz.com/feed/' },
+  { name: 'FreshersWorld', url: 'https://www.freshersworld.com/feed/' },
 ];
 
 export const WALKIN_RE = /walk[\s-]?in/i;

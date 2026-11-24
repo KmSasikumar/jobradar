@@ -10,7 +10,7 @@
         "blr",
         "bengaluru urban"
       ],
-      "count": 357
+      "count": 383
     },
     {
       "slug": "hyderabad",
@@ -21,7 +21,7 @@
         "secunderabad",
         "rangareddy"
       ],
-      "count": 158
+      "count": 162
     },
     {
       "slug": "chennai",
@@ -31,7 +31,7 @@
         "madras",
         "tamil nadu"
       ],
-      "count": 191
+      "count": 193
     },
     {
       "slug": "pune",
@@ -42,7 +42,7 @@
         "pimpri-chinchwad",
         "hinjewadi"
       ],
-      "count": 136
+      "count": 137
     },
     {
       "slug": "mumbai",
@@ -68,7 +68,7 @@
         "ghaziabad",
         "ncr"
       ],
-      "count": 92
+      "count": 94
     }
   ],
   "verifiedAt": "2026-11-25"

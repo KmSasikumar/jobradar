@@ -11,7 +11,7 @@
   "ghaziabad",
   "ncr"
  ],
- "updatedAt": "2026-11-19",
+ "updatedAt": "2026-11-25",
  "companies": [
   {
    "name": "Adhyyan Books",
@@ -1197,8 +1197,34 @@
    "source": "wikidata",
    "websiteStatus": "ok",
    "websiteCheckedAt": "2026-11-19"
+  },
+  {
+   "name": "Adobe",
+   "website": "adobe.com",
+   "ats": null,
+   "atsToken": null,
+   "careersUrl": null,
+   "lat": null,
+   "lon": null,
+   "city": "Delhi NCR",
+   "source": "broadening-2026-11-25",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-25"
+  },
+  {
+   "name": "Blinkit",
+   "website": "blinkit.com",
+   "ats": null,
+   "atsToken": null,
+   "careersUrl": null,
+   "lat": null,
+   "lon": null,
+   "city": "Delhi NCR",
+   "source": "broadening-2026-11-25",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-25"
   }
  ],
  "source": "curated seed + Wikidata (CC0)",
- "verifiedAt": "2026-11-19"
+ "verifiedAt": "2026-11-25"
 }

@@ -1766,8 +1766,21 @@
       "source": "huggingface",
       "websiteStatus": null,
       "websiteCheckedAt": null
+    },
+    {
+      "name": "EMotorad",
+      "website": "emotorad.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Pune",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     }
   ],
   "source": "curated seed + Wikidata (CC0)",
-  "verifiedAt": "2026-11-19"
+  "verifiedAt": "2026-11-25"
 }

@@ -7,7 +7,7 @@
   "secunderabad",
   "rangareddy"
  ],
- "updatedAt": "2026-11-19",
+ "updatedAt": "2026-11-25",
  "companies": [
   {
    "name": "24 Frames Factory",
@@ -2052,8 +2052,60 @@
    "city": "Hyderabad",
    "websiteStatus": "ok",
    "websiteCheckedAt": "2026-11-19"
+  },
+  {
+   "name": "Microsoft",
+   "website": "microsoft.com",
+   "ats": null,
+   "atsToken": null,
+   "careersUrl": null,
+   "lat": null,
+   "lon": null,
+   "city": "Hyderabad",
+   "source": "broadening-2026-11-25",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-25"
+  },
+  {
+   "name": "Landeed",
+   "website": "landeed.com",
+   "ats": null,
+   "atsToken": null,
+   "careersUrl": null,
+   "lat": null,
+   "lon": null,
+   "city": "Hyderabad",
+   "source": "broadening-2026-11-25",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-25"
+  },
+  {
+   "name": "NXTWAVE",
+   "website": "nxtwave.tech",
+   "ats": null,
+   "atsToken": null,
+   "careersUrl": null,
+   "lat": null,
+   "lon": null,
+   "city": "Hyderabad",
+   "source": "broadening-2026-11-25",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-25"
+  },
+  {
+   "name": "SentraForge",
+   "website": "sentraforge.ai",
+   "ats": null,
+   "atsToken": null,
+   "careersUrl": null,
+   "lat": null,
+   "lon": null,
+   "city": "Hyderabad",
+   "source": "broadening-2026-11-25",
+   "websiteStatus": "ok",
+   "websiteCheckedAt": "2026-11-25"
   }
  ],
  "source": "curated seed + Wikidata (CC0)",
- "verifiedAt": "2026-11-19"
+ "verifiedAt": "2026-11-25"
 }

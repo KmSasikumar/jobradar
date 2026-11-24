@@ -6,7 +6,7 @@
     "madras",
     "tamil nadu"
   ],
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-11-25",
   "companies": [
     {
       "name": "2D Entertainment",
@@ -2479,8 +2479,34 @@
       "source": "wikidata",
       "websiteStatus": "unreachable",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Tiger Analytics",
+      "website": "tigeranalytics.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Chennai",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
+      "name": "DNV",
+      "website": "dnv.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Chennai",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     }
   ],
   "source": "curated seed + Wikidata (CC0)",
-  "verifiedAt": "2026-11-19"
+  "verifiedAt": "2026-11-25"
 }
