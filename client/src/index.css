@@ -390,6 +390,103 @@ html.dark .border-slate-100 {
   border-color: rgba(148, 163, 184, 0.16) !important;
 }
 
+/* Opacity variants of the light surfaces above — the base classes are
+   covered, but Tailwind treats `bg-stone-50/70` etc. as distinct classes,
+   so they rendered LIGHT in dark mode (the washed-out stat cards and
+   assessment cards). Cover every opacity variant actually used. */
+html.dark .bg-stone-50\/50,
+html.dark .bg-stone-50\/60,
+html.dark .bg-stone-50\/70,
+html.dark .bg-stone-50\/80 {
+  background-color: rgba(15, 23, 42, 0.78) !important;
+}
+
+html.dark .bg-white\/70 {
+  background-color: rgba(13, 19, 34, 0.92) !important;
+}
+
+/* Tinted light surfaces (overdue rose, warning amber, info sky, success
+   emerald) — keep a dark version of the tint so the meaning survives. */
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/40,
+html.dark .bg-rose-100,
+html.dark .bg-red-50 {
+  background-color: rgba(76, 29, 42, 0.85) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-100 {
+  background-color: rgba(69, 46, 10, 0.85) !important;
+}
+
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/20,
+html.dark .bg-sky-100 {
+  background-color: rgba(12, 51, 75, 0.85) !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-100 {
+  background-color: rgba(6, 60, 43, 0.85) !important;
+}
+
+/* Gradient stops — the Assessments panel uses a rose-to-white gradient,
+   whose `from-rose-50/35` and `to-white` stops are not background colors,
+   so the surface overrides above do not touch them. */
+html.dark .from-rose-50\/35 {
+  --tw-gradient-from: rgba(76, 29, 42, 0.85) !important;
+  --tw-gradient-to: rgba(76, 29, 42, 0) !important;
+}
+
+html.dark .from-amber-50\/30 {
+  --tw-gradient-from: rgba(69, 46, 10, 0.85) !important;
+  --tw-gradient-to: rgba(69, 46, 10, 0) !important;
+}
+
+html.dark .to-white {
+  --tw-gradient-to: rgba(13, 19, 34, 0.92) !important;
+}
+
+/* Accent text — dark rose/emerald/sky/amber text on the now-dark surfaces
+   would be unreadable; brighten to the 400/300 shades. */
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #34d399 !important;
+}
+
+html.dark .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .text-sky-700 {
+  color: #38bdf8 !important;
+}
+
+html.dark .text-sky-600 {
+  color: #7dd3fc !important;
+}
+
+html.dark .text-amber-700,
+html.dark .text-amber-800 {
+  color: #fbbf24 !important;
+}
+
+html.dark .text-amber-600 {
+  color: #fcd34d !important;
+}
+
+html.dark .text-rose-700,
+html.dark .text-rose-600 {
+  color: #fb7185 !important;
+}
+
+html.dark .text-red-700,
+html.dark .text-red-600 {
+  color: #f87171 !important;
+}
+
 html.dark input,
 html.dark select,
 html.dark textarea {
