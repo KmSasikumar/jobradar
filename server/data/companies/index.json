@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-11-25",
   "cities": [
     {
       "slug": "bengaluru",
@@ -10,7 +10,7 @@
         "blr",
         "bengaluru urban"
       ],
-      "count": 355
+      "count": 357
     },
     {
       "slug": "hyderabad",
@@ -42,7 +42,7 @@
         "pimpri-chinchwad",
         "hinjewadi"
       ],
-      "count": 135
+      "count": 136
     },
     {
       "slug": "mumbai",
@@ -71,5 +71,5 @@
       "count": 92
     }
   ],
-  "verifiedAt": "2026-11-20"
+  "verifiedAt": "2026-11-25"
 }

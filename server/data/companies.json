@@ -298,5 +298,285 @@
     "lat": 12.9400088,
     "lon": 77.6229245,
     "careersUrl": "https://juspay.in/careers"
+  },
+  {
+    "name": "Hugging Face",
+    "website": "huggingface.co",
+    "ats": "workable",
+    "atsToken": "huggingface",
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": "https://apply.workable.com/huggingface/?lng=en"
+  },
+  {
+    "name": "Databricks",
+    "website": "databricks.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Mistral AI",
+    "website": "mistral.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "Paris",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Cerebras",
+    "website": "cerebras.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "Sunnyvale",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Celonis",
+    "website": "celonis.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Munich",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Snowflake",
+    "website": "snowflake.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Waymo",
+    "website": "waymo.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Mountain View",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Zeta Global",
+    "website": "zetaglobal.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Triomics",
+    "website": "triomics.in",
+    "ats": null,
+    "atsToken": null,
+    "city": "India",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Intellectsoft",
+    "website": "intellectsoft.net",
+    "ats": null,
+    "atsToken": null,
+    "city": "Bengaluru",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Coursera",
+    "website": "coursera.org",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Innodata",
+    "website": "innodata.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Hopper",
+    "website": "hopper.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Navan",
+    "website": "navan.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Tel-Aviv",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "CoreWeave",
+    "website": "coreweave.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Sunnyvale",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Snorkel AI",
+    "website": "snorkel.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "New York",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "fal",
+    "website": "fal.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "San Francisco",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "OneTrust",
+    "website": "onetrust.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Atlanta",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Higharc",
+    "website": "higharc.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Elastic",
+    "website": "elastic.co",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "DataCamp",
+    "website": "datacamp.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Toloka",
+    "website": "toloka.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "MaintainX",
+    "website": "maintainx.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "San Francisco",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Judi Health",
+    "website": "judihealth.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "New York",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "42dot",
+    "website": "42dot.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "Sunnyvale",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Voyager Technologies",
+    "website": "voyagertechnologies.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Denver",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "CloudLinux",
+    "website": "cloudlinux.com",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
+  },
+  {
+    "name": "Horizon3.ai",
+    "website": "horizon3.ai",
+    "ats": null,
+    "atsToken": null,
+    "city": "Remote",
+    "lat": null,
+    "lon": null,
+    "careersUrl": null
   }
 ]
