@@ -11,6 +11,10 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       <WebView
         source={{ uri: LIVE_URL }}
+        geolocationEnabled
+        domStorageEnabled
+        javaScriptEnabled
+        pullToRefreshEnabled
         startInLoadingState
         renderLoading={() => (
           <View style={styles.loading}>

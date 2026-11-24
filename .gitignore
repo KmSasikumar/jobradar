@@ -1,3 +1,14 @@
 node_modules/
 server/dist/
 client/dist/
+expo/.expo/
+expo/dist/
+.env
+.env.local
+.DS_Store
+*.log
+jobradar.zip
+
+# Keep server/data/db.json tracked while deploy seeding (syncFromJson) relies on it.
+# Uncomment once all data ingestion writes directly to Postgres:
+# server/data/db.json

@@ -7,577 +7,93 @@ import {
   Upload,
   Clock,
   AlertTriangle,
-  CheckCircle2,
   Search,
   Users,
   Calendar,
   ExternalLink,
   Trash2,
   Edit3,
-  BookOpen,
-  RefreshCw,
   Filter,
   Server,
-  Bell,
-  Copy,
   ChevronDown,
   ChevronUp,
   ChevronRight,
-  X,
   LogOut,
   MapPin,
   Navigation,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
-// ==================== JOBRADAR LOGO MARK ====================
-// Radar mark: a radar ring + sweep wedge + centre dot + blip. Used in the
-// desktop + mobile headers (white on the header tile) and as the favicon.
-function JobRadarMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 12 L12 3.5 A8.5 8.5 0 0 1 20.5 12 Z" fill="currentColor" className="radar-sweep" />
-      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
-      <circle cx="6.5" cy="8" r="1.2" fill="currentColor" />
-    </svg>
-  );
-}
+import { JobRadarMark } from './components/JobRadarMark';
+import { RadarHeroHud } from './components/RadarHeroHud';
+import { SchemaFieldTable } from './components/SchemaFieldTable';
+import { AuthView } from './components/AuthView';
+import { NearbyCompaniesTab } from './components/tabs/NearbyCompaniesTab';
+import { WalkinsTab } from './components/tabs/WalkinsTab';
+import { ApplicationModal } from './components/modals/ApplicationModal';
+import { AssessmentModal } from './components/modals/AssessmentModal';
+import { ReferralModal } from './components/modals/ReferralModal';
+import { ImportExportModal } from './components/modals/ImportExportModal';
+import {
+  ApplicationStatus,
+  AssessmentItem,
+  AssessmentType,
+  CompletedStepRecord,
+  DeadlineEval,
+  ImportReport,
+  JobApplication,
+  NearbyCompany,
+  NearbyOpening,
+  NearbyScanJob,
+  PlatformType,
+  ReferralContact,
+  ReferralStage,
+  Walkin,
+  WalkinScanJob,
+  WalkinStatus,
+  WorkType,
+} from './types/jobradar';
+import {
+  ALL_STATUSES,
+  API_BASE,
+  API_TIMEOUT_MS,
+  AUTH_TIMEOUT_MS,
+  CACHE_KEY,
+  PIPELINE_STAGES,
+  PLATFORMS,
+  REFERRAL_STAGES,
+  WORK_TYPES,
+} from './constants/jobradar';
+import {
+  evaluateDeadline,
+  formatReadableDate,
+  formatTime12Hour,
+  getDaysSince,
+  getLocalDateString,
+  parseLocalDateMidnight,
+} from './utils/dates';
+import { getAppDupKey, getAsmtDupKey, getRefDupKey } from './utils/dedup';
 
-// ==================== TYPES & INTERFACES ====================
-export type ApplicationStatus =
-  | 'Applied'
-  | 'Assessment'
-  | 'Interview'
-  | 'Offer'
-  | 'Rejected'
-  | 'Withdrawn';
-
-export type WorkType = 'On-site' | 'Hybrid' | 'Remote';
-
-export type PlatformType =
-  | 'Naukri'
-  | 'Indeed'
-  | 'LinkedIn'
-  | 'Referral'
-  | 'Company site'
-  | 'Instahyre'
-  | 'Wellfound'
-  | 'Internshala'
-  | 'Hirist'
-  | 'foundit'
-  | 'Other';
-
-export type AssessmentType = 'Assessment' | 'Take-home' | 'Interview' | 'Follow-up';
-
-export type ReferralStage =
-  | 'Invited'
-  | 'Accepted'
-  | 'Referred'
-  | 'HR Contacted'
-  | 'Closed';
-
-export interface CompletedStepRecord {
-  type: AssessmentType;
-  completedAt: number;
-}
-
-export interface JobApplication {
-  id: string;
-  company: string;
-  role: string;
-  location: string;
-  workType: WorkType | null; // null = unknown (never defaulted to On-site)
-  platform: PlatformType;
-  source: PlatformType;
-  dateApplied: string;
-  status: ApplicationStatus;
-  link: string;
-  applicationLink: string;
-  salary: string;
-  notes: string;
-  prepNotes: string;
-  nextStepType?: AssessmentType | '';
-  nextStepDatetime?: string;
-  nextStepLink?: string;
-  nextStepDone?: boolean;
-  nextStepCompletedAt?: number | null;
-  completedSteps: CompletedStepRecord[];
-  createdAt: number;
-  priority?: 'high' | 'normal' | 'minor';
-}
-
-export interface ReferralContact {
-  id: string;
-  name: string;
-  company: string;
-  role: string;
-  stage: ReferralStage;
-  status: ReferralStage;
-  dateLastContact: string;
-  contactLink: string;
-  notes: string;
-  createdAt: number;
-}
-
-export interface AssessmentItem {
-  id: string;
-  title: string;
-  company: string;
-  role?: string;
-  deadline: string;
-  type: AssessmentType;
-  link?: string;
-  done: boolean;
-  completedAt?: number | null;
-  applicationId?: string;
-  notes?: string;
-  createdAt: number;
-}
-
-// Walk-in drive found by the engines going through companies (not a
-// job-board search). Served from GET /api/walkins (server/data/walkins.json).
-export interface NearbyOpening {
-  title: string;
-  location: string;
-  url: string;
-  inUserCity: boolean;
-  fresherFriendly: boolean;
-}
-
-export interface NearbyCompany {
-  name: string;
-  website: string;
-  careersUrl: string;
-  city: string;
-  distanceKm: number | null;
-  ats: string | null;
-  atsSource: 'stored' | 'discovered' | 'none';
-  openings: NearbyOpening[];
-  openingCount: number;
-  fresherCount: number;
-  feedMention: { count: number; latest: string } | null;
-  status: 'openings' | 'board-empty' | 'no-board' | 'error';
-  error?: string;
-}
-
-export interface NearbyScanJob {
-  jobId: string;
-  city: string;
-  citySlug: string;
-  directoryCount: number;
-  total: number;
-  scanned: number;
-  status: 'running' | 'done';
-  startedAt: number;
-  finishedAt: number | null;
-  feeds: { ok: number; checked: number; failed: Array<{ feed: string; error: string }> };
-  summary: {
-    companies: number;
-    scanned: number;
-    withOpenings: number;
-    fresherOpenings: number;
-    mentionedInWalkins: number;
-    boardsFound: number;
-  };
-  results: NearbyCompany[];
-}
-
-export interface Walkin {
-  company: string;
-  role: string;
-  venue: string;
-  city: string;
-  date: string; // YYYY-MM-DD
-  time: string;
-  eligibility: string;
-  mustBring?: string;
-  source: string;
-  notes?: string;
-  url?: string; // source post link (live feed results)
-  roundup?: boolean; // one post listing many drives/employers
-  live?: boolean; // true when this came from the live RSS search (Reload), not the curated list
-  seeded?: boolean; // true for the seeded sample drives (demo parity) — shown with a Sample pill, not ledger-verified
-}
-
-// Per-drive attendance status, stored per user in localStorage (the
-// walk-ins list itself is shared). Default: a past drive is Missed, any
-// other drive is Upcoming — one tap on a status pill changes it.
-export type WalkinStatus = 'Upcoming' | 'Attended' | 'Skipped' | 'Missed';
-
-const WALKIN_STATUSES: WalkinStatus[] = ['Upcoming', 'Attended', 'Skipped', 'Missed'];
-
-export interface ImportReport {
-  applicationsAdded: number;
-  applicationsSkippedDuplicates: number;
-  referralsAdded: number;
-  referralsSkippedDuplicates: number;
-  assessmentsAdded: number;
-  assessmentsSkippedDuplicates: number;
-  message: string;
-}
-
-// ==================== CONSTANTS ====================
-const PIPELINE_STAGES: ApplicationStatus[] = [
-  'Applied',
-  'Assessment',
-  'Interview',
-  'Offer',
-];
-
-const ALL_STATUSES: ApplicationStatus[] = [
-  'Applied',
-  'Assessment',
-  'Interview',
-  'Offer',
-  'Rejected',
-  'Withdrawn',
-];
-
-const PLATFORMS: PlatformType[] = [
-  'Naukri',
-  'Indeed',
-  'LinkedIn',
-  'Referral',
-  'Company site',
-  'Instahyre',
-  'Wellfound',
-  'Internshala',
-  'Hirist',
-  'foundit',
-  'Other',
-];
-
-const WORK_TYPES: WorkType[] = ['On-site', 'Hybrid', 'Remote'];
-
-// Import JSON schema as a two-column field table (replaces the raw JSON
-// wall that used to sit on the API & Schema tab). One definition drives
-// both the desktop and the mobile schema views.
-const SCHEMA_FIELDS: { entity: string; fields: { name: string; type: string }[] }[] = [
-  {
-    entity: 'applications',
-    fields: [
-      { name: 'company', type: 'string — required' },
-      { name: 'role', type: 'string — required' },
-      { name: 'location', type: "string — default 'Bengaluru'" },
-      { name: 'workType', type: "'On-site' | 'Hybrid' | 'Remote' — blank = unknown" },
-      { name: 'platform', type: "'Naukri' | 'Indeed' | 'LinkedIn' | 'Referral' | 'Company site' | 'Instahyre' | 'Wellfound' | 'Internshala' | 'Hirist' | 'foundit' | 'Other'" },
-      { name: 'dateApplied', type: 'YYYY-MM-DD — required' },
-      { name: 'status', type: "'Applied' | 'Assessment' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn'" },
-      { name: 'link', type: 'https://… — optional' },
-      { name: 'salary', type: 'string — optional' },
-      { name: 'notes', type: 'string — optional' },
-      { name: 'prepNotes', type: 'string — optional' },
-    ],
-  },
-  {
-    entity: 'referrals',
-    fields: [
-      { name: 'name', type: 'string — required' },
-      { name: 'company', type: 'string — required' },
-      { name: 'role', type: 'string — required' },
-      { name: 'stage', type: "'Invited' | 'Accepted' | 'Referred' | 'HR Contacted' | 'Closed'" },
-      { name: 'dateLastContact', type: 'YYYY-MM-DD — optional, defaults to today' },
-      { name: 'contactLink', type: 'https://… — optional' },
-      { name: 'notes', type: 'string — optional' },
-    ],
-  },
-  {
-    entity: 'assessments',
-    fields: [
-      { name: 'title', type: 'string — required' },
-      { name: 'company', type: 'string — required' },
-      { name: 'deadline', type: 'YYYY-MM-DDTHH:mm — required, local time' },
-      { name: 'type', type: "'Assessment' | 'Take-home' | 'Interview' | 'Follow-up'" },
-      { name: 'link', type: 'https://… — optional' },
-      { name: 'done', type: 'boolean — default false' },
-    ],
-  },
-];
-
-function SchemaFieldTable() {
-  return (
-    <div className="space-y-4">
-      {SCHEMA_FIELDS.map((group) => (
-        <div key={group.entity}>
-          <h3 className="text-sm font-bold text-stone-900 mb-1 font-mono">{group.entity}</h3>
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-stone-200 text-stone-500">
-                <th className="py-1.5 pr-4 w-36 sm:w-44">Field</th>
-                <th className="py-1.5">Type / notes</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-200/70">
-              {group.fields.map((f) => (
-                <tr key={f.name}>
-                  <td className="py-1.5 pr-4 font-mono font-semibold text-stone-800 align-top">{f.name}</td>
-                  <td className="py-1.5 font-mono text-stone-600 break-words">{f.type}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-
-const REFERRAL_STAGES: ReferralStage[] = [
-  'Invited',
-  'Accepted',
-  'Referred',
-  'HR Contacted',
-  'Closed',
-];
-
-const ASSESSMENT_TYPES: AssessmentType[] = [
-  'Assessment',
-  'Take-home',
-  'Interview',
-  'Follow-up',
-];
-
-const PREP_SNIPPETS: Record<string, string> = {
-  react:
-    '• React Prep: Virtual DOM reconciliation, useEffect cleanup, useMemo/useCallback, Redux Toolkit / Context API, JWT auth flow in SPA.',
-  django:
-    '• Django Prep: Django ORM select_related vs prefetch_related, DRF serializers & ViewSets, middleware lifecycle, migrations & PostgreSQL indexing.',
-  node: '• Node.js Prep: Event loop phases, Promises/async-await error handling, Express middleware chain, REST API rate limiting & CORS.',
-  dsa: '• Coding / OA Prep: Sliding window, two pointers, hash maps, BFS/DFS graph traversal, SQL joins & window functions.',
-  questions:
-    '• Questions for Panel: What does the first 90-day onboarding roadmap look like for a fresher full-stack engineer on your team?',
+export type {
+  ApplicationStatus,
+  AssessmentItem,
+  AssessmentType,
+  CompletedStepRecord,
+  DeadlineEval,
+  ImportReport,
+  JobApplication,
+  NearbyCompany,
+  NearbyOpening,
+  NearbyScanJob,
+  PlatformType,
+  ReferralContact,
+  ReferralStage,
+  Walkin,
+  WalkinScanJob,
+  WalkinStatus,
+  WorkType,
 };
-
-const CACHE_KEY = 'jobradar_api_cache_v2';
-const API_BASE = '/api';
-
-// v5 hardening (Lingguang demo fix, ported): no data query may hang
-// forever — every fetch gets an AbortController timeout and falls back
-// gracefully instead of leaving the app stuck on a loading screen.
-const API_TIMEOUT_MS = 15000; // default for all data queries
-const AUTH_TIMEOUT_MS = 10000; // sign-in check must never block first paint
-const LIVE_FETCH_TIMEOUT_MS = 45000; // walk-ins live search / companies-near fan out to many feeds
-
-// ==================== DATE & MATH HELPERS ====================
-function getLocalDateString(daysAgo = 0): string {
-  const now = new Date();
-  const target = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() - daysAgo
-  );
-  const yyyy = target.getFullYear();
-  const mm = String(target.getMonth() + 1).padStart(2, '0');
-  const dd = String(target.getDate()).padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
-}
-
-function parseLocalDateMidnight(dateStr?: string): number | null {
-  if (!dateStr || typeof dateStr !== 'string') return null;
-  const parts = dateStr.trim().split('T')[0].split('-');
-  if (parts.length !== 3) return null;
-  const y = parseInt(parts[0], 10);
-  const m = parseInt(parts[1], 10) - 1;
-  const d = parseInt(parts[2], 10);
-  const dt = new Date(y, m, d);
-  return isNaN(dt.getTime()) ? null : dt.getTime();
-}
-
-function parseLocalDateTimeMs(dtStr?: string): number | null {
-  if (!dtStr || typeof dtStr !== 'string') return null;
-  const clean = dtStr.trim();
-  const match = clean.match(
-    /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2}))?)?/
-  );
-  if (match) {
-    const y = parseInt(match[1], 10);
-    const m = parseInt(match[2], 10) - 1;
-    const d = parseInt(match[3], 10);
-    const hh = match[4] !== undefined ? parseInt(match[4], 10) : 17;
-    const mm = match[5] !== undefined ? parseInt(match[5], 10) : 0;
-    const ss = match[6] !== undefined ? parseInt(match[6], 10) : 0;
-    const dt = new Date(y, m, d, hh, mm, ss);
-    return isNaN(dt.getTime()) ? null : dt.getTime();
-  }
-  const fallback = new Date(clean);
-  return isNaN(fallback.getTime()) ? null : fallback.getTime();
-}
-
-function getDaysSince(dateStr?: string): number {
-  const ms = parseLocalDateMidnight(dateStr);
-  if (ms === null) return 0;
-  const now = new Date();
-  const todayMs = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()
-  ).getTime();
-  return Math.round((todayMs - ms) / 86400000);
-}
-
-function formatReadableDate(dateStr?: string): string {
-  const ms = parseLocalDateMidnight(dateStr);
-  if (ms === null) return dateStr || '';
-  return new Date(ms).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
-function formatTime12Hour(ms: number): string {
-  const dt = new Date(ms);
-  let hours = dt.getHours();
-  const mins = String(dt.getMinutes()).padStart(2, '0');
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-  hours = hours % 12;
-  if (hours === 0) hours = 12;
-  return `${hours}:${mins} ${ampm}`;
-}
-
-interface DeadlineEval {
-  deadlineMs: number;
-  isOverdue: boolean;
-  isToday: boolean;
-  badgeText: string;
-  badgeTitle: string; // full detail for the chip tooltip
-  readableDateTime: string;
-}
-
-function evaluateDeadline(datetimeStr?: string, nowMs = Date.now()): DeadlineEval | null {
-  const deadlineMs = parseLocalDateTimeMs(datetimeStr);
-  if (deadlineMs === null) return null;
-
-  const now = new Date(nowMs);
-  const diffMs = deadlineMs - nowMs;
-  const dDate = new Date(deadlineMs);
-  const isSameDay =
-    dDate.getFullYear() === now.getFullYear() &&
-    dDate.getMonth() === now.getMonth() &&
-    dDate.getDate() === now.getDate();
-
-  const readableDateTime = `${dDate.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-  })}, ${formatTime12Hour(deadlineMs)}`;
-
-  if (diffMs <= 0) {
-    const overdueMins = Math.max(1, Math.floor(Math.abs(diffMs) / 60000));
-    const overdueDays = Math.floor(overdueMins / 1440);
-    const overdueHours = Math.floor((overdueMins % 1440) / 60);
-    const agoStr =
-      overdueDays > 0
-        ? `${overdueDays}d ${overdueHours}h ago`
-        : overdueHours > 0
-        ? `${overdueHours}h ${overdueMins % 60}m ago`
-        : `${overdueMins}m ago`;
-    // Compact chip: the full "OVERDUE (14d 9h ago)" text was oversized on
-    // cards — show just the magnitude, keep the detail in the tooltip.
-    const shortAgo =
-      overdueDays > 0
-        ? `${overdueDays}d`
-        : overdueHours > 0
-        ? `${overdueHours}h`
-        : `${overdueMins}m`;
-
-    return {
-      deadlineMs,
-      isOverdue: true,
-      isToday: isSameDay,
-      badgeText: `OVERDUE ${shortAgo}`,
-      badgeTitle: `OVERDUE (${agoStr})`,
-      readableDateTime,
-    };
-  }
-
-  const totalMinutes = Math.max(1, Math.floor(diffMs / 60000));
-  const days = Math.floor(totalMinutes / 1440);
-  const hours = Math.floor((totalMinutes % 1440) / 60);
-  const mins = totalMinutes % 60;
-
-  const relativeStr =
-    days > 0
-      ? `in ${days}d ${hours}h`
-      : hours > 0
-      ? `in ${hours}h ${mins}m`
-      : `in ${mins}m`;
-
-  if (isSameDay) {
-    return {
-      deadlineMs,
-      isOverdue: false,
-      isToday: true,
-      badgeText: `TODAY ${formatTime12Hour(deadlineMs)} · ${relativeStr}`,
-      badgeTitle: `Due today ${formatTime12Hour(deadlineMs)} (${relativeStr})`,
-      readableDateTime,
-    };
-  }
-
-  return {
-    deadlineMs,
-    isOverdue: false,
-    isToday: false,
-    badgeText: relativeStr,
-    badgeTitle: `Due ${relativeStr}`,
-    readableDateTime,
-  };
-}
-
-function getAppDupKey(item: {
-  company?: string;
-  role?: string;
-  dateApplied?: string;
-  date?: string;
-}): string {
-  const c = String(item.company || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  const r = String(item.role || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  const d = String(item.dateApplied || item.date || '').trim();
-  return `${c}||${r}||${d}`;
-}
-
-function getRefDupKey(item: {
-  name?: string;
-  company?: string;
-  role?: string;
-}): string {
-  const n = String(item.name || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  const c = String(item.company || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  const r = String(item.role || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  return `${n}||${c}||${r}`;
-}
-
-function getAsmtDupKey(item: {
-  title?: string;
-  company?: string;
-  deadline?: string;
-}): string {
-  const t = String(item.title || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  const c = String(item.company || '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-  const d = String(item.deadline || '').trim();
-  return `${t}||${c}||${d}`;
-}
 
 // ==================== MAIN COMPONENT ====================
 export default function App() {
@@ -660,6 +176,13 @@ export default function App() {
   const [walkinsFeedsChecked, setWalkinsFeedsChecked] = useState<number>(0);
   const walkinsRefreshSeq = useRef<number>(0);
   const [walkinsRefreshError, setWalkinsRefreshError] = useState<string>('');
+  const [walkinScanStatus, setWalkinScanStatus] = useState<
+    'idle' | 'locating' | 'scanning' | 'done' | 'error'
+  >('idle');
+  const [walkinJob, setWalkinJob] = useState<WalkinScanJob | null>(null);
+  const [walkinCity, setWalkinCity] = useState<string>('');
+  const walkinPollRef = useRef<number | null>(null);
+  const walkinPollFailuresRef = useRef<number>(0);
   // Data-load failure banner: set when the live fetch fails (server down,
   // timeout) so the page shows a visible retry entry at the top instead of
   // failing silently on stale or empty data.
@@ -667,7 +190,7 @@ export default function App() {
   // Per-drive walk-in status (Upcoming / Attended / Skipped / Missed),
   // stored per user in localStorage — the walk-ins list itself is shared.
   const [walkinStatuses, setWalkinStatuses] = useState<Record<string, WalkinStatus>>({});
-  const [walkinCityFilter, setWalkinCityFilter] = useState<'ALL' | 'Chennai' | 'Bengaluru'>('ALL');
+  const [walkinCityFilter, setWalkinCityFilter] = useState<string>('ALL');
   const [walkinDateFilter, setWalkinDateFilter] = useState<'TODAY' | 'THIS_WEEK' | 'ALL'>('THIS_WEEK');
   // Companies near me state lives with the per-city scan (nearbyJob etc.).
   // Referral Filters
@@ -759,9 +282,88 @@ export default function App() {
 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = localStorage.getItem('jobradar_theme');
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('jobradar_theme', theme);
+    } catch {
+      /* ignore storage errors */
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  }, []);
+
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
   }, []);
+
+  // Authenticated API calls: attach the session token; a 401 ends the session.
+  // Every call carries an AbortController timeout (default 15s) — a hung
+  // request aborts instead of hanging the page forever; callers fall back
+  // to cache / empty state / an error message on abort.
+  const apiFetch = useCallback(async (url: string, init: RequestInit = {}, timeoutMs: number = API_TIMEOUT_MS) => {
+    const token = localStorage.getItem('jobradar_token') || '';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        ...init,
+        signal: init.signal ?? ctrl.signal,
+        headers: {
+          ...(init.headers || {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      if (res.status === 401) {
+        localStorage.removeItem('jobradar_token');
+        localStorage.removeItem('jobradar_user_id');
+        setCurrentUser(null);
+      }
+      return res;
+    } finally {
+      clearTimeout(timer);
+    }
+  }, []);
+
+  // B1 fix: distinguish server refusals (HTTP 4xx/5xx -> toast status) from
+  // offline network errors (labeled "saved locally only") so offline != success.
+  const mutate = useCallback(
+    async <T,>(
+      url: string,
+      init: RequestInit,
+      successMsg: string,
+      offlineLabel: string
+    ): Promise<{ ok: boolean; offline: boolean; data?: T }> => {
+      try {
+        const res = await apiFetch(url, init);
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          showToast(
+            `${errBody?.error || 'Server rejected request'} (HTTP ${res.status})`
+          );
+          return { ok: false, offline: false };
+        }
+        const data = (await res.json().catch(() => undefined)) as T;
+        if (successMsg) showToast(successMsg);
+        return { ok: true, offline: false, data };
+      } catch {
+        showToast(`${offlineLabel} — saved locally only (offline).`);
+        return { ok: false, offline: true };
+      }
+    },
+    [apiFetch, showToast]
+  );
 
   useEffect(() => {
     if (!toastMsg) return;
@@ -803,34 +405,6 @@ export default function App() {
     const uid = localStorage.getItem('jobradar_user_id') || 'anon';
     return `${CACHE_KEY}_${uid}`;
   };
-
-  // Authenticated API calls: attach the session token; a 401 ends the session.
-  // Every call carries an AbortController timeout (default 15s) — a hung
-  // request aborts instead of hanging the page forever; callers fall back
-  // to cache / empty state / an error message on abort.
-  const apiFetch = useCallback(async (url: string, init: RequestInit = {}, timeoutMs: number = API_TIMEOUT_MS) => {
-    const token = localStorage.getItem('jobradar_token') || '';
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, {
-        ...init,
-        signal: init.signal ?? ctrl.signal,
-        headers: {
-          ...(init.headers || {}),
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      });
-      if (res.status === 401) {
-        localStorage.removeItem('jobradar_token');
-        localStorage.removeItem('jobradar_user_id');
-        setCurrentUser(null);
-      }
-      return res;
-    } finally {
-      clearTimeout(timer);
-    }
-  }, []);
 
   // Initial fetch from Express REST API (with fallback to empty/cached state when previewed standalone)
   // v5 render-early: each list loads on its own and paints the moment it
@@ -1286,6 +860,18 @@ export default function App() {
     };
   }, [assessments, applications, nowTick]);
 
+  // Hero HUD inputs, derived from the stats and deadline computations above.
+  const dashboardStats = useMemo(
+    () => ({
+      inAssessmentCount: stats.inAssessment,
+      interviewsCount: stats.interviews,
+      responseRate: stats.responseRate,
+    }),
+    [stats]
+  );
+
+  const unifiedDeadlines = combinedDeadlines.active;
+
   // Follow-up Radar: applications stuck in "Applied" for 7+ days, oldest first
   const followUpRadarApps = useMemo(() => {
     return applications
@@ -1477,7 +1063,7 @@ export default function App() {
     () =>
       filteredApplications.filter((a) => {
         const days = getDaysSince(a.dateApplied);
-        return days >= 0 && days < 7;
+        return days < 7;
       }),
     [filteredApplications]
   );
@@ -1509,7 +1095,7 @@ export default function App() {
     () =>
       filteredReferrals.filter((ref) => {
         const days = getDaysSince(ref.dateLastContact);
-        return days >= 0 && days < 7;
+        return days < 7;
       }),
     [filteredReferrals]
   );
@@ -1518,36 +1104,117 @@ export default function App() {
   // (the Feed Radar idea) and returns fresh posts. Live results are shown
   // alongside the curated list, marked Live; a failed search leaves the
   // saved list untouched.
-  const refreshWalkins = useCallback(async (force = false) => {
-    // Real-time: a forced call fetches the 11 RSS feeds right now from the
-    // server (bypassing its 30-min cache); a cached call is only used for
-    // the sign-in preload that fills the dashboard tile cheaply.
-    const seq = ++walkinsRefreshSeq.current;
-    setWalkinsRefreshing(true);
-    setWalkinsRefreshError('');
-    try {
-      // 45s timeout: the server fans out to 11 feeds — a hung feed must
-      // end in the empty-state error below, never in a forever spinner.
-      const r = await apiFetch(`${API_BASE}/walkins/refresh${force ? '?force=true' : ''}`, { method: 'POST' }, LIVE_FETCH_TIMEOUT_MS);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const d = await r.json();
-      // A newer refresh started while this one was in flight — drop these
-      // results; the newer call owns the status line.
-      if (seq !== walkinsRefreshSeq.current) return;
-      const live: Walkin[] = Array.isArray(d?.results) ? d.results : [];
-      setLiveWalkins(live);
-      const atMs = d?.refreshedAt ? Date.parse(d.refreshedAt) : Date.now();
-      setWalkinsLiveAtMs(Number.isNaN(atMs) ? Date.now() : atMs);
-      setWalkinsFeedsOk(typeof d?.feedsOk === 'number' ? d.feedsOk : 0);
-      setWalkinsFeedsChecked(typeof d?.feedsChecked === 'number' ? d.feedsChecked : 0);
-      setWalkinsKeptFromEarlier(Number(d?.keptFromEarlier ?? 0));
-    } catch {
-      if (seq !== walkinsRefreshSeq.current) return;
-      setWalkinsRefreshError('Live search failed — showing the saved list. Tap Reload to try again.');
-    } finally {
-      if (seq === walkinsRefreshSeq.current) setWalkinsRefreshing(false);
-    }
-  }, [apiFetch]);
+  const pollWalkinsJob = useCallback(
+    async (jobId: string, seq: number) => {
+      try {
+        const r = await apiFetch(`${API_BASE}/walkins/scan/${jobId}`, {}, API_TIMEOUT_MS);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d: WalkinScanJob = await r.json();
+        if (seq !== walkinsRefreshSeq.current) return;
+        walkinPollFailuresRef.current = 0;
+        setWalkinJob(d);
+        if (d.city) setWalkinCity(d.city);
+        const live: Walkin[] = Array.isArray(d.results) ? d.results : [];
+        setLiveWalkins(live);
+        setWalkinsLiveAtMs(d.finishedAt || Date.now());
+        setWalkinsFeedsOk(typeof d.feedsOk === 'number' ? d.feedsOk : 0);
+        setWalkinsFeedsChecked(typeof d.total === 'number' ? d.total : 0);
+        setWalkinsKeptFromEarlier(Number(d.keptFromEarlier ?? 0));
+        if (d.status === 'done') {
+          setWalkinScanStatus('done');
+          setWalkinsRefreshing(false);
+          return;
+        }
+        walkinPollRef.current = window.setTimeout(() => {
+          pollWalkinsJob(jobId, seq);
+        }, 800);
+      } catch {
+        if (seq !== walkinsRefreshSeq.current) return;
+        // Mobile-data resilience: tolerate brief cellular handoffs / packet drops
+        walkinPollFailuresRef.current += 1;
+        if (walkinPollFailuresRef.current <= 3) {
+          const delay = 1200 * walkinPollFailuresRef.current;
+          walkinPollRef.current = window.setTimeout(() => {
+            pollWalkinsJob(jobId, seq);
+          }, delay);
+          return;
+        }
+        setWalkinScanStatus('error');
+        setWalkinsRefreshing(false);
+        setWalkinsRefreshError(
+          'Live scan interrupted on mobile data — showing drives found so far. Tap Scan now to retry.'
+        );
+      }
+    },
+    [apiFetch]
+  );
+
+  const runWalkinsScan = useCallback(
+    async (lat?: number, lng?: number, force = false, seqOverride?: number) => {
+      if (walkinPollRef.current) {
+        window.clearTimeout(walkinPollRef.current);
+        walkinPollRef.current = null;
+      }
+      const seq = seqOverride ?? ++walkinsRefreshSeq.current;
+      walkinPollFailuresRef.current = 0;
+      setWalkinsRefreshing(true);
+      setWalkinsRefreshError('');
+      setWalkinScanStatus('scanning');
+      try {
+        const body: Record<string, any> = { force };
+        if (lat != null && lng != null) {
+          body.lat = lat;
+          body.lng = lng;
+        }
+        const sr = await apiFetch(
+          `${API_BASE}/walkins/scan`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          },
+          API_TIMEOUT_MS
+        );
+        const sd = await sr.json().catch(() => ({}));
+        if (!sr.ok) throw new Error(sd?.error || `HTTP ${sr.status}`);
+        if (seq !== walkinsRefreshSeq.current) return;
+        if (sd.city) setWalkinCity(sd.city);
+        pollWalkinsJob(sd.jobId, seq);
+      } catch {
+        if (seq !== walkinsRefreshSeq.current) return;
+        setWalkinScanStatus('error');
+        setWalkinsRefreshing(false);
+        setWalkinsRefreshError(
+          'Could not start live walk-in scan — check your mobile data and tap Scan now.'
+        );
+      }
+    },
+    [apiFetch, pollWalkinsJob]
+  );
+
+  const refreshWalkins = useCallback(
+    (force = false) => {
+      if (walkinPollRef.current) {
+        window.clearTimeout(walkinPollRef.current);
+        walkinPollRef.current = null;
+      }
+      const seq = ++walkinsRefreshSeq.current;
+      setWalkinsRefreshing(true);
+      setWalkinsRefreshError('');
+      setWalkinScanStatus('locating');
+      if (typeof navigator === 'undefined' || !navigator.geolocation) {
+        runWalkinsScan(undefined, undefined, force, seq);
+        return;
+      }
+      // enableHighAccuracy: false resolves fast via cell towers / Wi-Fi on mobile data
+      navigator.geolocation.getCurrentPosition(
+        (pos) => runWalkinsScan(pos.coords.latitude, pos.coords.longitude, force, seq),
+        () => runWalkinsScan(undefined, undefined, force, seq),
+        { timeout: 6000, maximumAge: 120000, enableHighAccuracy: false }
+      );
+    },
+    [runWalkinsScan]
+  );
 
   // ==================== COMPANIES NEAR ME: live per-city scan ====================
   // 1. resolve the user's city, 2. download that city's whole company list,
@@ -1674,6 +1341,7 @@ export default function App() {
   useEffect(
     () => () => {
       if (nearbyPollRef.current) window.clearTimeout(nearbyPollRef.current);
+      if (walkinPollRef.current) window.clearTimeout(walkinPollRef.current);
     },
     []
   );
@@ -1683,9 +1351,13 @@ export default function App() {
   // opens are fast) — so the view shows every available drive across all
   // cities, not just the saved one. Reload forces a fresh fetch.
   useEffect(() => {
-    if (activeTab === 'walkins') {
-      refreshWalkins(false);    }
-  }, [activeTab, refreshWalkins]);
+    if (!currentUser || !apiConnected) return;
+    if (activeTab === 'walkins' && online) {
+      if (walkinScanStatus === 'idle' || walkinScanStatus === 'error') {
+        refreshWalkins(false);
+      }
+    }
+  }, [currentUser, apiConnected, activeTab, online, walkinScanStatus, refreshWalkins]);
 
   // Preload the live walk-in search once on sign-in so the dashboard
   // "Walk-ins near me" tile shows the real drive count (not 0) before the
@@ -1714,13 +1386,14 @@ export default function App() {
       (w) => upcoming(w) && !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.date}`)
     );
     const merged = [...curated, ...live];
+    const home = (walkinCity || 'Bengaluru').trim().toLowerCase();
     return merged.sort((a, b) => {
-      const aBlr = a.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
-      const bBlr = b.city.trim().toLowerCase() === 'bengaluru' ? 0 : 1;
-      if (aBlr !== bBlr) return aBlr - bBlr;
+      const aHome = a.city.trim().toLowerCase() === home ? 0 : 1;
+      const bHome = b.city.trim().toLowerCase() === home ? 0 : 1;
+      if (aHome !== bHome) return aHome - bHome;
       return a.date.localeCompare(b.date);
     });
-  }, [walkins, liveWalkins]);
+  }, [walkins, liveWalkins, walkinCity]);
 
   // Walk-in attendance status: keyed per drive (company + date), stored per
   // user in localStorage. A drive whose date has passed defaults to Missed,
@@ -1781,15 +1454,37 @@ export default function App() {
   // Walk-ins view filters: city (Chennai / Bengaluru / All) and date
   // (Today / This Week / All). Counts on the pills are derived from the
   // merged list, so they always match what the list can show.
-  const walkinCityCounts = useMemo(() => {
-    const counts = { ALL: sortedWalkins.length, Chennai: 0, Bengaluru: 0 };
+  const walkinCityOptions = useMemo(() => {
+    const map = new Map<string, number>();
+    const preferred = [walkinCity, 'Bengaluru', 'Chennai', 'Hyderabad', 'Pune', 'Mumbai'].filter(
+      (c): c is string => Boolean(c && c.trim())
+    );
+    for (const c of preferred) {
+      if (!map.has(c)) map.set(c, 0);
+    }
     sortedWalkins.forEach((w) => {
-      const city = w.city.trim().toLowerCase();
-      if (city.includes('chennai')) counts.Chennai += 1;
-      if (city.includes('bengaluru')) counts.Bengaluru += 1;
+      const raw = w.city.trim();
+      if (!raw) return;
+      const existingKey = [...map.keys()].find(
+        (k) => k.toLowerCase() === raw.toLowerCase()
+      );
+      if (existingKey) {
+        map.set(existingKey, (map.get(existingKey) || 0) + 1);
+      } else {
+        map.set(raw, 1);
+      }
     });
-    return counts;
-  }, [sortedWalkins]);
+    const opts: Array<{ key: string; label: string; count: number }> = [
+      { key: 'ALL', label: 'All cities', count: sortedWalkins.length },
+    ];
+    for (const [city, count] of map.entries()) {
+      const isHome = walkinCity && city.toLowerCase() === walkinCity.toLowerCase();
+      if (count > 0 || isHome || city === 'Bengaluru' || city === 'Chennai') {
+        opts.push({ key: city, label: city, count });
+      }
+    }
+    return opts;
+  }, [sortedWalkins, walkinCity]);
   const walkinDateCounts = useMemo(() => {
     const counts = { TODAY: 0, THIS_WEEK: 0, ALL: sortedWalkins.length };
     sortedWalkins.forEach((w) => {
@@ -2807,128 +2502,22 @@ export default function App() {
 
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-stone-50 text-stone-900 flex items-center justify-center px-4">
-        <div className="w-full max-w-md jr-card shadow-sm p-6 sm:p-8">
-          <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
-            JobRadar — Job Hunt Command Center
-          </div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight mt-1">
-            {authMode === 'signup' ? 'Create your account' : 'Welcome back'}
-          </h1>
-          <p className="text-sm text-stone-600 mt-2">
-            {authMode === 'signup'
-              ? 'Your applications, referrals and deadlines stay private to your account.'
-              : 'Sign in to see your own tracker.'}
-          </p>
-          <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
-            {authMode === 'signup' && (
-              <>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    value={authName}
-                    onChange={(e) => setAuthName(e.target.value)}
-                    placeholder="Your full name"
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Headline (optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={authHeadline}
-                    onChange={(e) => setAuthHeadline(e.target.value)}
-                    placeholder="e.g. Full-Stack Developer, B.Tech CSE — Class of 2026"
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
-                  />
-                </div>
-              </>
-            )}
-            <div>
-              <label className="block text-xs font-semibold text-stone-600 mb-1">
-                Email
-              </label>
-              <input
-                type="email"
-                value={authEmail}
-                onChange={(e) => setAuthEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-stone-600 mb-1">
-                Password
-              </label>
-              <input
-                type="password"
-                value={authPassword}
-                onChange={(e) => setAuthPassword(e.target.value)}
-                placeholder="At least 8 characters"
-                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30"
-              />
-            </div>
-            {authError && (
-              <p className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
-                {authError}
-              </p>
-            )}
-            <button
-              type="submit"
-              disabled={authBusy}
-              className="w-full px-4 py-2.5 rounded-lg text-sm font-bold bg-emerald-800 text-white disabled:opacity-60"
-            >
-              {authBusy
-                ? 'Please wait…'
-                : authMode === 'signup'
-                  ? 'Sign up'
-                  : 'Sign in'}
-            </button>
-          </form>
-          {authMode === 'signup' && (
-            <p className="text-xs text-stone-500 mt-4">
-              The first account created here takes over the existing tracker
-              data; every later account starts empty.
-            </p>
-          )}
-          <p className="text-sm text-stone-600 mt-4 text-center">
-            {authMode === 'signup' ? (
-              <>
-                Already have an account?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMode('signin');
-                    setAuthError(null);
-                  }}
-                  className="font-semibold text-emerald-800 underline"
-                >
-                  Sign in
-                </button>
-              </>
-            ) : (
-              <>
-                New here?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMode('signup');
-                    setAuthError(null);
-                  }}
-                  className="font-semibold text-emerald-800 underline"
-                >
-                  Create an account
-                </button>
-              </>
-            )}
-          </p>
-        </div>
-      </div>
+      <AuthView
+        authMode={authMode}
+        setAuthMode={setAuthMode}
+        authName={authName}
+        setAuthName={setAuthName}
+        authHeadline={authHeadline}
+        setAuthHeadline={setAuthHeadline}
+        authEmail={authEmail}
+        setAuthEmail={setAuthEmail}
+        authPassword={authPassword}
+        setAuthPassword={setAuthPassword}
+        authError={authError}
+        setAuthError={setAuthError}
+        authBusy={authBusy}
+        onSubmit={handleAuthSubmit}
+      />
     );
   }
 
@@ -3126,6 +2715,19 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to Solar Studio' : 'Switch to Cyber Radar'}
+              className="jr-btn jr-btn-ghost"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-emerald-600" />
+              )}
+              {theme === 'dark' ? 'Solar' : 'Cyber'}
+            </button>
+            <button
+              type="button"
               onClick={handleSignOut}
               className="jr-btn jr-btn-ghost"
             >
@@ -3198,23 +2800,20 @@ export default function App() {
         {/* ==================== TAB 1: APPLICATIONS & DASHBOARD ==================== */}
         {activeTab === 'applications' && (
           <div>
-            {/* Walk-ins near me — main feature: tap to see walk-in drives near Bengaluru */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('walkins')}
-              className="mb-4 flex w-full items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-emerald-900 transition hover:bg-emerald-100/80 min-h-[56px]"
-            >
-              <span className="flex items-center gap-3 min-w-0">
-                <MapPin className="w-5 h-5 shrink-0" />
-                <span className="text-left min-w-0">
-                  <span className="block font-bold leading-tight">Walk-ins near me</span>
-                  <span className="block text-xs leading-tight text-emerald-700/80">In-person drives near Bengaluru, found company by company</span>
-                </span>
-              </span>
-              <span className="jr-tab-count shrink-0 bg-emerald-700 text-white">
-                {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : `${sortedWalkins.length} ${sortedWalkins.length === 1 ? 'drive' : 'drives'}`}
-              </span>
-            </button>
+            <RadarHeroHud
+              activeLoops={dashboardStats.inAssessmentCount + dashboardStats.interviewsCount}
+              responseRate={dashboardStats.responseRate}
+              walkinsCount={sortedWalkins.length}
+              walkinsRefreshing={walkinsRefreshing}
+              homeCity={walkinCity || nearbyCity || 'Bengaluru'}
+              nextUrgentLabel={
+                unifiedDeadlines[0]
+                  ? `${unifiedDeadlines[0].company} · ${unifiedDeadlines[0].title}`
+                  : undefined
+              }
+              onOpenWalkins={() => setActiveTab('walkins')}
+              onOpenNearby={() => setActiveTab('nearby')}
+            />
 
             {/* Top 6 KPI Stats Cards */}
             <section
@@ -4422,6 +4021,18 @@ export default function App() {
             </span>
             <button
               type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-emerald-600" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={handleSignOut}
               aria-label="Sign out"
               className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600"
@@ -5240,1125 +4851,93 @@ export default function App() {
         <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-2 pb-28 md:pb-8">
         {/* ==================== TAB: COMPANIES NEAR ME (live per-city scan) ==================== */}
         {activeTab === 'nearby' && (
-          <section aria-label="Companies near me" className="jr-card shadow-sm">
-            <div className="max-w-3xl mx-auto px-4 py-4 md:py-5">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-bold text-slate-900 leading-tight">Companies near me</h2>
-                  <p className="text-xs text-slate-500 leading-tight">
-                    {nearbyCity
-                      ? `${nearbyCity} · ${nearbyDirectoryCount} companies in the list · scanned live`
-                      : 'Resolving your city, then downloading its company list…'}
-                  </p>
-                </div>
-                <span
-                  className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${
-                    online ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
-                  }`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-500' : 'bg-red-500'}`} />
-                  {online ? 'Live' : 'Offline'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => scanNearby()}
-                  disabled={
-                    !online ||
-                    nearbyStatus === 'locating' ||
-                    nearbyStatus === 'downloading' ||
-                    nearbyStatus === 'scanning'
-                  }
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
-                >
-                  <RefreshCw
-                    className={`w-4 h-4 ${
-                      nearbyStatus === 'scanning' || nearbyStatus === 'downloading' || nearbyStatus === 'locating'
-                        ? 'animate-spin'
-                        : ''
-                    }`}
-                  />
-                  {nearbyStatus === 'scanning' || nearbyStatus === 'downloading' || nearbyStatus === 'locating'
-                    ? 'Scanning…'
-                    : 'Scan now'}
-                </button>
-              </div>
-
-              {nearbyCities.length > 0 && (
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <label htmlFor="nearby-city" className="text-xs font-bold text-slate-600">
-                    City list
-                  </label>
-                  <select
-                    id="nearby-city"
-                    value={
-                      nearbyCities.find((c) => c.city === (nearbyPickedCity || nearbyCity))?.slug || ''
-                    }
-                    onChange={(e) => {
-                      const picked = nearbyCities.find((c) => c.slug === e.target.value);
-                      if (picked) scanNearby(picked.city);
-                    }}
-                    disabled={nearbyStatus === 'scanning' || nearbyStatus === 'downloading' || nearbyStatus === 'locating'}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900"
-                  >
-                    {!nearbyCity && !nearbyPickedCity && <option value="">Detecting…</option>}
-                    {nearbyCities.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.city} ({c.count})
-                      </option>
-                    ))}
-                  </select>
-                  <span className="text-xs text-slate-400">downloads that city's company list, then scans it</span>
-                </div>
-              )}
-
-              <p className="text-xs text-slate-500 mb-3">
-                {nearbyStatus === 'locating' && 'Finding your city from your location…'}
-                {nearbyStatus === 'downloading' && 'Downloading the company list for your city…'}
-                {nearbyStatus === 'scanning' &&
-                  nearbyJob &&
-                  `Scanning ${nearbyJob.scanned}/${nearbyJob.total} companies — results appear as they arrive.`}
-                {nearbyStatus === 'done' &&
-                  nearbyJob &&
-                  `Scan finished ${nearbyLastRun ? new Date(nearbyLastRun).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : ''} · ${nearbyJob.feeds.ok}/${nearbyJob.feeds.checked} walk-in feeds ok · ${nearbyJob.summary.boardsFound} live ATS boards found`}
-                {nearbyStatus === 'idle' && 'Press Scan now to check every company in your city.'}
-                {!online && ' · You are offline.'}
-              </p>
-
-              {nearbyError && (
-                <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">
-                  {nearbyError}
-                </p>
-              )}
-
-              {nearbyJob && (
-                <div className="mb-4">
-                  <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-emerald-500 transition-all"
-                      style={{
-                        width: `${Math.round((nearbyJob.scanned / Math.max(1, nearbyJob.total)) * 100)}%`,
-                      }}
-                    />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mt-1.5">
-                    <span>
-                      {nearbyJob.scanned}/{nearbyJob.total} companies checked
-                    </span>
-                    <span className="flex flex-wrap gap-2">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
-                        {nearbyJob.summary.withOpenings} with openings
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 font-bold">
-                        {nearbyJob.summary.fresherOpenings} fresher roles
-                      </span>
-                      {nearbyJob.summary.mentionedInWalkins > 0 && (
-                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">
-                          {nearbyJob.summary.mentionedInWalkins} in walk-in posts
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {nearbyJob && nearbyJob.results.filter((r) => r.openingCount > 0).length > 0 && (
-                <div className="space-y-3">
-                  {nearbyJob.results
-                    .filter((r) => r.openingCount > 0)
-                    .map((r) => (
-                      <article key={r.name} className="border border-slate-200 rounded-2xl p-4">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <h3 className="font-bold text-slate-900 leading-tight">{r.name}</h3>
-                            <p className="text-xs text-slate-500">
-                              {r.city}
-                              {r.distanceKm != null ? ` · ${r.distanceKm} km away` : ''}
-                              {r.ats ? ` · ${r.ats} board` : ''}
-                              {r.atsSource === 'discovered' ? ' (found live)' : ''}
-                            </p>
-                          </div>
-                          <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
-                            {r.openingCount} open
-                          </span>
-                        </div>
-                        <ul className="mt-2 space-y-1">
-                          {r.openings.map((o) => (
-                            <li key={o.url || o.title} className="text-sm text-slate-700 flex items-start gap-2">
-                              <span className="mt-1.5 w-1 h-1 rounded-full bg-slate-400 shrink-0" />
-                              <a
-                                href={o.url || r.careersUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="hover:underline"
-                              >
-                                {o.title}
-                                {o.fresherFriendly && (
-                                  <span className="ml-1.5 px-1.5 py-px rounded bg-sky-100 text-sky-700 text-[10px] font-bold">
-                                    fresher
-                                  </span>
-                                )}
-                                {o.location && <span className="text-slate-400"> · {o.location}</span>}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="mt-3 flex flex-wrap items-center gap-2">
-                          {r.careersUrl && (
-                            <a
-                              href={r.careersUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
-                            >
-                              Careers page <ExternalLink className="w-3 h-3" />
-                            </a>
-                          )}
-                          {r.feedMention && (
-                            <span className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
-                              {r.feedMention.count} recent walk-in post{r.feedMention.count === 1 ? '' : 's'}
-                            </span>
-                          )}
-                        </div>
-                      </article>
-                    ))}
-                </div>
-              )}
-
-              {nearbyJob && nearbyJob.results.filter((r) => r.openingCount === 0).length > 0 && (
-                <details className="mt-4">
-                  <summary className="cursor-pointer text-sm font-bold text-slate-700">
-                    {nearbyJob.results.filter((r) => r.openingCount === 0).length} companies checked with nothing open
-                  </summary>
-                  <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    {nearbyJob.results
-                      .filter((r) => r.openingCount === 0)
-                      .map((r) => (
-                        <li key={r.name} className="text-sm text-slate-600 flex items-center justify-between gap-2 border border-slate-100 rounded-lg px-2.5 py-1.5">
-                          <span className="truncate">{r.name}</span>
-                          {r.careersUrl ? (
-                            <a href={r.careersUrl} target="_blank" rel="noreferrer" className="text-xs text-emerald-700 font-bold shrink-0">
-                              check
-                            </a>
-                          ) : (
-                            <span className="text-xs text-slate-400 shrink-0">no board</span>
-                          )}
-                        </li>
-                      ))}
-                  </ul>
-                </details>
-              )}
-
-              {nearbyJob && nearbyJob.results.length === 0 && nearbyStatus === 'scanning' && (
-                <p className="text-sm text-slate-500 py-6 text-center">Checking the first companies…</p>
-              )}
-            </div>
-          </section>
+          <NearbyCompaniesTab
+            nearbyCity={nearbyCity}
+            nearbyDirectoryCount={nearbyDirectoryCount}
+            online={online}
+            nearbyStatus={nearbyStatus}
+            nearbyCities={nearbyCities}
+            nearbyPickedCity={nearbyPickedCity}
+            nearbyJob={nearbyJob}
+            nearbyLastRun={nearbyLastRun}
+            nearbyError={nearbyError}
+            onScanNearby={scanNearby}
+          />
         )}
 
         {activeTab === 'walkins' && (
-          <section aria-label="Walk-in drives" className="jr-card shadow-sm">            <div className="max-w-5xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-8">
-              <div className="flex items-center gap-3 mb-4">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('applications')}
-                  className="flex items-center gap-1 px-3 py-2 jr-card text-sm font-bold text-slate-700 min-h-[44px] shadow-sm"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  Dashboard
-                </button>
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-bold text-slate-900 leading-tight">Walk-ins near me</h2>
-                  <p className="text-xs text-slate-500 leading-tight">
-                    Walk-in drives all over India · {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'} · Bengaluru first
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => refreshWalkins(true)}
-                  disabled={walkinsRefreshing}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold min-h-[44px] shadow-sm disabled:opacity-60 shrink-0"
-                >
-                  <RefreshCw className={`w-4 h-4 ${walkinsRefreshing ? 'animate-spin' : ''}`} />
-                  {walkinsRefreshing ? 'Searching…' : 'Reload'}
-                </button>
-              </div>
-              {walkinsLiveAtMs !== null && (
-                <p className="text-xs text-slate-500 mb-3">
-                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5 align-middle" aria-hidden="true" />
-                  Live · updated {nowTick - walkinsLiveAtMs < 60000 ? 'just now' : formatTime12Hour(walkinsLiveAtMs)}
-                  {walkinsRefreshing ? ' · updating…' : ''}
-                  {walkinsFeedsChecked > 0 ? ` · ${walkinsFeedsOk}/${walkinsFeedsChecked} feeds ok` : ''}
-                  {walkinsKeptFromEarlier > 0 ? ` · ${walkinsKeptFromEarlier} kept from earlier` : ''}
-                  {liveWalkins.length > 0
-                    ? ` · ${liveWalkins.length} new ${liveWalkins.length === 1 ? 'drive' : 'drives'} from the feeds`
-                    : ' · no new drives from the feeds'}
-                </p>
-              )}
-              {walkinsRefreshing && walkinsLiveAtMs === null && (
-                <p className="text-xs text-slate-500 mb-3">Searching the feeds live…</p>
-              )}
-              {walkinsRefreshError && (
-                <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">{walkinsRefreshError}</p>
-              )}
-
-              {walkinsRefreshing && (
-                <div className="flex flex-col items-center py-8 jr-card mb-4 shadow-sm overflow-hidden">
-                  <div className="relative w-56 h-24">
-                    <svg viewBox="0 0 210 90" className="w-full h-full" aria-hidden="true">
-                      {/* Flight route — dotted, dashes flowing toward the destination */}
-                      <path d="M 10 68 Q 105 22 200 46" fill="none" stroke="#c7d2fe" strokeWidth="2" strokeDasharray="1 9" strokeLinecap="round">
-                        <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="0.8s" repeatCount="indefinite" />
-                      </path>
-                      {/* Destination beacon */}
-                      <circle cx="200" cy="46" r="9" fill="#e0e7ff" />
-                      <circle cx="200" cy="46" r="3.5" fill="#4f46e5">
-                        <animate attributeName="r" values="3;4.5;3" dur="1.6s" repeatCount="indefinite" />
-                        <animate attributeName="opacity" values="1;0.55;1" dur="1.6s" repeatCount="indefinite" />
-                      </circle>
-                      {/* Drifting cloud dots */}
-                      <circle cx="52" cy="26" r="3" fill="#a5b4fc">
-                        <animate attributeName="opacity" values="0.3;0.85;0.3" dur="2.4s" repeatCount="indefinite" />
-                      </circle>
-                      <circle cx="150" cy="66" r="2.5" fill="#a5b4fc">
-                        <animate attributeName="opacity" values="0.85;0.3;0.85" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
-                      </circle>
-                      {/* Paper plane — flies the route left-to-right, nose first,
-                          fading in at take-off and out at landing, then loops */}
-                      <g opacity="0">
-                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.8s" repeatCount="indefinite" />
-                        <animateMotion dur="2.8s" repeatCount="indefinite" rotate="auto" path="M 10 68 Q 105 22 200 46" />
-                        <g transform="translate(-22,-11)">
-                          <path d="M 2 3 L 44 11 L 2 19 L 14 11 Z" fill="#ffffff" stroke="#6366f1" strokeWidth="1.2" strokeLinejoin="round" />
-                          <path d="M 14 11 L 44 11 L 2 19 Z" fill="#e0e7ff" stroke="#6366f1" strokeWidth="1.2" strokeLinejoin="round" />
-                        </g>
-                      </g>
-                    </svg>
-                  </div>
-                  <p className="text-sm font-bold text-slate-700 mt-4">Searching for walk-in drives across India…</p>
-                  <p className="text-xs text-slate-500 mt-1">Checking Bengaluru, Hyderabad, Chennai and more</p>
-                </div>
-              )}
-
-              {/* Walk-in filters: city (All / Chennai / Bengaluru) and date
-                  (Today / This Week / All). Counts are derived from the
-                  merged list, so they always match what the list can show. */}
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                {(['ALL', 'Chennai', 'Bengaluru'] as const).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setWalkinCityFilter(c)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold min-h-[36px] ${
-                      walkinCityFilter === c
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-white border border-slate-200 text-slate-700'
-                    }`}
-                  >
-                    {c === 'ALL' ? 'All cities' : c} · {walkinCityCounts[c]}
-                  </button>
-                ))}
-                <span className="w-px h-6 bg-slate-200 mx-1" aria-hidden="true" />
-                {(['TODAY', 'THIS_WEEK', 'ALL'] as const).map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setWalkinDateFilter(d)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold min-h-[36px] ${
-                      walkinDateFilter === d
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-white border border-slate-200 text-slate-700'
-                    }`}
-                  >
-                    {d === 'TODAY' ? 'Today' : d === 'THIS_WEEK' ? 'This Week' : 'All dates'} · {walkinDateCounts[d]}
-                  </button>
-                ))}
-              </div>
-
-              {sortedWalkins.length === 0 ? (
-                <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                  <MapPin className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
-                  <h3 className="text-base font-bold text-slate-900">No walk-ins near you right now</h3>
-                  <p className="text-sm text-slate-500 mt-1.5">
-                    The engines scan companies daily — or tap Reload above to search the walk-in feeds live right now.
-                  </p>
-                </div>
-              ) : filteredWalkins.length === 0 ? (
-                <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                  <MapPin className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
-                  <h3 className="text-base font-bold text-slate-900">No drives match these filters</h3>
-                  <p className="text-sm text-slate-500 mt-1.5">
-                    {sortedWalkins.length} {sortedWalkins.length === 1 ? 'drive' : 'drives'} available — try a different city or date.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => { setWalkinCityFilter('ALL'); setWalkinDateFilter('ALL'); }}
-                    className="mt-3 px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold"
-                  >
-                    Clear filters
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {filteredWalkins.map((w, i) => (
-                    <article key={`${w.company}-${w.date}-${i}`} className="jr-card p-4 shadow-sm">                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <h3 className="font-bold text-slate-900 leading-tight">{w.company}</h3>
-                          <p className="text-sm text-slate-700 mt-0.5">{w.role}</p>
-                        </div>
-                        <div className="shrink-0 flex flex-col items-end gap-1">
-                          {w.live && (
-                            <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Live</span>
-                          )}
-                          {w.seeded && (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Sample</span>
-                          )}
-                          {w.roundup && (
-                            <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">Roundup</span>
-                          )}
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
-                            {formatReadableDate(w.date)}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="mt-3 space-y-1.5 text-sm text-slate-600">
-                        <p className="flex items-start gap-2">
-                          <Calendar className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-                          <span>{formatReadableDate(w.date)}{w.time ? ` · ${w.time}` : ''}</span>
-                        </p>
-                        {w.venue && (
-                          <p className="flex items-start gap-2">
-                            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-                            <span>{w.venue}{w.city ? `, ${w.city}` : ''}</span>
-                          </p>
-                        )}
-                        {!w.venue && w.city && (
-                          <p className="flex items-start gap-2">
-                            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-                            <span>{w.city}</span>
-                          </p>
-                        )}
-                        {w.eligibility && (
-                          <p>
-                            <span className="font-semibold text-slate-700">Eligibility: </span>
-                            {w.eligibility}
-                          </p>
-                        )}
-                        {w.mustBring && (
-                          <p>
-                            <span className="font-semibold text-slate-700">Bring: </span>
-                            {w.mustBring}
-                          </p>
-                        )}
-                        <p className="text-xs text-slate-400">Source: {w.source}</p>
-                      </div>
-                      {/* Attendance status — one tap sets it, saved per user. */}
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {WALKIN_STATUSES.map((s) => {
-                          const active = getWalkinStatus(w) === s;
-                          return (
-                            <button
-                              key={s}
-                              type="button"
-                              onClick={() => setWalkinStatus(w, s)}
-                              className={`px-2.5 py-1 rounded-full text-xs font-bold min-h-[32px] ${
-                                active
-                                  ? 'bg-emerald-600 text-white'
-                                  : 'bg-slate-100 text-slate-600'
-                              }`}
-                            >
-                              {s}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {w.url && (
-                        <a
-                          href={w.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-3 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold"
-                        >
-                          View post <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                      {w.city.trim() && !['bengaluru', 'remote'].includes(w.city.trim().toLowerCase()) && (
-                        <p className="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold">
-                          Travel needed — {w.city} is outside Bengaluru. In-person attendance is your decision; travel is never booked for you.
-                        </p>
-                      )}
-                      {w.notes && (
-                        <p className="mt-2 text-sm text-slate-500">{w.notes}</p>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
+          <WalkinsTab
+            online={online}
+            walkinCity={walkinCity}
+            walkinScanStatus={walkinScanStatus}
+            walkinJob={walkinJob}
+            sortedWalkins={sortedWalkins}
+            filteredWalkins={filteredWalkins}
+            liveWalkins={liveWalkins}
+            walkinsRefreshing={walkinsRefreshing}
+            walkinsLiveAtMs={walkinsLiveAtMs}
+            nowTick={nowTick}
+            walkinsFeedsChecked={walkinsFeedsChecked}
+            walkinsFeedsOk={walkinsFeedsOk}
+            walkinsKeptFromEarlier={walkinsKeptFromEarlier}
+            walkinsRefreshError={walkinsRefreshError}
+            walkinCityFilter={walkinCityFilter}
+            setWalkinCityFilter={setWalkinCityFilter}
+            walkinCityOptions={walkinCityOptions}
+            walkinDateFilter={walkinDateFilter}
+            setWalkinDateFilter={setWalkinDateFilter}
+            walkinDateCounts={walkinDateCounts}
+            getWalkinStatus={getWalkinStatus}
+            setWalkinStatus={setWalkinStatus}
+            onRefreshWalkins={refreshWalkins}
+            onBackToDashboard={() => setActiveTab('applications')}
+          />
         )}
         </div>
 
-      {/* ==================== MODAL 1: ADD / EDIT APPLICATION ==================== */}
+      {/* ==================== MODALS ==================== */}
       {appModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl my-auto overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
-              <h2 className="text-base font-bold text-stone-900">
-                {editingAppId ? 'Edit Application & Prep Notes' : 'Add Real Application'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setAppModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form
-              onSubmit={handleSaveApplication}
-              className="p-5 space-y-4 max-h-[82vh] overflow-y-auto"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Company Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={appForm.company}
-                    onChange={(e) =>
-                      setAppForm({ ...appForm, company: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Role Title *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={appForm.role}
-                    onChange={(e) => setAppForm({ ...appForm, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Location *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={appForm.location}
-                    onChange={(e) =>
-                      setAppForm({ ...appForm, location: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Work Type
-                  </label>
-                  <select
-                    value={appForm.workType ?? ''}
-                    onChange={(e) =>
-                      setAppForm({
-                        ...appForm,
-                        workType: (e.target.value || null) as WorkType | null,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  >
-                    <option value="">Not specified</option>
-                    {WORK_TYPES.map((w) => (
-                      <option key={w} value={w}>
-                        {w}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Platform *
-                  </label>
-                  <select
-                    value={appForm.platform}
-                    onChange={(e) =>
-                      setAppForm({
-                        ...appForm,
-                        platform: e.target.value as PlatformType,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  >
-                    {PLATFORMS.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Status *
-                  </label>
-                  <select
-                    value={appForm.status}
-                    onChange={(e) =>
-                      setAppForm({
-                        ...appForm,
-                        status: e.target.value as ApplicationStatus,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  >
-                    {ALL_STATUSES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Date Applied *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={appForm.dateApplied}
-                    onChange={(e) =>
-                      setAppForm({ ...appForm, dateApplied: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Salary / CTC (if known)
-                  </label>
-                  <input
-                    type="text"
-                    value={appForm.salary}
-                    onChange={(e) =>
-                      setAppForm({ ...appForm, salary: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Application Link
-                </label>
-                <input
-                  type="url"
-                  value={appForm.link}
-                  onChange={(e) => setAppForm({ ...appForm, link: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-
-              {/* Optional Next Step + Deadline inside Application */}
-              <div className="p-3.5 rounded-xl bg-sky-50/20 border border-sky-600/30 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-700">
-                    Next Step + Deadline (Optional)
-                  </span>
-                  <label className="inline-flex items-center gap-1.5 text-xs text-stone-600 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={appForm.nextStepDone}
-                      onChange={(e) =>
-                        setAppForm({ ...appForm, nextStepDone: e.target.checked })
-                      }
-                    />
-                    Mark Done
-                  </label>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <select
-                    value={appForm.nextStepType}
-                    onChange={(e) =>
-                      setAppForm({
-                        ...appForm,
-                        nextStepType: e.target.value as AssessmentType | '',
-                      })
-                    }
-                    className="px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs text-stone-900"
-                  >
-                    <option value="">None</option>
-                    {ASSESSMENT_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="datetime-local"
-                    value={appForm.nextStepDatetime}
-                    onChange={(e) =>
-                      setAppForm({ ...appForm, nextStepDatetime: e.target.value })
-                    }
-                    className="px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs text-stone-900"
-                  />
-                  <input
-                    type="url"
-                    placeholder="Assessment / Meet link"
-                    value={appForm.nextStepLink}
-                    onChange={(e) =>
-                      setAppForm({ ...appForm, nextStepLink: e.target.value })
-                    }
-                    className="px-2.5 py-1.5 rounded bg-stone-50 border border-stone-200 text-xs text-stone-900"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Notes
-                </label>
-                <textarea
-                  rows={2}
-                  value={appForm.notes}
-                  onChange={(e) => setAppForm({ ...appForm, notes: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-
-              {/* Interview Prep Notes */}
-              <div className="p-3.5 rounded-xl bg-purple-50/20 border border-purple-700/30 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-purple-800">
-                    Interview Prep Notes
-                  </span>
-                  <div className="flex flex-wrap gap-1">
-                    {Object.keys(PREP_SNIPPETS).map((k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        onClick={() =>
-                          setAppForm((prev) => ({
-                            ...prev,
-                            prepNotes: prev.prepNotes
-                              ? `${prev.prepNotes}\n${PREP_SNIPPETS[k]}`
-                              : PREP_SNIPPETS[k],
-                          }))
-                        }
-                        className="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-700/20 text-purple-800 hover:bg-purple-700/30"
-                      >
-                        + {k}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <textarea
-                  rows={3}
-                  value={appForm.prepNotes}
-                  onChange={(e) =>
-                    setAppForm({ ...appForm, prepNotes: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-900"
-                />
-              </div>
-
-              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
-                {editingAppId ? (
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteApplication(editingAppId)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
-                  >
-                    Delete Application
-                  </button>
-                ) : (
-                  <div />
-                )}
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAppModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
-                  >
-                    Save Application
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
+        <ApplicationModal
+          editingAppId={editingAppId}
+          appForm={appForm}
+          setAppForm={setAppForm}
+          onClose={() => setAppModalOpen(false)}
+          onSubmit={handleSaveApplication}
+          onDelete={handleDeleteApplication}
+        />
       )}
 
-      {/* ==================== MODAL 2: ADD / EDIT ASSESSMENT DEADLINE ==================== */}
       {asmtModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
-              <h2 className="text-base font-bold text-stone-900">
-                {editingAsmtId ? 'Edit Assessment / Deadline' : 'Add Assessment / Deadline'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setAsmtModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleSaveAssessment} className="p-5 space-y-3.5 overflow-y-auto min-h-0">
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g., HackerRank Coding OA / Technical Round 1"
-                  value={asmtForm.title}
-                  onChange={(e) =>
-                    setAsmtForm({ ...asmtForm, title: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Company *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={asmtForm.company}
-                    onChange={(e) =>
-                      setAsmtForm({ ...asmtForm, company: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Type *
-                  </label>
-                  <select
-                    value={asmtForm.type}
-                    onChange={(e) =>
-                      setAsmtForm({
-                        ...asmtForm,
-                        type: e.target.value as AssessmentType,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  >
-                    {ASSESSMENT_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Deadline Date &amp; Time *
-                </label>
-                <input
-                  type="datetime-local"
-                  required
-                  value={asmtForm.deadline}
-                  onChange={(e) =>
-                    setAsmtForm({ ...asmtForm, deadline: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Link (Optional)
-                </label>
-                <input
-                  type="url"
-                  value={asmtForm.link}
-                  onChange={(e) =>
-                    setAsmtForm({ ...asmtForm, link: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
-                {editingAsmtId ? (
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteAssessment(editingAsmtId)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
-                  >
-                    Delete
-                  </button>
-                ) : (
-                  <div />
-                )}
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAsmtModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
-                  >
-                    Save Deadline
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
+        <AssessmentModal
+          editingAsmtId={editingAsmtId}
+          asmtForm={asmtForm}
+          setAsmtForm={setAsmtForm}
+          onClose={() => setAsmtModalOpen(false)}
+          onSubmit={handleSaveAssessment}
+          onDelete={handleDeleteAssessment}
+        />
       )}
 
-      {/* ==================== MODAL 3: ADD / EDIT REFERRAL ==================== */}
       {referralModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
-              <h2 className="text-base font-bold text-stone-900">
-                {editingRefId ? 'Edit Referral Contact' : 'Add Referral Contact'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setReferralModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleSaveReferral} className="p-5 space-y-3.5 overflow-y-auto min-h-0">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Contact Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={refForm.name}
-                    onChange={(e) =>
-                      setRefForm({ ...refForm, name: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Company *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={refForm.company}
-                    onChange={(e) =>
-                      setRefForm({ ...refForm, company: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Role They Can Refer For *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={refForm.role}
-                  onChange={(e) => setRefForm({ ...refForm, role: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Pipeline Stage *
-                  </label>
-                  <select
-                    value={refForm.stage}
-                    onChange={(e) =>
-                      setRefForm({
-                        ...refForm,
-                        stage: e.target.value as ReferralStage,
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  >
-                    {REFERRAL_STAGES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
-                    Date of Last Contact *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={refForm.dateLastContact}
-                    onChange={(e) =>
-                      setRefForm({ ...refForm, dateLastContact: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  LinkedIn / Contact Link
-                </label>
-                <input
-                  type="url"
-                  value={refForm.contactLink}
-                  onChange={(e) =>
-                    setRefForm({ ...refForm, contactLink: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
-                  Notes
-                </label>
-                <textarea
-                  rows={2}
-                  value={refForm.notes}
-                  onChange={(e) =>
-                    setRefForm({ ...refForm, notes: e.target.value })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                />
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
-                {editingRefId ? (
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteReferral(editingRefId)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
-                  >
-                    Delete Contact
-                  </button>
-                ) : (
-                  <div />
-                )}
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setReferralModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
-                  >
-                    Save Contact
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
+        <ReferralModal
+          editingRefId={editingRefId}
+          refForm={refForm}
+          setRefForm={setRefForm}
+          onClose={() => setReferralModalOpen(false)}
+          onSubmit={handleSaveReferral}
+          onDelete={handleDeleteReferral}
+        />
       )}
 
-      {/* ==================== MODAL 4: IMPORT / EXPORT JSON ==================== */}
       {importModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-2xl my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
-              <h2 className="text-base font-bold text-stone-900">
-                {importMode === 'export'
-                  ? 'Export JSON Backup'
-                  : 'Bulk Import Real Job-Hunt JSON Data'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setImportModalOpen(false)}
-                className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-5 space-y-3.5 overflow-y-auto min-h-0">
-              <p className="text-xs text-stone-600">
-                Paste either a JSON array of applications OR an object with{' '}
-                <code className="text-emerald-700">
-                  {'{ "applications": [...], "referrals": [...], "assessments": [...] }'}
-                </code>
-                . Existing records are preserved and duplicates (same{' '}
-                <strong>company + role + dateApplied</strong>) are skipped automatically.
-              </p>
-
-              <textarea
-                rows={10}
-                value={importJsonText}
-                onChange={(e) => setImportJsonText(e.target.value)}
-                placeholder='{"applications": [...], "referrals": [...], "assessments": [...]}'
-                className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-900"
-              />
-
-              <div className="flex items-center justify-between pt-2 border-t border-stone-200">
-                <button
-                  type="button"
-                  onClick={() => {
-                    try {
-                      navigator.clipboard.writeText(importJsonText);
-                      showToast('Copied JSON to clipboard.');
-                    } catch {
-                      showToast('Select and copy the JSON text.');
-                    }
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-200 text-stone-800"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  Copy JSON
-                </button>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setImportModalOpen(false)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
-                  >
-                    Close
-                  </button>
-                  {importMode === 'import' && (
-                    <button
-                      type="button"
-                      onClick={handleBulkImportJson}
-                      className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
-                    >
-                      Import JSON Data
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ImportExportModal
+          importMode={importMode}
+          importJsonText={importJsonText}
+          setImportJsonText={setImportJsonText}
+          onClose={() => setImportModalOpen(false)}
+          onImport={handleBulkImportJson}
+          showToast={showToast}
+        />
       )}
 
       {/* Toast Notification */}

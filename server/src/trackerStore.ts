@@ -89,6 +89,7 @@ const APP_COLUMNS = [
   'nextStepCompletedAt',
   'completedSteps',
   'createdAt',
+  'priority',
 ] as const;
 
 const REF_COLUMNS = [
@@ -149,8 +150,10 @@ export async function ensureTrackerTables(): Promise<void> {
           "nextStepDone" BOOLEAN NOT NULL DEFAULT FALSE,
           "nextStepCompletedAt" BIGINT,
           "completedSteps" JSONB NOT NULL DEFAULT '[]',
-          "createdAt" BIGINT NOT NULL
+          "createdAt" BIGINT NOT NULL,
+          priority TEXT
         )`);
+      await p.query(`ALTER TABLE applications ADD COLUMN IF NOT EXISTS priority TEXT`);
       await p.query(`
         CREATE TABLE IF NOT EXISTS referrals (
           id TEXT PRIMARY KEY,
@@ -218,6 +221,7 @@ function appParams(a: JobApplication): unknown[] {
     toEpochMs(a.nextStepCompletedAt),
     JSON.stringify(a.completedSteps || []),
     a.createdAt,
+    a.priority || null,
   ];
 }
 
@@ -281,17 +285,17 @@ const STATUS_RANK: Record<string, number> = {
   Applied: 0,
   Assessment: 1,
   Interview: 2,
-  Offer: 3,
-  Rejected: 4,
-  Withdrawn: 4,
+  Rejected: 3,
+  Withdrawn: 3,
+  Offer: 5,
 };
 
 function statusGuardSql(): string {
-  // Keep the stored status when it outranks the incoming one; the rank
-  // lookup is inlined so the expression stays a single SQL fragment.
+  // Bug3 fix: Offer outranks Rejected/Withdrawn; explicit guard ensures a
+  // stale terminal status from db.json can never overwrite a stored Offer.
   const rank = (alias: string) =>
-    `CASE ${alias}.status WHEN 'Assessment' THEN 1 WHEN 'Interview' THEN 2 WHEN 'Offer' THEN 3 WHEN 'Rejected' THEN 4 WHEN 'Withdrawn' THEN 4 ELSE 0 END`;
-  return `CASE WHEN ${rank('applications')} > ${rank('EXCLUDED')} THEN applications.status ELSE EXCLUDED.status END`;
+    `CASE ${alias}.status WHEN 'Assessment' THEN 1 WHEN 'Interview' THEN 2 WHEN 'Rejected' THEN 3 WHEN 'Withdrawn' THEN 3 WHEN 'Offer' THEN 5 ELSE 0 END`;
+  return `CASE WHEN applications.status = 'Offer' THEN 'Offer' WHEN ${rank('applications')} > ${rank('EXCLUDED')} THEN applications.status ELSE EXCLUDED.status END`;
 }
 
 function numOrNull(v: unknown): number | null {
@@ -589,9 +593,12 @@ export async function deleteExpiredAssessments(): Promise<number> {
   // Keep the JSON file in sync (source of truth for the nightly refresh).
   const db = readDb();
   const before = db.assessments.length;
-  db.assessments = db.assessments.filter(
-    (s) => !(isInternshala(s) && s.deadline && !s.done && new Date(s.deadline).toISOString() < nowIso)
-  );
+  db.assessments = db.assessments.filter((s) => {
+    if (!isInternshala(s) || !s.deadline || s.done) return true;
+    const ms = new Date(s.deadline).getTime();
+    if (Number.isNaN(ms)) return true; // Bug5 fix: keep malformed dates instead of crashing
+    return new Date(ms).toISOString() >= nowIso;
+  });
   const fileRemoved = before - db.assessments.length;
   if (fileRemoved > 0) writeDb(db);
   const total = Math.max(removed, fileRemoved);

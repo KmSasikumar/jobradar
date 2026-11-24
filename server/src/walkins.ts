@@ -5,21 +5,9 @@ import { getLocalDateString } from './db';
 // ==================== WALK-INS: live RSS feed radar ====================
 // Walk-in drives found by scanning freshers-job RSS feeds. The list is NOT a
 // stored file: it is rebuilt from the feeds on each refresh (POST
-// /api/walkins/refresh), cached in memory for 30 minutes, and the drives that
-// are still upcoming are kept in an in-memory store so a drive seen yesterday
-// does not vanish when the feed drops it (Render has no persistent disk, so
-// the store is process memory, not a file).
-//
-// Filtering, in order:
-//   1. the title must say "walk-in"
-//   2. BPO / voice / support / sales titles are rejected
-//   3. a denylist of non-IT roles is rejected
-//   4. a technical role must be named in the title (or the body)
-//   5. stale posts are dropped - but never when the post announces a drive
-//      date that is still in the future
-//   6. duplicate links/titles are dropped
-//   7. city, date and role are read from the title, then the body
-//   8. a post whose explicit drive date has already passed is dropped
+// /api/walkins/refresh or POST /api/walkins/scan), cached in memory for 30
+// minutes, and the drives that are still upcoming are kept in an in-memory
+// store so a drive seen yesterday does not vanish when the feed drops it.
 
 export type FeedDef = { name: string; url: string };
 
@@ -39,23 +27,13 @@ export const WALKIN_FEEDS: FeedDef[] = [
 
 export const WALKIN_RE = /walk[\s-]?in/i;
 export const OUT_RE = /\b(bpo|voice|call\s*cent(re|er)|support executive|helpdesk|help\s*desk|telecaller|non[\s-]?voice|kpo|sales executive)\b/i;
-// IT roles that count as a software/QA/AI walk-in. A bare "engineer" is NOT
-// enough (Site Engineer, Civil Engineer are not software roles).
 export const IT_ROLE_RE = /software|salesforce|full[\s-]?stack|backend|front[\s-]?end|\bqa\b|tester|testing|python|java\b|react|node\.?js|django|angular|vue|\bai\b|machine learning|\bml\b|data scientist|data engineer|devops|web developer|mobile developer|android|ios|flutter|mern|mean|\bsde\b|programmer|coder|developer/i;
-// Openings filter for ATS jobs: the title must name a technical IC role
-// (Developer / Engineer / QA / Data / DevOps / SDE / Programmer). A bare
-// tech buzzword is not enough — "AI Builder (Senior Product Designer)" is
-// a design role, not a software opening, even though it contains "AI".
 export const OPENING_ROLE_RE = /developer|software engineer|\bsde\b|qa engineer|test engineer|data engineer|data scientist|devops|backend|frontend|full[\s-]?stack|mobile developer|android developer|ios developer|web developer|ai engineer|ml engineer|python|java\b|react|node\.?js|django|programmer/i;
-// Non-IT roles that must be rejected even if the post body mentions software
-// somewhere (e.g. "AR Caller" posts that mention billing software).
 export const NON_IT_ROLE_RE = /\bar caller\b|medical coder|medical billing|marketing executive|marketing manager|sales representative|sales manager|business developer|property developer|real estate|customer service|customer support|site engineer|civil engineer|mechanical engineer|electrical engineer|pharmacist|nurse|accountant|hr executive|recruiter|content writer|graphic designer|telecaller|field executive|delivery executive|driver|security guard|housekeeping/i;
 export const CITIES = ['Bengaluru', 'Bangalore', 'Chennai', 'Hyderabad', 'Pune', 'Mumbai', 'Delhi', 'Noida', 'Gurugram', 'Gurgaon', 'Kolkata', 'Visakhapatnam', 'Vizag', 'Kochi', 'Cochin', 'Coimbatore', 'Mysuru', 'Mysore', 'Thiruvananthapuram', 'Trivandrum', 'Jaipur', 'Indore', 'Nagpur', 'Ahmedabad', 'Lucknow', 'Bhubaneswar'];
 const MONTHS: Record<string, number> = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11, jan: 0, feb: 1, mar: 2, apr: 3, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
 export const ROLE_KEYWORDS = ['Software Developer', 'Full Stack Developer', 'Full-Stack Developer', 'Backend Developer', 'Frontend Developer', 'Front-End Developer', 'Back-End Developer', 'QA Tester', 'QA Engineer', 'Software Tester', 'Test Engineer', 'Python Developer', 'Java Developer', 'React Developer', 'AI Engineer', 'ML Engineer', 'Data Engineer', 'Data Scientist', 'DevOps Engineer', 'Software Engineer', 'Web Developer', 'Mobile Developer', 'Android Developer'];
 
-// Remote drives carry no city; "Remote" is a city-like value for sorting and
-// for the "travel needed" note (which must not fire for a remote drive).
 const REMOTE_RE = /\bremote\b|work\s*from\s*home|\bwfh\b|anywhere\s+in\s+india|\bpan[\s-]?india\b/i;
 
 export interface WalkinDrive {
@@ -131,16 +109,12 @@ export function extractCity(text: string): string {
   return '';
 }
 
-// City for display: a named city, else "Remote" when the post says so.
 export function cityFromText(text: string): string {
   const city = extractCity(text);
   if (city) return city;
   return text && REMOTE_RE.test(text) ? 'Remote' : '';
 }
 
-// The first explicit drive date in the text, as YYYY-MM-DD, or null.
-// "4-7 November 2026", "4th-7th November 2026", "7 November 2026" and
-// "November 4-7, 2026" all resolve to their first day.
 export function parseExplicitDate(text: string): string | null {
   if (!text) return null;
   const rangeDayFirst = text.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/)
@@ -173,10 +147,6 @@ export function extractRole(text: string): string {
 }
 
 // ==================== roundup detection ====================
-// A roundup is one post listing many drives or many employers ("10 Walk-in
-// Drives in Bengaluru This Week", "Walk-in Drive for Freshers - Multiple
-// Companies"). It is kept, but labelled as a roundup so it is not mistaken for
-// a single company's drive.
 const ROUNDUP_PATTERNS: RegExp[] = [
   /multiple\s+(companies|employers|openings|roles|hiring)/i,
   /various\s+(companies|employers)/i,
@@ -195,12 +165,6 @@ export function isRoundupTitle(title: string): boolean {
 }
 
 // ==================== company extraction ====================
-// The company is what the title says before the drive details: never the text
-// split on the word "walk-in". "Infosys Hiring Drive - Bengaluru, 25 Nov 2026
-// (walk-in)" is Infosys; "Walk-in Drive at Accenture, Chennai" is Accenture;
-// "Walk-in Interview | Python Developer | Bengaluru" has no company, so the
-// feed name is used.
-
 const GENERIC_WORDS = new Set([
   'freshers', 'fresher', 'multiple companies', 'multiple employers', 'various companies',
   'walk in', 'walk-in', 'walkin', 'walk in drive', 'walk-in drive', 'walkin drive',
@@ -247,14 +211,12 @@ function looksLikeCompany(s: string): boolean {
   if (s.length < 2 || s.length > 48) return false;
   if (!/[A-Za-z]/.test(s)) return false;
   if (!/^[A-Za-z0-9]/.test(s)) return false;
-  // A date, a year or a clock time is not a company.
   if (DATEISH_RE.test(s)) return false;
   if (/^\d+\s*(am|pm)?$/i.test(s)) return false;
   const low = s.toLowerCase();
   if (GENERIC_WORDS.has(low)) return false;
   if (CITIES.some((c) => c.toLowerCase() === low)) return false;
   if (IT_ROLE_RE.test(s) || NON_IT_ROLE_RE.test(s)) return false;
-  // A bare role phrase ("software engineer", "qa tester") is not a company.
   if (extractRole(s)) return false;
   return true;
 }
@@ -264,21 +226,18 @@ export function buildCompany(title: string, feedName: string, roundup = false): 
   if (!title) return feedName;
   const t = cleanTitle(title);
 
-  // 1. "<something> at <Company>" — the company follows "at".
   const atMatch = t.match(/\bat\s+([A-Z][A-Za-z0-9&.'-]*(?:\s+[A-Z][A-Za-z0-9&.'-]*){0,3})/);
   if (atMatch) {
     const candidate = stripGeneric(atMatch[1].split(/[|,]/)[0]);
     if (looksLikeCompany(candidate)) return candidate;
   }
 
-  // 2. Otherwise the head of the title, cut at the drive details.
   let head = t.split(/\b(?:for|hiring|recruiting|recruitment)\b/i)[0];
   head = cutAtDate(head);
   head = head.split(/[|,:–—]|\s+[-–—]\s+/)[0];
   head = stripGeneric(head);
   if (looksLikeCompany(head)) return head;
 
-  // 3. Fall back to the first segment that reads like a name.
   const segments = t.split(/[|,:–—]|\s-\s/).map((x) => stripGeneric(x)).filter(Boolean);
   for (const seg of segments) {
     const candidate = stripGeneric(seg);
@@ -293,12 +252,9 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
   const title = it.title || '';
   const desc = it.desc || '';
   if (!WALKIN_RE.test(title)) return null;
-  if (OUT_RE.test(title)) return null; // BPO / voice / support — out of domain
+  if (OUT_RE.test(title)) return null;
   if (NON_IT_ROLE_RE.test(title)) return null;
   const roundup = isRoundupTitle(title);
-  // A non-IT role in the title is rejected even if the body mentions software
-  // somewhere. A title with no clear role falls back to the body, but only for
-  // a specific IT role — a bare "engineer" is not enough.
   if (!roundup && !IT_ROLE_RE.test(title) && !IT_ROLE_RE.test(desc)) return null;
 
   const todayStr = getLocalDateString(0);
@@ -308,11 +264,7 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
   const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
   const futureDrive = !!explicitDate && explicitDate >= todayStr;
 
-  // A post announcing a drive that has not happened yet is never "stale", no
-  // matter when it was published: early announcements are the drives worth
-  // having. Only posts with no future date are subject to the 7-day rule.
   if (pubValid && (pub as Date) < sevenDaysAgo && !futureDrive) return null;
-  // A drive whose stated date has already passed is done.
   if (explicitDate && explicitDate < todayStr) return null;
 
   const city = cityFromText(title) || cityFromText(desc);
@@ -357,44 +309,52 @@ export async function fetchFeedText(url: string): Promise<string> {
 }
 
 // ==================== sort ====================
-// Soonest first; Bengaluru first within the same date; remote drives after
-// in-person ones on the same date.
-export function sortDrives(list: WalkinDrive[]): WalkinDrive[] {
+// Soonest first; preferredCity (default Bengaluru) first within the same date;
+// remote drives after in-person ones on the same date.
+export function sortDrives(list: WalkinDrive[], preferredCity = 'Bengaluru'): WalkinDrive[] {
+  const pref = (preferredCity || 'Bengaluru').trim().toLowerCase();
   return list.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? -1 : 1;
-    const rank = (c: string) => (c.trim().toLowerCase() === 'bengaluru' ? 0 : c.trim().toLowerCase() === 'remote' ? 2 : 1);
+    const rank = (c: string) => {
+      const low = c.trim().toLowerCase();
+      if (pref && low === pref) return 0;
+      if (low === 'remote') return 2;
+      return 1;
+    };
     return rank(a.city) - rank(b.city);
   });
 }
 
-// ==================== history store (FIX 7) ====================
-// Drives that are still upcoming are kept across refreshes so a drive seen
-// yesterday survives the feed dropping it. Process memory only: Render has no
-// persistent disk, so this survives refreshes and cache expiry but not a
-// restart — the same lifetime as the 30-minute cache, only longer.
+// ==================== history store ====================
 const upcomingStore = new Map<string, WalkinDrive>();
 
-function storeKey(w: WalkinDrive): string {
+export function walkinStoreKey(w: WalkinDrive): string {
   return (w.url || `${w.company}|${w.date}|${w.role}`).trim().toLowerCase();
 }
 
-function pruneStore(now: Date = new Date()): void {
+function pruneStore(): void {
   const todayStr = getLocalDateString(0);
   for (const [k, w] of upcomingStore) {
     if (!w.date || w.date < todayStr) upcomingStore.delete(k);
   }
 }
 
-export function getStoredWalkins(): WalkinDrive[] {
-  pruneStore(new Date());
-  return sortDrives([...upcomingStore.values()]);
+export function upsertUpcomingWalkins(drives: WalkinDrive[], preferredCity = 'Bengaluru'): WalkinDrive[] {
+  for (const drive of drives) upcomingStore.set(walkinStoreKey(drive), drive);
+  pruneStore();
+  return sortDrives([...upcomingStore.values()], preferredCity).slice(0, 50);
+}
+
+export function getStoredWalkins(preferredCity = 'Bengaluru'): WalkinDrive[] {
+  pruneStore();
+  return sortDrives([...upcomingStore.values()], preferredCity);
 }
 
 export function clearWalkinHistory(): void {
   upcomingStore.clear();
 }
 
-// ==================== refresh ====================
+// ==================== refresh (legacy single-shot endpoint) ====================
 
 export const WALKINS_CACHE_TTL_MS = 30 * 60 * 1000;
 let walkinsLiveCache: { at: number; payload: WalkinRefreshPayload } | null = null;
@@ -405,8 +365,6 @@ export async function refreshWalkinsLive(force = false): Promise<WalkinRefreshPa
   }
   const now = new Date();
 
-  // All feeds at once: the whole refresh is capped at one 12-second timeout
-  // instead of eleven in sequence.
   const settled = await Promise.all(
     WALKIN_FEEDS.map(async (feed) => {
       try {
@@ -438,14 +396,9 @@ export async function refreshWalkinsLive(force = false): Promise<WalkinRefreshPa
     }
   }
 
-  // Keep every fresh drive that is still upcoming, and keep what earlier
-  // refreshes saw.
-  for (const drive of fresh) upcomingStore.set(storeKey(drive), drive);
-  pruneStore(now);
-
-  const merged = sortDrives([...upcomingStore.values()]).slice(0, 50);
-  const freshKeys = new Set(fresh.map(storeKey));
-  const keptFromEarlier = merged.filter((d) => !freshKeys.has(storeKey(d))).length;
+  const merged = upsertUpcomingWalkins(fresh);
+  const freshKeys = new Set(fresh.map(walkinStoreKey));
+  const keptFromEarlier = merged.filter((d) => !freshKeys.has(walkinStoreKey(d))).length;
 
   const payload: WalkinRefreshPayload = {
     refreshedAt: now.toISOString(),
@@ -461,10 +414,7 @@ export async function refreshWalkinsLive(force = false): Promise<WalkinRefreshPa
   return payload;
 }
 
-// ==================== force-refresh rate limit (FIX 6) ====================
-// A forced refresh costs eleven outbound fetches, so it is limited per account
-// and globally. A non-forced call is served from the 30-minute cache and needs
-// no limit.
+// ==================== force-refresh rate limit ====================
 const FORCE_WINDOW_MS = 60 * 1000;
 const FORCE_GLOBAL_WINDOW_MS = 10 * 60 * 1000;
 const FORCE_GLOBAL_MAX = 5;
@@ -488,8 +438,6 @@ export function noteForceRefresh(userId: string, nowMs: number = Date.now()): vo
   globalForces.push(nowMs);
 }
 
-// The persisted curated list (server/data/walkins.json) is still read as a
-// fallback for a fresh process, before any refresh has run.
 export function readCuratedWalkinsFile(): WalkinDrive[] {
   try {
     const file = path.join(__dirname, '..', 'data', 'walkins.json');

@@ -2,27 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==================== JobRadar design tokens ==================== */
+/* ==================== JobRadar Mission Control Design System ==================== */
+/* Supports both Cyber Radar (html.dark — default) and Solar Studio (light) themes */
 :root {
-  --jr-ink: #1c1917;
-  --jr-muted: #78716c;
-  --jr-line: #e7e5e4;
-  --jr-brand: #047857;
-  --jr-brand-ink: #065f46;
-  --jr-page: #f7f7f5;
-  --jr-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 14px 30px -22px rgba(28, 25, 23, 0.35);
-  --jr-shadow-lift: 0 2px 4px rgba(28, 25, 23, 0.06), 0 18px 36px -20px rgba(28, 25, 23, 0.3);
+  --jr-ink: #0b1324;
+  --jr-muted: #526071;
+  --jr-line: rgba(15, 23, 42, 0.09);
+  --jr-brand: #059669;
+  --jr-brand-ink: #047857;
+  --jr-cyan: #06b6d4;
+  --jr-page: #eef4f2;
+  --jr-surface: rgba(255, 255, 255, 0.88);
+  --jr-surface-solid: #ffffff;
+  --jr-aurora-1: rgba(16, 185, 129, 0.2);
+  --jr-aurora-2: rgba(6, 182, 212, 0.16);
+  --jr-aurora-3: rgba(139, 92, 246, 0.12);
+  --jr-grid-line: rgba(15, 23, 42, 0.032);
+  --jr-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 18px 38px -24px rgba(15, 23, 42, 0.28);
+  --jr-shadow-lift: 0 8px 20px rgba(15, 23, 42, 0.09), 0 22px 44px -18px rgba(16, 185, 129, 0.32);
+}
+
+html.dark {
+  --jr-ink: #f8fafc;
+  --jr-muted: #94a3b8;
+  --jr-line: rgba(148, 163, 184, 0.15);
+  --jr-brand: #10b981;
+  --jr-brand-ink: #34d399;
+  --jr-cyan: #22d3ee;
+  --jr-page: #050811;
+  --jr-surface: rgba(13, 19, 34, 0.8);
+  --jr-surface-solid: #0d1322;
+  --jr-aurora-1: rgba(16, 185, 129, 0.24);
+  --jr-aurora-2: rgba(6, 182, 212, 0.22);
+  --jr-aurora-3: rgba(168, 85, 247, 0.2);
+  --jr-grid-line: rgba(148, 163, 184, 0.045);
+  --jr-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 20px 44px -24px rgba(0, 0, 0, 0.7);
+  --jr-shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.45), 0 22px 48px -18px rgba(16, 185, 129, 0.4);
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--jr-page);
   background-image:
-    radial-gradient(1100px 380px at 12% -8%, rgba(4, 120, 87, 0.07), transparent 65%),
-    radial-gradient(900px 320px at 96% 0%, rgba(245, 158, 11, 0.06), transparent 60%);
-  background-repeat: no-repeat;
+    linear-gradient(to right, var(--jr-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--jr-grid-line) 1px, transparent 1px),
+    radial-gradient(950px 480px at 8% -5%, var(--jr-aurora-1), transparent 60%),
+    radial-gradient(840px 440px at 94% 4%, var(--jr-aurora-2), transparent 58%),
+    radial-gradient(760px 420px at 50% 105%, var(--jr-aurora-3), transparent 62%);
+  background-size: 42px 42px, 42px 42px, auto, auto, auto;
+  background-attachment: fixed;
   color: var(--jr-ink);
-  -webkit-font-smoothing: antialiased;}
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
 
 * {
   -webkit-tap-highlight-color: transparent;
@@ -38,42 +70,71 @@ body {
 }
 
 @layer components {
-  /* ---------- surfaces ---------- */
+  /* ---------- Hero Radar HUD ---------- */
+  .jr-hero-hud {
+    background: linear-gradient(
+      135deg,
+      rgba(16, 185, 129, 0.15) 0%,
+      rgba(6, 182, 212, 0.13) 48%,
+      rgba(139, 92, 246, 0.15) 100%
+    );
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.1) inset, 0 24px 56px -26px rgba(16, 185, 129, 0.38);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ---------- Frosted glass surfaces ---------- */
   .jr-card {
-    @apply rounded-2xl border border-stone-200/80 bg-white;
+    @apply rounded-2xl border;
+    background: var(--jr-surface);
+    border-color: var(--jr-line);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: var(--jr-shadow);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
   }
 
   .jr-card-hover {
-    @apply transition;
+    @apply transition-all duration-200;
     box-shadow: var(--jr-shadow);
   }
 
   .jr-card-hover:hover {
+    border-color: rgba(16, 185, 129, 0.45);
     box-shadow: var(--jr-shadow-lift);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 
-  /* ---------- type ---------- */
+  /* ---------- Typography ---------- */
   .jr-eyebrow {
-    @apply text-[10px] font-bold uppercase text-stone-400;
+    @apply text-[10px] font-bold uppercase;
+    color: var(--jr-muted);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     letter-spacing: 0.16em;
   }
 
   .jr-wordmark {
-    font-family: 'Fraunces', Georgia, serif;
-    @apply text-[26px] font-semibold leading-none text-stone-900;
-    letter-spacing: -0.01em;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply text-[26px] font-bold leading-none;
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.025em;
   }
 
   .jr-h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    @apply text-[19px] font-semibold leading-snug text-stone-900;
-    letter-spacing: -0.005em;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply text-[19px] font-bold leading-snug;
+    color: var(--jr-ink);
+    letter-spacing: -0.015em;
   }
 
   .jr-h3 {
-    @apply text-[15px] font-bold leading-snug text-stone-900;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply text-[15px] font-bold leading-snug;
+    color: var(--jr-ink);
   }
 
   .jr-mono {
@@ -81,12 +142,16 @@ body {
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- buttons ---------- */
+  /* ---------- Buttons ---------- */
   .jr-btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl text-sm font-bold transition-all duration-150;
     height: 38px;
-    padding: 0 13px;
+    padding: 0 14px;
     white-space: nowrap;
+  }
+
+  .jr-btn:active {
+    transform: scale(0.97);
   }
 
   .jr-btn:focus-visible {
@@ -95,28 +160,38 @@ body {
   }
 
   .jr-btn-primary {
-    @apply bg-emerald-700 text-white;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px -10px rgba(4, 120, 87, 0.85);
+    @apply text-white;
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 
   .jr-btn-primary:hover {
-    @apply bg-emerald-800;
+    background: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+    box-shadow: 0 0 32px -2px rgba(6, 182, 212, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.34);
   }
 
   .jr-btn-soft {
-    @apply border border-emerald-200 bg-emerald-50 text-emerald-800;
+    @apply border border-emerald-500/35 bg-emerald-500/15 text-emerald-700;
+  }
+
+  html.dark .jr-btn-soft {
+    @apply text-emerald-300 bg-emerald-500/20 border-emerald-400/40;
   }
 
   .jr-btn-soft:hover {
-    @apply border-emerald-300 bg-emerald-100;
+    @apply bg-emerald-500/25 border-emerald-400/60;
   }
 
   .jr-btn-ghost {
-    @apply border border-stone-200 bg-white text-stone-700;
+    @apply border;
+    border-color: var(--jr-line);
+    background: var(--jr-surface);
+    color: var(--jr-ink);
+    backdrop-filter: blur(10px);
   }
 
   .jr-btn-ghost:hover {
-    @apply border-stone-300 bg-stone-50;
+    border-color: rgba(16, 185, 129, 0.5);
   }
 
   .jr-btn-sm {
@@ -125,27 +200,32 @@ body {
     @apply rounded-lg text-xs;
   }
 
-  /* ---------- tabs ---------- */
+  /* ---------- Tabs ---------- */
   .jr-tabs {
-    @apply mb-4 flex items-center gap-3 overflow-x-auto pb-1;
+    @apply mb-4 flex items-center gap-2 overflow-x-auto pb-1;
   }
 
   .jr-tab {
-    @apply inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition;
+    @apply inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-bold transition-all duration-150;
     height: 40px;
   }
 
   .jr-tab-idle {
-    @apply border-transparent bg-white/70 text-stone-600;
+    border-color: var(--jr-line);
+    background: var(--jr-surface);
+    color: var(--jr-muted);
+    backdrop-filter: blur(10px);
   }
 
   .jr-tab-idle:hover {
-    @apply border-stone-200 bg-white text-stone-900;
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--jr-ink);
   }
 
   .jr-tab-active {
-    @apply border-emerald-700 bg-emerald-700 text-white;
-    box-shadow: 0 8px 18px -12px rgba(4, 120, 87, 0.9);
+    @apply border-emerald-400/50 text-white;
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    box-shadow: 0 0 22px -4px rgba(16, 185, 129, 0.7);
   }
 
   .jr-tab-count {
@@ -153,25 +233,39 @@ body {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  /* ---------- chips ---------- */
+  /* ---------- Chips ---------- */
   .jr-chip {
     @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold;
   }
 
   .jr-chip-ok {
-    @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+    @apply border-emerald-400/40 bg-emerald-500/15 text-emerald-700;
+  }
+
+  html.dark .jr-chip-ok {
+    @apply text-emerald-300;
   }
 
   .jr-chip-warn {
-    @apply border-amber-200 bg-amber-50 text-amber-800;
+    @apply border-amber-400/40 bg-amber-500/15 text-amber-700;
+  }
+
+  html.dark .jr-chip-warn {
+    @apply text-amber-300;
   }
 
   .jr-chip-danger {
-    @apply border-rose-200 bg-rose-50 text-rose-700;
+    @apply border-rose-400/40 bg-rose-500/15 text-rose-700;
+  }
+
+  html.dark .jr-chip-danger {
+    @apply text-rose-300;
   }
 
   .jr-chip-mute {
-    @apply border-stone-200 bg-stone-100 text-stone-600;
+    border-color: var(--jr-line);
+    background: var(--jr-surface);
+    color: var(--jr-muted);
   }
 
   .jr-dot {
@@ -180,57 +274,152 @@ body {
 
   /* ---------- KPI ---------- */
   .jr-kpi {
-    @apply relative overflow-hidden rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5;
+    @apply relative overflow-hidden rounded-2xl border px-4 py-4 transition-all duration-200;
+    background: var(--jr-surface);
+    border-color: var(--jr-line);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: var(--jr-shadow);
+  }
+
+  .jr-kpi::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #06b6d4, #a855f7);
+    opacity: 0.9;
+  }
+
+  .jr-kpi:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: var(--jr-shadow-lift);
+    transform: translateY(-3px);
   }
 
   .jr-kpi-num {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
-    @apply mt-1.5 text-[27px] font-bold leading-none tracking-tight text-stone-900;
+    color: var(--jr-ink);
+    @apply mt-1.5 text-[28px] font-bold leading-none tracking-tight;
   }
 
   .jr-kpi-label {
-    @apply flex items-center gap-1.5 text-[10px] font-bold uppercase text-stone-400;
-    letter-spacing: 0.12em;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--jr-muted);
+    @apply flex items-center gap-1.5 text-[10px] font-bold uppercase;
+    letter-spacing: 0.13em;
   }
 
   .jr-kpi-note {
-    @apply mt-1.5 text-[11px] leading-snug text-stone-500;
+    color: var(--jr-muted);
+    @apply mt-1.5 text-[11px] leading-snug;
   }
 
-  /* ---------- section header ---------- */
+  /* ---------- Section header ---------- */
   .jr-section-head {
     @apply mb-3 flex flex-wrap items-center justify-between gap-2;
   }
 
-  /* ---------- inputs ---------- */
+  /* ---------- Inputs ---------- */
   .jr-input {
-    @apply w-full rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-sm text-stone-900 transition;
+    @apply w-full rounded-xl border px-3 py-2 text-sm transition;
+    border-color: var(--jr-line);
+    background: var(--jr-surface-solid);
+    color: var(--jr-ink);
   }
 
   .jr-input:focus {
-    @apply border-emerald-600 bg-white outline-none;
-    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+    @apply border-emerald-400 outline-none;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
   }
 }
 
-/* soft scrollbar for the tab strip and long lists */
+/* ==================== Cyber Radar Dark-Mode Surface & Contrast Overrides ==================== */
+/* Ensures all legacy Tailwind stone/slate/white utility classes across App.tsx and modals
+   render with crisp high-contrast dark surfaces when html.dark is active. */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80 {
+  background-color: rgba(13, 19, 34, 0.92) !important;
+}
+
+html.dark .bg-stone-50,
+html.dark .bg-slate-50,
+html.dark .bg-stone-100,
+html.dark .bg-slate-100 {
+  background-color: rgba(15, 23, 42, 0.78) !important;
+}
+
+html.dark .bg-stone-200,
+html.dark .bg-stone-200\/80,
+html.dark .bg-slate-200 {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+}
+
+html.dark .text-stone-900,
+html.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-stone-800,
+html.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-stone-700,
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-stone-600,
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-stone-500,
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .border-stone-200,
+html.dark .border-stone-300,
+html.dark .border-slate-200,
+html.dark .border-slate-100 {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #f8fafc;
+}
+
+/* Soft scrollbar */
 .jr-scroll::-webkit-scrollbar {
   height: 6px;
   width: 6px;
 }
 
 .jr-scroll::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 999px;
 }
 
-/* Radar-sweep logo mark: the sweep wedge rotates slowly (7s), as in the
-   design reference. The wedge is centred on (12,12) in the 24x24 viewBox. */
+/* Radar animations */
 .radar-sweep {
   transform-origin: 12px 12px;
-  animation: radar-sweep 7s linear infinite;
+  animation: radar-sweep 4.5s linear infinite;
+}
+
+.radar-sweep-hud {
+  transform-origin: 60px 60px;
+  animation: radar-sweep 3.8s linear infinite;
+}
+
+.jr-blip {
+  animation: jr-blip 2.2s ease-in-out infinite;
 }
 
 @keyframes radar-sweep {
@@ -239,8 +428,16 @@ body {
   }
 }
 
-/* Reduced motion: kill the sweep, the paper-plane flight and all other
-   animation/transition motion for users who ask for it. */
+@keyframes jr-blip {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -249,12 +446,13 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .radar-sweep {
+  .radar-sweep,
+  .radar-sweep-hud,
+  .jr-blip {
     animation: none;
   }
 }
 
-/* Print: hide navigation, headers and buttons; cards print flat. */
 @media print {
   body {
     background: #fff;
@@ -267,4 +465,5 @@ body {
   @page {
     size: A4;
     margin: 16mm;
-  }}
+  }
+}

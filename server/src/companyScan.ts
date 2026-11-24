@@ -245,12 +245,13 @@ async function scanCompany(
 
 const jobs = new Map<string, ScanJob>();
 const JOB_TTL_MS = 10 * 60 * 1000;
+const RUNNING_JOB_TTL_MS = 60 * 60 * 1000; // B3 fix: 60-min TTL for running scans
 const CONCURRENCY = 8;
 
 function pruneJobs(now = Date.now()): void {
   for (const [id, j] of jobs) {
     if (j.status === 'done' && j.finishedAt && now - j.finishedAt > JOB_TTL_MS) jobs.delete(id);
-    if (j.status === 'running' && now - j.startedAt > JOB_TTL_MS) jobs.delete(id);
+    if (j.status === 'running' && now - j.startedAt > RUNNING_JOB_TTL_MS) jobs.delete(id);
   }
 }
 
@@ -280,9 +281,29 @@ export function findRunningJob(userId: string, citySlug: string): ScanJob | unde
   return undefined;
 }
 
-// Walk-in feed mentions, fetched once per scan and reused for every company.
-async function loadFeedMentions(): Promise<{ mentions: Map<string, { count: number; latest: string }>; feeds: ScanJob['feeds'] }> {
-  const mentions = new Map<string, { count: number; latest: string }>();
+// Bug2 fix: phrase matching so multi-word companies (e.g. "Tata Consultancy Services")
+// match feed titles accurately instead of failing single-token lookups.
+export function matchFeedMention(
+  companyName: string,
+  titles: string[]
+): { count: number; latest: string } | null {
+  const clean = String(companyName || '').trim();
+  if (clean.length < 2 || titles.length === 0) return null;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  const re = new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i');
+  let count = 0;
+  let latest = '';
+  for (const t of titles) {
+    if (re.test(t)) {
+      count++;
+      latest = t;
+    }
+  }
+  return count > 0 ? { count, latest } : null;
+}
+
+// Walk-in feed titles, fetched once per scan and matched by phrase per company.
+async function loadFeedMentions(): Promise<{ titles: string[]; feeds: ScanJob['feeds'] }> {
   const failed: Array<{ feed: string; error: string }> = [];
   let ok = 0;
   const settled = await Promise.all(
@@ -300,15 +321,7 @@ async function loadFeedMentions(): Promise<{ mentions: Map<string, { count: numb
     ok++;
     for (const it of parseRssItems(s.xml)) titles.push(it.title);
   }
-  for (const t of titles) {
-    const lower = t.toLowerCase();
-    for (const word of new Set(lower.split(/[^a-z0-9.]+/).filter((w) => w.length >= 4))) {
-      const prev = mentions.get(word);
-      if (prev) { prev.count++; prev.latest = t; }
-      else mentions.set(word, { count: 1, latest: t });
-    }
-  }
-  return { mentions, feeds: { ok, checked: WALKIN_FEEDS.length, failed } };
+  return { titles, feeds: { ok, checked: WALKIN_FEEDS.length, failed } };
 }
 
 export function startScan(opts: {
@@ -342,7 +355,7 @@ export function startScan(opts: {
       // The feeds are fetched alongside the companies, not before them: a slow
       // feed must not delay the first results.
       const feedsPromise = loadFeedMentions().catch(() => ({
-        mentions: new Map<string, { count: number; latest: string }>(),
+        titles: [] as string[],
         feeds: { ok: 0, checked: WALKIN_FEEDS.length, failed: [] as Array<{ feed: string; error: string }> },
       }));
       const mentions = new Map<string, { count: number; latest: string }>();
@@ -370,7 +383,7 @@ export function startScan(opts: {
       const feedResult = await feedsPromise;
       job.feeds = feedResult.feeds;
       for (const r of job.results) {
-        const m = feedResult.mentions.get(r.name.toLowerCase());
+        const m = matchFeedMention(r.name, feedResult.titles);
         if (m) r.feedMention = m;
       }
     } finally {
