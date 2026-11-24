@@ -2815,11 +2815,21 @@ export default function App() {
               walkinsCount={sortedWalkins.length}
               walkinsRefreshing={walkinsRefreshing}
               homeCity={walkinCity || nearbyCity || 'Bengaluru'}
-              nextUrgentLabel={
-                unifiedDeadlines[0]
-                  ? `${unifiedDeadlines[0].company} · ${unifiedDeadlines[0].title}`
-                  : undefined
-              }
+              nextUrgentLabel={(() => {
+                // Important task of the day: the soonest task due TODAY and
+                // not yet passed (e.g. today's IntelliBooks Final Round).
+                // Falls back to the soonest upcoming task, then the most overdue.
+                const today = unifiedDeadlines.filter(
+                  (d) => d.eval.isToday && !d.eval.isOverdue
+                );
+                const upcoming = unifiedDeadlines.filter((d) => !d.eval.isOverdue);
+                const pick = today[0] ?? upcoming[0] ?? unifiedDeadlines[0];
+                if (!pick) return undefined;
+                const name = pick.title.startsWith(pick.company)
+                  ? pick.title.split(' — ')[0]
+                  : `${pick.company} · ${pick.title.split(' — ')[0]}`;
+                return `${name} — ${pick.eval.readableDateTime}`;
+              })()}
               onOpenWalkins={() => setActiveTab('walkins')}
               onOpenNearby={() => setActiveTab('nearby')}
             />
