@@ -1402,11 +1402,15 @@ export default function App() {
     });
   }, [walkins, liveWalkins, walkinCity]);
 
-  // Walk-in attendance status: keyed per drive (company + date), stored per
-  // user in localStorage. A drive whose date has passed defaults to Missed,
-  // anything else defaults to Upcoming; one tap on a status pill overrides.
+  // Walk-in attendance status: keyed per drive (company + date + role +
+  // source), stored per user in localStorage. Role + source are part of the
+  // key because two distinct drives can share a company and date — e.g. two
+  // live-feed roundups both labelled "Multiple employers" on the same day —
+  // and each must track its own status. A drive whose date has passed
+  // defaults to Missed, anything else defaults to Upcoming; one tap on a
+  // status pill overrides.
   const walkinStatusKey = (w: Walkin) =>
-    `${w.company.trim().toLowerCase()}|${w.date}`;
+    `${w.company.trim().toLowerCase()}|${w.date}|${w.role.trim().toLowerCase()}|${(w.source || '').trim().toLowerCase()}`;
   const walkinStatusStorageKey = () => {
     const uid = localStorage.getItem('jobradar_user_id') || 'anon';
     return `jobradar_walkin_status_${uid}`;
@@ -4019,8 +4023,14 @@ export default function App() {
       </div>
       {/* ==================== MOBILE — PHONE ONLY (below md) ==================== */}
       <div
-        className={`md:hidden bg-[#f2f5f7] pb-28 ${
-          ['applications', 'referrals', 'schema'].includes(activeTab) ? 'min-h-screen' : ''
+        // Mobile wrapper: bg-stone-50 (not the old bg-[#f2f5f7] arbitrary hex)
+        // so the dark-mode override in index.css darkens it — the arbitrary
+        // hex stayed light and showed as a white band under the header on
+        // the Walk-ins / Nearby tabs. Bottom padding only for the tabs whose
+        // content lives inside this wrapper; Walk-ins / Nearby render in the
+        // shared container below, which already carries its own pb-28.
+        className={`md:hidden bg-stone-50 ${
+          ['applications', 'referrals', 'schema'].includes(activeTab) ? 'min-h-screen pb-28' : ''
         }`}
       >        {/* Sticky slim top header */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">

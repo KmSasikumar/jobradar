@@ -36,7 +36,10 @@ export function NearbyCompaniesTab({
       {/* Header card — same jr-card / jr-h2 / jr-chip / jr-btn language as the
           dashboard header and the Applications/Referrals filter cards. */}
       <div className="jr-card p-4 sm:p-5 space-y-3">
-        <div className="flex items-center gap-3">
+        {/* Header stacks on phones (title on its own row, actions below) so
+            the title never gets squeezed by the nowrap Scan button; single
+            row from sm up, as on desktop. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <h2 className="jr-h2 leading-tight">Companies near me</h2>
             <p className="text-xs text-stone-500 leading-tight">
@@ -45,27 +48,29 @@ export function NearbyCompaniesTab({
                 : 'Resolving your city, then downloading its company list…'}
             </p>
           </div>
-          <span
-            className={`jr-chip hidden sm:inline-flex ${
-              online ? 'jr-chip-ok' : 'jr-chip-danger'
-            }`}
-          >
+          <div className="flex items-center gap-3">
             <span
-              className={`jr-dot ${online ? 'bg-emerald-500' : 'bg-red-500'}`}
-            />
-            {online ? 'Live' : 'Offline'}
-          </span>
-          <button
-            type="button"
-            onClick={() => onScanNearby()}
-            disabled={!online || isBusy}
-            className="jr-btn jr-btn-primary min-h-[44px] md:min-h-0 shrink-0 disabled:opacity-60"
-          >
-            <RefreshCw
-              className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`}
-            />
-            {isBusy ? 'Scanning…' : 'Scan now'}
-          </button>
+              className={`jr-chip hidden sm:inline-flex ${
+                online ? 'jr-chip-ok' : 'jr-chip-danger'
+              }`}
+            >
+              <span
+                className={`jr-dot ${online ? 'bg-emerald-500' : 'bg-red-500'}`}
+              />
+              {online ? 'Live' : 'Offline'}
+            </span>
+            <button
+              type="button"
+              onClick={() => onScanNearby()}
+              disabled={!online || isBusy}
+              className="jr-btn jr-btn-primary min-h-[44px] md:min-h-0 shrink-0 flex-1 sm:flex-none disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`}
+              />
+              {isBusy ? 'Scanning…' : 'Scan now'}
+            </button>
+          </div>
         </div>
 
         {nearbyCities.length > 0 && (

@@ -74,15 +74,10 @@ export function WalkinsTab({
       {/* Header card — same jr-card / jr-h2 / jr-chip / jr-btn language as the
           dashboard header and the Applications/Referrals filter cards. */}
       <div className="jr-card p-4 sm:p-5 space-y-3">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onBackToDashboard}
-            className="jr-btn jr-btn-ghost min-h-[44px] md:min-h-0 shrink-0"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Dashboard
-          </button>
+        {/* Header stacks on phones (title on its own row, actions below) so
+            the title never gets squeezed into a word-per-line column by the
+            two nowrap buttons; single row from sm up, as on desktop. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <h2 className="jr-h2 leading-tight">Walk-ins near me</h2>
             <p className="text-xs text-stone-500 leading-tight">
@@ -93,25 +88,35 @@ export function WalkinsTab({
                   } · scanned live`}
             </p>
           </div>
-          <span
-            className={`jr-chip hidden sm:inline-flex ${
-              online ? 'jr-chip-ok' : 'jr-chip-danger'
-            }`}
-          >
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToDashboard}
+              className="jr-btn jr-btn-ghost min-h-[44px] md:min-h-0 shrink-0 flex-1 sm:flex-none"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Dashboard
+            </button>
             <span
-              className={`jr-dot ${online ? 'bg-emerald-500' : 'bg-red-500'}`}
-            />
-            {online ? 'Live' : 'Offline'}
-          </span>
-          <button
-            type="button"
-            onClick={() => onRefreshWalkins(true)}
-            disabled={!online || isBusy}
-            className="jr-btn jr-btn-primary min-h-[44px] md:min-h-0 shrink-0 disabled:opacity-60"
-          >
-            <RefreshCw className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`} />
-            {isBusy ? 'Scanning…' : 'Scan now'}
-          </button>
+              className={`jr-chip hidden sm:inline-flex ${
+                online ? 'jr-chip-ok' : 'jr-chip-danger'
+              }`}
+            >
+              <span
+                className={`jr-dot ${online ? 'bg-emerald-500' : 'bg-red-500'}`}
+              />
+              {online ? 'Live' : 'Offline'}
+            </span>
+            <button
+              type="button"
+              onClick={() => onRefreshWalkins(true)}
+              disabled={!online || isBusy}
+              className="jr-btn jr-btn-primary min-h-[44px] md:min-h-0 shrink-0 flex-1 sm:flex-none disabled:opacity-60"
+            >
+              <RefreshCw className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`} />
+              {isBusy ? 'Scanning…' : 'Scan now'}
+            </button>
+          </div>
         </div>
 
         <p className="text-xs text-stone-500">
