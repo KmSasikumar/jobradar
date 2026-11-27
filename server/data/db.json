@@ -3670,8 +3670,8 @@
       "location": "Bengaluru (in-office, WFH flexibility)",
       "platform": "Wellfound",
       "dateApplied": "2026-11-06",
-      "status": "Applied",
-      "notes": "Wellfound 23:53; tracker Scheduled + Gmail 00:27:42 IST id 1a1ad12f453599e5; JD \"2-3 years\" under Technical Expectations but expressly \"less concerned about years of experience\" — COUNTS per main adjudication 00:38 IST 6 Nov.",
+      "status": "Rejected",
+      "notes": "Wellfound 23:53; tracker Scheduled + Gmail 00:27:42 IST id 1a1ad12f453599e5; JD \"2-3 years\" under Technical Expectations but expressly \"less concerned about years of experience\" — COUNTS per main adjudication 00:38 IST 6 Nov. REJECTED — Wellfound mail 11:23:27 IST 25 Nov 2026 id 1a2114426176d4e0 (tracker 'Not Accepted'). Count stands, never re-apply.",
       "workType": "On-site"
     },
     {
@@ -7544,8 +7544,8 @@
       "location": "Greater Hyderabad",
       "platform": "LinkedIn",
       "dateApplied": "2026-11-17",
-      "status": "Applied",
-      "notes": "Counted 17 Nov 2026. Phenom portal Job 869250, LinkedIn 4462845207; on-screen 'Thank you for your application!', Job Application ID cca38ef839e09000ced35aafeeed0002, Candidate ID C699276; Gmail 09:58:08 IST id 1a1e7c32949f99b6."
+      "status": "Rejected",
+      "notes": "Counted 17 Nov 2026. Phenom portal Job 869250, LinkedIn 4462845207; on-screen 'Thank you for your application!', Job Application ID cca38ef839e09000ced35aafeeed0002, Candidate ID C699276; Gmail 09:58:08 IST id 1a1e7c32949f99b6. REJECTED — mail 14:18:09 IST 26 Nov 2026 id 1a2170a70aeb3454 ('not selected'). Count stands, never re-apply."
     },
     {
       "company": "Macro global",
@@ -9403,8 +9403,8 @@
       "location": "Hyderabad",
       "platform": "Deloitte USI careers portal",
       "dateApplied": "2026-11-23",
-      "status": "Applied",
-      "notes": "Counted 23 Nov 2026 (WhatsApp-forwards FIT). Req 368242, Deloitte USI careers portal, submitted ~15:27 IST, \"Application Successful\" page + profile status \"Application received\" dated 23-11-2026. JD-verified 0-2 yrs entry-level, full-time BTA; current CTC 180000 / expected 500000 per owner 23 Nov CTC override (decide per company and situation)."
+      "status": "Rejected",
+      "notes": "Counted 23 Nov 2026 (WhatsApp-forwards FIT). Req 368242, Deloitte USI careers portal, submitted ~15:27 IST, \"Application Successful\" page + profile status \"Application received\" dated 23-11-2026. JD-verified 0-2 yrs entry-level, full-time BTA; current CTC 180000 / expected 500000 per owner 23 Nov CTC override (decide per company and situation). REJECTED — Deloitte mail 23:31:56 IST 25 Nov 2026 id 1a213df671e3077b ('not moving forward'). Count stands, never re-apply."
     },
     {
       "company": "Nomura",
@@ -10097,6 +10097,276 @@
       "dateApplied": "2026-11-25",
       "status": "Applied",
       "notes": "Counted 25 Nov 2026. Global 22:47 Wellfound lane, 23:08-23:18 IST; company-site Career form siltstonetechnologies.com/career; on-screen 'Thank You! Your message has been sent. We will get back to you shortly.'; resume uploaded; JD 'motivated fresher', Python/Django/Flask/FastAPI, Rs 3-4L; Wellfound 5135197."
+    },
+    {
+      "company": "Upadpro Software & Services",
+      "dateApplied": "2026-11-26",
+      "location": "Noida",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 251126034391; on-screen confirmation + saveApply 200 (Main 00:17 Lane B).",
+      "platform": "Naukri",
+      "role": "AI Product Engineer - Fullstack",
+      "status": "Applied"
+    },
+    {
+      "company": "Ignitho",
+      "dateApplied": "2026-11-26",
+      "location": "Chennai",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 251126028998; on-screen confirmation + saveApply 200 (Main 00:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Data Engineer (Associate Data Engineer – Fresher)",
+      "status": "Applied"
+    },
+    {
+      "company": "turtil",
+      "dateApplied": "2026-11-26",
+      "location": "Hyderabad (On-site)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4492398365; on-screen 'Your application was sent to turtil!'; My Jobs Applied 747→748; Gmail 06:23:13 IST id 1a21557a0495575b.",
+      "platform": "LinkedIn",
+      "role": "Full Stack Engineer (Entry-Level)",
+      "status": "Applied"
+    },
+    {
+      "company": "MSG Technologies",
+      "dateApplied": "2026-11-26",
+      "location": "Kolhapur (Hybrid)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4493401075; Gmail 10:15:32 IST id 1a2162c509658967.",
+      "platform": "LinkedIn",
+      "role": "Full Stack Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "Ritual",
+      "dateApplied": "2026-11-26",
+      "location": "Remote (worldwide)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). WWR → Greenhouse 4029531007; on-screen Greenhouse confirmation + Gmail 11:10:04 IST id 1a2165e3f43878fa.",
+      "platform": "Other",
+      "role": "Machine Learning Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "Idea Elan",
+      "dateApplied": "2026-11-26",
+      "location": "Remote",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Indeed vjk 19c183c35236bb3d; Gmail 12:12:15 IST id 1a216972d7da6966.",
+      "platform": "Indeed",
+      "role": "Junior Software Tester",
+      "status": "Applied"
+    },
+    {
+      "company": "IDrive Software India Pvt Ltd",
+      "dateApplied": "2026-11-26",
+      "location": "Bengaluru / Bangalore Rural (Hybrid)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 251126015805; on-screen 'You have successfully applied' + saveApply 200 (Main 12:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Trainee Programmer Analyst",
+      "status": "Applied"
+    },
+    {
+      "company": "Tejas Networks",
+      "dateApplied": "2026-11-26",
+      "location": "Bengaluru",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 251126013363; on-screen confirmation + saveApply 200; recruiter Google Form completed (Main 12:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "Calsoft",
+      "dateApplied": "2026-11-26",
+      "location": "Pune",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 241126022086; on-screen confirmation + saveApply 200 (Main 12:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Odoo Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "CoreFlex",
+      "dateApplied": "2026-11-26",
+      "location": "Bengaluru",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 251126016693; on-screen confirmation + saveApply 200 (Main 12:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Software Testing Engineer Trainee",
+      "status": "Applied"
+    },
+    {
+      "company": "Softtech",
+      "dateApplied": "2026-11-26",
+      "location": "Hyderabad, Bengaluru, Delhi / NCR",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 261126009980; on-screen confirmation + saveApply 200 (Main 12:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Software Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "AILinc",
+      "dateApplied": "2026-11-26",
+      "location": "India (Remote)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4493492690; Gmail 12:40:02 IST id 1a216b09c62dc9e5.",
+      "platform": "LinkedIn",
+      "role": "AI enabled full stack developer",
+      "status": "Applied"
+    },
+    {
+      "company": "Creators Mind",
+      "dateApplied": "2026-11-26",
+      "location": "Patna (On-site)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4493490724; Gmail 12:41:05 IST id 1a216b1915f63dae.",
+      "platform": "LinkedIn",
+      "role": "Software Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "frinq",
+      "dateApplied": "2026-11-26",
+      "location": "Gurugram (On-site)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4493491729; Gmail 12:59:01 IST id 1a216c1fdacfc5a8. Employer asks applicants to email product thoughts to hello@frinq.in after using the app (owner step).",
+      "platform": "LinkedIn",
+      "role": "Full Stack Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "Ekk Infrastructure Pvt Ltd",
+      "dateApplied": "2026-11-26",
+      "location": "Arumbakkam, Chennai",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Indeed jk 5f34eafc10662fd7; Gmail 14:04:07 IST id 1a216fd981f7fff3.",
+      "platform": "Indeed",
+      "role": "AI Developer and Infrastructure Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "The AI Humanist Movement",
+      "dateApplied": "2026-11-26",
+      "location": "Greater Hyderabad Area (Remote)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4495260741; Gmail 14:06:57 IST id 1a217003179ded38.",
+      "platform": "LinkedIn",
+      "role": "Software Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "Electronica Mechatronic Systems India Pvt. Ltd.",
+      "dateApplied": "2026-11-26",
+      "location": "Pune City (On-site)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4493496357; Gmail 14:20:48 IST id 1a2170cde38559f0.",
+      "platform": "LinkedIn",
+      "role": "Software Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "ITM Edutech Training",
+      "dateApplied": "2026-11-26",
+      "location": "Mumbai Suburban / Navi Mumbai / Mumbai (All Areas)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 251126034169; on-screen 'Apply Confirmation' ~14:58 IST + saveApply 200; application id 274215902 (Main 14:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Junior Python Developer / Computer Vision (Fresher)",
+      "status": "Applied"
+    },
+    {
+      "company": "Tridin Software",
+      "dateApplied": "2026-11-26",
+      "location": "Chennai (On-site)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4489856869; Gmail 18:35:20 IST id 1a217f5e7ff09cee; My Jobs Applied 759→760.",
+      "platform": "LinkedIn",
+      "role": "Software Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "Deetya Soft",
+      "dateApplied": "2026-11-26",
+      "location": "Ghaziabad",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). deetyasoft.com/career; on-screen 'Application submitted successfully!' (Main 18:17 Lane B). No Gmail confirmation as of 20:20 IST 26 Nov — mail-watch.",
+      "platform": "Company site",
+      "role": "Frontend Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "Teckzilla Technologies (Formerly Planet Odoo)",
+      "dateApplied": "2026-11-26",
+      "location": "Malad West, Mumbai",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). teckzilla.net/careers; on-screen 'Application submitted successfully.' (Main 18:17 Lane B).",
+      "platform": "Company site",
+      "role": "Trainee Software Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "Pocket FM",
+      "dateApplied": "2026-11-26",
+      "location": "Bengaluru (Hybrid)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4493825422; Gmail 20:10:39 IST id 1a2184d28f460922; My Jobs Applied 760→761. Distinct from counted 25 Nov Pocket FM Member of Technical Staff - Applied AI (LinkedIn 4492686285).",
+      "platform": "LinkedIn",
+      "role": "Member of Technical Staff",
+      "status": "Applied"
+    },
+    {
+      "company": "Asian Paints",
+      "dateApplied": "2026-11-26",
+      "location": "Mumbai",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 261126010126; on-screen 'You have successfully applied' + response 200 (Main 20:17 Lane A).",
+      "platform": "Naukri",
+      "role": "Executive N – System Development",
+      "status": "Applied"
+    },
+    {
+      "company": "CGI",
+      "dateApplied": "2026-11-26",
+      "location": "Bengaluru",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Indeed jk a7d3fa54c29c6fe0; on-screen 'Your application has been submitted!'; Gmail 22:17:23 IST id 1a218c12f3f238fa; My Jobs Applied 26 Nov 3→5.",
+      "platform": "Indeed",
+      "role": "Graduate Trainee – AI & ML Technologies",
+      "status": "Applied"
+    },
+    {
+      "company": "Joyalukkas",
+      "dateApplied": "2026-11-26",
+      "location": "Bengaluru (On-site)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). LinkedIn 4495014795; Gmail 22:17:27 IST id 1a218c13e06ab869; My Jobs Applied 762.",
+      "platform": "LinkedIn",
+      "role": "Software Engineer in Test",
+      "status": "Applied"
+    },
+    {
+      "company": "Aeoru Enterprises Delhi",
+      "dateApplied": "2026-11-26",
+      "location": "New Delhi (Hauz Khas)",
+      "notes": "Counted 26 Nov 2026 (TRIGGER 26 Nov). Naukri 261126035610; on-screen 'You have successfully applied' ~22:50 IST + multiApplyResp 200 (Main 22:17 Lane B).",
+      "platform": "Naukri",
+      "role": "Software Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "TRG Screen",
+      "dateApplied": "2026-11-27",
+      "location": "Bangalore Urban",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Wellfound 5138122; Gmail 00:07:38 IST id 1a2192623860ddb6.",
+      "platform": "Wellfound",
+      "role": "Jr. AI & Automation Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "Baeit",
+      "dateApplied": "2026-11-27",
+      "location": "Remote",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Wellfound 5138011; Gmail 00:08:46 IST id 1a219272c8468529.",
+      "platform": "Wellfound",
+      "role": "Software Developer",
+      "status": "Applied"
+    },
+    {
+      "company": "Aparoksha Financial Services",
+      "dateApplied": "2026-11-27",
+      "location": "Bangalore Urban",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Wellfound 5137947; Gmail 00:09:40 IST id 1a21927ff95284b4.",
+      "platform": "Wellfound",
+      "role": "Backend Engineer",
+      "status": "Applied"
+    },
+    {
+      "company": "VectorShift",
+      "dateApplied": "2026-11-27",
+      "location": "Work From Home (India)",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495535602 / HuntingCube 26110206; HuntingCube portal on-screen 'Application sent' ~00:38 IST; My Jobs Applied 763; Gmail confirmation pending at parent close ~00:52 IST.",
+      "platform": "LinkedIn",
+      "role": "QA Engineer",
+      "status": "Applied"
     }
   ],
   "assessments": [
@@ -10115,7 +10385,7 @@
       "done": false,
       "title": "Volkswagen HR feedback expected",
       "type": "Follow-up",
-      "notes": "BGV by Deloitte Touche Tohmatsu India LLP underway (documents submitted 9 Nov 2026 to Smruti Suryawanshi). Smruti 19 Nov: BGV may take time, update expected next week. Next check Fri 27 Nov 2026 10:00 IST (this follow-up). Final selection if BGV clears; apprenticeship → full-time conversion depends on performance."
+      "notes": "BGV by Deloitte Touche Tohmatsu India LLP underway (documents submitted 9 Nov 2026 to Smruti Suryawanshi). Smruti 19 Nov: BGV may take time, update expected next week. Next check Fri 27 Nov 2026 10:00 IST (this follow-up). Final selection if BGV clears; apprenticeship → full-time conversion depends on performance. Update 26 Nov 11:27 IST (Smruti Suryawanshi mail): BGV taking longer than expected, delay ~8–10 days, may impact tentative joining date; documents received, no action needed; she'll keep him informed."
     },
     {
       "title": "Hydizo take-home",
@@ -10478,7 +10748,7 @@
       "title": "Azzurro Hotels developer trial — Booking.com review insights dashboard (camera)",
       "deadline": "2026-11-26T23:59",
       "done": false,
-      "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time."
+      "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time. Update 26 Nov evening: trial link still dead; nudge to Mike Lapout sent 08:23 IST 26 Nov; no reply as of 26 Nov evening; trial due 26 Nov."
     },
     {
       "company": "Intellibooks",
@@ -11957,11 +12227,11 @@
     },
     {
       "company": "Mallow Technologies",
-      "dateLastContact": "2026-11-05",
+      "dateLastContact": "2026-11-06",
       "name": "Poovarasu Sekar",
-      "notes": "Acceptance + follow-up sent 5 Nov 2026; reply awaited.",
+      "notes": "Acceptance + follow-up sent 5 Nov 2026; reply awaited. Replied 6 Nov 18:05 IST: redirect to Mallow HR hr@mallow-tech.com; thank-you close sent 6 Nov 18:24 IST; referral path closed.",
       "role": "Junior AI Developer",
-      "stage": "Accepted"
+      "stage": "Closed"
     },
     {
       "company": "AOW Information Technology Private Limited",
@@ -11997,11 +12267,11 @@
     },
     {
       "company": "StayHappy Solutions",
-      "dateLastContact": "2026-11-05",
+      "dateLastContact": "2026-11-17",
       "name": "Swetapadma Mohanty",
-      "notes": "Acceptance + follow-up sent 5 Nov 2026; reply awaited.",
+      "notes": "Acceptance + follow-up sent 5 Nov 2026; reply awaited. Replied 12 Nov 11:54 IST: portfolio forwarded to team; HR-ENGAGED check-in sent 17 Nov. (Same referral as StayHappy Solutions (Private Limited) row; status synced from register.)",
       "role": "Python Full Stack Developer",
-      "stage": "Accepted"
+      "stage": "HR Contacted"
     },
     {
       "company": "WEX Inc.",
@@ -12399,9 +12669,9 @@
       "company": "Cleannora",
       "dateLastContact": "2026-11-11",
       "name": "Vikas Sharma",
-      "notes": "Accepted 10 Nov 2026 (tracker 00:21 cycle). Template B follow-up sent 11 Nov 04:44 IST, verified in-thread; reply awaited.",
+      "notes": "Accepted 10 Nov 2026 (tracker 00:21 cycle). Template B follow-up sent 11 Nov 04:44 IST, verified in-thread; reply awaited. Replied 11 Nov 11:10 IST: background looks promising; HR + technical team reviewing application/portfolio. HR-ENGAGED; 10+ day escalation sent 23 Nov.",
       "role": "IT & Development Team – Multiple Openings",
-      "stage": "Accepted"
+      "stage": "HR Contacted"
     },
     {
       "company": "Brennan IT",
@@ -13295,9 +13565,9 @@
       "company": "Infineon Technologies",
       "dateLastContact": "2026-11-22",
       "name": "Vaishali Padmashali",
-      "notes": "Accepted 19 Nov 2026 (referrals Cycle 148 acceptance check — Connections 995 -> 999; Talent Acquisition Specialist at Infineon; Cycle 129 pick, invited 15 Nov). Template A SENT-VERIFIED 2026-11-19 18:25 IST (tracker 18:21 cycle, full-page composer, thread verified empty first, verified in-thread + delivered checkmark). FIRST NUDGE sent 2026-11-22 06:33 IST (tracker 06:21 cycle, verified in-thread + delivery checkmark — circling back on Specialist; thread still ended with the 19 Nov follow-up, no reply, no prior nudge). Second nudge due 2026-11-26 (day-count 10/10 on 25 Nov — rolled, not sent; LinkedIn daily cap). THREAD VERIFIED 2026-11-25 06:21 tracker cycle: first nudge (22 Nov) still last, no reply, no Nudge 2.",
+      "notes": "Accepted 19 Nov 2026 (referrals Cycle 148 acceptance check — Connections 995 -> 999; Talent Acquisition Specialist at Infineon; Cycle 129 pick, invited 15 Nov). Template A SENT-VERIFIED 2026-11-19 18:25 IST (tracker 18:21 cycle, full-page composer, thread verified empty first, verified in-thread + delivered checkmark). FIRST NUDGE sent 2026-11-22 06:33 IST (tracker 06:21 cycle, verified in-thread + delivery checkmark — circling back on Specialist; thread still ended with the 19 Nov follow-up, no reply, no prior nudge). Second nudge due 2026-11-26 (day-count 10/10 on 25 Nov — rolled, not sent; LinkedIn daily cap). THREAD VERIFIED 2026-11-25 06:21 tracker cycle: first nudge (22 Nov) still last, no reply, no Nudge 2. CV not shortlisted at Infineon (register, CLOSED); referral path closed.",
       "role": "Talent Acquisition Specialist",
-      "stage": "Accepted"
+      "stage": "Closed"
     },
     {
       "company": "Algohire Technologies",
@@ -13674,6 +13944,110 @@
       "stage": "Accepted",
       "dateLastContact": "2026-11-25",
       "notes": "Accepted 2026-11-25 (referrals Cycle 170 acceptance check — Connected Nov 25, 2026; Trainee, TwikiBot Technologies; invited Cycle 169 for Web Development, Theni). Template B OWED 2026-11-26."
+    },
+    {
+      "company": "Hilo Softwares",
+      "dateLastContact": "2026-11-25",
+      "name": "Rk Moorthy Rajendran",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026). Template B follow-up owed.",
+      "role": "Junior Tester",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Pocket FM",
+      "dateLastContact": "2026-11-25",
+      "name": "Aishwarya Ramkumar",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; Talent Acquisition Specialist, Pocket FM). Template A owed 27 Nov 2026.",
+      "role": "Member of Technical Staff – Applied AI",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Quantela",
+      "dateLastContact": "2026-11-25",
+      "name": "Swetha Chepa",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026). Template B follow-up owed.",
+      "role": "Angular Developer – Fresher (Hyderabad)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Natcare Solutions",
+      "dateLastContact": "2026-11-25",
+      "name": "Syed Sumair",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; HR Executive). Template A owed 27 Nov 2026.",
+      "role": "Software Developer Junior Full Stack",
+      "stage": "Accepted"
+    },
+    {
+      "company": "LinkedLoops",
+      "dateLastContact": "2026-11-25",
+      "name": "Gayatri Gulavani",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; Director, MBA in HR). Template A owed 27 Nov 2026.",
+      "role": "JAVA Developer – Junior Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "SterSoft",
+      "dateLastContact": "2026-11-25",
+      "name": "Bhumika Kumawat",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; HR Executive). Template A owed 27 Nov 2026.",
+      "role": "Junior Python & React Developer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Delaplex",
+      "dateLastContact": "2026-11-25",
+      "name": "Sunil Kandukuri",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; Dy Manager – People & Talent). Template A owed 27 Nov 2026.",
+      "role": "Junior Software Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Mvaak",
+      "dateLastContact": "2026-11-25",
+      "name": "Shivam Pal",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026). Template B follow-up owed.",
+      "role": "Full Stack Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Bitcot Technologies",
+      "dateLastContact": "2026-11-26",
+      "name": "Rohan Dhote",
+      "notes": "Accepted 26 Nov 2026 (referrals Cycle 174 acceptance check — Connections 1056 → 1061; Quality Analyst @Bitcot). Template B owed 27 Nov 2026.",
+      "role": "Junior QA Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Vitrina.AI",
+      "dateLastContact": "2026-11-26",
+      "name": "Naman Jha",
+      "notes": "Accepted 26 Nov 2026 (referrals Cycle 174 acceptance check — Connections 1056 → 1061; AI Engineer @vitrina.ai, RAG/LLMs). Template B owed 27 Nov 2026.",
+      "role": "Generative AI Developer – RAG/Agentic (Mumbai)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "SGRAM Group",
+      "dateLastContact": "2026-11-26",
+      "name": "Nilesh Dhanani",
+      "notes": "Accepted 26 Nov 2026 (referrals Cycle 174 acceptance check — Connections 1056 → 1061; Co-Founder, SGRAM Group). Template B owed 27 Nov 2026.",
+      "role": "Software Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Kriha IT Solutions",
+      "dateLastContact": "2026-11-26",
+      "name": "Guru prakash R",
+      "notes": "Accepted 26 Nov 2026 (tracker 12:21 cycle acceptance check — Connections 1061 → 1062; HR Professional at Kriha IT Solutions). Template B follow-up owed.",
+      "role": "React Js Developer Trainee (Chennai)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "InstaSafe",
+      "dateLastContact": "2026-11-26",
+      "name": "BALAJI P",
+      "notes": "Accepted 26 Nov 2026 (tracker 18:21 cycle acceptance check — Connections 1062 → 1063; Software Engineer @InstaSafe). Template B follow-up owed.",
+      "role": "Graduate Engineer Trainee",
+      "stage": "Accepted"
     }
   ]
 }
