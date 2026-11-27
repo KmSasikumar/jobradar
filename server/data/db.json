@@ -10367,6 +10367,15 @@
       "platform": "LinkedIn",
       "role": "QA Engineer",
       "status": "Applied"
+    },
+    {
+      "company": "Scribido Campus Pvt. Ltd",
+      "dateApplied": "2026-11-27",
+      "location": "Koregaon Park, Pune",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Indeed jk d73b89ca80c3e03a; on-screen 'Your application has been submitted!' + Gmail Indeed Apply 02:28:58 IST id 1a219a788a34f8ef; JD explicitly invites freshers, React/Node.js/Firebase on file, Rs 30-40k/mo. Instant 'Not selected by employer' in My Jobs ~4 min after submission — added directly as Rejected per Liberin precedent; count stands, never re-apply.",
+      "platform": "Indeed",
+      "role": "Full Stack Developer",
+      "status": "Rejected"
     }
   ],
   "assessments": [
@@ -14047,6 +14056,14 @@
       "name": "BALAJI P",
       "notes": "Accepted 26 Nov 2026 (tracker 18:21 cycle acceptance check — Connections 1062 → 1063; Software Engineer @InstaSafe). Template B follow-up owed.",
       "role": "Graduate Engineer Trainee",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Accuknox",
+      "dateLastContact": "2026-11-27",
+      "name": "Pratham Shah",
+      "notes": "Accepted 25 Nov 2026 (referrals Cycle 171 acceptance check — Connections 1044 → 1045; Associate QA Engineer @Accuknox, VIT'25; distinct from row 397 Pratham Shah / MBS Global — different person). Template B follow-up sent 27 Nov 05:10 IST (Referrals Cycle 177, verified in-thread).",
+      "role": "Associate QA Engineer",
       "stage": "Accepted"
     }
   ]
