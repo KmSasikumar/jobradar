@@ -10059,8 +10059,8 @@
       "location": "Pune",
       "platform": "Company site",
       "dateApplied": "2026-11-25",
-      "status": "Applied",
-      "notes": "Counted 25 Nov 2026. Main in-chat task 20:44-20:46 IST; Oracle HCM Job ID 23094 (LinkedIn 4494623608); fresh email verification code entered, application confirmed on-screen ('Thank you for confirming your job application')."
+      "status": "Rejected",
+      "notes": "Counted 25 Nov 2026. Main in-chat task 20:44-20:46 IST; Oracle HCM Job ID 23094 (LinkedIn 4494623608); fresh email verification code entered, application confirmed on-screen ('Thank you for confirming your job application'). Rejected 27 Nov 2026: 'not moving forward' mail, Gmail id 1a21bb3ade041e1e; counted 25 Nov; never re-apply."
     },
     {
       "company": "Underheard",
@@ -10376,6 +10376,204 @@
       "platform": "Indeed",
       "role": "Full Stack Developer",
       "status": "Rejected"
+    },
+    {
+      "company": "WafyNet",
+      "role": "Python Developer",
+      "location": "Pune (Remote)",
+      "platform": "Wellfound",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Wellfound 5127264; Gmail \"Application to WafyNet successfully submitted\" 00:12:00 IST id 1a2192a20d1ad17e. SNC promoted to COUNTED on the Gmail confirmation (10 Nov Java screen-out is a different role)."
+    },
+    {
+      "company": "Khashsoft",
+      "role": "Software Engineer fresher",
+      "location": "Noida (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495064309; Easy Apply ~06:18 IST; Gmail LinkedIn confirmation 06:18:04 IST id 1a21a7946d030a1a; JD no experience floor."
+    },
+    {
+      "company": "Arika Group",
+      "role": "AI Automation Specialist",
+      "location": "Mumbai (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4493096800; Easy Apply ~06:19 IST; Gmail LinkedIn confirmation 06:19:03 IST id 1a21a7a2b6116735; JD no experience floor."
+    },
+    {
+      "company": "Apple",
+      "role": "Junior Fullstack Engineer – ETS",
+      "location": "Hyderabad",
+      "platform": "Company site",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Jobs at Apple 200694892-1052; user-created new Apple ID himself; submitted ~08:54 IST; Jobs at Apple profile Submitted, \"You applied for 1 roles\"; JD 0-2 yrs."
+    },
+    {
+      "company": "Apple",
+      "role": "Site Reliability Engineer",
+      "location": "Hyderabad",
+      "platform": "Company site",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Jobs at Apple 200690092-1052; submitted ~09:05 IST; Jobs at Apple profile \"You applied for 2 roles\", Submitted 27 Nov 2026; Minimum Qualifications 0-2 yrs."
+    },
+    {
+      "company": "clicksoft solutions",
+      "role": "Data Engineer (Fresher)",
+      "location": "Hyderabad",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4494920707 (foundit 157185109); Easy Apply ~10:43 IST; Gmail LinkedIn confirmation 10:43:47 IST id 1a21b6c8dc87b189; distinct from 25 Nov Java FSD screen-out (different role)."
+    },
+    {
+      "company": "Complied AI",
+      "role": "Junior AI Engineer",
+      "location": "Remote, India",
+      "platform": "Other",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Email route hello@compliedai.com; Gmail +send id 1a21b74aa3311c91; official page live-verified 27 Nov; distinct from counted 22 Nov Junior Software Engineer."
+    },
+    {
+      "company": "StatusNeo",
+      "role": "Junior Mobile App Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495068837; Easy Apply ~12:37 IST; Gmail LinkedIn confirmation 12:37:21 IST id 1a21bd4822777e7d; JD 0-1 yr, fresh graduates welcome."
+    },
+    {
+      "company": "StatusNeo",
+      "role": "Junior Backend Developer",
+      "location": "India (Remote)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495086133; Easy Apply ~12:38 IST; Gmail LinkedIn confirmation 12:38:08 IST id 1a21bd53ad68a999; JD 0-1 yr, fresh graduates encouraged."
+    },
+    {
+      "company": "Digitals AI",
+      "role": "Generative AI Engineer – Freshers 2026/27 (Computer Science or AI Only)",
+      "location": "Hyderabad (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495572401; Easy Apply via Workable ~12:40 IST; Gmail LinkedIn 12:40:28 IST id 1a21bd75e49e859f + Workable confirmation 12:40:42 IST id 1a21bd7965951d5e; JD 0-3 yrs, freshers explicitly eligible; distinct posting from CLOSED 6 Nov 4478589731."
+    },
+    {
+      "company": "ONE Simulation",
+      "role": "AI/ML Engineer – Medical Imaging & Healthcare Technology",
+      "location": "Noida (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495070587; Easy Apply ~12:41 IST; Gmail LinkedIn confirmation 12:41:40 IST id 1a21bd875d06e4ed; JD 0-2 yrs, freshers welcome; distinct ID from 4 Nov 4486337030."
+    },
+    {
+      "company": "NTT DATA",
+      "role": "Associate Software Development Engineer",
+      "location": "Greater Hyderabad Area (Hybrid)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4493874272 / NTT DATA job R-147641; Phenom portal ~12:48 IST, Job Application ID 1d0fce5c467f9001d1c4079dbc630000; on-screen \"Well done! You've successfully applied\"; distinct from PARKED Associate Consultant AI/ML 4494603899."
+    },
+    {
+      "company": "TruePrivacy",
+      "role": "Full Stack Engineer",
+      "location": "Chennai (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495079308; Easy Apply ~12:59 IST; Gmail LinkedIn confirmation 12:59:48 IST id 1a21be912e7dd944; JD no numeric experience floor; distinct from CLOSED Software Test Engineer 4489539337."
+    },
+    {
+      "company": "AvenuesAI (Infibeam Avenues)",
+      "role": "Software Development Engineer",
+      "location": "Bengaluru",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Naukri 271126012849; on-screen confirmation + saveApply 200 + Applied button state; fit 3; FRESH-WEEK."
+    },
+    {
+      "company": "Criclive.in",
+      "role": "App Developer",
+      "location": "Janakpuri, Delhi (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4493881327; Gmail confirmation 14:19:32 IST id 1a21c320fba25a55."
+    },
+    {
+      "company": "GoLookAround",
+      "role": "Btech Freshers 2025–2026 (Technical Trainee)",
+      "location": "Remote",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495085412; Easy Apply; Gmail confirmation 14:21:07 IST id 1a21c3382750de77; parent-verified counted (LinkedIn 13:52 close +4). Trainee-titled fresher role; submission stands counted per 27 Nov parent adjudication."
+    },
+    {
+      "company": "My Sharp Trade",
+      "role": "Junior Application Developer - Fresher",
+      "location": "Remote (India)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4493874469; Gmail confirmation 14:21:47 IST id 1a21c341f6b7caae."
+    },
+    {
+      "company": "Neysa",
+      "role": "Backend Engineer",
+      "location": "Bengaluru (On-site)",
+      "platform": "LinkedIn",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). LinkedIn 4495579770; Gmail confirmation 14:23:27 IST id 1a21c35a43e8fc92."
+    },
+    {
+      "company": "Nextwebi IT Solutions",
+      "role": "AI Developer (Fresher)",
+      "location": "Bengaluru (Doddanekundi Whitefield, Mahadevapura)",
+      "platform": "Naukri",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Naukri 271126026961; on-screen \"You have successfully applied\" + saveApply 200; 0-1 yrs; FRESH-WEEK. (Walk-in 5 Dec 11 AM Whitefield in the JD is an interview step for this applied role, not a walk-in drive.)"
+    },
+    {
+      "company": "Multioriontech (OPC) Pvt. Ltd.",
+      "role": "Software QA Tester",
+      "location": "Patna, Bihar",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Indeed jk 91e1449021fa2e03; on-screen \"Your application has been submitted!\" ~16:45 IST; Gmail Indeed Apply 16:45:54 IST id 1a21cb812050212a; fit 3; FRESH-WEEK."
+    },
+    {
+      "company": "Clan AP",
+      "role": "QA Manual Tester",
+      "location": "Kharar, Punjab",
+      "platform": "Indeed",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Indeed; Gmail Indeed Apply confirmation 22:31:24 IST id 1a21df461bd61a3a; fit 3; submitted by Indeed 19:53 lane, TRIGGER owned by Global 22:47 Gmail reconciliation."
+    },
+    {
+      "company": "HR Anexi (BOTS.AI)",
+      "role": "AI Analyst",
+      "location": "Mumbai",
+      "platform": "Hirist",
+      "dateApplied": "2026-11-27",
+      "status": "Applied",
+      "notes": "Counted 27 Nov 2026 (TRIGGER 27 Nov). Hirist 1667846; one-click in-flow apply ~23:41 IST; on-screen \"Your application has been submitted successfully!\" ~23:44 IST; JD \"Freshers preferred\"."
     }
   ],
   "assessments": [
@@ -10394,7 +10592,7 @@
       "done": false,
       "title": "Volkswagen HR feedback expected",
       "type": "Follow-up",
-      "notes": "BGV by Deloitte Touche Tohmatsu India LLP underway (documents submitted 9 Nov 2026 to Smruti Suryawanshi). Smruti 19 Nov: BGV may take time, update expected next week. Next check Fri 27 Nov 2026 10:00 IST (this follow-up). Final selection if BGV clears; apprenticeship → full-time conversion depends on performance. Update 26 Nov 11:27 IST (Smruti Suryawanshi mail): BGV taking longer than expected, delay ~8–10 days, may impact tentative joining date; documents received, no action needed; she'll keep him informed."
+      "notes": "BGV by Deloitte Touche Tohmatsu India LLP underway (documents submitted 9 Nov 2026 to Smruti Suryawanshi). Smruti 19 Nov: BGV may take time, update expected next week. Next check Fri 27 Nov 2026 10:00 IST (this follow-up). Final selection if BGV clears; apprenticeship → full-time conversion depends on performance. Update 26 Nov 11:27 IST (Smruti Suryawanshi mail): BGV taking longer than expected, delay ~8–10 days, may impact tentative joining date; documents received, no action needed; she'll keep him informed. Checked 27 Nov ~10:00 IST — no newer mail from Smruti than 26 Nov 11:27 IST (BGV delayed ~8-10 days); no further reply; she'll keep him informed; no next check date set."
     },
     {
       "title": "Hydizo take-home",
@@ -10635,8 +10833,8 @@
       "company": "Infosys",
       "deadline": "2026-11-29T08:45",
       "type": "Assessment",
-      "done": false,
-      "notes": "In-person proctored SP + DSE (Trainee) assessment Sun 29 Nov 2026, reporting 8:45 AM, SJB Institute of Technology, Kengeri, Bengaluru. Admit card + credentials to come in a separate mail. Owner attends."
+      "done": true,
+      "notes": "In-person proctored SP + DSE (Trainee) assessment Sun 29 Nov 2026, reporting 8:45 AM, SJB Institute of Technology, Kengeri, Bengaluru. Admit card + credentials to come in a separate mail. Owner attends. Owner decided 27 Nov 2026 NOT to attend (does not believe he can clear the 4-problem coding round); decision respected — do not chase. Source: MEMORY.md / 27 Nov daily note."
     },
     {
       "title": "AccuKnox Front-End Trainee assignment",
@@ -10743,7 +10941,7 @@
       "deadline": "2026-11-29T23:59",
       "type": "Assessment",
       "done": false,
-      "notes": "Proctored AI interview (camera + mic, owner-only). Login window Sun 22 Nov 10:00 AM – Sun 29 Nov 11:59 PM IST. Job ID JOB-O08MJK. Candidate ID CAND-ADLVJ3 (two candidate logins arrived in the two invite mails 07:41:55 + 07:42:00 IST 22 Nov, ids 1a201065bf9b4f60 + 1a20106f4370ab0c; CAND-ADLVJ3 per the standing record). Invite from rapidvue@gradiante.in. Application on file: emailed Gradiante 14 Nov 2026 for GenAI/Agentic AI Developer Intern role. Deadline = window end (23:59 by convention, not a stated time)."
+      "notes": "Proctored AI interview (camera + mic, owner-only). Login window Sun 22 Nov 10:00 AM – Sun 29 Nov 11:59 PM IST. Job ID JOB-O08MJK. Candidate ID CAND-ADLVJ3 (two candidate logins arrived in the two invite mails 07:41:55 + 07:42:00 IST 22 Nov, ids 1a201065bf9b4f60 + 1a20106f4370ab0c; CAND-ADLVJ3 per the standing record). Invite from rapidvue@gradiante.in. Application on file: emailed Gradiante 14 Nov 2026 for GenAI/Agentic AI Developer Intern role. Deadline = window end (23:59 by convention, not a stated time). Owner decided 27 Nov 2026 to take it Sunday morning 29 Nov."
     },
     {
       "company": "Intellibooks",
@@ -10757,7 +10955,7 @@
       "title": "Azzurro Hotels developer trial — Booking.com review insights dashboard (camera)",
       "deadline": "2026-11-26T23:59",
       "done": false,
-      "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time. Update 26 Nov evening: trial link still dead; nudge to Mike Lapout sent 08:23 IST 26 Nov; no reply as of 26 Nov evening; trial due 26 Nov."
+      "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time. Update 26 Nov evening: trial link still dead; nudge to Mike Lapout sent 08:23 IST 26 Nov; no reply as of 26 Nov evening; trial due 26 Nov. Update 27 Nov 12:21 IST: no reply from Mike Lapout; trial link still dead; trial due date (26 Nov) passed."
     },
     {
       "company": "Intellibooks",
@@ -11046,9 +11244,9 @@
       "name": "Ashna Choudhary",
       "company": "Teradata",
       "role": "AI Engineer Test & Quality",
-      "stage": "Accepted",
+      "stage": "Referred",
       "dateLastContact": "2026-10-30",
-      "notes": "No reply yet."
+      "notes": "No reply yet. Status per follow-up register 28 Nov 2026 nightly reconciliation: RESUME SHARED (resume shared with the contact)."
     },
     {
       "name": "Ashray V Shetty",
@@ -12990,7 +13188,7 @@
       "name": "Jagannath Sethy",
       "company": "@XARYOM",
       "role": "UNKNOWN",
-      "stage": "CLOSED",
+      "stage": "Closed",
       "dateLastContact": "2026-11-20",
       "notes": "Accepted 14 Nov 2026 (tracker 12:21 cycle acceptance check — Product Designer at @XARYOM). Follow-up sent 14 Nov 22:44 IST (referrals Cycle 129, Template B). Replied 15 Nov 00:11 IST: referral-positive, will talk to his team; 'Don't send anything else I have your CV and portfolio'. Portfolio feedback 00:15 IST: reads as fully vibe-coded/AI-generated, fix it. Awaiting his team-talk outcome. Replied 2026-11-17 00:15 IST with portfolio feedback ('fully vibe coded and AI generated') + will talk to his team about requirements; outcome awaited. REPLIED 2026-11-20 01:21/01:23 IST: 'Hello sasi kumar' / 'The opening you've applied for fullstack dev intern, actually it's closed' — TEAM-TALK OUTCOME: the full-stack dev intern opening is CLOSED; referral path closed. No reply sent (his 'Don't send anything else' stands; reply decision is main chat's)."
     },
@@ -13190,9 +13388,9 @@
       "name": "Harendra Kumawat",
       "company": "BR Softech",
       "role": "JavaScript Developer Fresher",
-      "stage": "Accepted",
+      "stage": "Referred",
       "dateLastContact": "2026-11-16",
-      "notes": "Accepted 16 Nov 2026 (referrals Cycle 136 acceptance check; React/Node/Express/MongoDB developer, BR Softech; Cycle 90 invite #9). Template B SENT-VERIFIED 2026-11-16 16:47 IST (referrals Cycle 136). Replied 2026-11-16 19:35 IST: 'Plz share your resume' — resume reply SENT-VERIFIED 2026-11-16 22:54 IST (referrals Cycle 137, resume-general-fresher.pdf attached). His reply after resume awaited."
+      "notes": "Accepted 16 Nov 2026 (referrals Cycle 136 acceptance check; React/Node/Express/MongoDB developer, BR Softech; Cycle 90 invite #9). Template B SENT-VERIFIED 2026-11-16 16:47 IST (referrals Cycle 136). Replied 2026-11-16 19:35 IST: 'Plz share your resume' — resume reply SENT-VERIFIED 2026-11-16 22:54 IST (referrals Cycle 137, resume-general-fresher.pdf attached). His reply after resume awaited. Status per follow-up register 28 Nov 2026 nightly reconciliation: RESUME SHARED (resume shared with the contact)."
     },
     {
       "name": "Guguloth Sateesh",
@@ -13238,9 +13436,9 @@
       "name": "Prashant Riyal",
       "company": "VOIS",
       "role": "DevOps Engineer",
-      "stage": "Accepted",
+      "stage": "Referred",
       "dateLastContact": "2026-11-17",
-      "notes": "Accepted 14 Nov 2026 (tracker 00:21 cycle acceptance check; DevOps/Cloud headline). SELF-HEALING ADD — missed by the 14–16 Nov runs. Template B (DevOps Engineer, VOIS) SENT 2026-11-14 9:41 AM (outreach-log Cycle 126). Replied 2026-11-16 12:27 IST: 'Have you applied for the position?' — factual answer SENT-VERIFIED 12:39 IST (applied 12 Nov 2026, Vodafone portal req 292570). Replied 12:56 IST: 'I'm not able to see this job in my portal' + 12:58 IST: 'You can check this out' + screenshot (VOIS SuccessFactors automation/monitoring/DevOps role, 1–3 yrs) — clarification in flight whether the screenshot shows req 292570. Thank-you + resume offer SENT-VERIFIED 2026-11-16 22:47 IST (referrals Cycle 137). His reply awaited. Replied 2026-11-17 12:43 IST re VOIS DevOps; thank-you sent by tracker (18:21 cycle). Replied 2026-11-17 16:59 IST: 'Have you tried for front/backend developer' / 'Or you are looking for DevOps' — engaged question; thank-you SENT-VERIFIED 2026-11-17 18:27 IST (tracker cycle, verified in-thread + toast — full-stack/front-end/back-end main target, DevOps also applied, open to either; NO opinion re-ask, already asked 16:39 IST). Advice + referral outcome awaited."
+      "notes": "Accepted 14 Nov 2026 (tracker 00:21 cycle acceptance check; DevOps/Cloud headline). SELF-HEALING ADD — missed by the 14–16 Nov runs. Template B (DevOps Engineer, VOIS) SENT 2026-11-14 9:41 AM (outreach-log Cycle 126). Replied 2026-11-16 12:27 IST: 'Have you applied for the position?' — factual answer SENT-VERIFIED 12:39 IST (applied 12 Nov 2026, Vodafone portal req 292570). Replied 12:56 IST: 'I'm not able to see this job in my portal' + 12:58 IST: 'You can check this out' + screenshot (VOIS SuccessFactors automation/monitoring/DevOps role, 1–3 yrs) — clarification in flight whether the screenshot shows req 292570. Thank-you + resume offer SENT-VERIFIED 2026-11-16 22:47 IST (referrals Cycle 137). His reply awaited. Replied 2026-11-17 12:43 IST re VOIS DevOps; thank-you sent by tracker (18:21 cycle). Replied 2026-11-17 16:59 IST: 'Have you tried for front/backend developer' / 'Or you are looking for DevOps' — engaged question; thank-you SENT-VERIFIED 2026-11-17 18:27 IST (tracker cycle, verified in-thread + toast — full-stack/front-end/back-end main target, DevOps also applied, open to either; NO opinion re-ask, already asked 16:39 IST). Advice + referral outcome awaited. Status per follow-up register 28 Nov 2026 nightly reconciliation: RESUME SHARED (resume shared with the contact)."
     },
     {
       "name": "Yash Srivastava",
@@ -13310,9 +13508,9 @@
       "name": "Hari Suthan",
       "company": "Lan-Vor Designs LLP",
       "role": "Full Stack Developer",
-      "stage": "Accepted",
+      "stage": "Referred",
       "dateLastContact": "2026-11-19",
-      "notes": "Accepted 17 Nov 2026 (referrals Cycle 140 acceptance check). Template B SENT-VERIFIED 2026-11-17 16:37 IST. Reply awaited. Replied 2026-11-19 12:36 IST: 'Please send you resume' — thank-you + portfolio link + opinion/suggestions ask SENT-VERIFIED 2026-11-19 16:35 IST (referrals Cycle 148); RESUME FILE SENT 2026-11-19 18:26 IST (tracker 18:21 cycle, verified in-thread + toast — resume-general-fresher.pdf attached). His next step awaited."
+      "notes": "Accepted 17 Nov 2026 (referrals Cycle 140 acceptance check). Template B SENT-VERIFIED 2026-11-17 16:37 IST. Reply awaited. Replied 2026-11-19 12:36 IST: 'Please send you resume' — thank-you + portfolio link + opinion/suggestions ask SENT-VERIFIED 2026-11-19 16:35 IST (referrals Cycle 148); RESUME FILE SENT 2026-11-19 18:26 IST (tracker 18:21 cycle, verified in-thread + toast — resume-general-fresher.pdf attached). His next step awaited. Status per follow-up register 28 Nov 2026 nightly reconciliation: RESUME SHARED (resume shared with the contact)."
     },
     {
       "name": "Anjali Thakur",
@@ -13398,9 +13596,9 @@
       "company": "Terrafolk",
       "dateLastContact": "2026-11-19",
       "name": "Rakesh Rajput",
-      "notes": "Accepted 18 Nov 2026 (referrals Cycle 143 acceptance check). Template B SENT-VERIFIED 18 Nov 10:57 IST (referrals Cycle 143, verified in-thread). Replied 19 Nov 00:16 IST: \"Currently we are not hiring. Please share your resume I will share it with my hr for future reference.\" Thank-you + opinion ask sent 00:26/00:27 IST; resume owed next tracker cycle. Replied 2026-11-19 02:07 IST: 'Overall your profile is good.' — advice answer to the opinion ask. RESUME SENT 2026-11-19 06:29 IST (tracker cycle, verified in-thread + toast — resume-general-fresher.pdf attached). Awaiting his HR share / next step.",
+      "notes": "Accepted 18 Nov 2026 (referrals Cycle 143 acceptance check). Template B SENT-VERIFIED 18 Nov 10:57 IST (referrals Cycle 143, verified in-thread). Replied 19 Nov 00:16 IST: \"Currently we are not hiring. Please share your resume I will share it with my hr for future reference.\" Thank-you + opinion ask sent 00:26/00:27 IST; resume owed next tracker cycle. Replied 2026-11-19 02:07 IST: 'Overall your profile is good.' — advice answer to the opinion ask. RESUME SENT 2026-11-19 06:29 IST (tracker cycle, verified in-thread + toast — resume-general-fresher.pdf attached). Awaiting his HR share / next step. Status per follow-up register 28 Nov 2026 nightly reconciliation: RESUME SHARED (resume shared with the contact).",
       "role": "DevOps Engineer",
-      "stage": "Accepted"
+      "stage": "Referred"
     },
     {
       "company": "Relu Consultancy",
@@ -13670,9 +13868,9 @@
       "company": "Legatio",
       "dateLastContact": "2026-11-21",
       "name": "Ashish Prajapati",
-      "notes": "Accepted 21 Nov 2026 (referrals 10:28 cycle acceptance check — Connections 1010 -> 1014; Software Developer, Building Backend Systems, AI Applications & Developer Tools). Template B SENT-VERIFIED 2026-11-21 10:32 IST (referrals 10:28 cycle). REPLIED 2026-11-21 11:02 IST: 'Hii sasi / This job is based in Mumbai and we want someone onsite there is no remote work / Are you willing to relocate?' — relocation question escalated; REPLIED 2026-11-21 16:36 IST (formal): relocation to Mumbai for onsite role + CV request (2000+ applicants, still interviewing); ANSWERED 2026-11-21 16:42 IST (referrals Cycle 155 continuation): Mumbai-yes + CV resume-general-fresher-v2.pdf attached, verified in-thread; SEEN by him 17:52 IST; reply awaited. NOTE: Legatio role is Mumbai onsite, not remote as listed when counted 20 Nov.",
+      "notes": "Accepted 21 Nov 2026 (referrals 10:28 cycle acceptance check — Connections 1010 -> 1014; Software Developer, Building Backend Systems, AI Applications & Developer Tools). Template B SENT-VERIFIED 2026-11-21 10:32 IST (referrals 10:28 cycle). REPLIED 2026-11-21 11:02 IST: 'Hii sasi / This job is based in Mumbai and we want someone onsite there is no remote work / Are you willing to relocate?' — relocation question escalated; REPLIED 2026-11-21 16:36 IST (formal): relocation to Mumbai for onsite role + CV request (2000+ applicants, still interviewing); ANSWERED 2026-11-21 16:42 IST (referrals Cycle 155 continuation): Mumbai-yes + CV resume-general-fresher-v2.pdf attached, verified in-thread; SEEN by him 17:52 IST; reply awaited. NOTE: Legatio role is Mumbai onsite, not remote as listed when counted 20 Nov. Status per follow-up register 28 Nov 2026 nightly reconciliation: RESUME SHARED (resume shared with the contact).",
       "role": "Full Stack Developer",
-      "stage": "Accepted"
+      "stage": "Referred"
     },
     {
       "company": "Web3things",
@@ -14064,6 +14262,102 @@
       "name": "Pratham Shah",
       "notes": "Accepted 25 Nov 2026 (referrals Cycle 171 acceptance check — Connections 1044 → 1045; Associate QA Engineer @Accuknox, VIT'25; distinct from row 397 Pratham Shah / MBS Global — different person). Template B follow-up sent 27 Nov 05:10 IST (Referrals Cycle 177, verified in-thread).",
       "role": "Associate QA Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Joyalukkas",
+      "dateLastContact": "2026-11-27",
+      "name": "Ayushi Sinha",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 178 acceptance check — Connections 1063 -> 1068; Senior Human Resources Officer at Joyalukkas, Bengaluru; Cycle 177 invite). Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Software Engineer in Test (Bengaluru)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "TISSA Technology",
+      "dateLastContact": "2026-11-27",
+      "name": "Mayur Mane",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 178 acceptance check — Connections 1063 -> 1068; Backend Engineer, Python/Django, TISSA Pune Division; Cycle 177 invite, outreach-log line 5317). Template B owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Junior Python Developer (Pune)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Idea Elan",
+      "dateLastContact": "2026-11-27",
+      "name": "P. Vineel Nihar",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 178 acceptance check — Connections 1063 -> 1068; Jr. Software Tester at Idea Elan; Cycle 177 invite). Template B owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Junior Software Tester (Remote)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "The AI Humanist Movement",
+      "dateLastContact": "2026-11-27",
+      "name": "Matt Hasan",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 178 acceptance check — Connections 1063 -> 1068; Founder, The AI Humanist Movement; Cycle 177 invite). Template B owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Software Developer (Hyderabad/Remote)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "TechOwl",
+      "dateLastContact": "2026-11-27",
+      "name": "Vrunda Gandhi",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 178 acceptance check — Connections 1063 -> 1068; Quality Analyst Engineer, Selenium/TestNG/JMeter/JIRA, Surat; Cycle 128 invite, outreach-log line 3847). Template B owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Quality Engineer (Surat)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "TRG Screen",
+      "dateLastContact": "2026-11-27",
+      "name": "Jagadeesh DM",
+      "notes": "Accepted 27 Nov 2026 (tracker 12:21 cycle acceptance check — Connections 1068 -> 1069; Talent Acquisition Specialist at TRG Screen India; Cycle 178 invite). Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Jr. AI & Automation Engineer (Bangalore Urban)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "DigiPlusIT",
+      "dateLastContact": "2026-11-27",
+      "name": "Shanice Passanha",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 179 acceptance check — Connections 1069 -> 1075; HR Generalist at DigiPlusIT; older invite, outreach-log line 711). Acceptance independently confirmed 27 Nov 18:21 tracker cycle. Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Full Stack Engineer",
+      "stage": "Accepted"
+    },
+    {
+      "company": "SoftTech Engineers Ltd",
+      "dateLastContact": "2026-11-27",
+      "name": "Saloni Rajiv Shukla",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 179 acceptance check — Connections 1069 -> 1075; Talent Acquisition Executive at SoftTech Engineers Ltd; Cycle 177 invite). Acceptance independently confirmed 27 Nov 18:21 tracker cycle. Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Software Developer (Hyderabad/Bengaluru/Delhi NCR)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "SynergyLabs",
+      "dateLastContact": "2026-11-27",
+      "name": "Suman Yadav",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 179 acceptance check — Connections 1069 -> 1075; HR Recruiter at SynergyLabs; invite outreach-log line 5319). Acceptance independently confirmed 27 Nov 18:21 tracker cycle. Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Full Stack Developer (Gurugram)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Asian Paints",
+      "dateLastContact": "2026-11-27",
+      "name": "Anand Lahudkar",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 179 acceptance check — Connections 1069 -> 1075; Executive N - HR at Asian Paints, Mumbai; Cycle 177 invite). Acceptance independently confirmed 27 Nov 18:21 tracker cycle. Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Executive N – System Development (Mumbai)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Calsoft",
+      "dateLastContact": "2026-11-27",
+      "name": "Parul Nagwanshi",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 179 acceptance check — Connections 1069 -> 1075; Senior Executive Talent Acquisition at Calsoft, Indore; Cycle 177 invite; personally posted the Junior Odoo Developer hiring post). Acceptance independently confirmed 27 Nov 18:21 tracker cycle. Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Odoo Developer (Pune)",
+      "stage": "Accepted"
+    },
+    {
+      "company": "Ahana Hospitals",
+      "dateLastContact": "2026-11-27",
+      "name": "Swatheeswari N",
+      "notes": "Accepted 27 Nov 2026 (referrals Cycle 179 acceptance check — Connections 1069 -> 1075; HR Executive at Ahana Hospitals, Madurai; invite outreach-log line 4453). Acceptance independently confirmed 27 Nov 18:21 tracker cycle. Template A owed 28 Nov; no thread yet; reply awaited.",
+      "role": "Software Engineer (Madurai)",
       "stage": "Accepted"
     }
   ]
