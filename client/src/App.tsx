@@ -134,8 +134,10 @@ export default function App() {
   const [filterDateFrom, setFilterDateFrom] = useState<string>('');
   const [filterDateTo, setFilterDateTo] = useState<string>('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest' | 'company'>('newest');
-  // Mobile-only: whether the collapsible Filters panel is open (phone layout).
-  const [showFilters, setShowFilters] = useState<boolean>(false);
+  // Mobile-only: whether each tab's collapsible Filters panel is open (phone layout).
+  // Kept separate per tab — one shared flag opened the other tab's panel too.
+  const [showAppFilters, setShowAppFilters] = useState<boolean>(false);
+  const [showReferralFilters, setShowReferralFilters] = useState<boolean>(false);
   // Walk-ins near me: whether the full-screen Walk-ins view is open.
   // Companies near me: the city's company list is downloaded first, then every
   // company in it is scanned live (POST /api/companies/scan + polling).
@@ -4385,15 +4387,15 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setShowFilters((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showFilters || hasActiveFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
+                  onClick={() => setShowAppFilters((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showAppFilters || hasActiveFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
                 >
                   <Filter className="w-4 h-4" />
                   Filters
-                  {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  {showAppFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
-              {showFilters && (
+              {showAppFilters && (
                 <div className="space-y-3 pt-1">
                   <select aria-label="Filter by status" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
                     <option value="ALL">All Statuses</option>
@@ -4612,15 +4614,15 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setShowFilters((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
+                  onClick={() => setShowReferralFilters((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showReferralFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
                 >
                   <Filter className="w-4 h-4" />
                   Filters
-                  {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  {showReferralFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               </div>
-              {showFilters && (
+              {showReferralFilters && (
                 <div className="space-y-3 pt-1">
                   <select aria-label="Filter referrals by stage" value={referralStageFilter} onChange={(e) => setReferralStageFilter(e.target.value)} className="w-full min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900">
                     <option value="ALL">All Stages</option>
