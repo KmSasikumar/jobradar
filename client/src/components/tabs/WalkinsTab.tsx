@@ -332,6 +332,16 @@ export function WalkinsTab({
                       {w.mustBring}
                     </p>
                   )}
+                  {/* A live drive with no venue is a verification gap, not a
+                      complete listing: RSS snippets almost never carry the
+                      venue or time. Flag it instead of presenting the card
+                      as verified. Curated drives always carry a venue. */}
+                  {w.live && !w.venue && (
+                    <p className="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                      Venue & time not listed in the feed — open the post to
+                      confirm before going.
+                    </p>
+                  )}
                   <p className="text-xs text-stone-400">Source: {w.source}</p>
                 </div>
               </div>

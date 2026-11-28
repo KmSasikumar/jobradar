@@ -1379,9 +1379,10 @@ export default function App() {
     // Only drives that have not happened yet: the server keeps upcoming drives
     // across refreshes, and a stale saved entry must not outlive its date.
     // Judge by validUntil (the drive's expiry) when present, not by `date`:
-    // `date` is the server-stamped display date (UTC), while the browser
-    // runs in IST — from midnight to 05:30 IST the two disagree by a day,
-    // and a date-only check would hide every drive overnight.
+    // a dateless post's `date` is its classification day, so a date-only
+    // check would drop it the day after it was classified even though the
+    // listing is still fresh. (The server stamps `date` in IST, so the old
+    // UTC/IST day-boundary problem no longer applies.)
     const todayStr = getLocalDateString(0);
     const upcoming = (w: Walkin) => {
       const until = w.validUntil || w.date;
@@ -1405,7 +1406,7 @@ export default function App() {
   // Walk-in attendance status: keyed per drive (company + date + role +
   // source), stored per user in localStorage. Role + source are part of the
   // key because two distinct drives can share a company and date — e.g. two
-  // live-feed roundups both labelled "Multiple employers" on the same day —
+  // drives from the same company on the same day —
   // and each must track its own status. A drive whose date has passed
   // defaults to Missed, anything else defaults to Upcoming; one tap on a
   // status pill overrides.
@@ -1499,9 +1500,11 @@ export default function App() {
   const walkinDateCounts = useMemo(() => {
     const counts = { TODAY: 0, THIS_WEEK: 0, ALL: sortedWalkins.length };
     sortedWalkins.forEach((w) => {
-      // Relevance date: validUntil (expiry) when present, else the drive
-      // date — same UTC/IST reasoning as the `upcoming` check above.
-      const daysTo = -getDaysSince(w.validUntil || w.date);
+      // Counts must use the DRIVE DATE (`date`), not the listing expiry
+      // (`validUntil` = pub date + 7 days for dateless posts). Counting
+      // from validUntil made a drive dated today show "Today · 0" while
+      // its card said today.
+      const daysTo = -getDaysSince(w.date);
       if (daysTo === 0) counts.TODAY += 1;
       if (daysTo >= 0 && daysTo < 7) counts.THIS_WEEK += 1;
     });
@@ -1513,7 +1516,9 @@ export default function App() {
         const city = w.city.trim().toLowerCase();
         if (!city.includes(walkinCityFilter.toLowerCase())) return false;
       }
-      const daysTo = -getDaysSince(w.validUntil || w.date);
+      // Date filters use the DRIVE DATE (`date`), same as the counts
+      // above. `validUntil` is the listing expiry, not the drive date.
+      const daysTo = -getDaysSince(w.date);
       if (walkinDateFilter === 'TODAY' && daysTo !== 0) return false;
       if (walkinDateFilter === 'THIS_WEEK' && !(daysTo >= 0 && daysTo < 7)) return false;
       return true;
@@ -2756,7 +2761,11 @@ export default function App() {
             { id: 'applications', label: 'Applications', icon: Briefcase, count: applications.length },
             { id: 'referrals', label: 'Referrals', icon: Users, count: referrals.length, badge: referralNudgeCount > 0 ? `${referralNudgeCount} due` : '' },
             { id: 'walkins', label: 'Walk-ins', icon: MapPin, count: walkinsRefreshing && sortedWalkins.length === 0 ? '…' : sortedWalkins.length },
-            { id: 'nearby', label: 'Near me', icon: Navigation, count: nearbyJob?.summary?.withOpenings ?? (nearbyStatus === 'scanning' ? '…' : nearbyDirectoryCount) },
+            // "Companies" (not "Near me"): this tab is the nearby-company
+            // directory, and its count is companies with openings — not a
+            // walk-in count. The old label made it read as a walk-in count
+            // next to "Walk-ins near me" and the two disagreed.
+            { id: 'nearby', label: 'Companies', icon: Navigation, count: nearbyJob?.summary?.withOpenings ?? (nearbyStatus === 'scanning' ? '…' : nearbyDirectoryCount) },
             { id: 'schema', label: 'API & Schema', icon: Server, count: null },
           ].map((t) => (            <button
               key={t.id}
@@ -4850,7 +4859,7 @@ export default function App() {
               className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'nearby' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
             >
               <Navigation className="w-5 h-5" />
-              <span className="text-[11px] font-semibold">Nearby</span>
+              <span className="text-[11px] font-semibold">Companies</span>
             </button>
             <button
               type="button"              onClick={() => setActiveTab('schema')}
