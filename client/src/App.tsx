@@ -4044,40 +4044,40 @@ export default function App() {
           ['applications', 'referrals', 'schema'].includes(activeTab) ? 'min-h-screen pb-28' : ''
         }`}
       >        {/* Sticky slim top header */}
-        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl jr-emblem flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl jr-emblem flex items-center justify-center shrink-0">
               <JobRadarMark className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-slate-900 leading-tight truncate">JobRadar</div>
+              <div className="font-display text-[17px] font-bold text-slate-900 leading-tight truncate">JobRadar</div>
               <div className="text-[11px] text-slate-500 leading-tight truncate">{currentUser.name}</div>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${apiConnected ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${apiConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+              <span className={`jr-blip w-1.5 h-1.5 rounded-full ${apiConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
               {apiConnected ? 'Live' : 'Offline'}
             </span>
             <button
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 active:bg-slate-100 dark:active:bg-slate-800"
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun className="w-5 h-5 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-emerald-600" />
+                <Moon className="w-5 h-5 text-emerald-600" />
               )}
             </button>
             <button
               type="button"
               onClick={handleSignOut}
               aria-label="Sign out"
-              className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 active:bg-slate-100 dark:active:bg-slate-800"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-5 h-5" />
             </button>
           </div>
         </header>
@@ -4823,15 +4823,17 @@ export default function App() {
 
         {/* Bottom navigation (mobile) */}
         <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/85 backdrop-blur-xl border-t border-slate-200 shadow-[0_-8px_30px_rgba(0,0,0,0.18)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-          <div className="grid grid-cols-5">            <button
+          <div className="grid grid-cols-5 pt-1">            <button
               type="button"
               role="tab"
               data-tab="applications"
               aria-selected={activeTab === 'applications'}
               onClick={() => setActiveTab('applications')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'applications' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'applications' ? 'text-emerald-600' : 'text-slate-500'}`}
             >
-              <Briefcase className="w-5 h-5" />
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'applications' ? 'bg-emerald-500/15' : ''}`}>
+                <Briefcase className="w-5 h-5" />
+              </span>
               <span className="text-[11px] font-semibold flex items-center gap-1">
                 Apps
                 <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{applications.length}</span>
@@ -4843,13 +4845,15 @@ export default function App() {
               data-tab="referrals"
               aria-selected={activeTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'referrals' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'referrals' ? 'text-emerald-600' : 'text-slate-500'}`}
             >
-              <span className="relative">
-                <Users className="w-5 h-5" />
-                {referralNudgeCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold flex items-center justify-center">{referralNudgeCount}</span>
-                )}
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'referrals' ? 'bg-emerald-500/15' : ''}`}>
+                <span className="relative">
+                  <Users className="w-5 h-5" />
+                  {referralNudgeCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold flex items-center justify-center">{referralNudgeCount}</span>
+                  )}
+                </span>
               </span>
               <span className="text-[11px] font-semibold flex items-center gap-1">
                 Referrals
@@ -4859,24 +4863,30 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('walkins')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'walkins' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'walkins' ? 'text-indigo-600' : 'text-slate-500'}`}
             >
-              <MapPin className="w-5 h-5" />
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'walkins' ? 'bg-indigo-500/15' : ''}`}>
+                <MapPin className="w-5 h-5" />
+              </span>
               <span className="text-[11px] font-semibold">Walk-ins</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('nearby')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'nearby' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'nearby' ? 'text-indigo-600' : 'text-slate-500'}`}
             >
-              <Navigation className="w-5 h-5" />
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'nearby' ? 'bg-indigo-500/15' : ''}`}>
+                <Navigation className="w-5 h-5" />
+              </span>
               <span className="text-[11px] font-semibold">Companies</span>
             </button>
             <button
               type="button"              onClick={() => setActiveTab('schema')}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] border-t-2 ${activeTab === 'schema' ? 'text-emerald-600 border-emerald-600' : 'text-slate-500 border-transparent'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'schema' ? 'text-emerald-600' : 'text-slate-500'}`}
             >
-              <Server className="w-5 h-5" />
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'schema' ? 'bg-emerald-500/15' : ''}`}>
+                <Server className="w-5 h-5" />
+              </span>
               <span className="text-[11px] font-semibold">API</span>
             </button>
           </div>
