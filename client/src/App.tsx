@@ -4105,16 +4105,25 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('walkins')}
-              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3.5 text-emerald-900 min-h-[56px]"
+              className="jr-card relative flex w-full items-center gap-3 overflow-hidden p-4 text-left"
             >
-              <span className="flex items-center gap-2.5 min-w-0">
-                <MapPin className="w-5 h-5 shrink-0" />
-                <span className="text-left min-w-0">
-                  <span className="block font-bold leading-tight">Walk-ins near me</span>
-                  <span className="block text-xs leading-tight text-emerald-700/80">In-person drives near Bengaluru</span>
+              <span className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-emerald-500 via-teal-400 to-cyan-500" />
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl jr-emblem text-white">
+                <MapPin className="w-5 h-5" />
+                <span className="jr-blip absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-slate-900" />
+              </span>
+              <span className="min-w-0 flex-1 text-left">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="font-display block font-bold leading-tight">Walk-ins near me</span>
+                  <span className="jr-chip jr-chip-ok !py-0 !text-[10px]">Live</span>
+                </span>
+                <span className="mt-0.5 block truncate text-xs text-stone-500">
+                  {sortedWalkins.length === 0
+                    ? 'In-person drives near Bengaluru · none right now'
+                    : `In-person drives near Bengaluru · ${sortedWalkins.length} live`}
                 </span>
               </span>
-              <span className="jr-tab-count shrink-0 bg-emerald-700 text-white">
+              <span className="jr-mono shrink-0 text-[26px] font-bold leading-none">
                 {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : sortedWalkins.length}
               </span>
             </button>

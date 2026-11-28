@@ -386,21 +386,54 @@ export function WalkinsTab({
           ))}
         </div>
       ) : sortedWalkins.length === 0 ? (
-        <div className="jr-card border-dashed p-8 sm:p-12 text-center max-w-xl mx-auto my-4">
-          <div className="w-14 h-14 rounded-2xl jr-emblem mx-auto mb-4 flex items-center justify-center text-white">
-            <MapPin className="w-7 h-7" />
+        <div className="jr-card relative overflow-hidden p-8 sm:p-12 text-center max-w-xl mx-auto my-4">
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500" />
+          <div className="relative mx-auto mb-5 h-24 w-24">
+            <span className="absolute inset-0 rounded-full border border-emerald-500/25" />
+            <span className="absolute inset-3 rounded-full border border-emerald-500/25" />
+            <span className="absolute inset-6 rounded-full border border-emerald-500/25" />
+            <span className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-2xl jr-emblem text-white">
+              <MapPin className="w-7 h-7" />
+            </span>
+            <span className="jr-blip absolute right-4 top-4 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-slate-900" />
           </div>
           <h3 className="font-display text-lg font-bold text-stone-900">
             No walk-ins near {homeCity} right now
           </h3>
           <p className="text-sm text-stone-500 mt-1.5">
-            Tap Scan Live Feeds above to sweep the latest walk-in portals in
-            real time.
+            The feeds are live — no in-person drive has landed yet.
           </p>
+          {walkinsFeedsChecked > 0 && (
+            <p className="jr-mono mt-3 text-[11px] text-stone-400">
+              {walkinsFeedsOk}/{walkinsFeedsChecked} feeds healthy
+              {walkinsLiveAtMs !== null && !isBusy && (
+                <>
+                  {' · synced '}
+                  {nowTick - walkinsLiveAtMs < 60000
+                    ? 'just now'
+                    : formatTime12Hour(walkinsLiveAtMs)}
+                </>
+              )}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => onRefreshWalkins(true)}
+            disabled={!online || isBusy}
+            className="jr-btn jr-btn-primary mt-5 min-h-[42px] px-4 disabled:opacity-60"
+          >
+            <RefreshCw
+              className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`}
+            />
+            {isBusy ? 'Scanning feeds…' : 'Scan Live Feeds'}
+          </button>
         </div>
       ) : visibleWalkins.length === 0 ? (
-        <div className="jr-card border-dashed p-8 sm:p-10 text-center max-w-xl mx-auto my-4">
-          <MapPin className="w-10 h-10 text-emerald-500 mx-auto mb-3 opacity-80" />
+        <div className="jr-card relative overflow-hidden p-8 sm:p-10 text-center max-w-xl mx-auto my-4">
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500" />
+          <div className="w-14 h-14 rounded-2xl jr-emblem mx-auto mb-4 flex items-center justify-center text-white">
+            <MapPin className="w-7 h-7" />
+          </div>
           <h3 className="font-display text-base font-bold text-stone-900">
             No drives match your filters
           </h3>
