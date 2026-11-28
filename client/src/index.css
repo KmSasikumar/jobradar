@@ -454,6 +454,7 @@ body {
 html.dark .bg-white,
 html.dark .bg-white\/95,
 html.dark .bg-white\/90,
+html.dark .bg-white\/85,
 html.dark .bg-white\/80 {
   background-color: rgba(11, 17, 32, 0.88) !important;
 }
