@@ -620,11 +620,13 @@ html.dark textarea {
 
 /* Radar & telemetry animations */
 .radar-sweep {
+  transform-box: view-box;
   transform-origin: 12px 12px;
   animation: radar-sweep 4.5s linear infinite;
 }
 
 .radar-sweep-hud {
+  transform-box: view-box;
   transform-origin: 70px 70px;
   animation: radar-sweep 3.4s linear infinite;
 }
