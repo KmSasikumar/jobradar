@@ -32,7 +32,7 @@ export function AssessmentModal({
   onDelete,
 }: AssessmentModalProps) {
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
         <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
           <h2 className="text-base font-bold text-stone-900">

@@ -2585,7 +2585,7 @@ export default function App() {
   const renderWeeklyBarsPanel = () => (
     <section
       aria-label="Last seven days"
-      className="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm"
+      className="jr-card p-5"
     >
       <div className="flex items-baseline justify-between gap-2 mb-3">
         <h2 className="font-display text-base font-semibold text-stone-900">Last seven days</h2>
@@ -2597,7 +2597,7 @@ export default function App() {
             <span className={`text-xs font-mono ${b.isToday ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.count}</span>
             <div className="h-20 w-full flex items-end justify-center">
               <div
-                className={`w-full max-w-[30px] rounded-t-md ${b.isToday ? 'bg-emerald-600' : 'bg-emerald-600/40'}`}
+                className={`w-full max-w-[32px] rounded-t-lg transition-all duration-300 ${b.isToday ? 'bg-gradient-to-t from-emerald-500 to-cyan-400 shadow-[0_0_18px_rgba(16,185,129,0.45)]' : 'bg-gradient-to-t from-emerald-500/40 to-cyan-400/25 hover:from-emerald-500/65 hover:to-cyan-400/50'}`}
                 style={{ height: `${Math.max(4, Math.round((b.count / weeklyBarsMax) * 100))}%` }}
               />
             </div>
@@ -2611,7 +2611,7 @@ export default function App() {
   const renderNeedsYouPanel = () => (
     <section
       aria-label="Needs you"
-      className="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm"
+      className="jr-card p-5"
     >
       <div className="flex items-baseline justify-between gap-2 mb-1">
         <h2 className="font-display text-base font-semibold text-stone-900">Needs you</h2>
@@ -2628,7 +2628,7 @@ export default function App() {
               key={n.key}
               type="button"
               onClick={n.onClick}
-              className="w-full flex items-center gap-3 py-2.5 text-left group"
+              className="w-full flex items-center gap-3 py-2.5 px-2.5 -mx-2.5 rounded-xl text-left group hover:bg-emerald-500/10 transition-colors"
             >
               <span className={`font-display text-lg font-semibold tabular-nums ${n.warn ? 'text-rose-700' : 'text-emerald-700'}`}>{n.count}</span>
               <span className="flex-1 text-sm text-stone-700 group-hover:underline underline-offset-2">{n.text}</span>
@@ -2667,7 +2667,7 @@ export default function App() {
         <header className="jr-card mb-4 flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-800 shadow-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl jr-emblem shrink-0">
                 <JobRadarMark className="h-6 w-6 text-white" />
               </div>
               <div className="min-w-0">
@@ -2726,7 +2726,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-800 border border-stone-300 transition"
+              className="jr-btn jr-btn-ghost"
             >
               <Download className="w-4 h-4" />
               Export JSON
@@ -4044,7 +4044,7 @@ export default function App() {
       >        {/* Sticky slim top header */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl jr-emblem flex items-center justify-center shrink-0">
               <JobRadarMark className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
@@ -4811,7 +4811,7 @@ export default function App() {
         )}
 
         {/* Bottom navigation (mobile) */}
-        <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/85 backdrop-blur-xl border-t border-slate-200 shadow-[0_-8px_30px_rgba(0,0,0,0.18)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="grid grid-cols-5">            <button
               type="button"
               role="tab"
@@ -4880,7 +4880,7 @@ export default function App() {
               else openAddApplicationModal();
             }}
             aria-label={activeTab === 'referrals' ? 'Add referral' : 'Add application'}
-            className="fixed bottom-[76px] right-4 z-40 w-14 h-14 rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 flex items-center justify-center"
+            className="fixed bottom-[76px] right-4 z-40 w-14 h-14 rounded-full jr-emblem text-white shadow-xl shadow-emerald-500/40 flex items-center justify-center active:scale-95 transition-transform"
           >
             <Plus className="w-6 h-6" />
           </button>

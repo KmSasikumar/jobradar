@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { JobRadarMark } from './JobRadarMark';
 
 export interface AuthViewProps {
@@ -35,32 +36,83 @@ export function AuthView({
   onSubmit,
 }: AuthViewProps) {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8">
-      <div className="w-full max-w-md jr-card p-6 sm:p-8 relative overflow-hidden">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/35 shrink-0">
-            <JobRadarMark className="w-6 h-6 text-white" />
-          </div>
-          <div>
-            <div className="jr-wordmark text-xl">JobRadar</div>
-            <div className="text-[11px] jr-mono uppercase tracking-[0.18em] text-stone-500">
-              Mission Control
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 relative overflow-hidden">
+      {/* Ambient orbital glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full bg-gradient-to-br from-emerald-500/20 via-cyan-500/15 to-violet-500/15 blur-3xl"
+      />
+
+      <div className="w-full max-w-md jr-card p-6 sm:p-8 relative overflow-hidden border-emerald-400/25">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400"
+        />
+
+        <div className="flex items-center justify-between gap-3 mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl jr-emblem flex items-center justify-center text-white shrink-0">
+              <JobRadarMark className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <div className="jr-wordmark text-2xl">JobRadar</div>
+              <div className="text-[10px] jr-mono uppercase tracking-[0.2em] text-stone-500 mt-0.5">
+                Mission Control
+              </div>
             </div>
           </div>
+          <span className="jr-chip jr-chip-ok">
+            <span className="jr-dot bg-emerald-400 animate-pulse" />
+            Private
+          </span>
         </div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
-          {authMode === 'signup' ? 'Create your account' : 'Welcome back'}
+
+        {/* Segmented mode switcher */}
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-stone-100 border border-stone-200 mb-6">
+          <button
+            type="button"
+            onClick={() => {
+              setAuthMode('signin');
+              setAuthError(null);
+            }}
+            className={`py-2 rounded-lg text-xs font-bold transition-all ${
+              authMode === 'signin'
+                ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-md shadow-emerald-500/25'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAuthMode('signup');
+              setAuthError(null);
+            }}
+            className={`py-2 rounded-lg text-xs font-bold transition-all ${
+              authMode === 'signup'
+                ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-md shadow-emerald-500/25'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            Create account
+          </button>
+        </div>
+
+        <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-stone-900">
+          {authMode === 'signup' ? 'Launch your command center' : 'Welcome back, Commander'}
         </h1>
         <p className="text-sm text-stone-600 mt-1.5">
           {authMode === 'signup'
             ? 'Your applications, referrals and deadlines stay private to your account.'
-            : 'Sign in to launch your JobRadar command center.'}
+            : 'Sign in to access your applications, live walk-ins, and ATS radar.'}
         </p>
+
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           {authMode === 'signup' && (
             <>
               <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1.5">
                   Name
                 </label>
                 <input
@@ -72,7 +124,7 @@ export function AuthView({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-600 mb-1">
+                <label className="block text-xs font-semibold text-stone-600 mb-1.5">
                   Headline (optional)
                 </label>
                 <input
@@ -86,7 +138,7 @@ export function AuthView({
             </>
           )}
           <div>
-            <label className="block text-xs font-semibold text-stone-600 mb-1">
+            <label className="block text-xs font-semibold text-stone-600 mb-1.5">
               Email
             </label>
             <input
@@ -98,7 +150,7 @@ export function AuthView({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-600 mb-1">
+            <label className="block text-xs font-semibold text-stone-600 mb-1.5">
               Password
             </label>
             <input
@@ -110,59 +162,37 @@ export function AuthView({
             />
           </div>
           {authError && (
-            <p className="text-sm text-rose-500 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
+            <p className="text-sm text-rose-500 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5">
               {authError}
             </p>
           )}
           <button
             type="submit"
             disabled={authBusy}
-            className="w-full jr-btn jr-btn-primary disabled:opacity-60"
+            className="w-full jr-btn jr-btn-primary h-11 disabled:opacity-60"
           >
-            {authBusy
-              ? 'Please wait…'
-              : authMode === 'signup'
-                ? 'Sign up'
-                : 'Sign in'}
+            <span>
+              {authBusy
+                ? 'Please wait…'
+                : authMode === 'signup'
+                  ? 'Create Account'
+                  : 'Launch Command Center'}
+            </span>
+            {!authBusy && <ArrowRight className="w-4 h-4" />}
           </button>
         </form>
+
         {authMode === 'signup' && (
-          <p className="text-xs text-stone-500 mt-4">
+          <p className="text-xs text-stone-500 mt-4 leading-relaxed">
             The first account created here takes over the existing tracker data;
             every later account starts empty.
           </p>
         )}
-        <p className="text-sm text-stone-600 mt-4 text-center">
-          {authMode === 'signup' ? (
-            <>
-              Already have an account?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('signin');
-                  setAuthError(null);
-                }}
-                className="font-semibold text-emerald-500 underline"
-              >
-                Sign in
-              </button>
-            </>
-          ) : (
-            <>
-              New here?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('signup');
-                  setAuthError(null);
-                }}
-                className="font-semibold text-emerald-500 underline"
-              >
-                Create an account
-              </button>
-            </>
-          )}
-        </p>
+
+        <div className="mt-5 pt-4 border-t border-stone-200 flex items-center justify-center gap-2 text-[11px] jr-mono text-stone-500">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+          <span>Encrypted session · Postgres-backed auth</span>
+        </div>
       </div>
     </div>
   );

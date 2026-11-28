@@ -2,58 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==================== JobRadar Mission Control Design System ==================== */
+/* ==================== JobRadar Obsidian Telemetry / Luminous Studio Design System ==================== */
 /* Supports both Cyber Radar (html.dark — default) and Solar Studio (light) themes */
 :root {
-  --jr-ink: #0b1324;
-  --jr-muted: #526071;
-  --jr-line: rgba(15, 23, 42, 0.09);
+  --jr-ink: #0a1222;
+  --jr-muted: #526277;
+  --jr-line: rgba(15, 23, 42, 0.085);
+  --jr-line-strong: rgba(15, 23, 42, 0.14);
   --jr-brand: #059669;
   --jr-brand-ink: #047857;
-  --jr-cyan: #06b6d4;
-  --jr-page: #eef4f2;
-  --jr-surface: rgba(255, 255, 255, 0.88);
+  --jr-cyan: #0891b2;
+  --jr-violet: #7c3aed;
+  --jr-page: #f2f6f5;
+  --jr-surface: rgba(255, 255, 255, 0.82);
   --jr-surface-solid: #ffffff;
-  --jr-aurora-1: rgba(16, 185, 129, 0.2);
-  --jr-aurora-2: rgba(6, 182, 212, 0.16);
-  --jr-aurora-3: rgba(139, 92, 246, 0.12);
+  --jr-surface-elevated: rgba(255, 255, 255, 0.94);
+  --jr-aurora-1: rgba(16, 185, 129, 0.18);
+  --jr-aurora-2: rgba(6, 182, 212, 0.15);
+  --jr-aurora-3: rgba(139, 92, 246, 0.11);
   --jr-grid-line: rgba(15, 23, 42, 0.032);
-  --jr-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 18px 38px -24px rgba(15, 23, 42, 0.28);
-  --jr-shadow-lift: 0 8px 20px rgba(15, 23, 42, 0.09), 0 22px 44px -18px rgba(16, 185, 129, 0.32);
+  --jr-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --jr-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 12px 32px -18px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --jr-shadow-lift:
+    0 8px 24px -6px rgba(15, 23, 42, 0.12),
+    0 24px 48px -18px rgba(16, 185, 129, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 html.dark {
   --jr-ink: #f8fafc;
   --jr-muted: #94a3b8;
-  --jr-line: rgba(148, 163, 184, 0.15);
+  --jr-line: rgba(148, 163, 184, 0.14);
+  --jr-line-strong: rgba(148, 163, 184, 0.24);
   --jr-brand: #10b981;
   --jr-brand-ink: #34d399;
   --jr-cyan: #22d3ee;
-  --jr-page: #050811;
-  --jr-surface: rgba(13, 19, 34, 0.8);
-  --jr-surface-solid: #0d1322;
-  --jr-aurora-1: rgba(16, 185, 129, 0.24);
-  --jr-aurora-2: rgba(6, 182, 212, 0.22);
-  --jr-aurora-3: rgba(168, 85, 247, 0.2);
-  --jr-grid-line: rgba(148, 163, 184, 0.045);
-  --jr-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 20px 44px -24px rgba(0, 0, 0, 0.7);
-  --jr-shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.45), 0 22px 48px -18px rgba(16, 185, 129, 0.4);
+  --jr-violet: #a78bfa;
+  --jr-page: #040711;
+  --jr-surface: rgba(11, 17, 32, 0.72);
+  --jr-surface-solid: #0c1324;
+  --jr-surface-elevated: rgba(15, 23, 42, 0.88);
+  --jr-aurora-1: rgba(16, 185, 129, 0.22);
+  --jr-aurora-2: rgba(6, 182, 212, 0.19);
+  --jr-aurora-3: rgba(139, 92, 246, 0.17);
+  --jr-grid-line: rgba(148, 163, 184, 0.042);
+  --jr-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --jr-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.42),
+    0 22px 48px -24px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --jr-shadow-lift:
+    0 12px 30px -6px rgba(0, 0, 0, 0.58),
+    0 24px 54px -16px rgba(16, 185, 129, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--jr-page);
   background-image:
-    linear-gradient(to right, var(--jr-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--jr-grid-line) 1px, transparent 1px),
-    radial-gradient(950px 480px at 8% -5%, var(--jr-aurora-1), transparent 60%),
-    radial-gradient(840px 440px at 94% 4%, var(--jr-aurora-2), transparent 58%),
-    radial-gradient(760px 420px at 50% 105%, var(--jr-aurora-3), transparent 62%);
-  background-size: 42px 42px, 42px 42px, auto, auto, auto;
+    radial-gradient(circle at 1px 1px, var(--jr-grid-line) 1px, transparent 0),
+    radial-gradient(1050px 540px at 6% -6%, var(--jr-aurora-1), transparent 60%),
+    radial-gradient(920px 500px at 94% 2%, var(--jr-aurora-2), transparent 58%),
+    radial-gradient(840px 460px at 50% 104%, var(--jr-aurora-3), transparent 62%);
+  background-size: 28px 28px, auto, auto, auto;
   background-attachment: fixed;
   color: var(--jr-ink);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 220ms ease, color 220ms ease;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 260ms ease, color 260ms ease;
 }
 
 * {
@@ -72,16 +92,48 @@ body {
 @layer components {
   /* ---------- Hero Radar HUD ---------- */
   .jr-hero-hud {
-    background: linear-gradient(
-      135deg,
-      rgba(16, 185, 129, 0.15) 0%,
-      rgba(6, 182, 212, 0.13) 48%,
-      rgba(139, 92, 246, 0.15) 100%
-    );
-    border: 1px solid rgba(16, 185, 129, 0.34);
-    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.1) inset, 0 24px 56px -26px rgba(16, 185, 129, 0.38);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    position: relative;
+    background:
+      radial-gradient(560px 260px at 92% 18%, rgba(6, 182, 212, 0.22), transparent 64%),
+      radial-gradient(480px 260px at 8% 85%, rgba(16, 185, 129, 0.2), transparent 64%),
+      linear-gradient(
+        135deg,
+        rgba(16, 185, 129, 0.13) 0%,
+        rgba(6, 182, 212, 0.11) 52%,
+        rgba(139, 92, 246, 0.14) 100%
+      );
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    box-shadow:
+      0 0 0 1px rgba(34, 211, 238, 0.12) inset,
+      0 1px 0 rgba(255, 255, 255, 0.16) inset,
+      0 28px 64px -26px rgba(16, 185, 129, 0.36);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+  }
+
+  .jr-hero-hud::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at 70% 40%, black 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 70% 40%, black 20%, transparent 78%);
+  }
+
+  .jr-hero-hud::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -35%;
+    width: 35%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.9), rgba(34, 211, 238, 0.9), transparent);
+    animation: jr-beam-slide 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   /* ---------- Frosted glass surfaces ---------- */
@@ -89,10 +141,14 @@ body {
     @apply rounded-2xl border;
     background: var(--jr-surface);
     border-color: var(--jr-line);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     box-shadow: var(--jr-shadow);
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      border-color 220ms ease,
+      background-color 220ms ease;
   }
 
   .jr-card-hover {
@@ -101,9 +157,17 @@ body {
   }
 
   .jr-card-hover:hover {
-    border-color: rgba(16, 185, 129, 0.45);
+    border-color: rgba(16, 185, 129, 0.48);
     box-shadow: var(--jr-shadow-lift);
     transform: translateY(-2px);
+  }
+
+  /* ---------- Luminous Brand Emblem ---------- */
+  .jr-emblem {
+    background: linear-gradient(135deg, #10b981 0%, #0d9488 52%, #06b6d4 100%);
+    box-shadow:
+      0 0 24px -4px rgba(16, 185, 129, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
   }
 
   /* ---------- Typography ---------- */
@@ -111,30 +175,37 @@ body {
     @apply text-[10px] font-bold uppercase;
     color: var(--jr-muted);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
   }
 
   .jr-wordmark {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     @apply text-[26px] font-bold leading-none;
-    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    background: linear-gradient(125deg, #34d399 0%, #22d3ee 55%, #a78bfa 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
+  }
+
+  html:not(.dark) .jr-wordmark {
+    background: linear-gradient(125deg, #059669 0%, #0891b2 60%, #4f46e5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   .jr-h2 {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     @apply text-[19px] font-bold leading-snug;
     color: var(--jr-ink);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .jr-h3 {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     @apply text-[15px] font-bold leading-snug;
     color: var(--jr-ink);
+    letter-spacing: -0.01em;
   }
 
   .jr-mono {
@@ -144,7 +215,7 @@ body {
 
   /* ---------- Buttons ---------- */
   .jr-btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl text-sm font-bold transition-all duration-150;
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-1.5 rounded-xl text-sm font-bold transition-all duration-200;
     height: 38px;
     padding: 0 14px;
     white-space: nowrap;
@@ -162,24 +233,33 @@ body {
   .jr-btn-primary {
     @apply text-white;
     background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-    box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow:
+      0 0 24px -4px rgba(16, 185, 129, 0.62),
+      0 6px 16px -6px rgba(6, 182, 212, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
   }
 
   .jr-btn-primary:hover {
     background: linear-gradient(135deg, #059669 0%, #0891b2 100%);
-    box-shadow: 0 0 32px -2px rgba(6, 182, 212, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    box-shadow:
+      0 0 34px -2px rgba(34, 211, 238, 0.72),
+      0 10px 22px -8px rgba(16, 185, 129, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
   }
 
   .jr-btn-soft {
-    @apply border border-emerald-500/35 bg-emerald-500/15 text-emerald-700;
+    @apply border border-emerald-500/35 bg-emerald-500/10 text-emerald-700;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
   }
 
   html.dark .jr-btn-soft {
-    @apply text-emerald-300 bg-emerald-500/20 border-emerald-400/40;
+    @apply text-emerald-300 bg-emerald-500/20 border-emerald-400/35;
   }
 
   .jr-btn-soft:hover {
     @apply bg-emerald-500/25 border-emerald-400/60;
+    transform: translateY(-1px);
   }
 
   .jr-btn-ghost {
@@ -187,11 +267,14 @@ body {
     border-color: var(--jr-line);
     background: var(--jr-surface);
     color: var(--jr-ink);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--jr-specular);
   }
 
   .jr-btn-ghost:hover {
-    border-color: rgba(16, 185, 129, 0.5);
+    border-color: rgba(16, 185, 129, 0.52);
+    background: var(--jr-surface-elevated);
+    transform: translateY(-1px);
   }
 
   .jr-btn-sm {
@@ -202,30 +285,34 @@ body {
 
   /* ---------- Tabs ---------- */
   .jr-tabs {
-    @apply mb-4 flex items-center gap-2 overflow-x-auto pb-1;
+    @apply mb-4 flex items-center gap-2 overflow-x-auto pb-1.5;
   }
 
   .jr-tab {
-    @apply inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-bold transition-all duration-150;
-    height: 40px;
+    @apply inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-bold transition-all duration-200;
+    height: 42px;
   }
 
   .jr-tab-idle {
     border-color: var(--jr-line);
     background: var(--jr-surface);
     color: var(--jr-muted);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--jr-specular);
   }
 
   .jr-tab-idle:hover {
-    border-color: rgba(16, 185, 129, 0.45);
+    border-color: rgba(16, 185, 129, 0.48);
     color: var(--jr-ink);
+    transform: translateY(-1px);
   }
 
   .jr-tab-active {
-    @apply border-emerald-400/50 text-white;
+    @apply border-emerald-300/50 text-white;
     background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-    box-shadow: 0 0 22px -4px rgba(16, 185, 129, 0.7);
+    box-shadow:
+      0 0 26px -4px rgba(16, 185, 129, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
   }
 
   .jr-tab-count {
@@ -236,6 +323,7 @@ body {
   /* ---------- Chips ---------- */
   .jr-chip {
     @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold;
+    backdrop-filter: blur(8px);
   }
 
   .jr-chip-ok {
@@ -272,13 +360,13 @@ body {
     @apply inline-block h-1.5 w-1.5 rounded-full;
   }
 
-  /* ---------- KPI ---------- */
+  /* ---------- KPI Telemetry Cards ---------- */
   .jr-kpi {
     @apply relative overflow-hidden rounded-2xl border px-4 py-4 transition-all duration-200;
     background: var(--jr-surface);
     border-color: var(--jr-line);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
     box-shadow: var(--jr-shadow);
   }
 
@@ -286,34 +374,61 @@ body {
     content: '';
     position: absolute;
     inset: 0 0 auto 0;
-    height: 3px;
+    height: 2.5px;
     background: linear-gradient(90deg, #10b981, #06b6d4, #a855f7);
-    opacity: 0.9;
+    opacity: 0.92;
+  }
+
+  .jr-kpi::after {
+    content: '';
+    position: absolute;
+    top: -28px;
+    right: -28px;
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+    opacity: 0.65;
   }
 
   .jr-kpi:hover {
-    border-color: rgba(16, 185, 129, 0.5);
+    border-color: rgba(52, 211, 153, 0.52);
     box-shadow: var(--jr-shadow-lift);
     transform: translateY(-3px);
+  }
+
+  .jr-kpi:hover::after {
+    opacity: 1;
+    transform: scale(1.18);
   }
 
   .jr-kpi-num {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
     color: var(--jr-ink);
-    @apply mt-1.5 text-[28px] font-bold leading-none tracking-tight;
+    @apply mt-2 text-[30px] font-bold leading-none tracking-tight;
   }
 
   .jr-kpi-label {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     color: var(--jr-muted);
     @apply flex items-center gap-1.5 text-[10px] font-bold uppercase;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.14em;
   }
 
   .jr-kpi-note {
     color: var(--jr-muted);
-    @apply mt-1.5 text-[11px] leading-snug;
+    @apply mt-2 text-[11px] leading-snug;
+  }
+
+  /* ---------- Animated Scan Progress Bar ---------- */
+  .jr-progress-fill {
+    background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #34d399 100%);
+    background-size: 200% 100%;
+    animation: jr-shimmer 2.2s linear infinite;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
   }
 
   /* ---------- Section header ---------- */
@@ -323,39 +438,37 @@ body {
 
   /* ---------- Inputs ---------- */
   .jr-input {
-    @apply w-full rounded-xl border px-3 py-2 text-sm transition;
-    border-color: var(--jr-line);
+    @apply w-full rounded-xl border px-3.5 py-2.5 text-sm transition;
+    border-color: var(--jr-line-strong);
     background: var(--jr-surface-solid);
     color: var(--jr-ink);
   }
 
   .jr-input:focus {
     @apply border-emerald-400 outline-none;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
   }
 }
 
 /* ==================== Cyber Radar Dark-Mode Surface & Contrast Overrides ==================== */
-/* Ensures all legacy Tailwind stone/slate/white utility classes across App.tsx and modals
-   render with crisp high-contrast dark surfaces when html.dark is active. */
 html.dark .bg-white,
 html.dark .bg-white\/95,
 html.dark .bg-white\/90,
 html.dark .bg-white\/80 {
-  background-color: rgba(13, 19, 34, 0.92) !important;
+  background-color: rgba(11, 17, 32, 0.88) !important;
 }
 
 html.dark .bg-stone-50,
 html.dark .bg-slate-50,
 html.dark .bg-stone-100,
 html.dark .bg-slate-100 {
-  background-color: rgba(15, 23, 42, 0.78) !important;
+  background-color: rgba(15, 23, 42, 0.72) !important;
 }
 
 html.dark .bg-stone-200,
 html.dark .bg-stone-200\/80,
 html.dark .bg-slate-200 {
-  background-color: rgba(30, 41, 59, 0.85) !important;
+  background-color: rgba(30, 41, 59, 0.82) !important;
 }
 
 html.dark .text-stone-900,
@@ -390,73 +503,62 @@ html.dark .border-slate-100 {
   border-color: rgba(148, 163, 184, 0.16) !important;
 }
 
-/* Opacity variants of the light surfaces above — the base classes are
-   covered, but Tailwind treats `bg-stone-50/70` etc. as distinct classes,
-   so they rendered LIGHT in dark mode (the washed-out stat cards and
-   assessment cards). Cover every opacity variant actually used. */
 html.dark .bg-stone-50\/50,
 html.dark .bg-stone-50\/60,
 html.dark .bg-stone-50\/70,
 html.dark .bg-stone-50\/80 {
-  background-color: rgba(15, 23, 42, 0.78) !important;
+  background-color: rgba(15, 23, 42, 0.72) !important;
 }
 
 html.dark .bg-white\/70,
 html.dark .bg-white\/75 {
-  background-color: rgba(13, 19, 34, 0.92) !important;
+  background-color: rgba(11, 17, 32, 0.88) !important;
 }
 
-/* Tinted light surfaces (overdue rose, warning amber, info sky, success
-   emerald) — keep a dark version of the tint so the meaning survives. */
 html.dark .bg-rose-50,
 html.dark .bg-rose-50\/40,
 html.dark .bg-rose-100,
 html.dark .bg-red-50 {
-  background-color: rgba(76, 29, 42, 0.85) !important;
+  background-color: rgba(76, 29, 42, 0.72) !important;
 }
 
 html.dark .bg-amber-50,
 html.dark .bg-amber-50\/60,
 html.dark .bg-amber-100 {
-  background-color: rgba(69, 46, 10, 0.85) !important;
+  background-color: rgba(69, 46, 10, 0.72) !important;
 }
 
 html.dark .bg-sky-50,
 html.dark .bg-sky-50\/20,
 html.dark .bg-sky-100 {
-  background-color: rgba(12, 51, 75, 0.85) !important;
+  background-color: rgba(12, 51, 75, 0.72) !important;
 }
 
 html.dark .bg-emerald-50,
 html.dark .bg-emerald-50\/80,
 html.dark .bg-emerald-100 {
-  background-color: rgba(6, 60, 43, 0.85) !important;
+  background-color: rgba(6, 60, 43, 0.72) !important;
 }
 
 html.dark .bg-violet-50,
 html.dark .bg-violet-100 {
-  background-color: rgba(46, 26, 82, 0.85) !important;
+  background-color: rgba(46, 26, 82, 0.72) !important;
 }
 
-/* Gradient stops — the Assessments panel uses a rose-to-white gradient,
-   whose `from-rose-50/35` and `to-white` stops are not background colors,
-   so the surface overrides above do not touch them. */
 html.dark .from-rose-50\/35 {
-  --tw-gradient-from: rgba(76, 29, 42, 0.85) !important;
+  --tw-gradient-from: rgba(76, 29, 42, 0.72) !important;
   --tw-gradient-to: rgba(76, 29, 42, 0) !important;
 }
 
 html.dark .from-amber-50\/30 {
-  --tw-gradient-from: rgba(69, 46, 10, 0.85) !important;
+  --tw-gradient-from: rgba(69, 46, 10, 0.72) !important;
   --tw-gradient-to: rgba(69, 46, 10, 0) !important;
 }
 
 html.dark .to-white {
-  --tw-gradient-to: rgba(13, 19, 34, 0.92) !important;
+  --tw-gradient-to: rgba(11, 17, 32, 0.88) !important;
 }
 
-/* Accent text — dark rose/emerald/sky/amber text on the now-dark surfaces
-   would be unreadable; brighten to the 400/300 shades. */
 html.dark .text-emerald-700,
 html.dark .text-emerald-800 {
   color: #34d399 !important;
@@ -515,19 +617,25 @@ html.dark textarea {
   border-radius: 999px;
 }
 
-/* Radar animations */
+/* Radar & telemetry animations */
 .radar-sweep {
   transform-origin: 12px 12px;
   animation: radar-sweep 4.5s linear infinite;
 }
 
 .radar-sweep-hud {
-  transform-origin: 60px 60px;
-  animation: radar-sweep 3.8s linear infinite;
+  transform-origin: 70px 70px;
+  animation: radar-sweep 3.4s linear infinite;
 }
 
 .jr-blip {
   animation: jr-blip 2.2s ease-in-out infinite;
+}
+
+.jr-sonar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jr-sonar 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
 
 @keyframes radar-sweep {
@@ -546,6 +654,43 @@ html.dark textarea {
   }
 }
 
+@keyframes jr-sonar {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes jr-beam-slide {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes jr-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -556,7 +701,8 @@ html.dark textarea {
   }
   .radar-sweep,
   .radar-sweep-hud,
-  .jr-blip {
+  .jr-blip,
+  .jr-sonar-ring {
     animation: none;
   }
 }
