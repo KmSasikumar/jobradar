@@ -4119,10 +4119,10 @@ export default function App() {
                   <span className="font-display block font-bold leading-tight">Walk-ins near me</span>
                   <span className="jr-chip jr-chip-ok !py-0 !text-[10px]">Live</span>
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-stone-500">
+                <span className="mt-0.5 block text-xs leading-snug text-stone-500">
                   {sortedWalkins.length === 0
-                    ? 'In-person drives near Bengaluru · none right now'
-                    : `In-person drives near Bengaluru · ${sortedWalkins.length} live`}
+                    ? 'No drives near Bengaluru right now'
+                    : `${sortedWalkins.length} ${sortedWalkins.length === 1 ? 'drive' : 'drives'} near Bengaluru`}
                 </span>
               </span>
               <span className="jr-mono shrink-0 text-[26px] font-bold leading-none">
