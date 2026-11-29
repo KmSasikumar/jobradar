@@ -7,6 +7,7 @@
     "setup": "npm install && npm --prefix server install && npm --prefix client install",
     "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm run build && node server/scripts/test-tracker-store.js && node server/scripts/test-data-trust.js && node server/scripts/test-walkins.js && node server/scripts/test-company-scan.js && node server/scripts/test-api-edge-cases.js",
     "start": "npm --prefix server run start"
   },
   "devDependencies": {

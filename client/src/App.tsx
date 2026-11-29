@@ -1391,9 +1391,19 @@ export default function App() {
       return !until || until >= todayStr;
     };
     const curated = walkins.filter(upcoming);
-    const curatedKeys = new Set(curated.map((w) => `${w.company.trim().toLowerCase()}|${w.date}`));
+    const resultKey = (w: Walkin) =>
+      [
+        w.company,
+        w.role,
+        w.city,
+        w.date,
+        w.source || '',
+      ]
+        .map((part) => part.trim().toLowerCase())
+        .join('|');
+    const curatedKeys = new Set(curated.map(resultKey));
     const live = liveWalkins.filter(
-      (w) => upcoming(w) && !curatedKeys.has(`${w.company.trim().toLowerCase()}|${w.date}`)
+      (w) => upcoming(w) && !curatedKeys.has(resultKey(w))
     );
     const merged = [...curated, ...live];
     const home = (walkinCity || 'Bengaluru').trim().toLowerCase();

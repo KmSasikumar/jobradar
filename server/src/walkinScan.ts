@@ -54,12 +54,14 @@ export function getWalkinScanJob(id: string): WalkinScanJob | undefined {
 // don't re-hammer all 11 RSS feeds.
 export function findRecentWalkinJob(
   userId: string,
+  city?: string,
   maxAgeMs = 15000
 ): WalkinScanJob | undefined {
   pruneWalkinJobs();
   const now = Date.now();
   for (const j of walkinJobs.values()) {
     if (j.userId !== userId) continue;
+    if (city && j.city.trim().toLowerCase() !== city.trim().toLowerCase()) continue;
     if (j.status === 'running') return j;
     if (j.finishedAt && now - j.finishedAt <= maxAgeMs) return j;
   }

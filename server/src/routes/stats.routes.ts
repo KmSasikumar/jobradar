@@ -16,7 +16,7 @@ import {
   JobApplication,
 } from '../types';
 import { findUserById } from '../userStore';
-import { loadTracker, saveTracker } from '../trackerStore';
+import { loadTracker, saveTracker, withTrackerMutationLock } from '../trackerStore';
 import { AuthedRequest, claimForRequest } from '../middleware/auth';
 import {
   getDaysSince,
@@ -200,7 +200,6 @@ router.get('/stats/summary', async (req: AuthedRequest, res: Response) => {
 
 router.post('/import', async (req: AuthedRequest, res: Response) => {
   const userId = req.userId as string;
-  const db = await loadTracker(userId);
   const body = req.body;
 
   const incomingApps: any[] = Array.isArray(body)
@@ -230,18 +229,34 @@ router.post('/import', async (req: AuthedRequest, res: Response) => {
     return;
   }
 
+  await withTrackerMutationLock(userId, async () => {
+  const db = await loadTracker(userId);
+
   const existingAppKeys = new Set(
     db.applications
       .filter((a) => a.userId === userId)
       .map((a) => getApplicationDuplicateKey(a))
   );
+  const existingAppIds = new Map(
+    db.applications
+      .filter((a) => a.userId === userId)
+      .map((a) => [getApplicationDuplicateKey(a), a.id])
+  );
   let applicationsAdded = 0;
   let applicationsSkippedDuplicates = 0;
+  const importedApplicationIds = new Map<string, string>();
 
   incomingApps.forEach((rawApp, i) => {
     if (!rawApp || typeof rawApp !== 'object') return;
-    const norm = normalizeApplication({ ...rawApp, userId }, i);
+    const { id: _id, userId: _userId, ...input } = rawApp;
+    const norm = normalizeApplication({ ...input, userId }, i);
     const key = getApplicationDuplicateKey(norm);
+    if (rawApp.id) {
+      importedApplicationIds.set(
+        String(rawApp.id),
+        existingAppIds.get(key) || norm.id
+      );
+    }
     if (existingAppKeys.has(key)) {
       applicationsSkippedDuplicates += 1;
     } else {
@@ -261,7 +276,8 @@ router.post('/import', async (req: AuthedRequest, res: Response) => {
 
   incomingReferrals.forEach((rawRef, i) => {
     if (!rawRef || typeof rawRef !== 'object') return;
-    const norm = normalizeReferral({ ...rawRef, userId }, i);
+    const { id: _id, userId: _userId, ...input } = rawRef;
+    const norm = normalizeReferral({ ...input, userId }, i);
     const key = getReferralDuplicateKey(norm);
     if (existingRefKeys.has(key)) {
       referralsSkippedDuplicates += 1;
@@ -282,7 +298,22 @@ router.post('/import', async (req: AuthedRequest, res: Response) => {
 
   incomingAssessments.forEach((rawAsmt, i) => {
     if (!rawAsmt || typeof rawAsmt !== 'object') return;
-    const norm = normalizeAssessment({ ...rawAsmt, userId }, i);
+    const {
+      id: _id,
+      userId: _userId,
+      applicationId: sourceApplicationId,
+      ...input
+    } = rawAsmt;
+    const mappedApplicationId = sourceApplicationId
+      ? importedApplicationIds.get(String(sourceApplicationId)) ||
+        (db.applications.some((a) => a.id === sourceApplicationId)
+          ? String(sourceApplicationId)
+          : undefined)
+      : undefined;
+    const norm = normalizeAssessment(
+      { ...input, applicationId: mappedApplicationId, userId },
+      i
+    );
     const key = getAssessmentDuplicateKey(norm);
     if (existingAsmtKeys.has(key)) {
       assessmentsSkippedDuplicates += 1;
@@ -310,6 +341,7 @@ router.post('/import', async (req: AuthedRequest, res: Response) => {
     applications: db.applications.filter((a) => a.userId === userId),
     referrals: db.referrals.filter((r) => r.userId === userId),
     assessments: db.assessments.filter((s) => s.userId === userId),
+  });
   });
 });
 

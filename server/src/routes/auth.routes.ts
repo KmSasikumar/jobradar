@@ -45,7 +45,12 @@ router.post('/signup', async (req: Request, res: Response) => {
       passwordHash,
       createdAt: Date.now(),
     };
-    await createUser(user);
+    if (!(await createUser(user))) {
+      res
+        .status(409)
+        .json({ error: 'An account with this email already exists' });
+      return;
+    }
     const claimedLegacy = await claimLegacyRecordsIfOwner(user);
     res.status(201).json({
       token: signToken(user),

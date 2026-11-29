@@ -40,7 +40,7 @@ router.post('/scan', async (req: AuthedRequest, res: Response) => {
   }
 
   if (!force) {
-    const existing = findRecentWalkinJob(userId);
+    const existing = findRecentWalkinJob(userId, cityName || 'Bengaluru');
     if (existing) {
       res.json({
         jobId: existing.id,

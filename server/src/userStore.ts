@@ -112,17 +112,32 @@ export async function findUserById(id: string): Promise<User | undefined> {
   return rows.length ? rowToUser(rows[0]) : undefined;
 }
 
-export async function createUser(user: User): Promise<void> {
+let jsonUserMutationTail = Promise.resolve();
+
+export async function createUser(user: User): Promise<boolean> {
   const p = getPool();
   if (!p) {
-    const db = readDb();
-    db.users.push(user);
-    writeDb(db);
-    return;
+    const previous = jsonUserMutationTail;
+    let release!: () => void;
+    jsonUserMutationTail = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await previous;
+    try {
+      const db = readDb();
+      if (db.users.some((existing) => existing.email === user.email)) {
+        return false;
+      }
+      db.users.push(user);
+      writeDb(db);
+      return true;
+    } finally {
+      release();
+    }
   }
   await ensureUsersTable();
-  await p.query(
-    'INSERT INTO users (id, name, email, headline, "passwordHash", "createdAt") VALUES ($1, $2, $3, $4, $5, $6)',
+  const result = await p.query(
+    'INSERT INTO users (id, name, email, headline, "passwordHash", "createdAt") VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (email) DO NOTHING RETURNING id',
     [
       user.id,
       user.name,
@@ -132,4 +147,5 @@ export async function createUser(user: User): Promise<void> {
       user.createdAt,
     ]
   );
+  return result.rowCount === 1;
 }

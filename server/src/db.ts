@@ -106,11 +106,12 @@ export function deriveApplicationId(raw: {
   role?: string;
   dateApplied?: string;
   date?: string;
+  userId?: string | null;
 }): string {
   const date = String(raw.dateApplied || raw.date || '').trim();
   return stableId(
     'app',
-    `${normPart(raw.company || '')}||${normPart(raw.role || '')}||${date}`
+    `${normPart(raw.userId || '')}||${normPart(raw.company || '')}||${normPart(raw.role || '')}||${date}`
   );
 }
 
@@ -118,10 +119,11 @@ export function deriveReferralId(raw: {
   name?: string;
   company?: string;
   role?: string;
+  userId?: string | null;
 }): string {
   return stableId(
     'ref',
-    `${normPart(raw.name || '')}||${normPart(raw.company || '')}||${normPart(raw.role || '')}`
+    `${normPart(raw.userId || '')}||${normPart(raw.name || '')}||${normPart(raw.company || '')}||${normPart(raw.role || '')}`
   );
 }
 
@@ -129,10 +131,11 @@ export function deriveAssessmentId(raw: {
   title?: string;
   company?: string;
   deadline?: string;
+  userId?: string | null;
 }): string {
   return stableId(
     'asmt',
-    `${normPart(raw.title || '')}||${normPart(raw.company || '')}||${String(raw.deadline || '').trim()}`
+    `${normPart(raw.userId || '')}||${normPart(raw.title || '')}||${normPart(raw.company || '')}||${String(raw.deadline || '').trim()}`
   );
 }
 
@@ -231,8 +234,8 @@ export function normalizeApplication(
   // 'minor' (owner rule, 20 Nov 2026); everything else is 'normal'.
   const rawPriority = String(raw.priority || '').trim().toLowerCase();
   const priority: 'high' | 'normal' | 'minor' =
-    rawPriority === 'minor' || rawPriority === 'high'
-      ? (rawPriority as 'high' | 'minor')
+    rawPriority === 'minor' || rawPriority === 'normal' || rawPriority === 'high'
+      ? (rawPriority as 'high' | 'normal' | 'minor')
       : platform === 'Internshala'
         ? 'minor'
         : 'normal';

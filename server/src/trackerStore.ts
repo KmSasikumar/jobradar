@@ -333,15 +333,63 @@ function emptyDb(): DatabaseSchema {
   return { users: [], applications: [], referrals: [], assessments: [] };
 }
 
+// Route handlers use a read-modify-write cycle. Serialise those cycles per
+// account so two browser tabs cannot both read the same snapshot and have the
+// later save silently erase the earlier one.
+const mutationTails = new Map<string, Promise<void>>();
+
+export async function withTrackerMutationLock<T>(
+  userId: string,
+  operation: () => Promise<T>
+): Promise<T> {
+  const previous = mutationTails.get(userId);
+  let release!: () => void;
+  const current = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  mutationTails.set(userId, current);
+
+  if (previous) await previous;
+  const p = pool();
+  let lockClient: PoolClient | null = null;
+  try {
+    if (p) {
+      lockClient = await p.connect();
+      await lockClient.query(
+        'SELECT pg_advisory_lock(hashtext($1))',
+        [`jobradar-tracker:${userId}`]
+      );
+    }
+    return await operation();
+  } finally {
+    if (lockClient) {
+      try {
+        await lockClient.query(
+          'SELECT pg_advisory_unlock(hashtext($1))',
+          [`jobradar-tracker:${userId}`]
+        );
+      } finally {
+        lockClient.release();
+      }
+    }
+    release();
+    if (mutationTails.get(userId) === current) mutationTails.delete(userId);
+  }
+}
+
 export async function loadTracker(userId: string): Promise<DatabaseSchema> {
   const p = pool();
   if (!p) {
     const db = readDb();
+    const applications = db.applications.filter((a) => a.userId === userId);
     return {
       users: db.users,
-      applications: db.applications.filter((a) => a.userId === userId),
+      applications,
       referrals: db.referrals.filter((r) => r.userId === userId),
-      assessments: db.assessments.filter((s) => s.userId === userId),
+      assessments: resolveAssessmentLinks(
+        db.assessments.filter((s) => s.userId === userId),
+        applications
+      ),
     };
   }
   await ensureTrackerTables();

@@ -123,23 +123,51 @@ export function cityFromText(text: string): string {
 
 export function parseExplicitDate(text: string, todayStr?: string): string | null {
   if (!text) return null;
-  const rangeDayFirst = text.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/)
-    || text.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/);
-  const rangeMonthFirst = text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?,?\s+(\d{4})/)
-    || text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);
+  const toIso = (year: number, month: number, day: number): string | null => {
+    const value = new Date(Date.UTC(year, month, day));
+    if (
+      value.getUTCFullYear() !== year ||
+      value.getUTCMonth() !== month ||
+      value.getUTCDate() !== day
+    ) return null;
+    return value.toISOString().slice(0, 10);
+  };
+
+  // For a range, return its final day. That date is used as validUntil, so a
+  // three-day drive remains visible for all three days.
+  const rangeDayFirst = text.match(
+    /(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/
+  );
+  const singleDayFirst = text.match(
+    /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/
+  );
+  const rangeMonthFirst = text.match(
+    /([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/
+  );
+  const singleMonthFirst = text.match(
+    /([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/
+  );
   let y = 0, m = -1, d = 0;
   if (rangeDayFirst) {
-    m = MONTHS[rangeDayFirst[2].toLowerCase()] ?? -1;
-    d = parseInt(rangeDayFirst[1], 10);
-    y = parseInt(rangeDayFirst[3], 10);
+    m = MONTHS[rangeDayFirst[3].toLowerCase()] ?? -1;
+    d = parseInt(rangeDayFirst[2], 10);
+    y = parseInt(rangeDayFirst[4], 10);
   } else if (rangeMonthFirst) {
     m = MONTHS[rangeMonthFirst[1].toLowerCase()] ?? -1;
-    d = parseInt(rangeMonthFirst[2], 10);
-    y = parseInt(rangeMonthFirst[3], 10);
+    d = parseInt(rangeMonthFirst[3], 10);
+    y = parseInt(rangeMonthFirst[4], 10);
+  } else if (singleDayFirst) {
+    m = MONTHS[singleDayFirst[2].toLowerCase()] ?? -1;
+    d = parseInt(singleDayFirst[1], 10);
+    y = parseInt(singleDayFirst[3], 10);
+  } else if (singleMonthFirst) {
+    m = MONTHS[singleMonthFirst[1].toLowerCase()] ?? -1;
+    d = parseInt(singleMonthFirst[2], 10);
+    y = parseInt(singleMonthFirst[3], 10);
   }
   if (m >= 0 && d > 0 && y > 0) {
-    const dt = new Date(Date.UTC(y, m, d));
-    if (!isNaN(dt.getTime())) return dt.toISOString().slice(0, 10);
+    const explicit = toIso(y, m, d);
+    if (explicit) return explicit;
   }
   // Year-less dates are the common shape in feed titles ("Walk-In Drive
   // 2026: Software Engineer – Trainee | 29th Nov"). Default to the current
@@ -147,25 +175,46 @@ export function parseExplicitDate(text: string, todayStr?: string): string | nul
   // next year's drive (a December post about a January drive).
   const today = todayStr || getISTDateString(0);
   const thisYear = parseInt(today.slice(0, 4), 10);
-  const rangeDayFirstNoYear = text.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?\s+([A-Za-z]+)(?!\s*\d)/)
-    || text.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)(?!\s*\d)/);
-  const rangeMonthFirstNoYear = text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*\d{1,2}(?:st|nd|rd|th)?(?!\d)/)
-    || text.match(/([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d)/);
+  const rangeDayFirstNoYear = text.match(
+    /(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)(?!\s*\d)/
+  );
+  const singleDayFirstNoYear = text.match(
+    /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)(?!\s*\d)/
+  );
+  const rangeMonthFirstNoYear = text.match(
+    /([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|to)\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)/
+  );
+  const singleMonthFirstNoYear = text.match(
+    /([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d)/
+  );
   let ny = 0, nm = -1, nd = 0;
   if (rangeDayFirstNoYear) {
-    nm = MONTHS[rangeDayFirstNoYear[2].toLowerCase()] ?? -1;
-    nd = parseInt(rangeDayFirstNoYear[1], 10);
+    nm = MONTHS[rangeDayFirstNoYear[3].toLowerCase()] ?? -1;
+    nd = parseInt(rangeDayFirstNoYear[2], 10);
     ny = thisYear;
   } else if (rangeMonthFirstNoYear) {
     nm = MONTHS[rangeMonthFirstNoYear[1].toLowerCase()] ?? -1;
-    nd = parseInt(rangeMonthFirstNoYear[2], 10);
+    nd = parseInt(rangeMonthFirstNoYear[3], 10);
+    ny = thisYear;
+  } else if (singleDayFirstNoYear) {
+    nm = MONTHS[singleDayFirstNoYear[2].toLowerCase()] ?? -1;
+    nd = parseInt(singleDayFirstNoYear[1], 10);
+    ny = thisYear;
+  } else if (singleMonthFirstNoYear) {
+    nm = MONTHS[singleMonthFirstNoYear[1].toLowerCase()] ?? -1;
+    nd = parseInt(singleMonthFirstNoYear[2], 10);
     ny = thisYear;
   }
   if (nm >= 0 && nd > 0 && ny > 0) {
-    let dt = new Date(Date.UTC(ny, nm, nd));
-    if (!isNaN(dt.getTime())) {
+    const iso = toIso(ny, nm, nd);
+    if (iso) {
+      let dt = new Date(iso + 'T00:00:00Z');
       const daysPast = Math.round((new Date(today + 'T00:00:00Z').getTime() - dt.getTime()) / 86400000);
-      if (daysPast > 30) dt = new Date(Date.UTC(ny + 1, nm, nd));
+      if (daysPast > 30) {
+        const nextYear = toIso(ny + 1, nm, nd);
+        if (!nextYear) return null;
+        dt = new Date(nextYear + 'T00:00:00Z');
+      }
       return dt.toISOString().slice(0, 10);
     }
   }
