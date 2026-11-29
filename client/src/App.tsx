@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   Search,
   Users,
-  Calendar,
   ExternalLink,
   Trash2,
   Edit3,
@@ -23,13 +22,18 @@ import {
   Navigation,
   Sun,
   Moon,
+  LayoutGrid,
+  Table2,
+  RotateCcw,
+  X,
 } from 'lucide-react';
 
 import { JobRadarMark } from './components/JobRadarMark';
 import { RadarHeroHud } from './components/RadarHeroHud';
+import { DiscoverySearchField } from './components/DiscoverySearchField';
 import { SchemaFieldTable } from './components/SchemaFieldTable';
 import { AuthView } from './components/AuthView';
-import { NearbyCompaniesTab } from './components/tabs/NearbyCompaniesTab';
+import { NearbyCompaniesTab, type QuickTrackPayload } from './components/tabs/NearbyCompaniesTab';
 import { WalkinsTab } from './components/tabs/WalkinsTab';
 import { ApplicationModal } from './components/modals/ApplicationModal';
 import { AssessmentModal } from './components/modals/AssessmentModal';
@@ -103,6 +107,19 @@ export default function App() {
   // Walk-ins near me: shared list from GET /api/walkins (not per-user).
   const [walkins, setWalkins] = useState<Walkin[]>([]);
   const [assessments, setAssessments] = useState<AssessmentItem[]>([]);
+  // Latest-list mirrors: handleQuickStatusChange is a plain per-render
+  // function, so a toast Undo closure can capture a stale `applications`
+  // array and its "already that status" guard silently no-ops the revert.
+  // The handler reads these refs instead, so Undo always sees the current
+  // status. (Fix 30 Nov 2026 — Undo was a no-op before this.)
+  const applicationsRef = useRef(applications);
+  const referralsRef = useRef(referrals);
+  const assessmentsRef = useRef(assessments);
+  useEffect(() => {
+    applicationsRef.current = applications;
+    referralsRef.current = referrals;
+    assessmentsRef.current = assessments;
+  });
   const [apiConnected, setApiConnected] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<{
     id: string;
@@ -283,6 +300,15 @@ export default function App() {
   const [lastImportReport, setLastImportReport] = useState<ImportReport | null>(null);
 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [toastUndo, setToastUndo] = useState<{ label: string; onUndo: () => void } | null>(null);
+  const [appViewMode, setAppViewMode] = useState<'cards' | 'table'>(() => {
+    try {
+      return localStorage.getItem('jobradar_app_view') === 'table' ? 'table' : 'cards';
+    } catch {
+      return 'cards';
+    }
+  });
+  const [fabOpen, setFabOpen] = useState<boolean>(false);
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
@@ -306,9 +332,18 @@ export default function App() {
     setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
   }, []);
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string, undo?: { label: string; onUndo: () => void }) => {
     setToastMsg(msg);
+    setToastUndo(undo ?? null);
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('jobradar_app_view', appViewMode);
+    } catch {
+      /* ignore */
+    }
+  }, [appViewMode]);
 
   // Authenticated API calls: attach the session token; a 401 ends the session.
   // Every call carries an AbortController timeout (default 15s) — a hung
@@ -369,7 +404,10 @@ export default function App() {
 
   useEffect(() => {
     if (!toastMsg) return;
-    const t = setTimeout(() => setToastMsg(null), 4500);
+    const t = setTimeout(() => {
+      setToastMsg(null);
+      setToastUndo(null);
+    }, 5200);
     return () => clearTimeout(t);
   }, [toastMsg]);
 
@@ -1151,8 +1189,37 @@ export default function App() {
     [apiFetch]
   );
 
+  type ScanLocation = { city: string; lat?: number; lng?: number; fallback?: boolean };
+  const locationRequest = useRef<Promise<ScanLocation> | null>(null);
+  const [scanLocation, setScanLocation] = useState<ScanLocation | null>(null);
+  const nearbySequence = useRef(0);
+  const resolveScanLocation = useCallback(() => {
+    if (!locationRequest.current) {
+      locationRequest.current = (async (): Promise<ScanLocation> => {
+        try {
+          if (!navigator.geolocation) throw new Error('Location unavailable');
+          const pos = await new Promise<GeolocationPosition>((resolve, reject) =>
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 6500, maximumAge: 60000 })
+          );
+          const { latitude: lat, longitude: lng } = pos.coords;
+          const response = await apiFetch(`${API_BASE}/companies/directory?lat=${lat}&lng=${lng}`);
+          if (response.ok) {
+            const directory = await response.json();
+            const city = directory.city || directory.resolvedCity;
+            if (city) return { city, lat, lng };
+          }
+        } catch {
+          // Device location or reverse geocoding is unavailable.
+        }
+        return { city: 'Bengaluru', fallback: true };
+      })();
+    }
+    return locationRequest.current;
+  }, [apiFetch]);
+
   const runWalkinsScan = useCallback(
-    async (lat?: number, lng?: number, force = false, seqOverride?: number) => {
+    async (lat?: number, lng?: number, force = false, seqOverride?: number, city?: string) => {
+      if (seqOverride !== undefined && seqOverride !== walkinsRefreshSeq.current) return;
       if (walkinPollRef.current) {
         window.clearTimeout(walkinPollRef.current);
         walkinPollRef.current = null;
@@ -1163,7 +1230,7 @@ export default function App() {
       setWalkinsRefreshError('');
       setWalkinScanStatus('scanning');
       try {
-        const body: Record<string, any> = { force };
+        const body: Record<string, any> = { force, city };
         if (lat != null && lng != null) {
           body.lat = lat;
           body.lng = lng;
@@ -1204,18 +1271,14 @@ export default function App() {
       setWalkinsRefreshing(true);
       setWalkinsRefreshError('');
       setWalkinScanStatus('locating');
-      if (typeof navigator === 'undefined' || !navigator.geolocation) {
-        runWalkinsScan(undefined, undefined, force, seq);
-        return;
-      }
-      // enableHighAccuracy: false resolves fast via cell towers / Wi-Fi on mobile data
-      navigator.geolocation.getCurrentPosition(
-        (pos) => runWalkinsScan(pos.coords.latitude, pos.coords.longitude, force, seq),
-        () => runWalkinsScan(undefined, undefined, force, seq),
-        { timeout: 6000, maximumAge: 120000, enableHighAccuracy: false }
-      );
+      resolveScanLocation().then(location => {
+        if (seq !== walkinsRefreshSeq.current) return;
+        setScanLocation(location);
+        setWalkinCity(location.city);
+        runWalkinsScan(location.lat, location.lng, force, seq, location.city);
+      });
     },
-    [runWalkinsScan]
+    [runWalkinsScan, resolveScanLocation]
   );
 
   // ==================== COMPANIES NEAR ME: live per-city scan ====================
@@ -1224,11 +1287,12 @@ export default function App() {
   // as they come back. Nothing is cached on the client: opening the section or
   // reloading the page runs it again.
   const pollNearbyJob = useCallback(
-    async (jobId: string) => {
+    async (jobId: string, seq: number) => {
       try {
         const r = await apiFetch(`${API_BASE}/companies/scan/${jobId}`);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const d: NearbyScanJob = await r.json();
+        if (seq !== nearbySequence.current) return;
         setNearbyJob(d);
         if (d.status === 'done') {
           setNearbyStatus('done');
@@ -1236,9 +1300,10 @@ export default function App() {
           return;
         }
         nearbyPollRef.current = window.setTimeout(() => {
-          pollNearbyJob(jobId);
+          pollNearbyJob(jobId, seq);
         }, 900);
       } catch {
+        if (seq !== nearbySequence.current) return;
         setNearbyStatus('error');
         setNearbyError('Lost the scan — check your connection, then press Scan now.');
       }
@@ -1247,24 +1312,21 @@ export default function App() {
   );
 
   const runNearbyScan = useCallback(
-    async (lat?: number, lng?: number, city?: string) => {
+    async (location: ScanLocation, seq: number) => {
       if (nearbyPollRef.current) {
         window.clearTimeout(nearbyPollRef.current);
         nearbyPollRef.current = null;
       }
       setNearbyError('');
       setNearbyJob(null);
-      // No location permission? Use the saved Bengaluru stay.
-      const coords =
-        lat != null && lng != null ? { lat, lng } : { lat: 12.9506, lng: 77.702 };
+      setNearbyCity(location.city);
+      setNearbyDirectoryCount(0);
       setNearbyStatus('downloading');
       try {
-        // An explicit city skips geolocation and downloads that city's list.
-        const dirUrl = city
-          ? `${API_BASE}/companies/directory?city=${encodeURIComponent(city)}`
-          : `${API_BASE}/companies/directory?lat=${coords.lat}&lng=${coords.lng}`;
+        const dirUrl = `${API_BASE}/companies/directory?city=${encodeURIComponent(location.city)}`;
         const dr = await apiFetch(dirUrl);
         const dd = await dr.json();
+        if (seq !== nearbySequence.current) return;
         if (Array.isArray(dd?.available)) setNearbyCities(dd.available);
         if (!dr.ok) throw new Error(dd?.error || 'Company list download failed');
         if (!dd?.slug) {
@@ -1285,12 +1347,14 @@ export default function App() {
         const sr = await apiFetch(`${API_BASE}/companies/scan`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(city ? { city } : { lat: coords.lat, lng: coords.lng }),
+          body: JSON.stringify({ city: dd.city, lat: location.lat, lng: location.lng }),
         });
         const sd = await sr.json();
+        if (seq !== nearbySequence.current) return;
         if (!sr.ok) throw new Error(sd?.error || 'Scan could not start');
-        pollNearbyJob(sd.jobId);
+        pollNearbyJob(sd.jobId, seq);
       } catch (e: any) {
+        if (seq !== nearbySequence.current) return;
         setNearbyStatus('error');
         setNearbyError(e?.message || 'Nearby scan failed');
       }
@@ -1299,25 +1363,25 @@ export default function App() {
   );
 
   const scanNearby = useCallback(
-    (city?: string) => {
-      const target = city || nearbyPickedCity;
-      if (target) {
-        if (city) setNearbyPickedCity(city);
-        runNearbyScan(undefined, undefined, target);
-        return;
+    async (city?: string) => {
+      const seq = ++nearbySequence.current;
+      if (city !== undefined) {
+        const detecting = city === '' || city === 'detect';
+        setNearbyPickedCity(detecting ? '' : city);
+        locationRequest.current = detecting ? null : Promise.resolve({ city });
+        setWalkinCityFilter('ALL');
+        setLiveWalkins([]);
+        setWalkinJob(null);
+        refreshWalkins();
       }
+      setNearbyJob(null);
       setNearbyStatus('locating');
-      if (typeof navigator === 'undefined' || !navigator.geolocation) {
-        runNearbyScan();
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => runNearbyScan(pos.coords.latitude, pos.coords.longitude),
-        () => runNearbyScan(),
-        { timeout: 8000, maximumAge: 60000 }
-      );
+      const location = await resolveScanLocation();
+      if (seq !== nearbySequence.current) return;
+      setScanLocation(location);
+      runNearbyScan(location, seq);
     },
-    [runNearbyScan, nearbyPickedCity]
+    [refreshWalkins, resolveScanLocation, runNearbyScan]
   );
 
   // Connection state, so the UI can say whether the numbers are live.
@@ -1352,25 +1416,13 @@ export default function App() {
   // feed search automatically (cached on the server for 30 min, so repeat
   // opens are fast) — so the view shows every available drive across all
   // cities, not just the saved one. Reload forces a fresh fetch.
-  useEffect(() => {
-    if (!currentUser || !apiConnected) return;
-    if (activeTab === 'walkins' && online) {
-      if (walkinScanStatus === 'idle' || walkinScanStatus === 'error') {
-        refreshWalkins(false);
-      }
-    }
-  }, [currentUser, apiConnected, activeTab, online, walkinScanStatus, refreshWalkins]);
-
-  // Preload the live walk-in search once on sign-in so the dashboard
-  // "Walk-ins near me" tile shows the real drive count (not 0) before the
-  // Walk-ins view is ever opened. Server caches for 30 min, so this is cheap.
   const walkinsPreloaded = useRef(false);
   useEffect(() => {
-    if (apiConnected && currentUser && !walkinsPreloaded.current) {
+    if (online && apiConnected && currentUser && !walkinsPreloaded.current) {
       walkinsPreloaded.current = true;
       refreshWalkins(false);
     }
-  }, [apiConnected, currentUser, refreshWalkins]);
+  }, [online, apiConnected, currentUser, refreshWalkins]);
 
   // Walk-ins near me: Bengaluru first (he is in Bengaluru, Marathahalli),
   // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
@@ -1572,6 +1624,28 @@ export default function App() {
     setAppModalOpen(true);
   };
 
+  const openTrackApplicationModal = (payload: QuickTrackPayload) => {
+    setEditingAppId(null);
+    setAppForm({
+      company: payload.company,
+      role: payload.role,
+      location: payload.location || scanLocation?.city || 'Bengaluru',
+      workType: 'Hybrid',
+      platform: (payload.platform || 'Company site') as PlatformType,
+      status: 'Applied',
+      dateApplied: getLocalDateString(0),
+      salary: '',
+      link: payload.link || '',
+      notes: payload.notes || '',
+      prepNotes: '',
+      nextStepType: '',
+      nextStepDatetime: '',
+      nextStepLink: '',
+      nextStepDone: false,
+    });
+    setAppModalOpen(true);
+  };
+
   const openEditApplicationModal = (app: JobApplication) => {
     setEditingAppId(app.id);
     setAppForm({
@@ -1685,7 +1759,9 @@ export default function App() {
     appId: string,
     newStatus: ApplicationStatus
   ) => {
-    const target = applications.find((a) => a.id === appId);
+    // Read the latest lists via refs (see the mirror above): a toast Undo
+    // closure may hold this function from the pre-change render.
+    const target = applicationsRef.current.find((a) => a.id === appId);
     if (!target || target.status === newStatus) return;
 
     try {
@@ -1696,17 +1772,22 @@ export default function App() {
       });
       if (res.ok) {
         const updated = await res.json();
-        const next = applications.map((a) => (a.id === appId ? updated : a));
+        const next = applicationsRef.current.map((a) => (a.id === appId ? updated : a));
         setApplications(next);
-        syncCache(next, referrals, assessments);
-        showToast(`${target.company}: ${target.status} → ${newStatus}`);
+        syncCache(next, referralsRef.current, assessmentsRef.current);
+        const prevStatus = target.status;
+        showToast(`${target.company}: ${prevStatus} → ${newStatus}`, {
+          label: 'Undo',
+          onUndo: () => handleQuickStatusChange(appId, prevStatus),
+        });
         return;
       }
     } catch {
       // Offline fallback
     }
 
-    const next = applications.map((a) => {
+    const prevStatus = target.status;
+    const next = applicationsRef.current.map((a) => {
       if (a.id !== appId) return a;
       const steps = [...(a.completedSteps || [])];
       if (newStatus === 'Interview' && a.status === 'Assessment') {
@@ -1717,8 +1798,11 @@ export default function App() {
       return { ...a, status: newStatus, completedSteps: steps };
     });
     setApplications(next);
-    syncCache(next, referrals, assessments);
-    showToast(`${target.company}: ${target.status} → ${newStatus}`);
+    syncCache(next, referralsRef.current, assessmentsRef.current);
+    showToast(`${target.company}: ${prevStatus} → ${newStatus}`, {
+      label: 'Undo',
+      onUndo: () => handleQuickStatusChange(appId, prevStatus),
+    });
   };
 
   const handleDeleteApplication = async (appId: string) => {
@@ -2546,6 +2630,8 @@ export default function App() {
         authError={authError}
         setAuthError={setAuthError}
         authBusy={authBusy}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onSubmit={handleAuthSubmit}
       />
     );
@@ -2604,18 +2690,36 @@ export default function App() {
         <span className="text-xs text-stone-500">{stats.appliedThisWeek} applications</span>
       </div>
       <div className="flex items-stretch gap-1.5">
-        {weeklyBars.map((b) => (
-          <div key={b.date} className="flex-1 flex flex-col items-center gap-1">
-            <span className={`text-xs font-mono ${b.isToday ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.count}</span>
-            <div className="h-20 w-full flex items-end justify-center">
-              <div
-                className={`w-full max-w-[32px] rounded-t-lg transition-all duration-300 ${b.isToday ? 'bg-gradient-to-t from-emerald-500 to-cyan-400 shadow-[0_0_18px_rgba(16,185,129,0.45)]' : 'bg-gradient-to-t from-emerald-500/40 to-cyan-400/25 hover:from-emerald-500/65 hover:to-cyan-400/50'}`}
-                style={{ height: `${Math.max(4, Math.round((b.count / weeklyBarsMax) * 100))}%` }}
-              />
-            </div>
-            <span className={`text-[11px] uppercase tracking-wide ${b.isToday ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.label}</span>
-          </div>
-        ))}
+        {weeklyBars.map((b) => {
+          const isSelectedDay = filterDateFrom === b.date && filterDateTo === b.date;
+          return (
+            <button
+              key={b.date}
+              type="button"
+              title={`Filter applications from ${b.date} (${b.count})`}
+              onClick={() => {
+                if (isSelectedDay) {
+                  setFilterDateFrom('');
+                  setFilterDateTo('');
+                } else {
+                  setFilterDateFrom(b.date);
+                  setFilterDateTo(b.date);
+                  document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              className={`flex-1 flex flex-col items-center gap-1 rounded-xl py-1 transition-colors ${isSelectedDay ? 'bg-emerald-500/15 ring-1 ring-emerald-500/50' : 'hover:bg-stone-100/70'}`}
+            >
+              <span className={`text-xs font-mono ${b.isToday || isSelectedDay ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.count}</span>
+              <div className="h-20 w-full flex items-end justify-center px-1">
+                <div
+                  className={`w-full max-w-[32px] rounded-t-lg transition-all duration-300 ${b.isToday || isSelectedDay ? 'bg-gradient-to-t from-emerald-500 to-cyan-400 shadow-[0_0_18px_rgba(16,185,129,0.45)]' : 'bg-gradient-to-t from-emerald-500/40 to-cyan-400/25'}`}
+                  style={{ height: `${Math.max(6, Math.round((b.count / weeklyBarsMax) * 100))}%` }}
+                />
+              </div>
+              <span className={`text-[11px] uppercase tracking-wide ${b.isToday || isSelectedDay ? 'text-emerald-700 font-bold' : 'text-stone-500'}`}>{b.label}</span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
@@ -2652,6 +2756,59 @@ export default function App() {
     </section>
   );
 
+  const dateRangeFilter = (
+    <fieldset className="applied-date-range">
+      <legend>Date applied</legend>
+      <div className="applied-date-fields">
+        <label>
+          <span>From</span>
+          <input
+            type="date"
+            aria-label="Date applied from"
+            value={filterDateFrom}
+            onChange={(event) => setFilterDateFrom(event.target.value)}
+          />
+        </label>
+        <label>
+          <span>To</span>
+          <input
+            type="date"
+            aria-label="Date applied to"
+            value={filterDateTo}
+            onChange={(event) => setFilterDateTo(event.target.value)}
+          />
+        </label>
+      </div>
+    </fieldset>
+  );
+
+  const pipelineHero = (
+    <RadarHeroHud
+              activeLoops={dashboardStats.inAssessmentCount + dashboardStats.interviewsCount}
+              responseRate={dashboardStats.responseRate}
+              walkinsCount={sortedWalkins.filter(w => w.city?.trim().toLowerCase() === scanLocation?.city.toLowerCase()).length}
+              walkinsRefreshing={walkinsRefreshing}
+              homeCity={scanLocation?.city || 'Locating'}
+              nextUrgentLabel={(() => {
+                // Important task of the day: the soonest task due TODAY and
+                // not yet passed (e.g. today's IntelliBooks Final Round).
+                // Falls back to the soonest upcoming task, then the most overdue.
+                const today = unifiedDeadlines.filter(
+                  (d) => d.eval.isToday && !d.eval.isOverdue
+                );
+                const upcoming = unifiedDeadlines.filter((d) => !d.eval.isOverdue);
+                const pick = today[0] ?? upcoming[0] ?? unifiedDeadlines[0];
+                if (!pick) return undefined;
+                const name = pick.title.startsWith(pick.company)
+                  ? pick.title.split(' — ')[0]
+                  : `${pick.company} · ${pick.title.split(' — ')[0]}`;
+                return `${name} — ${pick.eval.readableDateTime}`;
+              })()}
+              onOpenWalkins={() => setActiveTab('walkins')}
+              onOpenNearby={() => setActiveTab('nearby')}
+            />
+  );
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
       {/* Data-load failure banner: when the live fetch fails (server down or
@@ -2676,12 +2833,10 @@ export default function App() {
       <div className="hidden md:block">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-8">
         {/* Top Command Header */}
-        <header className="jr-card mb-4 flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
+        <header className="jr-card jr-workspace-header mb-4 flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl jr-emblem shrink-0">
-                <JobRadarMark className="h-6 w-6 text-white" />
-              </div>
+              <JobRadarMark className="h-12 w-12 shrink-0" />
               <div className="min-w-0">
                 <p className="jr-eyebrow">JobRadar · Job hunt command center</p>
                 <h1 className="jr-wordmark mt-0.5">{currentUser.name}</h1>
@@ -2834,131 +2989,99 @@ export default function App() {
         {/* ==================== TAB 1: APPLICATIONS & DASHBOARD ==================== */}
         {activeTab === 'applications' && (
           <div>
-            <RadarHeroHud
-              activeLoops={dashboardStats.inAssessmentCount + dashboardStats.interviewsCount}
-              responseRate={dashboardStats.responseRate}
-              walkinsCount={sortedWalkins.length}
-              walkinsRefreshing={walkinsRefreshing}
-              homeCity={walkinCity || nearbyCity || 'Bengaluru'}
-              nextUrgentLabel={(() => {
-                // Important task of the day: the soonest task due TODAY and
-                // not yet passed (e.g. today's IntelliBooks Final Round).
-                // Falls back to the soonest upcoming task, then the most overdue.
-                const today = unifiedDeadlines.filter(
-                  (d) => d.eval.isToday && !d.eval.isOverdue
-                );
-                const upcoming = unifiedDeadlines.filter((d) => !d.eval.isOverdue);
-                const pick = today[0] ?? upcoming[0] ?? unifiedDeadlines[0];
-                if (!pick) return undefined;
-                const name = pick.title.startsWith(pick.company)
-                  ? pick.title.split(' — ')[0]
-                  : `${pick.company} · ${pick.title.split(' — ')[0]}`;
-                return `${name} — ${pick.eval.readableDateTime}`;
-              })()}
-              onOpenWalkins={() => setActiveTab('walkins')}
-              onOpenNearby={() => setActiveTab('nearby')}
-            />
+            {pipelineHero}
 
-            {/* Top 6 KPI Stats Cards */}
+            {/* Top 6 Interactive KPI Stats Cards (with weekly momentum deltas folded in) */}
             <section
               aria-label="Application Statistics"
               className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6"
             >
               {[
-                { label: 'Total', value: stats.total, note: 'applications tracked', dot: 'bg-stone-400' },
-                { label: 'This week', value: stats.appliedThisWeek, note: 'last 7 days', dot: 'bg-sky-500' },
-                { label: 'In assessment', value: stats.inAssessment, note: 'OA / coding / take-home', dot: 'bg-amber-500' },
-                { label: 'Interviews', value: stats.interviews, note: 'tech and HR rounds', dot: 'bg-violet-500' },
-                { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600' },
-                { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.respondedCount} of ${stats.total} responded · ${stats.movedPastApplied} progressed`, dot: 'bg-rose-500' },
+                {
+                  label: 'Total',
+                  value: stats.total,
+                  note: 'all tracked roles',
+                  dot: 'bg-stone-400',
+                  active: filterStatus === 'ALL' && !filterDateFrom && !filterDateTo,
+                  onClick: () => {
+                    setFilterStatus('ALL');
+                    setFilterDateFrom('');
+                    setFilterDateTo('');
+                    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  },
+                },
+                {
+                  label: 'This week',
+                  value: stats.appliedThisWeek,
+                  note: `vs ${stats.appliedLastWeek} last wk`,
+                  dot: 'bg-sky-500',
+                  active: filterDateFrom === getLocalDateString(6) && filterDateTo === getLocalDateString(0),
+                  onClick: () => {
+                    setFilterStatus('ALL');
+                    setFilterDateFrom(getLocalDateString(6));
+                    setFilterDateTo(getLocalDateString(0));
+                    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  },
+                },
+                {
+                  label: 'In assessment',
+                  value: stats.inAssessment,
+                  note: `${stats.assessmentsCompletedThisWeek} done this wk`,
+                  dot: 'bg-amber-500',
+                  active: filterStatus === 'Assessment',
+                  onClick: () => {
+                    setFilterStatus(filterStatus === 'Assessment' ? 'ALL' : 'Assessment');
+                    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  },
+                },
+                {
+                  label: 'Interviews',
+                  value: stats.interviews,
+                  note: `${stats.interviewsAttendedThisWeek} active this wk`,
+                  dot: 'bg-violet-500',
+                  active: filterStatus === 'Interview',
+                  onClick: () => {
+                    setFilterStatus(filterStatus === 'Interview' ? 'ALL' : 'Interview');
+                    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  },
+                },
+                {
+                  label: 'Offers',
+                  value: stats.offers,
+                  note: 'full-time IT',
+                  dot: 'bg-emerald-600',
+                  active: filterStatus === 'Offer',
+                  onClick: () => {
+                    setFilterStatus(filterStatus === 'Offer' ? 'ALL' : 'Offer');
+                    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  },
+                },
+                {
+                  label: 'Response rate',
+                  value: `${stats.responseRate}%`,
+                  note: `${stats.responseDelta >= 0 ? '+' : ''}${stats.responseDelta}% vs last wk · ${stats.respondedCount}/${stats.total}`,
+                  dot: 'bg-rose-500',
+                  active: false,
+                  onClick: () => {
+                    setFilterStatus('FOLLOWUP');
+                    document.getElementById('applications-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  },
+                },
               ].map((k) => (
-                <div key={k.label} className="jr-kpi">
+                <button
+                  key={k.label}
+                  type="button"
+                  onClick={k.onClick}
+                  className={`jr-kpi jr-kpi-interactive ${k.active ? 'jr-kpi-active' : ''}`}
+                >
                   <div className="jr-kpi-label">
                     <span className={`jr-dot ${k.dot}`} />
                     {k.label}
                   </div>
                   <div className="jr-kpi-num">{k.value}</div>
                   <div className="jr-kpi-note">{k.note}</div>
-                </div>
-              ))}            </section>
-
-            {/* Weekly Summary Card ("This Week") */}
-            <section
-              aria-label="This Week Summary"
-              className="jr-card mb-4 p-5"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="jr-chip jr-chip-ok">
-                    <span className="jr-dot bg-emerald-500" />
-                    This week
-                  </span>
-                  <h2 className="jr-h2">7-day momentum &amp; conversion</h2>
-                </div>
-                <span className="text-xs font-mono text-stone-500">
-                  {formatReadableDate(getLocalDateString(6))} –{' '}
-                  {formatReadableDate(getLocalDateString(0))}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
-                  <div className="text-xs font-semibold text-stone-500">
-                    Applications Added This Week
-                  </div>
-                  <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">
-                    {stats.appliedThisWeek}
-                  </div>
-                  <div className="text-xs text-stone-500 mt-0.5">
-                    vs {stats.appliedLastWeek} added last week
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
-                  <div className="text-xs font-semibold text-stone-500">
-                    Assessments Completed
-                  </div>
-                  <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">
-                    {stats.assessmentsCompletedThisWeek}
-                  </div>
-                  <div className="text-xs text-stone-500 mt-0.5">
-                    OAs &amp; take-homes finished this week
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
-                  <div className="text-xs font-semibold text-stone-500">
-                    Interviews Attended
-                  </div>
-                  <div className="text-2xl font-extrabold font-mono text-stone-900 mt-1">
-                    {stats.interviewsAttendedThisWeek}
-                  </div>
-                  <div className="text-xs text-stone-500 mt-0.5">
-                    Rounds attended or active this week
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-3">
-                  <div className="text-xs font-semibold text-stone-500">
-                    Response Rate Change vs Last Week
-                  </div>
-                  <div
-                    className={`text-2xl font-extrabold font-mono mt-1 ${
-                      stats.responseDelta > 0
-                        ? 'text-emerald-700'
-                        : stats.responseDelta < 0
-                        ? 'text-rose-700'
-                        : 'text-stone-600'
-                    }`}
-                  >
-                    {stats.responseDelta > 0 ? '+' : ''}
-                    {stats.responseDelta}%
-                  </div>
-                  <div className="text-xs text-stone-500 mt-0.5">
-                    Now {stats.responseRate}% vs {stats.lastWeekRate}% last week
-                  </div>
-                </div>
-              </div>
+                </button>
+              ))}
             </section>
 
             {/* Last seven days + Needs you (design reference) */}
@@ -3287,14 +3410,7 @@ export default function App() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 <div className="sm:col-span-2 relative flex items-center">
-                  <Search className="w-4 h-4 text-stone-500 absolute left-3 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search company, role, location, notes..."
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-emerald-800"
-                  />
+                  <DiscoverySearchField label="Search applications" placeholder="Search company, role, location, notes..." value={searchQuery} onChange={setSearchQuery} />
                 </div>
 
                 <select
@@ -3356,27 +3472,7 @@ export default function App() {
 
               {/* Date Range Filter Row + Quick Status Pills */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200/80 text-xs">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-stone-500 font-semibold flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5" />
-                    Date Applied Range:
-                  </span>
-                  <input
-                    type="date"
-                    aria-label="Date applied from"
-                    value={filterDateFrom}
-                    onChange={(e) => setFilterDateFrom(e.target.value)}
-                    className="px-2.5 py-1 rounded bg-stone-50 border border-stone-200 text-stone-800"
-                  />
-                  <span className="text-stone-400">to</span>
-                  <input
-                    type="date"
-                    aria-label="Date applied to"
-                    value={filterDateTo}
-                    onChange={(e) => setFilterDateTo(e.target.value)}
-                    className="px-2.5 py-1 rounded bg-stone-50 border border-stone-200 text-stone-800"
-                  />
-                </div>
+                {dateRangeFilter}
 
                 <div className="flex items-center gap-3 flex-wrap">
                   <span className="text-stone-500">
@@ -3421,6 +3517,38 @@ export default function App() {
                       Reset Filters
                     </button>
                   )}
+                  <div
+                    className="inline-flex items-center rounded-xl border border-stone-200 bg-stone-100 p-0.5"
+                    role="group"
+                    aria-label="Applications view mode"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setAppViewMode('cards')}
+                      aria-pressed={appViewMode === 'cards'}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                        appViewMode === 'cards'
+                          ? 'bg-emerald-700 text-white shadow-sm'
+                          : 'text-stone-600 hover:text-stone-900'
+                      }`}
+                    >
+                      <LayoutGrid className="w-3.5 h-3.5" />
+                      Cards
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAppViewMode('table')}
+                      aria-pressed={appViewMode === 'table'}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                        appViewMode === 'table'
+                          ? 'bg-emerald-700 text-white shadow-sm'
+                          : 'text-stone-600 hover:text-stone-900'
+                      }`}
+                    >
+                      <Table2 className="w-3.5 h-3.5" />
+                      Table
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -3496,12 +3624,141 @@ export default function App() {
                   Show all {hiddenApplicationsCount} <ChevronDown className="w-4 h-4" />
                 </button>
               </div>
+            ) : appViewMode === 'table' ? (
+              <div className="jr-table-wrap">
+                <table className="jr-table">
+                  <thead>
+                    <tr>
+                      <th>Company &amp; Role</th>
+                      <th>Status</th>
+                      <th>Platform</th>
+                      <th>Location</th>
+                      <th>Applied</th>
+                      <th>Next Step</th>
+                      <th className="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleApplications.map((app) => {
+                      const days = getDaysSince(app.dateApplied);
+                      const needsFollowUp = app.status === 'Applied' && days >= 7;
+                      const nextEval =
+                        app.nextStepType && app.nextStepDatetime
+                          ? evaluateDeadline(app.nextStepDatetime)
+                          : null;
+                      return (
+                        <tr key={app.id}>
+                          <td>
+                            <div className="flex items-center gap-2.5 min-w-[200px]">
+                              <span className="jr-company-mark !w-8 !h-8 !rounded-lg !text-[11px]" aria-hidden="true">
+                                {app.company.slice(0, 2).toUpperCase()}
+                              </span>
+                              <div className="min-w-0">
+                                <div className="font-bold text-stone-900 flex items-center gap-1.5 flex-wrap">
+                                  <span>{app.company}</span>
+                                  {needsFollowUp && (
+                                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
+                                      {days}d
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-xs text-stone-500 truncate max-w-[240px]">
+                                  {app.role}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <select
+                              aria-label={`Status for ${app.company}`}
+                              value={app.status}
+                              onChange={(e) =>
+                                handleQuickStatusChange(app.id, e.target.value as ApplicationStatus)
+                              }
+                              className={`px-2.5 py-1 rounded-full text-xs font-bold border cursor-pointer ${STATUS_CHIP[app.status]}`}
+                            >
+                              {ALL_STATUSES.map((st) => (
+                                <option key={st} value={st}>
+                                  {st}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td className="text-xs text-stone-600 whitespace-nowrap">
+                            {app.platform || app.source}
+                          </td>
+                          <td className="text-xs text-stone-600 whitespace-nowrap">
+                            {app.location}
+                            {app.workType ? ` · ${app.workType}` : ''}
+                          </td>
+                          <td className="text-xs font-mono text-stone-500 whitespace-nowrap">
+                            {formatReadableDate(app.dateApplied)}
+                          </td>
+                          <td className="text-xs whitespace-nowrap">
+                            {nextEval ? (
+                              <span
+                                title={nextEval.badgeTitle}
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border ${
+                                  nextEval.isOverdue
+                                    ? 'bg-rose-100 text-rose-700 border-rose-200'
+                                    : nextEval.isToday
+                                      ? 'bg-amber-100 text-amber-700 border-amber-200'
+                                      : 'bg-sky-100 text-sky-700 border-sky-200'
+                                }`}
+                              >
+                                {app.nextStepType} · {nextEval.badgeText}
+                              </span>
+                            ) : (
+                              <span className="text-stone-400">—</span>
+                            )}
+                          </td>
+                          <td className="text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-1.5">
+                              {(app.link || app.applicationLink) && (
+                                <a
+                                  href={app.link || app.applicationLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  title="Open posting"
+                                  className="jr-btn jr-btn-ghost jr-btn-sm !px-2"
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => openEditApplicationModal(app)}
+                                className="jr-btn jr-btn-ghost jr-btn-sm"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Delete ${app.company}`}
+                                onClick={() => handleDeleteApplication(app.id)}
+                                className="jr-btn jr-btn-danger jr-btn-sm !px-2"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             ) : (
               <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {visibleApplications.map((app) => {
                   const days = getDaysSince(app.dateApplied);
                   const needsFollowUp = app.status === 'Applied' && days >= 7;
                   const stageIdx = PIPELINE_STAGES.indexOf(app.status);
+                  const nextEval =
+                    app.nextStepType && app.nextStepDatetime
+                      ? evaluateDeadline(app.nextStepDatetime)
+                      : null;
                   const progressWidth =
                     app.status === 'Applied'
                       ? '25%'
@@ -3514,63 +3771,93 @@ export default function App() {
                   return (
                     <article
                       key={app.id}
-                      className={`rounded-2xl bg-white border p-5 flex flex-col justify-between gap-4 shadow-lg ${
-                        needsFollowUp ? 'border-amber-500/50' : 'border-stone-200'
+                      className={`jr-card jr-card-hover p-5 flex flex-col justify-between gap-4 ${
+                        needsFollowUp ? '!border-amber-500/50' : ''
                       }`}
                     >
                       <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-base font-bold text-stone-900 break-words">
-                                {app.company}
-                              </h3>
-                              {needsFollowUp && (
-                                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
-                                  Follow up ({days}d)
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-sm text-stone-600 mt-0.5">
-                              {app.role}
+                        <div className="flex items-start justify-between gap-2.5">
+                          <div className="flex items-start gap-3 min-w-0">
+                            <span className="jr-company-mark shrink-0" aria-hidden="true">
+                              {app.company.slice(0, 2).toUpperCase()}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <h3 className="font-display text-base font-bold text-stone-900 break-words leading-snug">
+                                  {app.company}
+                                </h3>
+                                {needsFollowUp && (
+                                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/40">
+                                    Follow up ({days}d)
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-sm text-stone-600 mt-0.5">
+                                {app.role}
+                              </div>
                             </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30 shrink-0">
-                            {app.status}
-                          </span>
-                          {app.priority === 'minor' && (
-                            <span title="Minor priority — Internshala source" className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-500 border border-stone-300 shrink-0">
-                              Minor
+                          <div className="flex flex-col items-end gap-1 shrink-0">
+                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${STATUS_CHIP[app.status]}`}>
+                              {app.status}
                             </span>
-                          )}
+                            {app.priority === 'minor' && (
+                              <span title="Minor priority — Internshala source" className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200 text-stone-500 border border-stone-300">
+                                Minor
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         <div className="flex flex-wrap gap-1.5 mt-3 text-xs text-stone-600">
-                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
+                          <span className="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200">
                             {app.location}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
+                          <span className="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200">
                             {app.workType ?? '—'}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
-                            Platform: {app.platform || app.source}
+                          <span className="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200">
+                            {app.platform || app.source}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-stone-200 border border-stone-300">
+                          <span className="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 font-mono">
                             {formatReadableDate(app.dateApplied)}
                           </span>
                           {app.salary && (
-                            <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 font-mono font-semibold">
+                            <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 font-mono font-semibold">
                               {app.salary}
                             </span>
                           )}
                         </div>
+
+                        {nextEval && (
+                          <div className="mt-3 flex items-center justify-between gap-2 text-xs text-stone-600 bg-sky-50/70 border border-sky-500/30 rounded-xl px-3 py-2">
+                            <span className="flex items-center gap-1.5 min-w-0 truncate">
+                              <Clock className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                              <span className="truncate">
+                                {app.nextStepType} · {nextEval.readableDateTime}
+                              </span>
+                            </span>
+                            <span
+                              title={nextEval.badgeTitle}
+                              className={`shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                nextEval.isOverdue
+                                  ? 'bg-rose-100 text-rose-700'
+                                  : nextEval.isToday
+                                    ? 'bg-amber-100 text-amber-700'
+                                    : 'bg-sky-100 text-sky-700'
+                              }`}
+                            >
+                              {nextEval.badgeText}
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       {/* 1-Click Pipeline Switcher */}
                       <div className="bg-stone-50/80 border border-stone-200 rounded-xl p-3 space-y-2">
                         <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-emerald-800 rounded-full transition-all"
+                            className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all"
                             style={{ width: progressWidth }}
                           />
                         </div>
@@ -3580,11 +3867,11 @@ export default function App() {
                               key={st}
                               type="button"
                               onClick={() => handleQuickStatusChange(app.id, st)}
-                              className={`py-1 px-1 rounded text-[11px] font-semibold truncate border ${
+                              className={`py-1.5 px-1 rounded-lg text-[11px] font-semibold truncate border transition-colors ${
                                 app.status === st
-                                  ? 'bg-emerald-800/30 text-emerald-900 border-emerald-700'
+                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                                   : stageIdx > idx
-                                  ? 'bg-emerald-800/10 text-stone-600 border-emerald-800/20'
+                                  ? 'bg-emerald-500/15 text-emerald-700 border-emerald-500/25'
                                   : 'bg-white text-stone-500 border-transparent hover:bg-stone-200'
                               }`}
                             >
@@ -3592,14 +3879,14 @@ export default function App() {
                             </button>
                           ))}
                         </div>
-                        <div className="grid grid-cols-2 gap-1.5 pt-1">
+                        <div className="grid grid-cols-2 gap-1.5 pt-0.5">
                           {(['Rejected', 'Withdrawn'] as ApplicationStatus[]).map(
                             (term) => (
                               <button
                                 key={term}
                                 type="button"
                                 onClick={() => handleQuickStatusChange(app.id, term)}
-                                className={`py-1 rounded text-[11px] font-semibold border ${
+                                className={`py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                                   app.status === term
                                     ? 'bg-rose-600/20 text-rose-700 border-rose-600/40'
                                     : 'border-dashed border-stone-200 text-stone-500 hover:text-stone-800'
@@ -3613,12 +3900,12 @@ export default function App() {
                       </div>
 
                       {app.notes && (
-                        <p className="text-xs text-stone-600 bg-stone-50/60 border-l-2 border-emerald-800 pl-2.5 py-1.5 line-clamp-2">
+                        <p className="text-xs text-stone-600 bg-stone-50/60 border-l-2 border-emerald-600 pl-2.5 py-1.5 line-clamp-2 rounded-r-lg">
                           {app.notes}
                         </p>
                       )}
 
-                      <div className="flex items-center justify-between pt-2 border-t border-stone-200 text-xs">
+                      <div className="flex items-center justify-between pt-2.5 border-t border-stone-200 text-xs">
                         {app.link || app.applicationLink ? (
                           <a
                             href={app.link || app.applicationLink}
@@ -3636,15 +3923,16 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => openEditApplicationModal(app)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold"
+                            className="jr-btn jr-btn-ghost jr-btn-sm"
                           >
                             <Edit3 className="w-3 h-3" />
                             Edit / Prep
                           </button>
                           <button
                             type="button"
+                            aria-label={`Delete ${app.company}`}
                             onClick={() => handleDeleteApplication(app.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-rose-600/15 hover:bg-rose-600/25 text-rose-700 font-semibold"
+                            className="jr-btn jr-btn-danger jr-btn-sm !px-2"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -3674,15 +3962,8 @@ export default function App() {
           <div className="space-y-5">
             <div className="jr-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 flex-1">
-                <div className="relative flex-1 min-w-[220px]">
-                  <Search className="w-4 h-4 text-stone-500 absolute left-3 top-2.5 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={referralSearch}
-                    onChange={(e) => setReferralSearch(e.target.value)}
-                    placeholder="Search contact name, company, role..."
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-                  />
+                <div className="relative flex-1 min-w-0">
+                  <DiscoverySearchField label="Search referral contacts" placeholder="Search contact name, company, role..." value={referralSearch} onChange={setReferralSearch} />
                 </div>
                 <select
                   aria-label="Filter referrals by stage"
@@ -3791,9 +4072,13 @@ export default function App() {
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
+                          <div className="flex items-start gap-2.5 min-w-0">
+                            <span className="jr-company-mark !w-9 !h-9 !text-xs shrink-0" aria-hidden="true">
+                              {(ref.company || ref.name).slice(0, 2).toUpperCase()}
+                            </span>
+                            <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-base font-bold text-stone-900 break-words">
+                              <h3 className="font-display text-base font-bold text-stone-900 break-words">
                                 {ref.name}
                               </h3>
                               {nudge && (
@@ -3804,11 +4089,12 @@ export default function App() {
                               )}
                             </div>
                             <div className="text-sm text-stone-600 mt-0.5">
-                              <strong className="text-emerald-900">{ref.company}</strong>{' '}
+                              <strong className="text-emerald-700">{ref.company}</strong>{' '}
                               · {ref.role}
                             </div>
+                            </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800/15 text-emerald-700 border border-emerald-800/30 shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 shrink-0">
                             {stage}
                           </span>
                         </div>
@@ -4056,9 +4342,7 @@ export default function App() {
       >        {/* Sticky slim top header */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-2xl jr-emblem flex items-center justify-center shrink-0">
-              <JobRadarMark className="w-5 h-5 text-white" />
-            </div>
+            <JobRadarMark className="h-10 w-10 shrink-0" />
             <div className="min-w-0">
               <div className="font-display text-[17px] font-bold text-slate-900 leading-tight truncate">JobRadar</div>
               <div className="text-[11px] text-slate-500 leading-tight truncate">{currentUser.name}</div>
@@ -4109,86 +4393,33 @@ export default function App() {
         {/* ==================== MOBILE TAB: APPLICATIONS ==================== */}
         {activeTab === 'applications' && (
           <main className="px-4 pt-4 space-y-4">
-            <div className="text-xs font-medium text-slate-500">
-              {new Date(nowTick).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {formatTime12Hour(nowTick)}
-            </div>
+            {pipelineHero}
 
-            {/* Walk-ins near me — main feature: tap to see walk-in drives near Bengaluru */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('walkins')}
-              className="jr-card relative flex w-full items-center gap-3 overflow-hidden p-4 text-left"
-            >
-              <span className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-emerald-500 via-teal-400 to-cyan-500" />
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl jr-emblem text-white">
-                <MapPin className="w-5 h-5" />
-                <span className="jr-blip absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-slate-900" />
-              </span>
-              <span className="min-w-0 flex-1 text-left">
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="font-display block font-bold leading-tight">Walk-ins near me</span>
-                  <span className="jr-chip jr-chip-ok !py-0 !text-[10px]">Live</span>
-                </span>
-                <span className="mt-0.5 block text-xs leading-snug text-stone-500">
-                  {sortedWalkins.length === 0
-                    ? 'No drives near Bengaluru right now'
-                    : `${sortedWalkins.length} ${sortedWalkins.length === 1 ? 'drive' : 'drives'} near Bengaluru`}
-                </span>
-              </span>
-              <span className="jr-mono shrink-0 text-[26px] font-bold leading-none">
-                {walkinsRefreshing && sortedWalkins.length === 0 ? '…' : sortedWalkins.length}
-              </span>
-            </button>
-
-            {/* Stats — compact 2-column grid */}
+            {/* Stats — compact 2-column interactive grid (weekly momentum folded in) */}
             <section aria-label="Application statistics">
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { label: 'Total', value: stats.total, note: 'applications', dot: 'bg-stone-400' },
-                  { label: 'This week', value: stats.appliedThisWeek, note: 'last 7 days', dot: 'bg-sky-500' },
-                  { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600' },
-                  { label: 'Interviews', value: stats.interviews, note: 'tech and HR', dot: 'bg-violet-500' },
-                  { label: 'In assessment', value: stats.inAssessment, note: 'OA / take-home', dot: 'bg-amber-500' },
-                  { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.respondedCount} of ${stats.total} responded · ${stats.movedPastApplied} progressed`, dot: 'bg-rose-500' },
+                  { label: 'Total', value: stats.total, note: 'all tracked', dot: 'bg-stone-400', active: filterStatus === 'ALL' && !filterDateFrom, onClick: () => { setFilterStatus('ALL'); setFilterDateFrom(''); setFilterDateTo(''); } },
+                  { label: 'This week', value: stats.appliedThisWeek, note: `vs ${stats.appliedLastWeek} last wk`, dot: 'bg-sky-500', active: filterDateFrom === getLocalDateString(6), onClick: () => { setFilterStatus('ALL'); setFilterDateFrom(getLocalDateString(6)); setFilterDateTo(getLocalDateString(0)); } },
+                  { label: 'In assessment', value: stats.inAssessment, note: `${stats.assessmentsCompletedThisWeek} done this wk`, dot: 'bg-amber-500', active: filterStatus === 'Assessment', onClick: () => setFilterStatus(filterStatus === 'Assessment' ? 'ALL' : 'Assessment') },
+                  { label: 'Interviews', value: stats.interviews, note: `${stats.interviewsAttendedThisWeek} active this wk`, dot: 'bg-violet-500', active: filterStatus === 'Interview', onClick: () => setFilterStatus(filterStatus === 'Interview' ? 'ALL' : 'Interview') },
+                  { label: 'Offers', value: stats.offers, note: 'full-time IT', dot: 'bg-emerald-600', active: filterStatus === 'Offer', onClick: () => setFilterStatus(filterStatus === 'Offer' ? 'ALL' : 'Offer') },
+                  { label: 'Response rate', value: `${stats.responseRate}%`, note: `${stats.responseDelta >= 0 ? '+' : ''}${stats.responseDelta}% vs last wk`, dot: 'bg-rose-500', active: filterStatus === 'FOLLOWUP', onClick: () => setFilterStatus('FOLLOWUP') },
                 ].map((k) => (
-                  <div key={k.label} className="jr-kpi">
+                  <button
+                    key={k.label}
+                    type="button"
+                    onClick={k.onClick}
+                    className={`jr-kpi jr-kpi-interactive ${k.active ? 'jr-kpi-active' : ''}`}
+                  >
                     <div className="jr-kpi-label">
                       <span className={`jr-dot ${k.dot}`} />
                       {k.label}
                     </div>
                     <div className="jr-kpi-num">{k.value}</div>
                     <div className="jr-kpi-note">{k.note}</div>
-                  </div>
-                ))}              </div>
-            </section>
-
-            {/* This week momentum */}
-            <section aria-label="This week summary" className="jr-card p-4">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="jr-h3">This week</h2>
-                <span className="jr-mono text-[11px] text-stone-400">
-                  {formatReadableDate(getLocalDateString(6))} – {formatReadableDate(getLocalDateString(0))}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
-                  <div className="jr-mono text-[22px] font-bold text-stone-900">{stats.appliedThisWeek}</div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">applied · vs {stats.appliedLastWeek} last week</div>
-                </div>
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
-                  <div className="jr-mono text-[22px] font-bold text-stone-900">{stats.assessmentsCompletedThisWeek}</div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">assessments done</div>
-                </div>
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
-                  <div className="jr-mono text-[22px] font-bold text-stone-900">{stats.interviewsAttendedThisWeek}</div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">interviews attended</div>
-                </div>
-                <div className="rounded-xl border border-stone-100 bg-stone-50/70 px-3 py-2.5">
-                  <div className={`jr-mono text-[22px] font-bold ${stats.responseDelta > 0 ? 'text-emerald-700' : stats.responseDelta < 0 ? 'text-rose-600' : 'text-stone-900'}`}>
-                    {stats.responseDelta > 0 ? '+' : ''}{stats.responseDelta}%
-                  </div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-stone-500">response · now {stats.responseRate}% vs {stats.lastWeekRate}%</div>
-                </div>
+                  </button>
+                ))}
               </div>
             </section>
 
@@ -4281,7 +4512,7 @@ export default function App() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-indigo-100 text-indigo-700">{item.type}</span>
+                            <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-100 text-emerald-700">{item.type}</span>
                             <span className="font-bold text-slate-900 text-sm">{item.company}</span>
                           </div>
                           <div className="text-xs text-slate-600 mt-1">{item.title}</div>
@@ -4298,7 +4529,7 @@ export default function App() {
                         <span>{item.eval.readableDateTime ? `Due: ${item.eval.readableDateTime}` : 'No deadline set'}</span>
                         <div className="flex items-center gap-1.5">
                           {item.link && (
-                            <a href={item.link} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-indigo-700 font-semibold min-h-[32px] inline-flex items-center">
+                            <a href={item.link} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-emerald-700 font-semibold min-h-[32px] inline-flex items-center">
                               Link ↗
                             </a>
                           )}
@@ -4386,19 +4617,12 @@ export default function App() {
             <section aria-label="Search and filters" className="jr-card p-4 shadow-sm space-y-3">
               <div className="flex gap-2">
                 <div className="relative flex-1 min-w-0">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search company, role, location..."
-                    className="w-full min-h-[44px] pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
-                  />
+                  <DiscoverySearchField label="Search applications" placeholder="Search company, role, location..." value={searchQuery} onChange={setSearchQuery} />
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowAppFilters((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showAppFilters || hasActiveFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
+                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showAppFilters || hasActiveFilters ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200'}`}
                 >
                   <Filter className="w-4 h-4" />
                   Filters
@@ -4431,11 +4655,7 @@ export default function App() {
                     <option value="oldest">Sort: Oldest First</option>
                     <option value="company">Sort: Company (A–Z)</option>
                   </select>
-                  <div className="flex items-center gap-2">
-                    <input type="date" aria-label="Date applied from" value={filterDateFrom} onChange={(e) => setFilterDateFrom(e.target.value)} className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900" />
-                    <span className="text-slate-400 text-xs shrink-0">to</span>
-                    <input type="date" aria-label="Date applied to" value={filterDateTo} onChange={(e) => setFilterDateTo(e.target.value)} className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900" />
-                  </div>
+                  {dateRangeFilter}
                   {hasActiveFilters && (
                     <button type="button" onClick={resetAllFilters} className="w-full min-h-[44px] rounded-xl text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200">
                       Reset filters
@@ -4456,7 +4676,7 @@ export default function App() {
                       if (showAllApplications) setAppExpandedCount(60);
                       setShowAllApplications((prev) => !prev);
                     }}
-                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 min-h-[36px]"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 min-h-[36px]"
                   >
                     {showAllApplications ? (
                       <>Show last 7 days <ChevronUp className="w-3.5 h-3.5" /></>
@@ -4471,7 +4691,7 @@ export default function App() {
             {/* Applications list */}
             {filteredApplications.length === 0 ? (
               <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                <Briefcase className="w-10 h-10 text-indigo-600 mx-auto mb-3 opacity-80" />
+                <Briefcase className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
                 <h3 className="text-base font-bold text-slate-900">
                   {applications.length === 0 ? 'Ready for your real job-hunt data' : 'No applications match these filters'}
                 </h3>
@@ -4482,13 +4702,13 @@ export default function App() {
                 </p>
                 {applications.length === 0 ? (
                   <div className="flex flex-col gap-2.5">
-                    <button type="button" onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                    <button type="button" onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 text-white min-h-[48px]">
                       <Upload className="w-4 h-4" /> Import real JSON data
                     </button>
                     <button type="button" onClick={openAddApplicationModal} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 text-slate-800 border border-slate-200 min-h-[48px]">
                       <Plus className="w-4 h-4" /> Add first application
                     </button>
-                    <button type="button" onClick={() => setActiveTab('schema')} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 text-indigo-700 border border-indigo-200 min-h-[48px]">
+                    <button type="button" onClick={() => setActiveTab('schema')} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 text-emerald-700 border border-emerald-200 min-h-[48px]">
                       <Server className="w-4 h-4" /> View seed JSON schema
                     </button>
                   </div>
@@ -4503,7 +4723,7 @@ export default function App() {
                 <p className="text-sm text-slate-600">
                   No applications in the last 7 days. {hiddenApplicationsCount} older application(s) are hidden.
                 </p>
-                <button type="button" onClick={() => setShowAllApplications(true)} className="mt-3 inline-flex items-center gap-1 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                <button type="button" onClick={() => setShowAllApplications(true)} className="mt-3 inline-flex items-center gap-1 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 text-white min-h-[48px]">
                   Show all {hiddenApplicationsCount} <ChevronDown className="w-4 h-4" />
                 </button>
               </div>
@@ -4560,20 +4780,20 @@ export default function App() {
                             key={st}
                             type="button"
                             onClick={() => handleQuickStatusChange(app.id, st)}
-                            className={`shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${app.status === st ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}`}
+                            className={`shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${app.status === st ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200'}`}
                           >
                             {st}
                           </button>
                         ))}
                       </div>
                       {app.notes && (
-                        <p className="text-xs text-slate-600 bg-slate-50 border-l-2 border-indigo-500 pl-2.5 py-1.5 mt-3 line-clamp-2">
+                        <p className="text-xs text-slate-600 bg-slate-50 border-l-2 border-emerald-500 pl-2.5 py-1.5 mt-3 line-clamp-2">
                           {app.notes}
                         </p>
                       )}
                       <div className="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100 text-xs">
                         {app.link || app.applicationLink ? (
-                          <a href={app.link || app.applicationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-indigo-700 font-semibold min-h-[36px]">
+                          <a href={app.link || app.applicationLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-emerald-700 font-semibold min-h-[36px]">
                             Posting <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         ) : (
@@ -4613,19 +4833,12 @@ export default function App() {
             <section aria-label="Search and filters" className="jr-card p-4 shadow-sm space-y-3">
               <div className="flex gap-2">
                 <div className="relative flex-1 min-w-0">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={referralSearch}
-                    onChange={(e) => setReferralSearch(e.target.value)}
-                    placeholder="Search name, company, role..."
-                    className="w-full min-h-[44px] pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
-                  />
+                  <DiscoverySearchField label="Search referral contacts" placeholder="Search name, company, role..." value={referralSearch} onChange={setReferralSearch} />
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowReferralFilters((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showReferralFilters ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}`}
+                  className={`inline-flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-bold border min-h-[44px] shrink-0 ${showReferralFilters ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200'}`}
                 >
                   <Filter className="w-4 h-4" />
                   Filters
@@ -4660,7 +4873,7 @@ export default function App() {
                       if (showAllReferrals) setRefExpandedCount(60);
                       setShowAllReferrals((prev) => !prev);
                     }}
-                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 min-h-[36px]"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 min-h-[36px]"
                   >
                     {showAllReferrals ? (
                       <>Show last 7 days <ChevronUp className="w-3.5 h-3.5" /></>
@@ -4674,12 +4887,12 @@ export default function App() {
 
             {filteredReferrals.length === 0 ? (
               <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                <Users className="w-10 h-10 text-indigo-600 mx-auto mb-3 opacity-80" />
+                <Users className="w-10 h-10 text-emerald-600 mx-auto mb-3 opacity-80" />
                 <h3 className="text-base font-bold text-slate-900">No referral contacts yet</h3>
                 <p className="text-sm text-slate-500 mt-1 mb-5">
                   Add engineers or recruiters who can refer you. Contacts stuck 3+ days trigger a nudge alert.
                 </p>
-                <button type="button" onClick={openAddReferralModal} className="px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                <button type="button" onClick={openAddReferralModal} className="px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 text-white min-h-[48px]">
                   + Add referral contact
                 </button>
               </div>
@@ -4688,7 +4901,7 @@ export default function App() {
                 <p className="text-sm text-slate-600">
                   No referral contacts touched in the last 7 days. {hiddenReferralsCount} older contact(s) are hidden.
                 </p>
-                <button type="button" onClick={() => setShowAllReferrals(true)} className="mt-3 inline-flex items-center gap-1 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white min-h-[48px]">
+                <button type="button" onClick={() => setShowAllReferrals(true)} className="mt-3 inline-flex items-center gap-1 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 text-white min-h-[48px]">
                   Show all {hiddenReferralsCount} <ChevronDown className="w-4 h-4" />
                 </button>
               </div>
@@ -4711,10 +4924,10 @@ export default function App() {
                             )}
                           </div>
                           <div className="text-sm text-slate-600 mt-0.5">
-                            <strong className="text-indigo-700">{ref.company}</strong> · {ref.role}
+                            <strong className="text-emerald-700">{ref.company}</strong> · {ref.role}
                           </div>
                         </div>
-                        <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                           {stage}
                         </span>
                       </div>
@@ -4727,20 +4940,20 @@ export default function App() {
                             key={st}
                             type="button"
                             onClick={() => handleQuickReferralStage(ref.id, st, false)}
-                            className={`shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${stage === st ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}`}
+                            className={`shrink-0 min-h-[36px] px-3 rounded-full text-xs font-semibold border ${stage === st ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200'}`}
                           >
                             {st}
                           </button>
                         ))}
                       </div>
                       {ref.notes && (
-                        <p className="text-xs text-slate-600 bg-slate-50 border-l-2 border-indigo-500 pl-2.5 py-1.5 mt-3 line-clamp-2">
+                        <p className="text-xs text-slate-600 bg-slate-50 border-l-2 border-emerald-500 pl-2.5 py-1.5 mt-3 line-clamp-2">
                           {ref.notes}
                         </p>
                       )}
                       <div className="flex items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-100 text-xs">
                         {ref.contactLink ? (
-                          <a href={ref.contactLink} target="_blank" rel="noopener noreferrer" className="text-indigo-700 font-semibold min-h-[36px] inline-flex items-center">
+                          <a href={ref.contactLink} target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold min-h-[36px] inline-flex items-center">
                             Profile ↗
                           </a>
                         ) : (
@@ -4788,13 +5001,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }}
-                  className="shrink-0 px-3 py-2 rounded-full text-xs font-bold bg-indigo-600 text-white min-h-[40px]"
+                  className="shrink-0 px-3 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white min-h-[40px]"
                 >
                   Import
                 </button>
               </div>
               <p className="text-sm text-slate-600">
-                Paste either a top-level array of <code className="text-indigo-700">applications</code> OR a full object with <code className="text-indigo-700">applications</code>, <code className="text-indigo-700">referrals</code> and <code className="text-indigo-700">assessments</code>.
+                Paste either a top-level array of <code className="text-emerald-700">applications</code> OR a full object with <code className="text-emerald-700">applications</code>, <code className="text-emerald-700">referrals</code> and <code className="text-emerald-700">assessments</code>.
               </p>
               <SchemaFieldTable />
             </section>
@@ -4815,7 +5028,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => { setImportMode('import'); setImportJsonText(''); setImportModalOpen(true); }}
-                  className="flex-1 min-h-[44px] rounded-xl text-sm font-bold bg-indigo-600 text-white"
+                  className="flex-1 min-h-[44px] rounded-xl text-sm font-bold bg-emerald-600 text-white"
                 >
                   Import JSON
                 </button>
@@ -4839,9 +5052,9 @@ export default function App() {
               data-tab="applications"
               aria-selected={activeTab === 'applications'}
               onClick={() => setActiveTab('applications')}
-              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'applications' ? 'text-emerald-600' : 'text-slate-500'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'applications' ? 'jr-mobile-nav-current' : 'text-slate-500'}`}
             >
-              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'applications' ? 'bg-emerald-500/15' : ''}`}>
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors`}>
                 <Briefcase className="w-5 h-5" />
               </span>
               <span className="text-[11px] font-semibold flex items-center gap-1">
@@ -4855,9 +5068,9 @@ export default function App() {
               data-tab="referrals"
               aria-selected={activeTab === 'referrals'}
               onClick={() => setActiveTab('referrals')}
-              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'referrals' ? 'text-emerald-600' : 'text-slate-500'}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'referrals' ? 'jr-mobile-nav-current' : 'text-slate-500'}`}
             >
-              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'referrals' ? 'bg-emerald-500/15' : ''}`}>
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors`}>
                 <span className="relative">
                   <Users className="w-5 h-5" />
                   {referralNudgeCount > 0 && (
@@ -4873,9 +5086,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('walkins')}
-              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'walkins' ? 'text-indigo-600' : 'text-slate-500'}`}
+              aria-current={activeTab === 'walkins' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'walkins' ? 'jr-mobile-nav-current' : 'text-slate-500'}`}
             >
-              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'walkins' ? 'bg-indigo-500/15' : ''}`}>
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors`}>
                 <MapPin className="w-5 h-5" />
               </span>
               <span className="text-[11px] font-semibold">Walk-ins</span>
@@ -4883,18 +5097,20 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('nearby')}
-              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'nearby' ? 'text-indigo-600' : 'text-slate-500'}`}
+              aria-current={activeTab === 'nearby' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'nearby' ? 'jr-mobile-nav-current' : 'text-slate-500'}`}
             >
-              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'nearby' ? 'bg-indigo-500/15' : ''}`}>
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors`}>
                 <Navigation className="w-5 h-5" />
               </span>
               <span className="text-[11px] font-semibold">Companies</span>
             </button>
             <button
               type="button"              onClick={() => setActiveTab('schema')}
-              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'schema' ? 'text-emerald-600' : 'text-slate-500'}`}
+              aria-current={activeTab === 'schema' ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center gap-1 py-2 min-h-[60px] ${activeTab === 'schema' ? 'jr-mobile-nav-current' : 'text-slate-500'}`}
             >
-              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors ${activeTab === 'schema' ? 'bg-emerald-500/15' : ''}`}>
+              <span className={`flex items-center justify-center rounded-full px-4 py-1 transition-colors`}>
                 <Server className="w-5 h-5" />
               </span>
               <span className="text-[11px] font-semibold">API</span>
@@ -4902,19 +5118,65 @@ export default function App() {
           </div>
         </nav>
 
-        {/* Floating Add action (mobile, current tab) */}
+        {/* Floating Quick-Add Speed-Dial (mobile) */}
         {['applications', 'referrals'].includes(activeTab) && (
-          <button
-            type="button"
-            onClick={() => {
-              if (activeTab === 'referrals') openAddReferralModal();
-              else openAddApplicationModal();
-            }}
-            aria-label={activeTab === 'referrals' ? 'Add referral' : 'Add application'}
-            className="fixed bottom-[76px] right-4 z-40 w-14 h-14 rounded-full jr-emblem text-white shadow-xl shadow-emerald-500/40 flex items-center justify-center active:scale-95 transition-transform"
-          >
-            <Plus className="w-6 h-6" />
-          </button>
+          <>
+            {fabOpen && (
+              <div
+                aria-hidden="true"
+                onClick={() => setFabOpen(false)}
+                className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-[2px]"
+              />
+            )}
+            <div className="fixed bottom-[76px] right-4 z-50 flex flex-col items-end gap-2">
+              {fabOpen && (
+                <div className="flex flex-col items-end gap-2 mb-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFabOpen(false);
+                      openAddApplicationModal();
+                    }}
+                    className="jr-btn jr-btn-primary shadow-xl"
+                  >
+                    <Briefcase className="w-4 h-4" />
+                    Add Application
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFabOpen(false);
+                      openAddAssessmentModal();
+                    }}
+                    className="jr-btn jr-btn-ghost shadow-xl"
+                  >
+                    <Clock className="w-4 h-4 text-sky-500" />
+                    Add Deadline
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFabOpen(false);
+                      openAddReferralModal();
+                    }}
+                    className="jr-btn jr-btn-ghost shadow-xl"
+                  >
+                    <Users className="w-4 h-4 text-emerald-500" />
+                    Add Referral
+                  </button>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setFabOpen((v) => !v)}
+                aria-expanded={fabOpen}
+                aria-label={fabOpen ? 'Close quick add menu' : 'Open quick add menu'}
+                className="w-14 h-14 rounded-full jr-emblem text-white shadow-xl shadow-emerald-500/40 flex items-center justify-center active:scale-95 transition-transform"
+              >
+                {fabOpen ? <X className="w-6 h-6" /> : <Plus className="w-6 h-6" />}
+              </button>
+            </div>
+          </>
         )}
       </div>
         {/* ==================== WALK-INS NEAR ME (full-screen view) ==================== */}
@@ -4924,6 +5186,7 @@ export default function App() {
         {/* ==================== TAB: COMPANIES NEAR ME (live per-city scan) ==================== */}
         {activeTab === 'nearby' && (
           <NearbyCompaniesTab
+            locationLabel={nearbyPickedCity ? "Selected city" : scanLocation?.fallback ? "Default city" : scanLocation ? "Device location" : "Locating"}
             nearbyCity={nearbyCity}
             nearbyDirectoryCount={nearbyDirectoryCount}
             online={online}
@@ -4934,11 +5197,13 @@ export default function App() {
             nearbyLastRun={nearbyLastRun}
             nearbyError={nearbyError}
             onScanNearby={scanNearby}
+            onTrackRole={openTrackApplicationModal}
           />
         )}
 
         {activeTab === 'walkins' && (
           <WalkinsTab
+            locationLabel={nearbyPickedCity ? "Selected city" : scanLocation?.fallback ? "Default city" : scanLocation ? "Device location" : "Locating"}
             online={online}
             walkinCity={walkinCity}
             walkinScanStatus={walkinScanStatus}
@@ -4963,6 +5228,7 @@ export default function App() {
             setWalkinStatus={setWalkinStatus}
             onRefreshWalkins={refreshWalkins}
             onBackToDashboard={() => setActiveTab('applications')}
+            onTrackWalkin={openTrackApplicationModal}
           />
         )}
         </div>
@@ -5012,10 +5278,28 @@ export default function App() {
         />
       )}
 
-      {/* Toast Notification */}
+      {/* Toast Notification with optional Undo */}
       {toastMsg && (
-        <div className="fixed bottom-24 md:bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] bg-stone-200 border border-stone-300 border-l-4 border-l-emerald-800 text-stone-900 px-4 py-3 rounded-xl shadow-2xl text-sm">
-          {toastMsg}
+        <div
+          role="status"
+          className="fixed bottom-24 md:bottom-5 right-5 left-5 sm:left-auto z-50 max-w-[calc(100vw-2.5rem)] jr-card border-l-4 !border-l-emerald-500 text-stone-900 px-4 py-3 shadow-2xl text-sm flex items-center justify-between gap-3"
+        >
+          <span>{toastMsg}</span>
+          {toastUndo && (
+            <button
+              type="button"
+              onClick={() => {
+                const action = toastUndo.onUndo;
+                setToastMsg(null);
+                setToastUndo(null);
+                action();
+              }}
+              className="jr-btn jr-btn-soft jr-btn-sm shrink-0"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              {toastUndo.label}
+            </button>
+          )}
         </div>
       )}
     </div>

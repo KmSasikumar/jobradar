@@ -1,17 +1,15 @@
 /** @type {import('tailwindcss').Config} */
-// Design language (from the JobRadar design reference, 11 Nov 2026):
-// DM Sans body + Space Grotesk display, sage/teal accent #0E6E6B on pale
-// green-grey #F1F3EF. The stone/emerald/slate/indigo scales below are
-// remapped to that palette so the existing class names keep working — the
-// whole app re-skins from this one file. Semantic scales (rose, amber,
-// sky, violet, purple) are left untouched.
+// Design language: Plus Jakarta Sans body + Space Grotesk display + JetBrains Mono data,
+// sage/teal accent #0E6E6B on pale green-grey #F1F3EF (light) and Obsidian Telemetry #040711 (dark).
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         stone: {

@@ -2,23 +2,27 @@ import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Briefcase,
+  CalendarPlus,
   CheckCircle2,
   Clock,
   Compass,
   ExternalLink,
   MapPin,
   Navigation,
+  Plus,
   Radio,
   RefreshCw,
-  Search,
   AlertTriangle,
 } from 'lucide-react';
 import { Walkin, WalkinScanJob, WalkinStatus } from '../../types/jobradar';
 import { WALKIN_STATUSES } from '../../constants/jobradar';
 import { formatReadableDate, formatTime12Hour } from '../../utils/dates';
+import { DiscoverySearchField } from '../DiscoverySearchField';
+import type { QuickTrackPayload } from './NearbyCompaniesTab';
 
 export interface WalkinsTabProps {
   online: boolean;
+  locationLabel: string;
   walkinCity: string;
   walkinScanStatus: 'idle' | 'locating' | 'scanning' | 'done' | 'error';
   walkinJob: WalkinScanJob | null;
@@ -42,19 +46,7 @@ export interface WalkinsTabProps {
   setWalkinStatus: (w: Walkin, s: WalkinStatus) => void;
   onRefreshWalkins: (force?: boolean) => void;
   onBackToDashboard: () => void;
-}
-
-const MONOGRAM_GRADIENTS = [
-  'from-emerald-500 to-cyan-500',
-  'from-violet-500 to-fuchsia-500',
-  'from-sky-500 to-indigo-500',
-  'from-amber-500 to-rose-500',
-  'from-teal-500 to-emerald-500',
-];
-
-function getMonogramBg(name: string) {
-  const code = (name || 'W').charCodeAt(0);
-  return MONOGRAM_GRADIENTS[code % MONOGRAM_GRADIENTS.length];
+  onTrackWalkin?: (payload: QuickTrackPayload) => void;
 }
 
 function getDateParts(isoDate: string): { month: string; day: string } {
@@ -68,24 +60,64 @@ function getDateParts(isoDate: string): { month: string; day: string } {
   };
 }
 
+function downloadWalkinIcs(w: Walkin, fallbackCity: string) {
+  const cleanDate = (w.date || '').replace(/-/g, '');
+  if (!/^\d{8}$/.test(cleanDate)) return;
+  const esc = (s: string) =>
+    s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const location = [w.venue, w.city || fallbackCity].filter(Boolean).join(', ');
+  const description = [
+    w.role && `Role: ${w.role}`,
+    w.time && `Time: ${w.time}`,
+    w.eligibility && `Eligibility: ${w.eligibility}`,
+    w.mustBring && `Bring: ${w.mustBring}`,
+    w.url && `Post: ${w.url}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//JobRadar//Walkin Drive//EN',
+    'BEGIN:VEVENT',
+    `UID:walkin-${cleanDate}-${w.company.replace(/\W+/g, '')}@jobradar`,
+    `DTSTART;VALUE=DATE:${cleanDate}`,
+    `SUMMARY:${esc(`${w.company} Walk-in — ${w.role}`)}`,
+    location ? `LOCATION:${esc(location)}` : '',
+    description ? `DESCRIPTION:${esc(description)}` : '',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].filter(Boolean);
+
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${w.company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-walkin-${w.date}.ics`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function getStatusPillStyle(status: WalkinStatus, active: boolean) {
   if (!active) {
     return 'bg-transparent text-stone-500 hover:bg-stone-200/70 dark:hover:bg-slate-800/80 hover:text-stone-900';
   }
   switch (status) {
     case 'Upcoming':
-      return 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-sm shadow-emerald-500/30';
+      return 'bg-emerald-600 text-white shadow-sm';
     case 'Attended':
-      return 'bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-sm shadow-violet-500/30';
+      return 'bg-violet-600 text-white shadow-sm';
     case 'Skipped':
       return 'bg-slate-600 text-white shadow-sm';
     case 'Missed':
-      return 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm shadow-rose-500/30';
+      return 'bg-rose-600 text-white shadow-sm';
   }
 }
 
 export function WalkinsTab({
   online,
+  locationLabel,
   walkinCity,
   walkinScanStatus,
   walkinJob,
@@ -109,9 +141,10 @@ export function WalkinsTab({
   setWalkinStatus,
   onRefreshWalkins,
   onBackToDashboard,
+  onTrackWalkin,
 }: WalkinsTabProps) {
   const [query, setQuery] = useState('');
-  const homeCity = (walkinCity || 'Bengaluru').trim();
+  const homeCity = (walkinCity || 'your area').trim();
   const homeCityLower = homeCity.toLowerCase();
   const isBusy =
     walkinsRefreshing ||
@@ -136,12 +169,12 @@ export function WalkinsTab({
 
   return (
     <section aria-label="Walk-in drives" className="space-y-4">
-      {/* ==================== LUMINOUS WALK-IN RADAR HERO ==================== */}
-      <div className="jr-hero-hud rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+      {/* ==================== WALK-IN RADAR HERO ==================== */}
+      <div className="jr-discovery-hero p-5 sm:p-7">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
           <div className="space-y-3 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 dark:bg-slate-950/75 border border-emerald-400/40 text-[11px] jr-mono font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="jr-discovery-location">
                 <span className="relative flex h-2 w-2">
                   <span
                     className={`absolute inline-flex h-full w-full rounded-full ${
@@ -155,11 +188,11 @@ export function WalkinsTab({
                   />
                 </span>
                 {walkinScanStatus === 'locating'
-                  ? 'ACQUIRING GPS LOCK…'
-                  : `GPS LOCKED · ${homeCity.toUpperCase()} WALK-IN RADAR`}
+                  ? 'Detecting location…'
+                  : `${locationLabel} · ${homeCity}`}
               </span>
               {walkinsLiveAtMs !== null && !isBusy && (
-                <span className="text-[11px] jr-mono text-stone-500">
+                <span className="jr-discovery-timestamp">
                   Synced{' '}
                   {nowTick - walkinsLiveAtMs < 60000
                     ? 'just now'
@@ -169,13 +202,10 @@ export function WalkinsTab({
             </div>
 
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
-                Live Walk-ins near{' '}
-                <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                  {homeCity}
-                </span>
+              <h2 className="jr-discovery-title">
+                Live Walk-ins near <em>{homeCity}</em>
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              <p className="jr-discovery-description">
                 {walkinScanStatus === 'locating' &&
                   'Resolving your city from your device location…'}
                 {walkinScanStatus === 'scanning' &&
@@ -206,7 +236,7 @@ export function WalkinsTab({
                 type="button"
                 onClick={() => onRefreshWalkins(true)}
                 disabled={!online || isBusy}
-                className="jr-btn jr-btn-primary min-h-[42px] md:min-h-0 px-4 disabled:opacity-60"
+                className="jr-discovery-action jr-discovery-action-primary"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`}
@@ -216,7 +246,7 @@ export function WalkinsTab({
               <button
                 type="button"
                 onClick={onBackToDashboard}
-                className="jr-btn jr-btn-ghost min-h-[42px] md:min-h-0"
+                className="jr-discovery-action"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Dashboard
@@ -224,58 +254,45 @@ export function WalkinsTab({
             </div>
           </div>
 
-          {/* Right Telemetry Mini-Grid */}
-          <div className="grid grid-cols-3 gap-2.5 shrink-0 lg:w-[320px]">
-            <div className="rounded-2xl border border-emerald-400/25 bg-white/75 dark:bg-slate-950/65 backdrop-blur-md p-3 text-center">
-              <div className="jr-mono text-[10px] uppercase tracking-wider text-stone-500">
-                Drives
-              </div>
-              <div className="jr-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
-                {sortedWalkins.length}
-              </div>
-              <div className="text-[10px] text-stone-500 mt-0.5">total</div>
+          <dl className="jr-discovery-metrics grid-cols-3 lg:w-[320px]">
+            <div>
+              <dt>Drives</dt>
+              <dd>{sortedWalkins.length}</dd>
+              <dd>upcoming</dd>
             </div>
-            <div className="rounded-2xl border border-cyan-400/25 bg-white/75 dark:bg-slate-950/65 backdrop-blur-md p-3 text-center">
-              <div className="jr-mono text-[10px] uppercase tracking-wider text-stone-500">
-                Today
-              </div>
-              <div className="jr-mono text-2xl font-bold text-cyan-600 dark:text-cyan-400 mt-1">
-                {walkinDateCounts.TODAY}
-              </div>
-              <div className="text-[10px] text-stone-500 mt-0.5">active</div>
+            <div>
+              <dt>Today</dt>
+              <dd>{walkinDateCounts.TODAY}</dd>
+              <dd>active</dd>
             </div>
-            <div className="rounded-2xl border border-violet-400/25 bg-white/75 dark:bg-slate-950/65 backdrop-blur-md p-3 text-center">
-              <div className="jr-mono text-[10px] uppercase tracking-wider text-stone-500">
-                Live
-              </div>
-              <div className="jr-mono text-2xl font-bold text-violet-600 dark:text-violet-400 mt-1">
-                {liveWalkins.length}
-              </div>
-              <div className="text-[10px] text-stone-500 mt-0.5">from feeds</div>
+            <div>
+              <dt>Live</dt>
+              <dd>{liveWalkins.length}</dd>
+              <dd>from feeds</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         {/* Live Scan Progress Bar */}
         {walkinJob &&
           (walkinScanStatus === 'scanning' || walkinScanStatus === 'done') && (
-            <div className="mt-4 pt-4 border-t border-emerald-400/20 relative z-10">
-              <div className="h-2 bg-stone-200/70 dark:bg-slate-900/90 rounded-full overflow-hidden">
+            <div className="jr-discovery-progress mt-5 pt-4 relative z-10">
+              <div className="jr-discovery-track">
                 <div
-                  className="h-full jr-progress-fill rounded-full transition-all duration-300"
+                  className="jr-discovery-fill"
                   style={{ width: `${scanPct}%` }}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs jr-mono text-stone-500 mt-2">
+              <div className="jr-discovery-progress-meta flex flex-wrap items-center justify-between gap-2 mt-2">
                 <span className="inline-flex items-center gap-1.5">
-                  <Radio className="w-3.5 h-3.5 text-emerald-500" />
+                  <Radio className="w-3.5 h-3.5 jr-discovery-accent" />
                   {walkinJob.scanned}/{walkinJob.total} feeds scanned ({scanPct}%)
                 </span>
                 <span className="flex flex-wrap gap-2">
-                  <span className="jr-chip jr-chip-ok">
+                  <span className="jr-discovery-progress-tag">
                     {walkinJob.feedsOk} feeds ok
                   </span>
-                  <span className="jr-chip jr-chip-mute">
+                  <span className="jr-discovery-progress-tag">
                     {sortedWalkins.length} upcoming
                   </span>
                 </span>
@@ -284,7 +301,7 @@ export function WalkinsTab({
           )}
 
         {walkinsRefreshError && (
-          <p className="mt-3 text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2 relative z-10">
+          <p className="jr-discovery-error mt-4 flex items-center gap-2 relative z-10">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             {walkinsRefreshError}
           </p>
@@ -292,22 +309,17 @@ export function WalkinsTab({
       </div>
 
       {/* ==================== COMMAND FILTER BAR ==================== */}
-      <div className="jr-card p-3.5 sm:p-4 space-y-3">
+      <div className="jr-card jr-discovery-filters space-y-3">
         <div className="flex flex-col md:flex-row md:items-center gap-3">
-          {/* Quick search */}
-          <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter by company, role, or venue…"
-              className="jr-input !pl-9 !py-2 text-xs"
-            />
-          </div>
+          <DiscoverySearchField
+            label="Search walk-ins"
+            placeholder="Company, role, venue, or city"
+            value={query}
+            onChange={setQuery}
+          />
 
           {/* Date segmented toggle */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-slate-900/80 border border-stone-200 self-start md:ml-auto">
+          <div className="jr-discovery-date-filter self-start" role="group" aria-label="Filter by date">
             {(['TODAY', 'THIS_WEEK', 'ALL'] as const).map((d) => {
               const active = walkinDateFilter === d;
               return (
@@ -315,11 +327,8 @@ export function WalkinsTab({
                   key={d}
                   type="button"
                   onClick={() => setWalkinDateFilter(d)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    active
-                      ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-sm'
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                  aria-pressed={active}
+                  className="jr-discovery-filter-chip"
                 >
                   {d === 'TODAY'
                     ? 'Today'
@@ -337,7 +346,7 @@ export function WalkinsTab({
 
         {/* City filter chips */}
         {walkinCityOptions.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by city">
             {walkinCityOptions.map((c) => {
               const active = walkinCityFilter === c.key;
               return (
@@ -345,11 +354,8 @@ export function WalkinsTab({
                   key={c.key}
                   type="button"
                   onClick={() => setWalkinCityFilter(c.key)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all ${
-                    active
-                      ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shadow-sm'
-                      : 'border-stone-200 bg-stone-50/70 text-stone-600 hover:border-emerald-400/40'
-                  }`}
+                  aria-pressed={active}
+                  className="jr-discovery-filter-chip jr-discovery-city-chip"
                 >
                   <Compass className="w-3 h-3" />
                   {c.label}
@@ -387,7 +393,7 @@ export function WalkinsTab({
         </div>
       ) : sortedWalkins.length === 0 ? (
         <div className="jr-card relative overflow-hidden p-8 sm:p-12 text-center max-w-xl mx-auto my-4">
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500" />
+          <span className="jr-discovery-result-accent" aria-hidden="true" />
           <div className="relative mx-auto mb-5 h-24 w-24">
             <span className="absolute inset-0 rounded-full border border-emerald-500/25" />
             <span className="absolute inset-3 rounded-full border border-emerald-500/25" />
@@ -430,7 +436,7 @@ export function WalkinsTab({
         </div>
       ) : visibleWalkins.length === 0 ? (
         <div className="jr-card relative overflow-hidden p-8 sm:p-10 text-center max-w-xl mx-auto my-4">
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500" />
+          <span className="jr-discovery-result-accent" aria-hidden="true" />
           <div className="w-14 h-14 rounded-2xl jr-emblem mx-auto mb-4 flex items-center justify-center text-white">
             <MapPin className="w-7 h-7" />
           </div>
@@ -473,15 +479,15 @@ export function WalkinsTab({
                 key={`${w.company}-${w.date}-${i}`}
                 className="jr-card jr-card-hover relative overflow-hidden flex flex-col justify-between gap-3.5 p-5"
               >
-                {/* Top chromatic rim */}
+                {/* Top status accent line */}
                 <div
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 h-[2.5px] ${
                     needsTravel
-                      ? 'bg-gradient-to-r from-amber-400 to-rose-400'
+                      ? 'bg-amber-500'
                       : w.live
-                        ? 'bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400'
-                        : 'bg-gradient-to-r from-teal-400 to-sky-400'
+                        ? 'bg-emerald-500'
+                        : 'bg-cyan-500'
                   }`}
                 />
 
@@ -489,13 +495,9 @@ export function WalkinsTab({
                   {/* Top row: Monogram + Company/Role + Date Ticket Block */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div
-                        className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${getMonogramBg(
-                          w.company
-                        )} flex items-center justify-center text-white font-display font-bold text-sm shrink-0 shadow-md`}
-                      >
+                      <span className="jr-company-mark shrink-0" aria-hidden="true">
                         {w.company.slice(0, 2).toUpperCase()}
-                      </div>
+                      </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <h3 className="font-display text-base font-bold text-stone-900 leading-tight truncate">
@@ -599,9 +601,9 @@ export function WalkinsTab({
                 </div>
 
                 {/* Bottom Controls */}
-                <div className="space-y-2.5 pt-2 border-t border-stone-200/70">
-                  {/* 4-segment status bar */}
-                  <div className="grid grid-cols-4 gap-1 bg-stone-100/80 dark:bg-slate-900/75 p-1 rounded-xl border border-stone-200">
+                <div className="space-y-2.5 pt-2.5 border-t border-stone-200/70">
+                  {/* 4-segment status bar with comfortable tap targets */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-stone-100/80 dark:bg-slate-900/75 p-1 rounded-xl border border-stone-200">
                     {WALKIN_STATUSES.map((s) => {
                       const active = currentStatus === s;
                       return (
@@ -609,7 +611,7 @@ export function WalkinsTab({
                           key={s}
                           type="button"
                           onClick={() => setWalkinStatus(w, s)}
-                          className={`py-1.5 px-1 rounded-lg text-[10px] font-bold truncate transition-all ${getStatusPillStyle(
+                          className={`min-h-[32px] py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all ${getStatusPillStyle(
                             s,
                             active
                           )}`}
@@ -620,9 +622,33 @@ export function WalkinsTab({
                     })}
                   </div>
 
-                  {/* Footer links + source */}
+                  {/* Footer links + actions */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {onTrackWalkin && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onTrackWalkin({
+                              company: w.company,
+                              role: w.role,
+                              location: w.city || homeCity,
+                              link: w.url || '',
+                              platform: 'Other',
+                              notes: [
+                                `Walk-in drive (${formatReadableDate(w.date)}${w.time ? ` · ${w.time}` : ''})`,
+                                w.venue && `Venue: ${w.venue}`,
+                              ]
+                                .filter(Boolean)
+                                .join(' — '),
+                            })
+                          }
+                          className="jr-btn jr-btn-primary jr-btn-sm"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          Track
+                        </button>
+                      )}
                       {w.url && (
                         <a
                           href={w.url}
@@ -630,7 +656,7 @@ export function WalkinsTab({
                           rel="noreferrer"
                           className="jr-btn jr-btn-soft jr-btn-sm"
                         >
-                          View post <ExternalLink className="w-3 h-3" />
+                          Post <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
                       {mapsHref && (
@@ -644,8 +670,19 @@ export function WalkinsTab({
                           Map
                         </a>
                       )}
+                      {w.date && (
+                        <button
+                          type="button"
+                          title="Save drive to calendar (.ics)"
+                          onClick={() => downloadWalkinIcs(w, homeCity)}
+                          className="jr-btn jr-btn-ghost jr-btn-sm"
+                        >
+                          <CalendarPlus className="w-3.5 h-3.5" />
+                          .ics
+                        </button>
+                      )}
                     </div>
-                    <span className="jr-mono text-[10px] text-stone-400 truncate max-w-[130px]">
+                    <span className="jr-mono text-[10px] text-stone-400 truncate max-w-[110px]">
                       {w.source}
                     </span>
                   </div>

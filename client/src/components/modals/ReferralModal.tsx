@@ -1,7 +1,8 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { ReferralStage } from '../../types/jobradar';
 import { REFERRAL_STAGES } from '../../constants/jobradar';
+import { ModalShell } from './ModalShell';
 
 export interface ReferralFormState {
   name: string;
@@ -31,161 +32,155 @@ export function ReferralModal({
   onDelete,
 }: ReferralModalProps) {
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white border border-stone-300 rounded-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-        <div className="flex items-center justify-between px-5 py-4 bg-stone-200/80 border-b border-stone-300">
-          <h2 className="text-base font-bold text-stone-900">
-            {editingRefId ? 'Edit Referral Contact' : 'Add Referral Contact'}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-stone-500 hover:text-stone-900 p-2 rounded-lg"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-        <form
-          onSubmit={onSubmit}
-          className="p-5 space-y-3.5 overflow-y-auto min-h-0"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-stone-600 mb-1">
-                Contact Name *
-              </label>
-              <input
-                type="text"
-                required
-                value={refForm.name}
-                onChange={(e) =>
-                  setRefForm({ ...refForm, name: e.target.value })
-                }
-                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-stone-600 mb-1">
-                Company *
-              </label>
-              <input
-                type="text"
-                required
-                value={refForm.company}
-                onChange={(e) =>
-                  setRefForm({ ...refForm, company: e.target.value })
-                }
-                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-              />
-            </div>
-          </div>
+    <ModalShell
+      title={editingRefId ? 'Edit Referral Contact' : 'Add Referral Contact'}
+      subtitle="Contacts stuck 3+ days automatically surface a Nudge reminder"
+      onClose={onClose}
+      maxWidthClass="max-w-lg"
+    >
+      <form
+        onSubmit={onSubmit}
+        className="p-5 space-y-3.5 overflow-y-auto min-h-0 jr-scroll"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-stone-600 mb-1">
-              Role They Can Refer For *
+            <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+              Contact Name *
             </label>
             <input
               type="text"
               required
-              value={refForm.role}
+              autoFocus
+              value={refForm.name}
               onChange={(e) =>
-                setRefForm({ ...refForm, role: e.target.value })
+                setRefForm({ ...refForm, name: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
+              className="jr-input"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold text-stone-600 mb-1">
-                Pipeline Stage *
-              </label>
-              <select
-                value={refForm.stage}
-                onChange={(e) =>
-                  setRefForm({
-                    ...refForm,
-                    stage: e.target.value as ReferralStage,
-                  })
-                }
-                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-              >
-                {REFERRAL_STAGES.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-stone-600 mb-1">
-                Date of Last Contact *
-              </label>
-              <input
-                type="date"
-                required
-                value={refForm.dateLastContact}
-                onChange={(e) =>
-                  setRefForm({ ...refForm, dateLastContact: e.target.value })
-                }
-                className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
-              />
-            </div>
-          </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-600 mb-1">
-              LinkedIn / Contact Link
+            <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+              Company *
             </label>
             <input
-              type="url"
-              value={refForm.contactLink}
+              type="text"
+              required
+              value={refForm.company}
               onChange={(e) =>
-                setRefForm({ ...refForm, contactLink: e.target.value })
+                setRefForm({ ...refForm, company: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
+              className="jr-input"
             />
+          </div>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+            Role They Can Refer For *
+          </label>
+          <input
+            type="text"
+            required
+            value={refForm.role}
+            onChange={(e) =>
+              setRefForm({ ...refForm, role: e.target.value })
+            }
+            className="jr-input"
+          />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+              Pipeline Stage *
+            </label>
+            <select
+              value={refForm.stage}
+              onChange={(e) =>
+                setRefForm({
+                  ...refForm,
+                  stage: e.target.value as ReferralStage,
+                })
+              }
+              className="jr-input"
+            >
+              {REFERRAL_STAGES.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-600 mb-1">
-              Notes
+            <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+              Date of Last Contact *
             </label>
-            <textarea
-              rows={2}
-              value={refForm.notes}
+            <input
+              type="date"
+              required
+              value={refForm.dateLastContact}
               onChange={(e) =>
-                setRefForm({ ...refForm, notes: e.target.value })
+                setRefForm({ ...refForm, dateLastContact: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-900"
+              className="jr-input"
             />
           </div>
-          <div className="flex items-center justify-between pt-2 border-t border-stone-200">
-            {editingRefId ? (
-              <button
-                type="button"
-                onClick={() => onDelete(editingRefId)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/20 text-rose-700"
-              >
-                Delete Contact
-              </button>
-            ) : (
-              <div />
-            )}
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 rounded-lg text-xs font-semibold bg-stone-200 text-stone-600"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-800 text-white"
-              >
-                Save Contact
-              </button>
-            </div>
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+            LinkedIn / Contact Link
+          </label>
+          <input
+            type="url"
+            placeholder="https://linkedin.com/in/..."
+            value={refForm.contactLink}
+            onChange={(e) =>
+              setRefForm({ ...refForm, contactLink: e.target.value })
+            }
+            className="jr-input"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+            Notes
+          </label>
+          <textarea
+            rows={2}
+            value={refForm.notes}
+            onChange={(e) =>
+              setRefForm({ ...refForm, notes: e.target.value })
+            }
+            className="jr-input"
+          />
+        </div>
+        <div className="flex items-center justify-between pt-3 border-t border-stone-200">
+          {editingRefId ? (
+            <button
+              type="button"
+              onClick={() => onDelete(editingRefId)}
+              className="jr-btn jr-btn-danger jr-btn-sm"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              Delete
+            </button>
+          ) : (
+            <div />
+          )}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="jr-btn jr-btn-ghost jr-btn-sm !h-9 !px-4"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="jr-btn jr-btn-primary jr-btn-sm !h-9 !px-4"
+            >
+              Save Contact
+            </button>
           </div>
-        </form>
-      </div>
-    </div>
+        </div>
+      </form>
+    </ModalShell>
   );
 }
