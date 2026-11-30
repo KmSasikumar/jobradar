@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { getLocalDateString } from './db';
 
 // ==================== WALK-INS: live RSS feed radar ====================
 // Walk-in drives found by scanning freshers-job RSS feeds. The list is NOT a
@@ -51,10 +50,7 @@ export interface WalkinDrive {
   url: string;
   live: boolean;
   roundup?: boolean;
-  // Last day this drive stays listed (YYYY-MM-DD). For an explicit drive
-  // date it equals `date`; for a dateless post it is the end of the
-  // 7-day freshness window (pub date + 7 days), so the drive survives
-  // past midnight instead of expiring the day after it was classified.
+  // Last advertised interview day (YYYY-MM-DD).
   validUntil?: string;
 }
 
@@ -210,7 +206,7 @@ export function parseExplicitDate(text: string, todayStr?: string): string | nul
     if (iso) {
       let dt = new Date(iso + 'T00:00:00Z');
       const daysPast = Math.round((new Date(today + 'T00:00:00Z').getTime() - dt.getTime()) / 86400000);
-      if (daysPast > 30) {
+      if (daysPast > 30 && today.slice(5, 7) === '12' && nm === 0) {
         const nextYear = toIso(ny + 1, nm, nd);
         if (!nextYear) return null;
         dt = new Date(nextYear + 'T00:00:00Z');
@@ -226,10 +222,10 @@ export function parseExplicitDate(text: string, todayStr?: string): string | nul
 // in UTC. Between midnight and 05:30 IST the server's "today" is yesterday
 // in IST, so a drive classified overnight would get yesterday's date and
 // the client's TODAY filter would hide it. Stamp fallback dates in IST.
-export function getISTDateString(daysAgo = 0): string {
+export function getISTDateString(daysAgo = 0, now = new Date()): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).formatToParts(new Date());
+  }).formatToParts(now);
   const y = Number(parts.find((p) => p.type === 'year')!.value);
   const m = Number(parts.find((p) => p.type === 'month')!.value);
   const d = Number(parts.find((p) => p.type === 'day')!.value) - daysAgo;
@@ -472,33 +468,14 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
   if (isIitOnly(screenText)) return null;
   if (hasFeeAsk(screenText)) return null;
 
-  const todayStr = getISTDateString(0);
-  const explicitDate = parseExplicitDate(title, todayStr) || parseExplicitDate(desc, todayStr);
-  const pub = it.pubDate ? new Date(it.pubDate) : null;
-  const pubValid = !!pub && !isNaN(pub.getTime());
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
-  const futureDrive = !!explicitDate && explicitDate >= todayStr;
-
-  if (pubValid && (pub as Date) < sevenDaysAgo && !futureDrive) return null;
-  if (explicitDate && explicitDate < todayStr) return null;
-
+  const todayStr = getISTDateString(0, now);
+  const pub = new Date(it.pubDate);
+  const published = Number.isFinite(pub.getTime()) ? getISTDateString(0, pub) : todayStr;
+  const datedDetails = extractLabeled(stripTags(desc), ['walk-in date', 'walkin date', 'interview date', 'drive date']);
+  const date = parseExplicitDate(stripTags(title), published) || parseExplicitDate(datedDetails, published);
   const city = cityFromText(title) || cityFromText(desc);
-  // Drive date: the explicit date when the post names one. When it does not,
-  // use today, not the publish date — the publish date is not the drive date.
-  const date = explicitDate || todayStr;
-  // Expiry: an explicit drive date expires on that day; a dateless post
-  // stays listed until the end of its 7-day freshness window (pub date +
-  // 7 days), so it survives past midnight instead of vanishing the day
-  // after it was classified. Without this, pruneStore() (which keys on
-  // `date`) would drop every dateless drive at midnight.
-  const validUntil = explicitDate || (() => {
-    const base = pubValid ? (pub as Date) : now;
-    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 7);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  })();
+  if (!date || date < todayStr || !city || !/^https?:\/\/[^\s/]+\/[^\s]+$/i.test(it.link)) return null;
+
   const role = extractRole(title) || extractRole(desc) || 'Walk-in drive';
   const details = extractDriveDetails(`${title} ${desc}`);
 
@@ -507,7 +484,7 @@ export function classifyItem(it: FeedItem, feedName: string, now: Date = new Dat
     role,
     city,
     date,
-    validUntil,
+    validUntil: date,
     time: details.time,
     venue: details.venue,
     eligibility: details.eligibility,
@@ -558,18 +535,16 @@ export function sortDrives(list: WalkinDrive[], preferredCity = 'Bengaluru'): Wa
 }
 
 // ==================== history store ====================
-const upcomingStore = new Map<string, WalkinDrive>();
+const upcomingStore = new Map(readCuratedWalkinsFile().map(drive => [walkinStoreKey(drive), drive]));
 
 export function walkinStoreKey(w: WalkinDrive): string {
   return (w.url || `${w.company}|${w.date}|${w.role}`).trim().toLowerCase();
 }
 
 function pruneStore(): void {
-  const todayStr = getLocalDateString(0);
+  const todayStr = getISTDateString();
   for (const [k, w] of upcomingStore) {
-    // Expire by validUntil when present (dateless posts live to the end of
-    // their freshness window); fall back to `date` for drives stored before
-    // validUntil existed.
+    // Multi-day listings expire after the last advertised interview day.
     const until = w.validUntil || w.date;
     if (!until || until < todayStr) upcomingStore.delete(k);
   }
