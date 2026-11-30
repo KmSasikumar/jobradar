@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef, useSyncExternalStore } from 'react';
 import {
   ArrowLeft,
   Briefcase,
@@ -99,27 +99,61 @@ export type {
   WorkType,
 };
 
+const desktopLayoutQuery = '(min-width: 768px)';
+
+function subscribeToLayout(onChange: () => void) {
+  const query = window.matchMedia(desktopLayoutQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function usesDesktopLayout() {
+  return window.matchMedia(desktopLayoutQuery).matches;
+}
+
+const trackerPageSize = 30;
+
+function boundPage(page: number, total: number) {
+  return Math.min(page, Math.max(0, Math.ceil(total / trackerPageSize) - 1));
+}
+
+function pageRows<T>(rows: T[], page: number) {
+  const start = page * trackerPageSize;
+  return rows.slice(start, start + trackerPageSize);
+}
+
+function TrackerPager({ label, total, page, onChange }: {
+  label: string;
+  total: number;
+  page: number;
+  onChange: (page: number) => void;
+}) {
+  if (total <= trackerPageSize) return null;
+  const start = page * trackerPageSize;
+  return (
+    <nav aria-label={`${label} pages`} className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" className="jr-btn jr-btn-ghost" disabled={page === 0} onClick={() => onChange(page - 1)}>
+        Previous
+      </button>
+      <span className="text-sm text-stone-600" aria-live="polite">
+        {start + 1}–{Math.min(start + trackerPageSize, total)} of {total}
+      </span>
+      <button type="button" className="jr-btn jr-btn-ghost" disabled={start + trackerPageSize >= total} onClick={() => onChange(page + 1)}>
+        Next
+      </button>
+    </nav>
+  );
+}
+
 // ==================== MAIN COMPONENT ====================
 export default function App() {
+  const desktopLayout = useSyncExternalStore(subscribeToLayout, usesDesktopLayout);
   // Primary State (starts completely EMPTY — zero sample applications/referrals/assessments)
   const [applications, setApplications] = useState<JobApplication[]>([]);
   const [referrals, setReferrals] = useState<ReferralContact[]>([]);
   // Walk-ins near me: shared list from GET /api/walkins (not per-user).
   const [walkins, setWalkins] = useState<Walkin[]>([]);
   const [assessments, setAssessments] = useState<AssessmentItem[]>([]);
-  // Latest-list mirrors: handleQuickStatusChange is a plain per-render
-  // function, so a toast Undo closure can capture a stale `applications`
-  // array and its "already that status" guard silently no-ops the revert.
-  // The handler reads these refs instead, so Undo always sees the current
-  // status. (Fix 30 Nov 2026 — Undo was a no-op before this.)
-  const applicationsRef = useRef(applications);
-  const referralsRef = useRef(referrals);
-  const assessmentsRef = useRef(assessments);
-  useEffect(() => {
-    applicationsRef.current = applications;
-    referralsRef.current = referrals;
-    assessmentsRef.current = assessments;
-  });
   const [apiConnected, setApiConnected] = useState<boolean>(false);
   const [currentUser, setCurrentUser] = useState<{
     id: string;
@@ -233,19 +267,18 @@ export default function App() {
   // by status and showed 0 of 666). 'Assessment' covers Assessment +
   // Take-home, matching the In-Assessment card's count.
   const [deadlineTypeFilter, setDeadlineTypeFilter] = useState<'ALL' | 'Assessment' | 'Interview'>('ALL');
-  // Load-more in 60s (reference pattern): once expanded, older items
-  // appear 60 at a time instead of rendering a 600-row list at once.
-  const [appExpandedCount, setAppExpandedCount] = useState<number>(60);
-  const [refExpandedCount, setRefExpandedCount] = useState<number>(60);
+  const [applicationPage, setApplicationPage] = useState(0);
+  const [referralPage, setReferralPage] = useState(0);
+  const [radarPage, setRadarPage] = useState(0);
 
   // Collapse back to the last 7 days whenever the filters change.
   useEffect(() => {
     setShowAllApplications(false);
-    setAppExpandedCount(60);
+    setApplicationPage(0);
   }, [searchQuery, filterStatus, filterPlatform, filterWorkType, filterDateFrom, filterDateTo, sortOrder]);
   useEffect(() => {
     setShowAllReferrals(false);
-    setRefExpandedCount(60);
+    setReferralPage(0);
   }, [referralSearch, referralStageFilter, referralSort]);
 
   // Modals State
@@ -413,8 +446,15 @@ export default function App() {
 
   // Live countdown ticker every 15 seconds
   useEffect(() => {
-    const id = setInterval(() => setNowTick(Date.now()), 15000);
-    return () => clearInterval(id);
+    const updateClock = () => {
+      if (!document.hidden) setNowTick(Date.now());
+    };
+    const id = setInterval(updateClock, 15000);
+    document.addEventListener('visibilitychange', updateClock);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', updateClock);
+    };
   }, []);
 
   // Write read-through cache to localStorage (only as offline/preview cache; backend is primary store)
@@ -451,72 +491,85 @@ export default function App() {
   // arrives — a slow or failed list never holds the other two hostage, and
   // a failed list falls back to its own cached copy (never a blank page).
   // A failure anywhere sets dataLoadError, which shows the retry banner.
-  const fetchFromBackend = useCallback(async () => {
-    // Walk-ins are a shared list (not per-user); fetch them separately so a
-    // missing endpoint never blocks the applications/referrals/assessments load.
-    apiFetch(`${API_BASE}/walkins`)
-      .then(async (r) => {
-        if (r.ok) {
-          const d = await r.json();
-          if (Array.isArray(d)) setWalkins(d);
-        }
-      })
-      .catch(() => {
-        // Leave walk-ins empty; the empty state covers it.
-      });
-
-    const loadList = (
-      endpoint: 'applications' | 'referrals' | 'assessments',
-      setter: (items: any[]) => void
-    ): Promise<'ok' | 'error' | 'unauthorized'> =>
-      apiFetch(`${API_BASE}/${endpoint}`)
-        .then(async (res) => {
-          if (res.status === 401) return 'unauthorized' as const;
-          if (!res.ok) return 'error' as const;
-          const data = await res.json();
-          setter(Array.isArray(data) ? data : []);
-          return 'ok' as const;
+  const trackerLoad = useRef<{ token: string; promise: Promise<void> } | null>(null);
+  const fetchFromBackend = useCallback(() => {
+    const token = localStorage.getItem('jobradar_token');
+    if (!token) return Promise.resolve();
+    if (trackerLoad.current?.token === token) return trackerLoad.current.promise;
+    const sessionIsCurrent = () => localStorage.getItem('jobradar_token') === token;
+    const load = async () => {
+      // Walk-ins are a shared list (not per-user); fetch them separately so a
+      // missing endpoint never blocks the applications/referrals/assessments load.
+      apiFetch(`${API_BASE}/walkins`)
+        .then(async (r) => {
+          if (r.ok) {
+            const d = await r.json();
+            if (sessionIsCurrent() && Array.isArray(d)) setWalkins(d);
+          }
         })
         .catch(() => {
-          // Backend not reachable (or timed out): fall back to this list's
-          // cached copy so the page still shows data instead of empty.
-          try {
-            const raw = localStorage.getItem(cacheKeyFor());
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              const cached = parsed[endpoint];
-              if (Array.isArray(cached)) setter(cached);
-            }
-          } catch {
-            // Start with a clean empty list
-          }
-          return 'error' as const;
+          // Leave walk-ins empty; the empty state covers it.
         });
 
-    const results = await Promise.all([
-      loadList('applications', setApplications),
-      loadList('referrals', setReferrals),
-      loadList('assessments', setAssessments),
-    ]);
+      const loadList = (
+        endpoint: 'applications' | 'referrals' | 'assessments',
+        setter: (items: any[]) => void
+      ): Promise<'ok' | 'error' | 'unauthorized'> =>
+        apiFetch(`${API_BASE}/${endpoint}`)
+          .then(async (res) => {
+            if (res.status === 401) return 'unauthorized' as const;
+            if (!res.ok) return 'error' as const;
+            const data = await res.json();
+            if (sessionIsCurrent()) setter(Array.isArray(data) ? data : []);
+            return 'ok' as const;
+          })
+          .catch(() => {
+            // Backend not reachable (or timed out): fall back to this list's
+            // cached copy so the page still shows data instead of empty.
+            try {
+              const raw = localStorage.getItem(cacheKeyFor());
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                const cached = parsed[endpoint];
+                if (sessionIsCurrent() && Array.isArray(cached)) setter(cached);
+              }
+            } catch {
+              // Start with a clean empty list
+            }
+            return 'error' as const;
+          });
 
-    if (results.includes('unauthorized')) {
-      // Session ended: never fall back to cached data for a signed-out user.
-      setApplications([]);
-      setReferrals([]);
-      setAssessments([]);
-      setApiConnected(false);
-      setDataLoadError(false);
-      return;
-    }
-    if (results.every((r) => r === 'ok')) {
-      setApiConnected(true);
-      setDataLoadError(false);
-    } else {
-      // At least one list failed: show the data we have (live + cached)
-      // and the retry banner at the top instead of failing silently.
-      setApiConnected(false);
-      setDataLoadError(true);
-    }
+      const results = await Promise.all([
+        loadList('applications', setApplications),
+        loadList('referrals', setReferrals),
+        loadList('assessments', setAssessments),
+      ]);
+
+      if (!sessionIsCurrent()) return;
+      if (results.includes('unauthorized')) {
+        // Session ended: never fall back to cached data for a signed-out user.
+        setApplications([]);
+        setReferrals([]);
+        setAssessments([]);
+        setApiConnected(false);
+        setDataLoadError(false);
+        return;
+      }
+      if (results.every((r) => r === 'ok')) {
+        setApiConnected(true);
+        setDataLoadError(false);
+      } else {
+        // At least one list failed: show the data we have (live + cached)
+        // and the retry banner at the top instead of failing silently.
+        setApiConnected(false);
+        setDataLoadError(true);
+      }
+    };
+    const promise = load().finally(() => {
+      if (trackerLoad.current?.promise === promise) trackerLoad.current = null;
+    });
+    trackerLoad.current = { token, promise };
+    return promise;
   }, [apiFetch]);
 
   // Keep the offline cache fresh from COMPLETE live loads only
@@ -563,9 +616,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!authChecked) return;
     if (currentUser) {
       fetchFromBackend();
-    } else if (authChecked) {
+    } else {
       setApplications([]);
       setReferrals([]);
       setAssessments([]);
@@ -578,7 +632,10 @@ export default function App() {
   // the nightly refresh shows up without a manual reload or re-sign-in.
   useEffect(() => {
     if (!currentUser) return;
+    let lastRefresh = Date.now();
     const refresh = () => {
+      if (document.hidden || Date.now() - lastRefresh < 15000) return;
+      lastRefresh = Date.now();
       fetchFromBackend();
     };
     const id = window.setInterval(refresh, 10 * 60 * 1000);
@@ -967,8 +1024,9 @@ export default function App() {
 
   // Follow-up Radar: action items, all old by definition, so the list is
   // capped at the 6 oldest with the rest behind the expander.
+  const radarPageIndex = boundPage(radarPage, followUpRadarApps.length);
   const visibleRadarApps = showAllRadar
-    ? followUpRadarApps
+    ? pageRows(followUpRadarApps, radarPageIndex)
     : followUpRadarApps.slice(0, 6);
 
   // Filtered & Sorted Applications (Search + Platform + Status + WorkType + Date Range)
@@ -1107,21 +1165,12 @@ export default function App() {
       }),
     [filteredApplications]
   );
-  // Older applications (7+ days) — shown in 60s behind the "Show all"
-  // expander (reference load-more pattern), so a 600-row list never
-  // renders at once.
-  const olderApplications = useMemo(
-    () =>
-      filteredApplications.filter((a) => getDaysSince(a.dateApplied) >= 7),
-    [filteredApplications]
-  );
-  const visibleApplications = !applicationsCollapseApplies
+  const applicationRows = !applicationsCollapseApplies || showAllApplications
     ? filteredApplications
-    : showAllApplications
-      ? [...recentApplications, ...olderApplications.slice(0, appExpandedCount)]
-      : recentApplications;
-  const hiddenApplicationsCount =
-    filteredApplications.length - visibleApplications.length;
+    : recentApplications;
+  const applicationPageIndex = boundPage(applicationPage, applicationRows.length);
+  const visibleApplications = pageRows(applicationRows, applicationPageIndex);
+  const hiddenApplicationsCount = filteredApplications.length - applicationRows.length;
   const rejectedCount = useMemo(
     () => applications.filter((a) => a.status === 'Rejected').length,
     [applications]
@@ -1484,7 +1533,7 @@ export default function App() {
     (w: Walkin): WalkinStatus => {
       const saved = walkinStatuses[walkinStatusKey(w)];
       if (saved) return saved;
-      return getDaysSince(w.date) > 0 ? 'Missed' : 'Upcoming';
+      return getDaysSince(w.validUntil || w.date) > 0 ? 'Missed' : 'Upcoming';
     },
     [walkinStatuses]
   );
@@ -1523,83 +1572,17 @@ export default function App() {
   const walkinsThisWeek = useMemo(() => {
     return sortedWalkins.filter((w) => {
       const daysTo = -getDaysSince(w.date);
-      return daysTo >= 0 && daysTo < 7;
+      const lastDay = -getDaysSince(w.validUntil || w.date);
+      return lastDay >= 0 && daysTo < 7;
     }).length;
   }, [sortedWalkins]);
 
-  // Walk-ins view filters: city (Chennai / Bengaluru / All) and date
-  // (Today / This Week / All). Counts on the pills are derived from the
-  // merged list, so they always match what the list can show.
-  const walkinCityOptions = useMemo(() => {
-    const map = new Map<string, number>();
-    const preferred = [walkinCity, 'Bengaluru', 'Chennai', 'Hyderabad', 'Pune', 'Mumbai'].filter(
-      (c): c is string => Boolean(c && c.trim())
-    );
-    for (const c of preferred) {
-      if (!map.has(c)) map.set(c, 0);
-    }
-    sortedWalkins.forEach((w) => {
-      const raw = w.city.trim();
-      if (!raw) return;
-      const existingKey = [...map.keys()].find(
-        (k) => k.toLowerCase() === raw.toLowerCase()
-      );
-      if (existingKey) {
-        map.set(existingKey, (map.get(existingKey) || 0) + 1);
-      } else {
-        map.set(raw, 1);
-      }
-    });
-    const opts: Array<{ key: string; label: string; count: number }> = [
-      { key: 'ALL', label: 'All cities', count: sortedWalkins.length },
-    ];
-    for (const [city, count] of map.entries()) {
-      const isHome = walkinCity && city.toLowerCase() === walkinCity.toLowerCase();
-      if (count > 0 || isHome || city === 'Bengaluru' || city === 'Chennai') {
-        opts.push({ key: city, label: city, count });
-      }
-    }
-    return opts;
-  }, [sortedWalkins, walkinCity]);
-  const walkinDateCounts = useMemo(() => {
-    const counts = { TODAY: 0, THIS_WEEK: 0, ALL: sortedWalkins.length };
-    sortedWalkins.forEach((w) => {
-      // Counts must use the DRIVE DATE (`date`), not the listing expiry
-      // (`validUntil` = pub date + 7 days for dateless posts). Counting
-      // from validUntil made a drive dated today show "Today · 0" while
-      // its card said today.
-      const daysTo = -getDaysSince(w.date);
-      if (daysTo === 0) counts.TODAY += 1;
-      if (daysTo >= 0 && daysTo < 7) counts.THIS_WEEK += 1;
-    });
-    return counts;
-  }, [sortedWalkins]);
-  const filteredWalkins = useMemo(() => {
-    return sortedWalkins.filter((w) => {
-      if (walkinCityFilter !== 'ALL') {
-        const city = w.city.trim().toLowerCase();
-        if (!city.includes(walkinCityFilter.toLowerCase())) return false;
-      }
-      // Date filters use the DRIVE DATE (`date`), same as the counts
-      // above. `validUntil` is the listing expiry, not the drive date.
-      const daysTo = -getDaysSince(w.date);
-      if (walkinDateFilter === 'TODAY' && daysTo !== 0) return false;
-      if (walkinDateFilter === 'THIS_WEEK' && !(daysTo >= 0 && daysTo < 7)) return false;
-      return true;
-    });
-  }, [sortedWalkins, walkinCityFilter, walkinDateFilter]);
-  const olderReferrals = useMemo(
-    () =>
-      filteredReferrals.filter((ref) => getDaysSince(ref.dateLastContact) >= 7),
-    [filteredReferrals]
-  );
-  const visibleReferrals = !referralsCollapseApplies
+  const referralRows = !referralsCollapseApplies || showAllReferrals
     ? filteredReferrals
-    : showAllReferrals
-      ? [...recentReferrals, ...olderReferrals.slice(0, refExpandedCount)]
-      : recentReferrals;
-  const hiddenReferralsCount =
-    filteredReferrals.length - visibleReferrals.length;
+    : recentReferrals;
+  const referralPageIndex = boundPage(referralPage, referralRows.length);
+  const visibleReferrals = pageRows(referralRows, referralPageIndex);
+  const hiddenReferralsCount = filteredReferrals.length - referralRows.length;
 
   // ==================== MUTATION HANDLERS (API + STATE) ====================
   const openAddApplicationModal = () => {
@@ -1759,9 +1742,7 @@ export default function App() {
     appId: string,
     newStatus: ApplicationStatus
   ) => {
-    // Read the latest lists via refs (see the mirror above): a toast Undo
-    // closure may hold this function from the pre-change render.
-    const target = applicationsRef.current.find((a) => a.id === appId);
+    const target = applications.find((a) => a.id === appId);
     if (!target || target.status === newStatus) return;
 
     try {
@@ -1772,9 +1753,9 @@ export default function App() {
       });
       if (res.ok) {
         const updated = await res.json();
-        const next = applicationsRef.current.map((a) => (a.id === appId ? updated : a));
+        const next = applications.map((a) => (a.id === appId ? updated : a));
         setApplications(next);
-        syncCache(next, referralsRef.current, assessmentsRef.current);
+        syncCache(next, referrals, assessments);
         const prevStatus = target.status;
         showToast(`${target.company}: ${prevStatus} → ${newStatus}`, {
           label: 'Undo',
@@ -1787,7 +1768,7 @@ export default function App() {
     }
 
     const prevStatus = target.status;
-    const next = applicationsRef.current.map((a) => {
+    const next = applications.map((a) => {
       if (a.id !== appId) return a;
       const steps = [...(a.completedSteps || [])];
       if (newStatus === 'Interview' && a.status === 'Assessment') {
@@ -1798,7 +1779,7 @@ export default function App() {
       return { ...a, status: newStatus, completedSteps: steps };
     });
     setApplications(next);
-    syncCache(next, referralsRef.current, assessmentsRef.current);
+    syncCache(next, referrals, assessments);
     showToast(`${target.company}: ${prevStatus} → ${newStatus}`, {
       label: 'Undo',
       onUndo: () => handleQuickStatusChange(appId, prevStatus),
@@ -2829,7 +2810,7 @@ export default function App() {
           </button>
         </div>
       )}
-      {/* ==================== DESKTOP — UNCHANGED, md AND UP ONLY ==================== */}
+      {desktopLayout ? (
       <div className="hidden md:block">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 pt-6 pb-8">
         {/* Top Command Header */}
@@ -3336,7 +3317,10 @@ export default function App() {
                 {followUpRadarApps.length > 6 && (
                   <button
                     type="button"
-                    onClick={() => setShowAllRadar((prev) => !prev)}
+                    onClick={() => {
+                      setRadarPage(0);
+                      setShowAllRadar((prev) => !prev);
+                    }}
                     className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-200 hover:bg-stone-300 text-stone-600 border border-stone-300"
                   >
                     {showAllRadar ? (
@@ -3400,6 +3384,7 @@ export default function App() {
                   })}
                 </div>
               )}
+              {showAllRadar && <TrackerPager label="Follow-up radar" total={followUpRadarApps.length} page={radarPageIndex} onChange={setRadarPage} />}
             </section>
 
             {/* Search + Platform + Status + WorkType + Date Range Filter Bar */}
@@ -3480,7 +3465,7 @@ export default function App() {
                     application(s)
                     {applicationsCollapseApplies &&
                     !showAllApplications &&
-                    filteredApplications.length > visibleApplications.length
+                    hiddenApplicationsCount > 0
                       ? " — last 7 days"
                       : ''}
                     {filterStatus === 'ALL' && rejectedCount > 0
@@ -3492,7 +3477,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => {
-                          if (showAllApplications) setAppExpandedCount(60);
+                          if (showAllApplications) setApplicationPage(0);
                           setShowAllApplications((prev) => !prev);
                         }}
                         className="px-2.5 py-1 rounded bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-800 font-semibold"
@@ -3943,17 +3928,7 @@ export default function App() {
                 })}
               </div>
             )}
-            {showAllApplications &&
-              applicationsCollapseApplies &&
-              olderApplications.length > appExpandedCount && (
-                <button
-                  type="button"
-                  onClick={() => setAppExpandedCount((c) => c + 60)}
-                  className="mt-4 w-full py-3 rounded-xl bg-stone-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-stone-200"
-                >
-                  Show 60 more · {olderApplications.length - appExpandedCount} left
-                </button>
-              )}
+            <TrackerPager label="Applications" total={applicationRows.length} page={applicationPageIndex} onChange={setApplicationPage} />
           </div>
         )}
 
@@ -3999,7 +3974,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => {
-                      if (showAllReferrals) setRefExpandedCount(60);
+                      if (showAllReferrals) setReferralPage(0);
                       setShowAllReferrals((prev) => !prev);
                     }}
                     className="px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-800/15 hover:bg-emerald-800/25 text-emerald-800"
@@ -4174,17 +4149,7 @@ export default function App() {
                 })}
               </div>
             )}
-            {showAllReferrals &&
-              referralsCollapseApplies &&
-              olderReferrals.length > refExpandedCount && (
-                <button
-                  type="button"
-                  onClick={() => setRefExpandedCount((c) => c + 60)}
-                  className="mt-4 w-full py-3 rounded-xl bg-stone-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-stone-200"
-                >
-                  Show 60 more · {olderReferrals.length - refExpandedCount} left
-                </button>
-              )}
+            <TrackerPager label="Referrals" total={referralRows.length} page={referralPageIndex} onChange={setReferralPage} />
           </div>
         )}
 
@@ -4328,7 +4293,7 @@ export default function App() {
         )}
       </div>
       </div>
-      {/* ==================== MOBILE — PHONE ONLY (below md) ==================== */}
+      ) : (
       <div
         // Mobile wrapper: bg-stone-50 (not the old bg-[#f2f5f7] arbitrary hex)
         // so the dark-mode override in index.css darkens it — the arbitrary
@@ -4340,7 +4305,7 @@ export default function App() {
           ['applications', 'referrals', 'schema'].includes(activeTab) ? 'min-h-screen pb-28' : ''
         }`}
       >        {/* Sticky slim top header */}
-        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-40 jr-mobile-chrome border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <JobRadarMark className="h-10 w-10 shrink-0" />
             <div className="min-w-0">
@@ -4574,7 +4539,10 @@ export default function App() {
                   {followUpRadarApps.length > 6 && (
                     <button
                       type="button"
-                      onClick={() => setShowAllRadar((prev) => !prev)}
+                      onClick={() => {
+                      setRadarPage(0);
+                      setShowAllRadar((prev) => !prev);
+                    }}
                       className="px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 min-h-[40px] shrink-0"
                     >
                       {showAllRadar ? 'Show less' : `Show all ${followUpRadarApps.length}`}
@@ -4610,6 +4578,7 @@ export default function App() {
                     );
                   })}
                 </div>
+                {showAllRadar && <TrackerPager label="Follow-up radar" total={followUpRadarApps.length} page={radarPageIndex} onChange={setRadarPage} />}
               </section>
             )}
 
@@ -4666,14 +4635,14 @@ export default function App() {
               <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-500">
                 <span>
                   Showing {visibleApplications.length} of {applications.length}
-                  {applicationsCollapseApplies && !showAllApplications && filteredApplications.length > visibleApplications.length ? ' — last 7 days' : ''}
+                  {applicationsCollapseApplies && !showAllApplications && hiddenApplicationsCount > 0 ? ' — last 7 days' : ''}
                   {filterStatus === 'ALL' && rejectedCount > 0 ? ` · ${rejectedCount} rejected hidden` : ''}
                 </span>
                 {applicationsCollapseApplies && filteredApplications.length > recentApplications.length && (
                   <button
                     type="button"
                     onClick={() => {
-                      if (showAllApplications) setAppExpandedCount(60);
+                      if (showAllApplications) setApplicationPage(0);
                       setShowAllApplications((prev) => !prev);
                     }}
                     className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 min-h-[36px]"
@@ -4813,17 +4782,7 @@ export default function App() {
                 })}
               </div>
             )}
-            {showAllApplications &&
-              applicationsCollapseApplies &&
-              olderApplications.length > appExpandedCount && (
-                <button
-                  type="button"
-                  onClick={() => setAppExpandedCount((c) => c + 60)}
-                  className="mt-4 w-full py-3 rounded-xl bg-slate-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-slate-200"
-                >
-                  Show 60 more · {olderApplications.length - appExpandedCount} left
-                </button>
-              )}
+            <TrackerPager label="Applications" total={applicationRows.length} page={applicationPageIndex} onChange={setApplicationPage} />
           </main>
         )}
 
@@ -4864,13 +4823,13 @@ export default function App() {
               <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-500">
                 <span>
                   Showing {visibleReferrals.length} of {referrals.length}
-                  {referralsCollapseApplies && !showAllReferrals && filteredReferrals.length > visibleReferrals.length ? ' — last 7 days' : ''}
+                  {referralsCollapseApplies && !showAllReferrals && hiddenReferralsCount > 0 ? ' — last 7 days' : ''}
                 </span>
                 {referralsCollapseApplies && filteredReferrals.length > recentReferrals.length && (
                   <button
                     type="button"
                     onClick={() => {
-                      if (showAllReferrals) setRefExpandedCount(60);
+                      if (showAllReferrals) setReferralPage(0);
                       setShowAllReferrals((prev) => !prev);
                     }}
                     className="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 min-h-[36px]"
@@ -4978,17 +4937,7 @@ export default function App() {
                 })}
               </div>
             )}
-            {showAllReferrals &&
-              referralsCollapseApplies &&
-              olderReferrals.length > refExpandedCount && (
-                <button
-                  type="button"
-                  onClick={() => setRefExpandedCount((c) => c + 60)}
-                  className="mt-4 w-full py-3 rounded-xl bg-slate-100 hover:bg-emerald-800/15 text-emerald-800 text-sm font-semibold border border-slate-200"
-                >
-                  Show 60 more · {olderReferrals.length - refExpandedCount} left
-                </button>
-              )}
+            <TrackerPager label="Referrals" total={referralRows.length} page={referralPageIndex} onChange={setReferralPage} />
           </main>
         )}
 
@@ -5045,7 +4994,7 @@ export default function App() {
         )}
 
         {/* Bottom navigation (mobile) */}
-        <nav className="fixed bottom-0 inset-x-0 z-40 bg-white/85 backdrop-blur-xl border-t border-slate-200 shadow-[0_-8px_30px_rgba(0,0,0,0.18)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <nav className="fixed bottom-0 inset-x-0 z-40 jr-mobile-chrome border-t border-slate-200 shadow-[0_-8px_30px_rgba(0,0,0,0.18)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="grid grid-cols-5 pt-1">            <button
               type="button"
               role="tab"
@@ -5179,6 +5128,7 @@ export default function App() {
           </>
         )}
       </div>
+      )}
         {/* ==================== WALK-INS NEAR ME (full-screen view) ==================== */}
         {/* Both new tabs sit outside the desktop/mobile layout wrappers, so they
             carry the same page container (and mobile bottom-nav clearance). */}
@@ -5209,7 +5159,6 @@ export default function App() {
             walkinScanStatus={walkinScanStatus}
             walkinJob={walkinJob}
             sortedWalkins={sortedWalkins}
-            filteredWalkins={filteredWalkins}
             liveWalkins={liveWalkins}
             walkinsRefreshing={walkinsRefreshing}
             walkinsLiveAtMs={walkinsLiveAtMs}
@@ -5220,10 +5169,8 @@ export default function App() {
             walkinsRefreshError={walkinsRefreshError}
             walkinCityFilter={walkinCityFilter}
             setWalkinCityFilter={setWalkinCityFilter}
-            walkinCityOptions={walkinCityOptions}
             walkinDateFilter={walkinDateFilter}
             setWalkinDateFilter={setWalkinDateFilter}
-            walkinDateCounts={walkinDateCounts}
             getWalkinStatus={getWalkinStatus}
             setWalkinStatus={setWalkinStatus}
             onRefreshWalkins={refreshWalkins}
