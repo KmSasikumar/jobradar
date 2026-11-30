@@ -3,7 +3,6 @@ import {
   checkForceAllowed,
   getStoredWalkins,
   noteForceRefresh,
-  readCuratedWalkinsFile,
   refreshWalkinsLive,
 } from '../walkins';
 import {
@@ -17,8 +16,7 @@ import { AuthedRequest } from '../middleware/auth';
 const router = Router();
 
 router.get('/', (_req: Request, res: Response) => {
-  const stored = getStoredWalkins();
-  res.json(stored.length > 0 ? stored : readCuratedWalkinsFile());
+  res.json(getStoredWalkins());
 });
 
 // Start (or reuse) a real-time streaming scan across all walk-in RSS feeds,

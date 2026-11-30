@@ -1,5 +1,8 @@
 import { DeadlineEval } from '../types/jobradar';
 
+const readableDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const shortDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
+
 export function getLocalDateString(daysAgo = 0): string {
   const now = new Date();
   const target = new Date(
@@ -59,11 +62,7 @@ export function getDaysSince(dateStr?: string): number {
 export function formatReadableDate(dateStr?: string): string {
   const ms = parseLocalDateMidnight(dateStr);
   if (ms === null) return dateStr || '';
-  return new Date(ms).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
+  return readableDate.format(ms);
 }
 
 export function formatTime12Hour(ms: number): string {
@@ -91,10 +90,7 @@ export function evaluateDeadline(
     dDate.getMonth() === now.getMonth() &&
     dDate.getDate() === now.getDate();
 
-  const readableDateTime = `${dDate.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-  })}, ${formatTime12Hour(deadlineMs)}`;
+  const readableDateTime = `${shortDate.format(dDate)}, ${formatTime12Hour(deadlineMs)}`;
 
   if (diffMs <= 0) {
     const overdueMins = Math.max(1, Math.floor(Math.abs(diffMs) / 60000));

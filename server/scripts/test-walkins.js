@@ -43,6 +43,11 @@ check('A3 date = 2026-12-02', a3 && a3.date, '2026-12-02');
 const a4 = W.classifyItem(item('Walk-in Drive for Freshers - Multiple Companies - Mumbai',
   'Any graduate. Roles include developer, tester.'), 'FreshersCamp');
 check('A4 roundup excluded (never a drive)', a4, null);
+check('Undated posts do not appear as today',
+  W.classifyItem(item('Walk-in for Java Developer in Bengaluru'), 'FreshersNow'), null);
+check('A role without a link to a posting is excluded',
+  W.classifyItem(item('Walk-in for Java Developer in Bengaluru on 5 December 2026',
+    '', '2026-11-30T10:00:00Z', 'https://example.com/'), 'FreshersNow'), null);
 
 console.log('--- B. company extraction (never split on "walk-in") ---');
 check('B1 "Walk-in Drive at Accenture, Chennai | 26 November 2026"',
@@ -102,7 +107,7 @@ const f2d = new Date(Date.now() + 5 * 86400000);
 const f2day = f2d.getUTCDate();
 const f2ord = f2day === 1 || f2day === 21 || f2day === 31 ? 'st' : f2day === 2 || f2day === 22 ? 'nd' : f2day === 3 || f2day === 23 ? 'rd' : 'th';
 const f2mon = f2d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
-const f2 = W.classifyItem(item(`TCS Walk-in Drive for Java Developer on ${f2day}${f2ord} ${f2mon}`,
+const f2 = W.classifyItem(item(`TCS Walk-in Drive for Java Developer in Bengaluru on ${f2day}${f2ord} ${f2mon}`,
   'Walk-in for Java Developer, freshers.', new Date().toISOString()), 'FreshersNow');
 check('F2 year-less date parsed', f2 && f2.date, f2d.toISOString().slice(0, 10));
 check('F2 year-less company = TCS', f2 && f2.company, 'TCS');
@@ -170,6 +175,7 @@ global.fetch = async (url) => {
 };
 
 (async () => {
+  W.clearWalkinHistory();
   console.log('--- E. refresh: Promise.all, history, cache, rate limit ---');
   const feeds = W.WALKIN_FEEDS;
   const X = { title: 'TCS Walk-in Drive for Java Developer on 5 December 2026 - Bengaluru', link: 'https://x.test/1', pub: '2026-11-10T09:00:00Z', desc: 'Java developer, freshers.' };

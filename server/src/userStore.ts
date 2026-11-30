@@ -1,5 +1,5 @@
 import { Pool } from 'pg';
-import { readDb, writeDb } from './db';
+import { readDb, readDbUsers, writeDb } from './db';
 import { User } from './types';
 
 // User accounts live in Postgres when DATABASE_URL is set (durable across
@@ -71,7 +71,7 @@ function rowToUser(row: any): User {
 
 export async function listUsers(): Promise<User[]> {
   const p = getPool();
-  if (!p) return readDb().users;
+  if (!p) return readDbUsers();
   await ensureUsersTable();
   const { rows } = await p.query(
     'SELECT id, name, email, headline, "passwordHash", "createdAt" FROM users ORDER BY "createdAt" ASC'
@@ -81,7 +81,7 @@ export async function listUsers(): Promise<User[]> {
 
 export async function countUsers(): Promise<number> {
   const p = getPool();
-  if (!p) return readDb().users.length;
+  if (!p) return readDbUsers().length;
   await ensureUsersTable();
   const { rows } = await p.query('SELECT COUNT(*)::int AS n FROM users');
   return rows[0]?.n ?? 0;
@@ -92,7 +92,7 @@ export async function findUserByEmail(
 ): Promise<User | undefined> {
   const normalized = email.trim().toLowerCase();
   const p = getPool();
-  if (!p) return readDb().users.find((u) => u.email === normalized);
+  if (!p) return readDbUsers().find((u) => u.email === normalized);
   await ensureUsersTable();
   const { rows } = await p.query(
     'SELECT id, name, email, headline, "passwordHash", "createdAt" FROM users WHERE email = $1 LIMIT 1',
@@ -103,7 +103,7 @@ export async function findUserByEmail(
 
 export async function findUserById(id: string): Promise<User | undefined> {
   const p = getPool();
-  if (!p) return readDb().users.find((u) => u.id === id);
+  if (!p) return readDbUsers().find((u) => u.id === id);
   await ensureUsersTable();
   const { rows } = await p.query(
     'SELECT id, name, email, headline, "passwordHash", "createdAt" FROM users WHERE id = $1 LIMIT 1',
