@@ -541,7 +541,9 @@ function parseDbFile(file: string): DatabaseSchema | null {
   }
 }
 
-export function readDb(): DatabaseSchema {
+let dbSnapshot: { revision: string; data: DatabaseSchema } | undefined;
+
+function readDbSnapshot(): DatabaseSchema {
   try {
     if (!fs.existsSync(DB_FILE_PATH)) {
       const empty: DatabaseSchema = {
@@ -553,12 +555,16 @@ export function readDb(): DatabaseSchema {
       writeDb(empty);
       return empty;
     }
+    const stat = fs.statSync(DB_FILE_PATH, { bigint: true });
+    const revision = `${stat.ino}:${stat.size}:${stat.mtimeNs}:${stat.ctimeNs}`;
+    if (dbSnapshot?.revision === revision) return dbSnapshot.data;
     const parsed = parseDbFile(DB_FILE_PATH);
     if (parsed) {
       parsed.assessments = resolveAssessmentLinks(
         parsed.assessments,
         parsed.applications
       );
+      dbSnapshot = { revision, data: parsed };
       return parsed;
     }
     // Corrupt primary file: restore the backup instead of silently
@@ -588,6 +594,15 @@ export function readDb(): DatabaseSchema {
   }
 }
 
+export function readDb(): DatabaseSchema {
+  // Callers can mutate their copy without changing the last saved snapshot.
+  return structuredClone(readDbSnapshot());
+}
+
+export function readDbUsers(): DatabaseSchema['users'] {
+  return structuredClone(readDbSnapshot().users);
+}
+
 export function writeDb(data: DatabaseSchema): void {
   const dir = path.dirname(DB_FILE_PATH);
   if (!fs.existsSync(dir)) {
@@ -599,6 +614,7 @@ export function writeDb(data: DatabaseSchema): void {
   // this process cannot interleave mid-call; the rename is the atomic step.)
   fs.writeFileSync(DB_TMP_PATH, JSON.stringify(data, null, 2), 'utf-8');
   fs.renameSync(DB_TMP_PATH, DB_FILE_PATH);
+  dbSnapshot = undefined;
   // Keep a copy of the last good state: if db.json is ever corrupted
   // afterwards, readDb restores this instead of returning an empty DB.
   try {

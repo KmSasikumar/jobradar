@@ -1268,3 +1268,41 @@ details[open] > summary .jr-disclosure-arrow { transform: rotate(180deg); }
 .applied-date-fields label { gap: 6px; color: var(--jr-muted); font-size: 11px; font-weight: 650; }
 .applied-date-fields input { min-height: 48px; padding: 8px 12px; border-radius: 12px; background: var(--jr-surface-elevated); font-variant-numeric: tabular-nums; }
 .applied-date-fields input::-webkit-calendar-picker-indicator { padding: 4px; border-radius: 6px; background-color: color-mix(in srgb, var(--jr-brand-ink) 10%, transparent); }
+
+.jr-mobile-chrome {
+  background: var(--jr-surface-solid);
+}
+
+@media (max-width: 767px) {
+  body { background-attachment: scroll; }
+  .jr-card,
+  .jr-chip,
+  .jr-kpi,
+  .jr-btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 767px) and (hover: none) and (prefers-reduced-motion: no-preference) {
+  .pipeline-art { animation: pipeline-mobile-drift 3.6s ease-in-out infinite alternate; }
+  .pipeline-rings i::after { opacity: 0; }
+  .pipeline-model { perspective: none; }
+  .pipeline-rings { perspective: 680px; }
+  @keyframes pipeline-mobile-drift {
+    from { transform: translate3d(-7px, 4px, 0); }
+    to { transform: translate3d(7px, -4px, 0); }
+  }
+}
+
+.jr-walkin-date-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jr-walkin-date-filter button {
+  justify-content: center;
+  padding-inline: clamp(4px, 1vw, 11px);
+}
+.jr-walkin-controls {
+  border-top: 1px solid var(--jr-line);
+}
