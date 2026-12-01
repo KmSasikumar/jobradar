@@ -1,0 +1,36 @@
+{
+  "slug": "tirupati",
+  "city": "Tirupati",
+  "aliases": [
+    "tirupati district",
+    "tirupathi",
+    "renigunta"
+  ],
+  "companies": [
+    {
+      "name": "Amara Raja Energy & Mobility",
+      "website": "amararajaeandm.com",
+      "city": "Tirupati",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Employer manufacturing directory",
+      "sourceUrl": "https://amararajaeandm.com/about/manufacturing-facilities"
+    },
+    {
+      "name": "LaSan Labs",
+      "website": "lasanlabs.com",
+      "city": "Tirupati",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Employer office page",
+      "sourceUrl": "https://lasanlabs.com/"
+    }
+  ],
+  "updatedAt": "2026-11-30"
+}

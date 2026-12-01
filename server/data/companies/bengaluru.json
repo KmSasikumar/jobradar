@@ -7,7 +7,7 @@
     "blr",
     "bengaluru urban"
   ],
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-30",
   "companies": [
     {
       "name": "9Pic AI",
@@ -21,6 +21,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Accenture",
+      "website": "accenture.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Accesco Living",
@@ -205,6 +218,31 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Alstom",
+      "website": "alstom.com",
+      "city": "Bengaluru",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Alstom India",
+      "sourceUrl": "https://www.alstom.com/worldwide-presence/india"
+    },
+    {
+      "name": "Amazon",
+      "website": "amazon.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Anthem Biosciences",
       "website": "anthembio.com",
       "ats": null,
@@ -229,6 +267,19 @@
       "source": "wikidata",
       "websiteStatus": "unreachable",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Apple",
+      "website": "apple.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Assystant",
@@ -257,6 +308,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Astra Security",
+      "website": "getastra.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "AstraZeneca India",
       "website": "astrazeneca.com",
       "ats": null,
@@ -280,6 +344,19 @@
       "city": "Bengaluru",
       "websiteStatus": "blocked",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Atlassian",
+      "website": "atlassian.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Atria Convergence Technologies",
@@ -711,6 +788,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Capgemini",
+      "website": "capgemini.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Carat Money",
       "website": "carat.money",
       "ats": null,
@@ -839,6 +929,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "CoRover",
+      "website": "corover.ai",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Cosmic Circuits",
@@ -1071,6 +1174,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "DrinkPrime",
+      "website": "drinkprime.in",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "dunzo",
@@ -1357,6 +1473,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Fractal",
+      "website": "fractal.ai",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "FusionCharts",
       "website": "fusioncharts.com",
       "ats": null,
@@ -1498,6 +1627,32 @@
       "source": "wikidata",
       "websiteStatus": "unreachable",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Goldman Sachs",
+      "website": "goldmansachs.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
+      "name": "Google",
+      "website": "google.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Greater Insights",
@@ -1823,6 +1978,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Infosys",
+      "website": "infosys.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Infosys BPM",
       "website": "infosysbpm.com",
       "ats": null,
@@ -1840,13 +2008,14 @@
       "website": "infosys.com",
       "ats": null,
       "atsToken": null,
-      "careersUrl": null,
+      "careersUrl": "https://career.infosys.com/jobs?countrycode=IN",
       "lat": null,
       "lon": null,
       "city": "Bengaluru",
       "source": "wikidata",
       "websiteStatus": "blocked",
-      "websiteCheckedAt": "2026-11-19"
+      "websiteCheckedAt": "2026-11-19",
+      "sourceUrl": "https://www.infosys.com/investors/reports-filings/documents/global-presence2026.pdf"
     },
     {
       "name": "ING Life India",
@@ -1911,6 +2080,19 @@
       "source": "wikidata",
       "websiteStatus": "blocked",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Intellectsoft",
+      "website": "intellectsoft.net",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "huggingface",
+      "websiteStatus": null,
+      "websiteCheckedAt": null
     },
     {
       "name": "Iqlect",
@@ -2027,6 +2209,19 @@
       "city": "Bengaluru",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "JPMorgan Chase",
+      "website": "jpmorganchase.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Jupiter",
@@ -2195,6 +2390,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Knowlify",
+      "website": "knowlify.ai",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Kodense",
       "website": "kodense.ai",
       "ats": null,
@@ -2206,6 +2414,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Krutrim",
+      "website": "krutrim.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Kryil Infotech",
@@ -2453,6 +2674,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Meta",
+      "website": "meta.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Micro Labs",
       "website": "microlabsltd.com",
       "ats": null,
@@ -2569,6 +2803,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Morgan Stanley",
+      "website": "morganstanley.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Mount Carmel University",
       "website": "mccblr.edu.in",
       "ats": null,
@@ -2606,6 +2853,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Mu Sigma",
+      "website": "mu-sigma.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Mu Sigma Inc.",
@@ -2799,6 +3059,32 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "NVIDIA",
+      "website": "nvidia.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
+      "name": "Observe.ai",
+      "website": "observe.ai",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Ola Cabs",
@@ -3264,6 +3550,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Salesforce",
+      "website": "salesforce.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Sami Labs",
       "website": "samilabs.com",
       "ats": null,
@@ -3429,6 +3728,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "SigNoz",
+      "website": "signoz.io",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Simpl",
@@ -3636,6 +3948,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "SuperKalam",
+      "website": "superkalam.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Supertails",
       "website": "supertails.com",
       "ats": null,
@@ -3750,6 +4075,19 @@
       "source": "wikidata",
       "websiteStatus": "blocked",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Target",
+      "website": "target.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
     },
     {
       "name": "Tata BP Solar",
@@ -4269,6 +4607,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Walmart Labs",
+      "website": "walmart.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "We Create Problems",
       "website": "wecreateproblems.com",
       "ats": null,
@@ -4437,6 +4788,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Yellow.ai",
+      "website": "yellow.ai",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Yestracker GPS",
       "website": "yestracker.in",
       "ats": null,
@@ -4526,6 +4890,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Zeta Global",
+      "website": "zetaglobal.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Bengaluru",
+      "source": "huggingface",
+      "websiteStatus": null,
+      "websiteCheckedAt": null
+    },
+    {
       "name": "Zify Globo Private Limited",
       "website": "zifyglobo.com",
       "ats": null,
@@ -4588,370 +4965,6 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
-    },
-    {
-      "name": "Zeta Global",
-      "website": "zetaglobal.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "huggingface",
-      "websiteStatus": null,
-      "websiteCheckedAt": null
-    },
-    {
-      "name": "Intellectsoft",
-      "website": "intellectsoft.net",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "huggingface",
-      "websiteStatus": null,
-      "websiteCheckedAt": null
-    },
-    {
-      "name": "Google",
-      "website": "google.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Amazon",
-      "website": "amazon.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Meta",
-      "website": "meta.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "NVIDIA",
-      "website": "nvidia.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Apple",
-      "website": "apple.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Salesforce",
-      "website": "salesforce.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Atlassian",
-      "website": "atlassian.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Accenture",
-      "website": "accenture.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Capgemini",
-      "website": "capgemini.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "JPMorgan Chase",
-      "website": "jpmorganchase.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Goldman Sachs",
-      "website": "goldmansachs.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Morgan Stanley",
-      "website": "morganstanley.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Walmart Labs",
-      "website": "walmart.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Target",
-      "website": "target.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Infosys",
-      "website": "infosys.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Knowlify",
-      "website": "knowlify.ai",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "SigNoz",
-      "website": "signoz.io",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "DrinkPrime",
-      "website": "drinkprime.in",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "SuperKalam",
-      "website": "superkalam.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Krutrim",
-      "website": "krutrim.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "CoRover",
-      "website": "corover.ai",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Yellow.ai",
-      "website": "yellow.ai",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Observe.ai",
-      "website": "observe.ai",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Fractal",
-      "website": "fractal.ai",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Mu Sigma",
-      "website": "mu-sigma.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "Astra Security",
-      "website": "getastra.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Bengaluru",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
     }
   ],
   "source": "curated seed + Wikidata (CC0)",

@@ -1,0 +1,192 @@
+{
+  "slug": "sri-city",
+  "city": "Sri City",
+  "aliases": [
+    "sricity",
+    "satyavedu",
+    "tada"
+  ],
+  "companies": [
+    {
+      "name": "Alstom",
+      "website": "alstom.com",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Alstom India",
+      "sourceUrl": "https://www.alstom.com/worldwide-presence/india"
+    },
+    {
+      "name": "Blue Star",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Colgate-Palmolive India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Daikin Airconditioning India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Danieli",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Isuzu Motors India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Kellogg India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Kimberly-Clark",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Kobelco Construction Equipment India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Mondelez India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Panasonic",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Rockworth",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Thermax",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "THK India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    },
+    {
+      "name": "Toray Industries India",
+      "website": "",
+      "city": "Sri City",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Sri City industrial park",
+      "sourceUrl": "https://sricity.in/wp-content/uploads/2024/05/brochure-new-sricity.pdf"
+    }
+  ],
+  "updatedAt": "2026-11-30"
+}

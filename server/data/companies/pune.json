@@ -7,7 +7,7 @@
     "pimpri-chinchwad",
     "hinjewadi"
   ],
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-30",
   "companies": [
     {
       "name": "ABC Trainings",
@@ -463,6 +463,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "EMotorad",
+      "website": "emotorad.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Pune",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "EntryKing",
       "website": "entryking.com",
       "ats": null,
@@ -812,6 +825,18 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Infosys",
+      "website": "infosys.com",
+      "city": "Pune",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": "https://career.infosys.com/jobs?countrycode=IN",
+      "source": "Infosys global presence report",
+      "sourceUrl": "https://www.infosys.com/investors/reports-filings/documents/global-presence2026.pdf"
+    },
+    {
       "name": "Intangles",
       "website": "intangles.ai",
       "ats": null,
@@ -823,6 +848,19 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Intellectsoft",
+      "website": "intellectsoft.net",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Pune",
+      "source": "huggingface",
+      "websiteStatus": null,
+      "websiteCheckedAt": null
     },
     {
       "name": "Inter-University Centre for Astronomy and Astrophysics",
@@ -1753,32 +1791,6 @@
       "city": "Pune",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
-    },
-    {
-      "name": "Intellectsoft",
-      "website": "intellectsoft.net",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Pune",
-      "source": "huggingface",
-      "websiteStatus": null,
-      "websiteCheckedAt": null
-    },
-    {
-      "name": "EMotorad",
-      "website": "emotorad.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Pune",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
     }
   ],
   "source": "curated seed + Wikidata (CC0)",

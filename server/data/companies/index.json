@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-30",
   "cities": [
     {
       "slug": "bengaluru",
@@ -10,7 +10,7 @@
         "blr",
         "bengaluru urban"
       ],
-      "count": 383
+      "count": 384
     },
     {
       "slug": "hyderabad",
@@ -21,7 +21,7 @@
         "secunderabad",
         "rangareddy"
       ],
-      "count": 162
+      "count": 164
     },
     {
       "slug": "chennai",
@@ -31,7 +31,7 @@
         "madras",
         "tamil nadu"
       ],
-      "count": 193
+      "count": 194
     },
     {
       "slug": "pune",
@@ -42,7 +42,7 @@
         "pimpri-chinchwad",
         "hinjewadi"
       ],
-      "count": 137
+      "count": 138
     },
     {
       "slug": "mumbai",
@@ -53,7 +53,7 @@
         "navi mumbai",
         "thane"
       ],
-      "count": 540
+      "count": 541
     },
     {
       "slug": "delhi-ncr",
@@ -68,7 +68,139 @@
         "ghaziabad",
         "ncr"
       ],
-      "count": 94
+      "count": 95
+    },
+    {
+      "slug": "kochi",
+      "city": "Kochi",
+      "aliases": [
+        "cochin",
+        "ernakulam",
+        "kakkanad"
+      ],
+      "count": 348
+    },
+    {
+      "slug": "thrissur",
+      "city": "Thrissur",
+      "aliases": [
+        "trichur",
+        "koratty"
+      ],
+      "count": 46
+    },
+    {
+      "slug": "cherthala",
+      "city": "Cherthala",
+      "aliases": [
+        "shertallai"
+      ],
+      "count": 19
+    },
+    {
+      "slug": "thiruvananthapuram",
+      "city": "Thiruvananthapuram",
+      "aliases": [
+        "trivandrum",
+        "kazhakkoottam"
+      ],
+      "count": 471
+    },
+    {
+      "slug": "kollam",
+      "city": "Kollam",
+      "aliases": [
+        "quilon",
+        "kundara"
+      ],
+      "count": 15
+    },
+    {
+      "slug": "sri-city",
+      "city": "Sri City",
+      "aliases": [
+        "sricity",
+        "satyavedu",
+        "tada"
+      ],
+      "count": 15
+    },
+    {
+      "slug": "tirupati",
+      "city": "Tirupati",
+      "aliases": [
+        "tirupati district",
+        "tirupathi",
+        "renigunta"
+      ],
+      "count": 2
+    },
+    {
+      "slug": "ahmedabad",
+      "city": "Ahmedabad",
+      "aliases": [
+        "amdavad",
+        "gandhinagar"
+      ],
+      "count": 1
+    },
+    {
+      "slug": "bhubaneswar",
+      "city": "Bhubaneswar",
+      "aliases": [
+        "bhubaneshwar"
+      ],
+      "count": 1
+    },
+    {
+      "slug": "coimbatore",
+      "city": "Coimbatore",
+      "aliases": [
+        "kovai"
+      ],
+      "count": 2
+    },
+    {
+      "slug": "indore",
+      "city": "Indore",
+      "aliases": [],
+      "count": 1
+    },
+    {
+      "slug": "jaipur",
+      "city": "Jaipur",
+      "aliases": [],
+      "count": 1
+    },
+    {
+      "slug": "kolkata",
+      "city": "Kolkata",
+      "aliases": [
+        "calcutta"
+      ],
+      "count": 1
+    },
+    {
+      "slug": "mysuru",
+      "city": "Mysuru",
+      "aliases": [
+        "mysore"
+      ],
+      "count": 1
+    },
+    {
+      "slug": "nagpur",
+      "city": "Nagpur",
+      "aliases": [],
+      "count": 1
+    },
+    {
+      "slug": "visakhapatnam",
+      "city": "Visakhapatnam",
+      "aliases": [
+        "vizag"
+      ],
+      "count": 1
     }
   ],
   "verifiedAt": "2026-11-25"

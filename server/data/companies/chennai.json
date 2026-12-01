@@ -6,7 +6,7 @@
     "madras",
     "tamil nadu"
   ],
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-30",
   "companies": [
     {
       "name": "2D Entertainment",
@@ -475,6 +475,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "DNV",
+      "website": "dnv.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Chennai",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Dravida Munnetra Kazhagam",
       "website": "dmk.in",
       "ats": null,
@@ -861,6 +874,18 @@
       "source": "wikidata",
       "websiteStatus": "ok",
       "websiteCheckedAt": "2026-11-19"
+    },
+    {
+      "name": "Infosys",
+      "website": "infosys.com",
+      "city": "Chennai",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": "https://career.infosys.com/jobs?countrycode=IN",
+      "source": "Infosys global presence report",
+      "sourceUrl": "https://www.infosys.com/investors/reports-filings/documents/global-presence2026.pdf"
     },
     {
       "name": "Infrastructure Development Finance Company",
@@ -2223,6 +2248,19 @@
       "websiteCheckedAt": "2026-11-19"
     },
     {
+      "name": "Tiger Analytics",
+      "website": "tigeranalytics.com",
+      "ats": null,
+      "atsToken": null,
+      "careersUrl": null,
+      "lat": null,
+      "lon": null,
+      "city": "Chennai",
+      "source": "broadening-2026-11-25",
+      "websiteStatus": "ok",
+      "websiteCheckedAt": "2026-11-25"
+    },
+    {
       "name": "Tube Products of India",
       "website": "tubeproductsindia.com",
       "ats": null,
@@ -2479,32 +2517,6 @@
       "source": "wikidata",
       "websiteStatus": "unreachable",
       "websiteCheckedAt": "2026-11-19"
-    },
-    {
-      "name": "Tiger Analytics",
-      "website": "tigeranalytics.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Chennai",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
-    },
-    {
-      "name": "DNV",
-      "website": "dnv.com",
-      "ats": null,
-      "atsToken": null,
-      "careersUrl": null,
-      "lat": null,
-      "lon": null,
-      "city": "Chennai",
-      "source": "broadening-2026-11-25",
-      "websiteStatus": "ok",
-      "websiteCheckedAt": "2026-11-25"
     }
   ],
   "source": "curated seed + Wikidata (CC0)",

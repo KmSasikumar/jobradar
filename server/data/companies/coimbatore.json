@@ -1,0 +1,34 @@
+{
+  "slug": "coimbatore",
+  "city": "Coimbatore",
+  "aliases": [
+    "kovai"
+  ],
+  "companies": [
+    {
+      "name": "Alstom",
+      "website": "alstom.com",
+      "city": "Coimbatore",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": null,
+      "source": "Alstom India",
+      "sourceUrl": "https://www.alstom.com/worldwide-presence/india"
+    },
+    {
+      "name": "Infosys",
+      "website": "infosys.com",
+      "city": "Coimbatore",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": "https://career.infosys.com/jobs?countrycode=IN",
+      "source": "Infosys global presence report",
+      "sourceUrl": "https://www.infosys.com/investors/reports-filings/documents/global-presence2026.pdf"
+    }
+  ],
+  "updatedAt": "2026-11-30"
+}

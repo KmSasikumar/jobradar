@@ -1306,3 +1306,27 @@ details[open] > summary .jr-disclosure-arrow { transform: rotate(180deg); }
 .jr-walkin-controls {
   border-top: 1px solid var(--jr-line);
 }
+
+@media (max-width: 767px) {
+  .jr-discovery-hero { padding: 16px; overflow-wrap: anywhere; }
+  .jr-discovery-metrics { width: 100%; gap: 6px; }
+  .jr-discovery-metrics > div { padding: 8px; }
+  .jr-company-scan-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .jr-company-scan-actions > button { justify-content: center; }
+  .jr-company-scan-actions select { flex: 1; font-size: 16px; }
+  .jr-discovery-search-field input { font-size: 16px; }
+  .jr-discovery-search-field button,
+  .jr-company-result li > button { min-width: 44px; min-height: 44px; }
+  .jr-discovery-filter-chip,
+  .jr-walkin-controls :is(button, a),
+  .jr-company-result .jr-btn,
+  .jr-checked-company .jr-btn { min-height: 44px; }
+  .jr-walkin-date-filter button { flex-direction: column; gap: 1px; line-height: 1.25; }
+  .jr-walkin-links { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jr-company-result { overflow-wrap: anywhere; }
+  .jr-company-result .jr-opening-link { min-width: 0; }
+  .jr-company-result button { white-space: normal; }
+}
+@media (max-width: 420px) {
+  .jr-mobile-chrome .jr-nav-count { display: none; }
+}

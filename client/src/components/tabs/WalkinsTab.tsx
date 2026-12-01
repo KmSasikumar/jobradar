@@ -348,6 +348,15 @@ export function WalkinsTab({
             </div>
           )}
 
+        {!!walkinJob?.feedsFailed.length && (
+          <details className="jr-discovery-error mt-3">
+            <summary className="cursor-pointer">{walkinJob.feedsFailed.length} sources unavailable</summary>
+            <ul className="mt-2 space-y-1">
+              {walkinJob.feedsFailed.map(source => <li key={source.feed}>{source.feed}</li>)}
+            </ul>
+          </details>
+        )}
+
         {walkinsRefreshError && (
           <p className="jr-discovery-error mt-4 flex items-center gap-2 relative z-10">
             <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -671,7 +680,7 @@ export function WalkinsTab({
 
                   {/* Footer links + actions */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="jr-walkin-links flex flex-wrap items-center gap-1.5">
                       {onTrackWalkin && (
                         <button
                           type="button"

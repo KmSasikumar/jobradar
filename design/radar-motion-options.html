@@ -1,0 +1,138 @@
+<div id="jobradar-motion-options" class="viz-carousel viz-dotted-background" aria-label="JobRadar motion options">
+  <section data-variant="Accordion" aria-label="Accordion motion">
+    <div class="radar-preview" data-motion="accordion">
+      <div class="radar-preview-stage" aria-hidden="true"><div class="radar-preview-shape"></div></div>
+      <button class="radar-preview-play" type="button" aria-label="Play or pause Accordion" aria-pressed="false">Play preview</button>
+    </div>
+  </section>
+  <section data-variant="Float" aria-label="Float motion" hidden>
+    <div class="radar-preview" data-motion="float">
+      <div class="radar-preview-stage" aria-hidden="true"><div class="radar-preview-shape"></div></div>
+      <button class="radar-preview-play" type="button" aria-label="Play or pause Float" aria-pressed="false">Play preview</button>
+    </div>
+  </section>
+  <section data-variant="Signal pulse" aria-label="Signal pulse motion" hidden>
+    <div class="radar-preview" data-motion="signal">
+      <div class="radar-preview-stage" aria-hidden="true"><div class="radar-preview-shape"></div></div>
+      <button class="radar-preview-play" type="button" aria-label="Play or pause Signal pulse" aria-pressed="false">Play preview</button>
+    </div>
+  </section>
+</div>
+
+<style>
+  #jobradar-motion-options .radar-preview {
+    --radar-duration: 4s;
+    display: grid;
+    grid-template-rows: 228px auto;
+    justify-items: center;
+    gap: 8px;
+    padding: 8px 12px 14px;
+    border-radius: 16px;
+    background:
+      linear-gradient(90deg, #cff3ab0c 1px, transparent 1px) center / 26px 26px,
+      linear-gradient(#cff3ab0c 1px, transparent 1px) center / 26px 26px,
+      radial-gradient(ellipse at 50% 45%, #345143, #13291f 64%, #102219);
+    color: #fffcef;
+  }
+  #jobradar-motion-options .radar-preview-stage {
+    position: relative;
+    width: min(100%, 325px);
+    height: 100%;
+    perspective: 680px;
+  }
+  #jobradar-motion-options .radar-preview-shape {
+    position: absolute;
+    inset: 10px 0;
+    transform: rotateX(-5deg) rotateY(38deg);
+    transform-style: preserve-3d;
+  }
+  #jobradar-motion-options .radar-preview-shape i {
+    position: absolute;
+    inset: 10% 18%;
+    border-radius: 50%;
+    border: 1.5px solid;
+    border-color: #e5f7b0 #91ad64 #597b49 #cde993;
+    background: linear-gradient(115deg, #efffb712, transparent 40%, #d6f5a816);
+    box-shadow: inset 1px 1px 2px #edffbd73;
+  }
+  #jobradar-motion-options .radar-preview-play {
+    min-height: 44px;
+    padding: 6px 16px;
+    border-radius: 24px;
+    border: 1px solid #879c81;
+    background: #253e31;
+    color: #fffcef;
+    font: 500 14px system-ui, sans-serif;
+  }
+  #jobradar-motion-options .radar-preview-play:hover { background: #345141; }
+  #jobradar-motion-options .radar-preview-play:focus-visible { outline: 2px solid #ddecab; outline-offset: 3px; }
+  #jobradar-motion-options [data-motion="accordion"] i {
+    animation: jobradar-preview-spread var(--radar-duration) ease-in-out infinite paused;
+  }
+  #jobradar-motion-options [data-motion="float"] .radar-preview-shape {
+    animation: jobradar-preview-float var(--radar-duration) ease-in-out infinite paused;
+  }
+  #jobradar-motion-options [data-motion="signal"] i {
+    animation: jobradar-preview-signal var(--radar-duration) linear var(--phase) infinite paused;
+  }
+  #jobradar-motion-options [data-playing="true"] :is(i, .radar-preview-shape) { animation-play-state: running; }
+  @keyframes jobradar-preview-spread {
+    0%, 100% { translate: 0 0 0; }
+    50% { translate: var(--separation-x) 0 var(--separation-z); }
+  }
+  @keyframes jobradar-preview-float {
+    0%, 100% { translate: -12px 7px 0; }
+    50% { translate: 12px -7px 0; }
+  }
+  @keyframes jobradar-preview-signal {
+    0%, 23%, 100% { filter: none; }
+    10% { filter: brightness(1.65) drop-shadow(0 0 4px #e7ffac); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #jobradar-motion-options [data-playing="false"] :is(i, .radar-preview-shape) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('jobradar-motion-options');
+    for (const preview of root.querySelectorAll('.radar-preview')) {
+      const shape = preview.querySelector('.radar-preview-shape');
+      const play = preview.querySelector('.radar-preview-play');
+      preview.dataset.playing = 'false';
+
+      for (let index = 0; index < 22; index += 1) {
+        const ring = document.createElement('i');
+        const centerOffset = index - 10.5;
+        ring.style.transform = [
+          'translate3d(' + centerOffset * 1.6 + 'px, 0, ' + centerOffset * 3.6 + 'px)',
+          'rotateX(' + index * 1.8 + 'deg)',
+          'rotateZ(' + (-38 + index * 3) + 'deg)',
+          'scale(' + (1 - index * 0.016) + ')',
+        ].join(' ');
+        ring.style.setProperty('--separation-x', centerOffset * 1.6 + 'px');
+        ring.style.setProperty('--separation-z', centerOffset * 2 + 'px');
+        ring.style.setProperty('--phase', 'calc(var(--radar-duration) * ' + (index / 29 - 1) + ')');
+        shape.append(ring);
+      }
+
+      play.addEventListener('click', () => {
+        const playing = preview.dataset.playing !== 'true';
+        preview.dataset.playing = String(playing);
+        play.setAttribute('aria-pressed', String(playing));
+        play.textContent = playing ? 'Pause preview' : 'Play preview';
+      });
+
+      if (globalThis.Tweak) {
+        const state = { duration: 4 };
+        const tweak = new Tweak({
+          container: preview,
+          onChange: () => preview.style.setProperty('--radar-duration', state.duration + 's'),
+        });
+        tweak.addSlider(state, 'duration', { label: 'Loop duration', min: 2, max: 8, unit: 's' });
+      }
+    }
+  })();
+</script>

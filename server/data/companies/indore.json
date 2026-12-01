@@ -1,0 +1,20 @@
+{
+  "slug": "indore",
+  "city": "Indore",
+  "aliases": [],
+  "companies": [
+    {
+      "name": "Infosys",
+      "website": "infosys.com",
+      "city": "Indore",
+      "ats": null,
+      "atsToken": null,
+      "lat": null,
+      "lon": null,
+      "careersUrl": "https://career.infosys.com/jobs?countrycode=IN",
+      "source": "Infosys global presence report",
+      "sourceUrl": "https://www.infosys.com/investors/reports-filings/documents/global-presence2026.pdf"
+    }
+  ],
+  "updatedAt": "2026-11-30"
+}

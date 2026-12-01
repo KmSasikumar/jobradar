@@ -209,6 +209,7 @@ export default function App() {
   // A city the user picked by hand; retries and Scan now reuse it instead of
   // falling back to geolocation.
   const [nearbyPickedCity, setNearbyPickedCity] = useState<string>('');
+  const [nearbyAllCities, setNearbyAllCities] = useState(false);
   const nearbyPollRef = useRef<number | null>(null);
 
   // Live search results from the Reload button (POST /api/walkins/refresh).
@@ -395,7 +396,7 @@ export default function App() {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
       });
-      if (res.status === 401) {
+      if (res.status === 401 && token === localStorage.getItem('jobradar_token')) {
         localStorage.removeItem('jobradar_token');
         localStorage.removeItem('jobradar_user_id');
         setCurrentUser(null);
@@ -1205,11 +1206,12 @@ export default function App() {
         if (d.city) setWalkinCity(d.city);
         const live: Walkin[] = Array.isArray(d.results) ? d.results : [];
         setLiveWalkins(live);
-        setWalkinsLiveAtMs(d.finishedAt || Date.now());
+        if (d.finishedAt) setWalkinsLiveAtMs(d.finishedAt);
         setWalkinsFeedsOk(typeof d.feedsOk === 'number' ? d.feedsOk : 0);
         setWalkinsFeedsChecked(typeof d.total === 'number' ? d.total : 0);
         setWalkinsKeptFromEarlier(Number(d.keptFromEarlier ?? 0));
         if (d.status === 'done') {
+          setWalkins(live);
           setWalkinScanStatus('done');
           setWalkinsRefreshing(false);
           return;
@@ -1298,13 +1300,11 @@ export default function App() {
         if (seq !== walkinsRefreshSeq.current) return;
         if (sd.city) setWalkinCity(sd.city);
         pollWalkinsJob(sd.jobId, seq);
-      } catch {
+      } catch (error) {
         if (seq !== walkinsRefreshSeq.current) return;
         setWalkinScanStatus('error');
         setWalkinsRefreshing(false);
-        setWalkinsRefreshError(
-          'Could not start live walk-in scan — check your mobile data and tap Scan now.'
-        );
+        setWalkinsRefreshError(error instanceof Error ? error.message : 'Could not start the live walk-in scan.');
       }
     },
     [apiFetch, pollWalkinsJob]
@@ -1336,21 +1336,24 @@ export default function App() {
   // as they come back. Nothing is cached on the client: opening the section or
   // reloading the page runs it again.
   const pollNearbyJob = useCallback(
-    async (jobId: string, seq: number) => {
+    async (jobId: string, seq: number, previous: NearbyScanJob['results'] = []) => {
       try {
-        const r = await apiFetch(`${API_BASE}/companies/scan/${jobId}`);
+        const r = await apiFetch(`${API_BASE}/companies/scan/${jobId}?after=${previous.length}`);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const d: NearbyScanJob = await r.json();
         if (seq !== nearbySequence.current) return;
-        setNearbyJob(d);
+        const results = d.offset === previous.length && d.status === 'running'
+          ? (d.results.length ? [...previous, ...d.results] : previous)
+          : d.results;
+        setNearbyJob({ ...d, results });
         if (d.status === 'done') {
           setNearbyStatus('done');
-          setNearbyLastRun(Date.now());
+          setNearbyLastRun(d.finishedAt || Date.now());
           return;
         }
         nearbyPollRef.current = window.setTimeout(() => {
-          pollNearbyJob(jobId, seq);
-        }, 900);
+          pollNearbyJob(jobId, seq, results);
+        }, 1600);
       } catch {
         if (seq !== nearbySequence.current) return;
         setNearbyStatus('error');
@@ -1367,12 +1370,10 @@ export default function App() {
         nearbyPollRef.current = null;
       }
       setNearbyError('');
-      setNearbyJob(null);
-      setNearbyCity(location.city);
-      setNearbyDirectoryCount(0);
+      if (location.city !== 'all') setNearbyCity(location.city);
       setNearbyStatus('downloading');
       try {
-        const dirUrl = `${API_BASE}/companies/directory?city=${encodeURIComponent(location.city)}`;
+        const dirUrl = `${API_BASE}/companies/directory?city=${encodeURIComponent(location.city)}&summary=1`;
         const dr = await apiFetch(dirUrl);
         const dd = await dr.json();
         if (seq !== nearbySequence.current) return;
@@ -1396,7 +1397,7 @@ export default function App() {
         const sr = await apiFetch(`${API_BASE}/companies/scan`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ city: dd.city, lat: location.lat, lng: location.lng }),
+          body: JSON.stringify({ city: dd.slug, lat: location.lat, lng: location.lng }),
         });
         const sd = await sr.json();
         if (seq !== nearbySequence.current) return;
@@ -1414,7 +1415,20 @@ export default function App() {
   const scanNearby = useCallback(
     async (city?: string) => {
       const seq = ++nearbySequence.current;
+      if (city === 'all' || (city === undefined && nearbyAllCities)) {
+        if (city === 'all') {
+          setNearbyAllCities(true);
+          setNearbyJob(null);
+          setNearbyDirectoryCount(0);
+        }
+        await runNearbyScan({ city: 'all' }, seq);
+        return;
+      }
       if (city !== undefined) {
+        setNearbyAllCities(false);
+        setNearbyJob(null);
+        setNearbyDirectoryCount(0);
+
         const detecting = city === '' || city === 'detect';
         setNearbyPickedCity(detecting ? '' : city);
         locationRequest.current = detecting ? null : Promise.resolve({ city });
@@ -1423,14 +1437,13 @@ export default function App() {
         setWalkinJob(null);
         refreshWalkins();
       }
-      setNearbyJob(null);
       setNearbyStatus('locating');
       const location = await resolveScanLocation();
       if (seq !== nearbySequence.current) return;
       setScanLocation(location);
       runNearbyScan(location, seq);
     },
-    [refreshWalkins, resolveScanLocation, runNearbyScan]
+    [nearbyAllCities, refreshWalkins, resolveScanLocation, runNearbyScan]
   );
 
   // Connection state, so the UI can say whether the numbers are live.
@@ -1467,11 +1480,57 @@ export default function App() {
   // cities, not just the saved one. Reload forces a fresh fetch.
   const walkinsPreloaded = useRef(false);
   useEffect(() => {
+    if (currentUser) return;
+    nearbySequence.current++;
+    walkinsRefreshSeq.current++;
+    if (nearbyPollRef.current !== null) window.clearTimeout(nearbyPollRef.current);
+    if (walkinPollRef.current !== null) window.clearTimeout(walkinPollRef.current);
+    nearbyPollRef.current = null;
+    walkinPollRef.current = null;
+    locationRequest.current = null;
+    walkinsPreloaded.current = false;
+    setScanLocation(null);
+    setNearbyAllCities(false);
+    setNearbyPickedCity('');
+    setNearbyJob(null);
+    setNearbyStatus('idle');
+    setNearbyLastRun(0);
+    setWalkinJob(null);
+    setWalkinScanStatus('idle');
+    setWalkinsLiveAtMs(null);
+    setWalkinsRefreshing(false);
+    setWalkins([]);
+    setLiveWalkins([]);
+  }, [currentUser]);
+
+  useEffect(() => {
     if (online && apiConnected && currentUser && !walkinsPreloaded.current) {
       walkinsPreloaded.current = true;
       refreshWalkins(false);
     }
   }, [online, apiConnected, currentUser, refreshWalkins]);
+
+  // Keep discovery fresh while the relevant page is visible and online.
+  useEffect(() => {
+    if (!currentUser || !apiConnected || !online) return;
+    const refresh = () => {
+      if (document.hidden) return;
+      if (activeTab === 'walkins' && !walkinsRefreshing &&
+          (!walkinsLiveAtMs || Date.now() - walkinsLiveAtMs >= 120_000)) {
+        refreshWalkins();
+      }
+      if (activeTab === 'nearby' && nearbyStatus === 'done' &&
+          Date.now() - nearbyLastRun >= 600_000) {
+        scanNearby();
+      }
+    };
+    const timer = window.setInterval(refresh, 30_000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [activeTab, apiConnected, currentUser, nearbyLastRun, nearbyStatus, online, refreshWalkins, scanNearby, walkinsLiveAtMs, walkinsRefreshing]);
 
   // Walk-ins near me: Bengaluru first (he is in Bengaluru, Marathahalli),
   // then soonest date first. Walk-ins are in-person, so a non-Bengaluru
@@ -5008,7 +5067,7 @@ export default function App() {
               </span>
               <span className="text-[11px] font-semibold flex items-center gap-1">
                 Apps
-                <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{applications.length}</span>
+                <span className="jr-nav-count px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{applications.length}</span>
               </span>
             </button>
             <button
@@ -5029,7 +5088,7 @@ export default function App() {
               </span>
               <span className="text-[11px] font-semibold flex items-center gap-1">
                 Referrals
-                <span className="px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{referrals.length}</span>
+                <span className="jr-nav-count px-1.5 py-px rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">{referrals.length}</span>
               </span>
             </button>
             <button
@@ -5136,6 +5195,7 @@ export default function App() {
         {/* ==================== TAB: COMPANIES NEAR ME (live per-city scan) ==================== */}
         {activeTab === 'nearby' && (
           <NearbyCompaniesTab
+            compact={!desktopLayout}
             locationLabel={nearbyPickedCity ? "Selected city" : scanLocation?.fallback ? "Default city" : scanLocation ? "Device location" : "Locating"}
             nearbyCity={nearbyCity}
             nearbyDirectoryCount={nearbyDirectoryCount}
@@ -5143,6 +5203,7 @@ export default function App() {
             nearbyStatus={nearbyStatus}
             nearbyCities={nearbyCities}
             nearbyPickedCity={nearbyPickedCity}
+            allCities={nearbyAllCities}
             nearbyJob={nearbyJob}
             nearbyLastRun={nearbyLastRun}
             nearbyError={nearbyError}
