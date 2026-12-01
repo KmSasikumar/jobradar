@@ -3,18 +3,12 @@ import {
   CityDirectory,
   haversineKm,
 } from './companyDirectory';
-import { NON_IT_ROLE_RE, OPENING_ROLE_RE, WALKIN_FEEDS, fetchFeedText, parseRssItems } from './walkins';
+import { embeddedLinks, employerHost, fetchCareersPage, infoparkCompanyId, loadInfoparkJobs, loadTechnoparkJobs, technoparkCompanyId, publicHttpsUrl, structuredJobs, type PublishedJob } from './companyJobSources';
+import { WALKIN_FEEDS, fetchFeedText, parseRssItems } from './walkins';
 
 // ==================== COMPANY SCAN (near me, live) ====================
-// A scan takes one city directory and checks every company in it:
-//   1. its ATS board (Greenhouse / Lever / Ashby / SmartRecruiters, no key)
-//      using the stored board token, or one discovered by probing the usual
-//      slug shapes when no token is known
-//   2. otherwise it is listed with a careers link so it can be checked by hand
-//   3. recent walk-in feed mentions are attached as a hiring signal
-// The work runs as a background job so the client can poll it and show
-// companies appearing as each one is checked.
-
+// Each company is checked against its configured board, an ATS linked
+// from its own site, or a supported public careers page.
 export interface ScanOpening {
   title: string;
   location: string;
@@ -27,6 +21,7 @@ export interface ScanCompanyResult {
   name: string;
   website: string;
   careersUrl: string;
+  sourceUrl?: string;
   city: string;
   distanceKm: number | null;
   ats: string | null;
@@ -57,6 +52,7 @@ export interface ScanJob {
 const FRESHER_RE = /fresher|freshers|entry[\s-]?level|trainee|graduate|0[\s-]*1\s*(yr|year)|0[\s-]*2\s*(yr|year)|intern/i;
 
 export function atsJobsUrl(ats: string, token: string): string {
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(token)) return '';
   if (ats === 'greenhouse') return `https://boards-api.greenhouse.io/v1/boards/${token}/jobs`;
   if (ats === 'lever') return `https://api.lever.co/v0/postings/${token}?mode=json`;
   if (ats === 'ashby') return `https://api.ashbyhq.com/posting-api/job-board/${token}`;
@@ -64,7 +60,7 @@ export function atsJobsUrl(ats: string, token: string): string {
   return '';
 }
 
-export function normalizeAtsJobs(ats: string, json: any): Array<{ title: string; location: string; url: string; postedAt: string }> {
+export function normalizeAtsJobs(ats: string, json: any, token = ''): PublishedJob[] {
   try {
     if (ats === 'greenhouse') {
       return (json?.jobs ?? []).map((j: any) => ({ title: j.title ?? '', location: j.location?.name ?? '', url: j.absolute_url ?? '', postedAt: j.updated_at ?? '' }));
@@ -74,91 +70,105 @@ export function normalizeAtsJobs(ats: string, json: any): Array<{ title: string;
       return arr.map((p: any) => ({ title: p.text ?? '', location: p.categories?.location ?? '', url: p.hostedUrl ?? '', postedAt: p.createdAt ? new Date(p.createdAt).toISOString() : '' }));
     }
     if (ats === 'ashby') {
-      return (json?.jobs ?? []).map((j: any) => ({ title: j.title ?? '', location: j.location ?? '', url: j.jobUrl ?? '', postedAt: j.publishedAt ?? '' }));
+      return (json?.jobs ?? []).filter((j: any) => j.isListed !== false).map((j: any) => ({ title: j.title ?? '', location: j.location ?? '', url: j.jobUrl ?? '', postedAt: j.publishedAt ?? '' }));
     }
     if (ats === 'smartrecruiters') {
-      return (json?.content ?? []).map((j: any) => ({ title: j.name ?? '', location: [j.location?.city, j.location?.region, j.location?.country].filter(Boolean).join(', '), url: `https://jobs.smartrecruiters.com/${j.id}`, postedAt: j.releasedDate ?? '' }));
+      return (json?.content ?? []).map((j: any) => ({ title: j.name ?? '', location: [j.location?.city, j.location?.region, j.location?.country].filter(Boolean).join(', '), url: j.postingUrl || (token && j.id ? `https://jobs.smartrecruiters.com/${encodeURIComponent(token)}/${encodeURIComponent(j.id)}` : ''), postedAt: j.releasedDate ?? '' }));
     }
   } catch { /* fall through */ }
   return [];
 }
 
-// ==================== board discovery ====================
-// Most Indian startups use one of the four public boards. When no token is
-// stored, the usual slug shapes are probed once per company and the answer is
-// cached in memory (a miss is cached too, so a reload does not re-probe).
+// Board identity comes from a link discovered on the employer's site.
+export function linkedAts(url: URL): { ats: string; token: string } | null {
+  const parts = url.pathname.split('/').filter(Boolean);
+  const host = url.hostname;
+  let ats = '';
+  let token: string | undefined = parts[0];
+  if (host === 'boards.greenhouse.io' || host === 'job-boards.greenhouse.io') {
+    ats = 'greenhouse';
+    if (parts[0] === 'embed') token = url.searchParams.get('for') || undefined;
+  } else if (host === 'jobs.lever.co') ats = 'lever';
+  else if (host === 'jobs.ashbyhq.com') ats = 'ashby';
+  else if (host === 'jobs.smartrecruiters.com' || host === 'careers.smartrecruiters.com') ats = 'smartrecruiters';
+  return ats && token && atsJobsUrl(ats, token) ? { ats, token } : null;
+}
 
-const DISCOVERY_ATS = ['greenhouse', 'lever', 'ashby'] as const;
-const discoveryCache = new Map<string, { ats: string; token: string } | null>();
+async function fetchBoardJobs(ats: string, token: string): Promise<PublishedJob[]> {
+  const endpoint = atsJobsUrl(ats, token);
+  if (!endpoint) throw new Error('Unsupported or invalid careers board');
+  const jobs: PublishedJob[] = [];
+  for (let offset = 0; offset < 3000; offset += 100) {
+    const url = new URL(endpoint);
+    if (ats === 'smartrecruiters') {
+      url.searchParams.set('limit', '100');
+      url.searchParams.set('offset', String(offset));
+    }
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(6000),
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(`Careers board returned HTTP ${response.status}`);
+    const data = await response.json();
+    const rows = ats === 'lever' ? data : ats === 'smartrecruiters' ? data?.content : data?.jobs;
+    if (!Array.isArray(rows)) throw new Error('Careers board returned no job list');
+    jobs.push(...normalizeAtsJobs(ats, data, token));
+    if (ats !== 'smartrecruiters' || !rows.length ||
+        (typeof data.totalFound === 'number' ? offset + rows.length >= data.totalFound : rows.length < 100)) return jobs;
+  }
+  throw new Error('Careers board pagination exceeds the scan limit');
+}
 
-export function slugCandidates(name: string, website: string): string[] {
-  const out: string[] = [];
-  const push = (s: string) => {
-    const v = s.toLowerCase().replace(/[^a-z0-9-]/g, '');
-    if (v.length >= 2 && !out.includes(v)) out.push(v);
+async function scanEmployerPage(c: CompanyRow): Promise<{
+  board: ReturnType<typeof linkedAts>;
+  jobs: PublishedJob[];
+  careersUrl: string;
+}> {
+  const provided = publicHttpsUrl(c.careersUrl);
+  const site = publicHttpsUrl(c.website?.startsWith('https://') ? c.website : `https://${c.website}`);
+  const first = provided || site;
+  if (!first) return { board: null, jobs: [], careersUrl: '' };
+
+  const page = first;
+  const ownBoard = linkedAts(page);
+  if (ownBoard) return { board: ownBoard, jobs: [], careersUrl: page.href };
+  const html = await fetchCareersPage(page);
+  const links = embeddedLinks(html, page);
+  const board = links.map(linkedAts).find(Boolean) ?? null;
+  const jobs = structuredJobs(html, page);
+  if (board || jobs.length) return { board, jobs, careersUrl: provided?.href ?? '' };
+  if (provided) return { board: null, jobs: await scanPostingPages(links, page), careersUrl: page.href };
+  const careers = links.find(url =>
+    employerHost(url) === employerHost(page) &&
+    /\/(?:careers?|jobs?|vacancies|join-us|work-with-us)(?:[/.]|$)/i.test(url.pathname));
+  if (!careers || careers.href === page.href) return { board: null, jobs: [], careersUrl: '' };
+  const listings = await fetchCareersPage(careers);
+  const listingLinks = embeddedLinks(listings, careers);
+  const linkedBoard = listingLinks.map(linkedAts).find(Boolean) ?? null;
+  const published = structuredJobs(listings, careers);
+  return {
+    board: linkedBoard,
+    jobs: linkedBoard || published.length ? published : await scanPostingPages(listingLinks, careers),
+    careersUrl: careers.href,
   };
-  push(name);
-  push(name.replace(/\s+/g, '-'));
-  push(name.replace(/\s+/g, ''));
-  const host = String(website || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
-  const label = host.split('.')[0];
-  push(label);
-  return out.slice(0, 2);
 }
 
-async function probeBoard(ats: string, token: string): Promise<boolean> {
-  const url = atsJobsUrl(ats, token);
-  if (!url) return false;
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 4000);
-  try {
-    const r = await fetch(url, {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JobRadar/0.2)', Accept: 'application/json' },
-    });
-    if (!r.ok) return false;
-    const j = await r.json();
-    // A board that answers with an empty list is still a board.
-    return Array.isArray(j) || Array.isArray((j as any)?.jobs) || Array.isArray((j as any)?.content);
-  } catch {
-    return false;
-  } finally {
-    clearTimeout(timer);
+async function scanPostingPages(links: URL[], careers: URL): Promise<PublishedJob[]> {
+  const detailPages = links.filter(url => employerHost(url) === employerHost(careers) &&
+    /\/(?:jobs?|careers?|vacancies|positions?)\/[^/]+/i.test(url.pathname) &&
+    url.pathname !== careers.pathname).slice(0, 12);
+  const jobs: PublishedJob[] = [];
+  for (let start = 0; start < detailPages.length; start += 3) {
+    const pages = await Promise.allSettled(detailPages.slice(start, start + 3).map(async page =>
+      structuredJobs(await fetchCareersPage(page), page)));
+    for (const result of pages) {
+      if (result.status === 'fulfilled') jobs.push(...result.value);
+    }
+    if (pages.length && pages.every(result => result.status === 'rejected') && !jobs.length && start + 3 >= detailPages.length) {
+      throw new Error('Employer posting pages could not be checked');
+    }
   }
-}
-
-async function discoverBoard(name: string, website: string): Promise<{ ats: string; token: string } | null> {
-  const key = `${name}|${website}`.toLowerCase();
-  if (discoveryCache.has(key)) return discoveryCache.get(key) ?? null;
-  const slugs = slugCandidates(name, website);
-  const attempts: Array<{ ats: string; token: string }> = [];
-  for (const slug of slugs) for (const ats of DISCOVERY_ATS) attempts.push({ ats, token: slug });
-  const hits = await Promise.all(attempts.map(async (a) => ({ a, ok: await probeBoard(a.ats, a.token) })));
-  const found = hits.find((h) => h.ok);
-  const value = found ? found.a : null;
-  discoveryCache.set(key, value);
-  return value;
-}
-
-// ==================== one company ====================
-
-async function fetchBoardJobs(ats: string, token: string): Promise<Array<{ title: string; location: string; url: string; postedAt: string }>> {
-  const url = atsJobsUrl(ats, token);
-  if (!url) return [];
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 6000);
-  try {
-    const r = await fetch(url, {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', Accept: 'application/json' },
-    });
-    if (!r.ok) return [];
-    return normalizeAtsJobs(ats, await r.json());
-  } catch {
-    return [];
-  } finally {
-    clearTimeout(timer);
-  }
+  return jobs;
 }
 
 function careersLink(c: CompanyRow): string {
@@ -168,7 +178,7 @@ function careersLink(c: CompanyRow): string {
     if (c.ats === 'lever') return `https://jobs.lever.co/${c.atsToken}`;
     if (c.ats === 'ashby') return `https://jobs.ashbyhq.com/${c.atsToken}`;
   }
-  return c.website ? `https://${c.website}/careers` : '';
+  return '';
 }
 
 async function scanCompany(
@@ -183,51 +193,72 @@ async function scanCompany(
   let token = c.atsToken;
   let atsSource: 'stored' | 'discovered' | 'none' = ats && token ? 'stored' : 'none';
 
-  if (!ats || !token) {
-    const found = await discoverBoard(c.name, c.website);
-    if (found) {
-      ats = found.ats;
-      token = found.token;
-      atsSource = 'discovered';
-    }
-  }
-
-  let rawJobs: Array<{ title: string; location: string; url: string; postedAt: string }> = [];
+  let careersUrl = careersLink(c);
+  let rawJobs: PublishedJob[] = [];
+  let checkedBoard = false;
   let error: string | undefined;
-  if (ats && token) {
-    try {
-      rawJobs = await fetchBoardJobs(ats, token);
-    } catch (e: any) {
-      error = (e && e.message) || String(e);
+  try {
+    const infoparkId = infoparkCompanyId(c.careersUrl);
+    const technoparkId = technoparkCompanyId(c.sourceUrl);
+    if ((!ats || !token) && (infoparkId || technoparkId)) {
+      const parkJobs = infoparkId ? await loadInfoparkJobs() : await loadTechnoparkJobs();
+      rawJobs = parkJobs.get(infoparkId || technoparkId || '') ?? [];
+      checkedBoard = true;
+    } else {
+      if (!ats || !token) {
+        const found = await scanEmployerPage(c);
+        rawJobs = found.jobs;
+        careersUrl = found.careersUrl;
+        if (found.board) {
+          ats = found.board.ats;
+          token = found.board.token;
+          atsSource = 'discovered';
+        }
+      }
+      if (ats && token) {
+        rawJobs.push(...await fetchBoardJobs(ats, token));
+        checkedBoard = true;
+      }
     }
+  } catch (failure) {
+    error = failure instanceof Error ? failure.message : String(failure);
   }
 
-  const cityRe = opts.userCity ? new RegExp(opts.userCity.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') : null;
-  const openings: ScanOpening[] = rawJobs
-    .filter((j) => OPENING_ROLE_RE.test(j.title) && !NON_IT_ROLE_RE.test(j.title))
-    .map((j) => ({
+  const cityWords = opts.userCity.toLowerCase().replace(/\bbangalore\b/g, 'bengaluru').split(/[^a-z0-9]+/).filter(Boolean).join(' ');
+  const seen = new Set<string>();
+  const openings: ScanOpening[] = [];
+  for (const j of rawJobs) {
+    const link = publicHttpsUrl(j.url);
+    if (!link || link.pathname === '/' || seen.has(link.href) ||
+        typeof j.title !== 'string' || !j.title.trim()) continue;
+    seen.add(link.href);
+    const location = typeof j.location === 'string' ? j.location : '';
+    const locationWords = ` ${location.toLowerCase().replace(/\bbangalore\b/g, 'bengaluru').replace(/[^a-z0-9]+/g, ' ')} `;
+    openings.push({
       title: j.title,
-      location: j.location,
-      url: j.url,
-      inUserCity: !!cityRe && (cityRe.test(j.location) || /\bremote\b/i.test(j.location) || /\bindia\b/i.test(j.location)),
+      location,
+      url: link.href,
+      inUserCity: !!cityWords && locationWords.includes(` ${cityWords} `),
       fresherFriendly: FRESHER_RE.test(j.title),
-    }))
-    .sort((a, b) => (a.fresherFriendly === b.fresherFriendly ? (a.inUserCity === b.inUserCity ? 0 : a.inUserCity ? -1 : 1) : a.fresherFriendly ? -1 : 1))
-    .slice(0, 5);
+    });
+  }
+  openings.sort((a, b) => Number(b.inUserCity) - Number(a.inUserCity)
+    || Number(b.fresherFriendly) - Number(a.fresherFriendly));
 
   const mention = opts.mentions.get(c.name.toLowerCase()) ?? null;
   const status: ScanCompanyResult['status'] = error
     ? 'error'
     : openings.length > 0
       ? 'openings'
-      : ats && token
+      : checkedBoard
         ? 'board-empty'
         : 'no-board';
 
   return {
     name: c.name,
     website: c.website,
-    careersUrl: careersLink({ ...c, ats, atsToken: token }),
+    careersUrl: careersUrl || careersLink({ ...c, ats, atsToken: token }),
+    sourceUrl: c.sourceUrl || undefined,
     city: c.city,
     distanceKm,
     ats: ats || null,
@@ -369,7 +400,8 @@ export function startScan(opts: {
             row = await scanCompany(next, { userCity: opts.userCity || directory.city, lat: opts.lat, lng: opts.lng, mentions });
           } catch (e: any) {
             row = {
-              name: next.name, website: next.website, careersUrl: careersLink(next), city: next.city,
+              name: next.name, website: next.website, careersUrl: careersLink(next),
+              sourceUrl: next.sourceUrl || undefined, city: next.city,
               distanceKm: null, ats: next.ats, atsSource: 'none', openings: [], openingCount: 0,
               fresherCount: 0, feedMention: null, status: 'error', error: (e && e.message) || String(e),
             };

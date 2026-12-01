@@ -6,6 +6,7 @@
 const path = require('path');
 const S = require(path.join(__dirname, '..', 'dist', 'companyScan.js'));
 const D = require(path.join(__dirname, '..', 'dist', 'companyDirectory.js'));
+const J = require(path.join(__dirname, '..', 'dist', 'companyJobSources.js'));
 
 let pass = 0, fail = 0;
 function check(label, actual, expected) {
@@ -28,22 +29,52 @@ check('B2 lever postings normalised', S.normalizeAtsJobs('lever', [{ text: 'Back
   [{ title: 'Backend Engineer', location: 'Remote', url: 'https://jobs.lever.co/x/1', postedAt: '2026-11-19T00:00:00.000Z' }]);
 check('B3 ashby jobs normalised', S.normalizeAtsJobs('ashby', { jobs: [{ title: 'QA Engineer', location: 'Pune, India', jobUrl: 'https://jobs.ashbyhq.com/x/1', publishedAt: '2026-11-18' }] }),
   [{ title: 'QA Engineer', location: 'Pune, India', url: 'https://jobs.ashbyhq.com/x/1', postedAt: '2026-11-18' }]);
-check('B4 smartrecruiters content normalised', S.normalizeAtsJobs('smartrecruiters', { content: [{ name: 'Data Engineer', location: { city: 'Chennai', region: 'Tamil Nadu', country: 'India' }, id: 'abc123', releasedDate: '2026-11-17' }] }),
-  [{ title: 'Data Engineer', location: 'Chennai, Tamil Nadu, India', url: 'https://jobs.smartrecruiters.com/abc123', postedAt: '2026-11-17' }]);
+check('B4 smartrecruiters content normalised', S.normalizeAtsJobs('smartrecruiters', { content: [{ name: 'Data Engineer', location: { city: 'Chennai', region: 'Tamil Nadu', country: 'India' }, id: 'abc123', releasedDate: '2026-11-17' }] }, 'acme'),
+  [{ title: 'Data Engineer', location: 'Chennai, Tamil Nadu, India', url: 'https://jobs.smartrecruiters.com/acme/abc123', postedAt: '2026-11-17' }]);
 check('B5 unknown ATS -> no jobs', S.normalizeAtsJobs('workday', { jobs: [{ title: 'X' }] }), []);
 
-console.log('--- C. board slug discovery ---');
-check('C1 single-word name -> one slug', S.slugCandidates('Razorpay', 'https://razorpay.com'), ['razorpay']);
-check('C2 multi-word name -> joined + hyphenated, capped at 2', S.slugCandidates('Mindtickle Inc', 'https://mindtickle.com'), ['mindtickleinc', 'mindtickle-inc']);
-check('C3 one-letter name falls back to website host label', S.slugCandidates('X', 'https://acme-corp.io/careers'), ['acme-corp']);
+console.log('--- C. confirmed company and posting links ---');
+check('C1 employer linked board', S.linkedAts(new URL('https://jobs.lever.co/acme/role')), { ats: 'lever', token: 'acme' });
+check('C2 rejects a lookalike board domain', S.linkedAts(new URL('https://other.org/jobs.lever.co/acme')), null);
+check('C3 rejects invalid board token', S.atsJobsUrl('ashby', '../acme'), '');
+check('C4 company page ignores expired and off-domain structured postings',
+  J.structuredJobs(`<script type="application/ld+json">${JSON.stringify([
+    { '@type': 'JobPosting', title: 'Open', url: '/jobs/open', validThrough: '2026-12-05' },
+    { '@type': 'JobPosting', title: 'Expired', url: '/jobs/closed', validThrough: '2026-11-20' },
+    { '@type': 'JobPosting', title: 'Other', url: 'https://different.org/jobs/open' },
+  ])}</script>`, new URL('https://example.org/careers'), new Date('2026-11-30')).map(j => j.url),
+  ['https://example.org/jobs/open']);
+const parkJobs = new Map();
+J.parseInfoparkJobs(`<div id="job-list"><table>
+  <tr><td>30-11-2026</td><td>Engineer</td><td>Employer</td><td>05 Dec 2026</td><td><a href="/company-jobs/details/12/20">Details</a></td></tr>
+  <tr><td>20-11-2026</td><td>Expired</td><td>Employer</td><td>25 Nov 2026</td><td><a href="/company-jobs/details/12/21">Details</a></td></tr>
+</table></div>`, '2026-11-30', parkJobs);
+check('C5 Infopark maps active postings to company ID', parkJobs.get('12').map(j => j.url),
+  ['https://infopark.in/company-jobs/details/12/20']);
+const tech = new Map();
+J.parseTechnoparkJobs([
+  { id: 20, company_id: 12, job_title: 'Engineer', closing_date: '2026-12-05', is_walk_in: 0 },
+  { id: 21, company_id: 12, job_title: 'Expired', closing_date: '2026-11-25', is_walk_in: 0 },
+], '2026-11-30', tech);
+check('C6 Technopark maps active postings to company ID', tech.get('12').map(j => j.url),
+  ['https://technopark.in/job-details/20?job=Engineer']);
 
 console.log('--- D. city directory ---');
-check('D1 six cities listed', D.listCities().length, 6);
+const cities = D.listCities();
+check('D1 directory index has unique cities and matches file counts', new Set(cities.map(c => c.slug)).size === cities.length &&
+  cities.every(c => D.loadCityDirectory(c.slug)?.companies.length === c.count), true);
+const allCities = D.loadAllCompanyCities();
+check('D1a nationwide directory includes every indexed entry', allCities.companies.length,
+  cities.reduce((count, city) => count + city.count, 0));
 check('D2 Bangalore resolves to bengaluru', D.resolveCitySlug('Bangalore'), 'bengaluru');
 check('D3 Gurgaon resolves to delhi-ncr', D.resolveCitySlug('Gurgaon'), 'delhi-ncr');
 check('D4 unknown city -> null', D.resolveCitySlug('Nowhere City'), null);
 const blr = D.loadCityDirectory('bengaluru');
-check('D5 bengaluru directory has 383 companies', blr && blr.companies.length, 383);
+check('D5 existing Bengaluru directory retained', blr?.companies.length >= 383, true);
+check('D5a Tirupati District resolves to Tirupati', D.resolveCitySlug('Tirupati District'), 'tirupati');
+check('D5b Sri City resolves to its own directory', D.resolveCitySlug('Sri City, Tirupati District'), 'sri-city');
+check('D5c park listings retain source links',
+  D.loadCityDirectory('kochi')?.companies.some(c => c.sourceUrl?.startsWith('https://infopark.in/companies-profile/')), true);
 check('D6 every bengaluru row has name, website and city', blr && blr.companies.every((c) => c.name && c.website && c.city), true);
 check('D7 haversine sane (same point 0; Bengaluru-Mumbai 800-900 km)', (() => {
   const d0 = D.haversineKm(12.9716, 77.5946, 12.9716, 77.5946);

@@ -5,9 +5,11 @@ import {
   fetchFeedText,
   getStoredWalkins,
   parseRssItems,
+  replaceWalkinsFromSource,
   upsertUpcomingWalkins,
   walkinStoreKey,
 } from './walkins';
+import { loadTechnoparkWalkins, reachableWalkinPost, TECHNOPARK_WALKIN_SOURCE } from './walkinJobSources';
 
 // ==================== WALK-IN SCAN (real-time streaming job) ====================
 // Mirrors companyScan.ts: starts a background scan across all freshers-job RSS
@@ -79,7 +81,7 @@ export function startWalkinScan(opts: {
     id: `wscan-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     userId: opts.userId,
     city: preferredCity,
-    total: WALKIN_FEEDS.length,
+    total: WALKIN_FEEDS.length + 1,
     scanned: 0,
     feedsOk: 0,
     feedsFailed: [],
@@ -97,6 +99,19 @@ export function startWalkinScan(opts: {
     const freshKeys = new Set<string>();
     const queue = [...WALKIN_FEEDS];
 
+    const recordResults = (drives: WalkinDrive[], replaceSource?: string) => {
+      for (const drive of drives) freshKeys.add(walkinStoreKey(drive));
+      job.feedsOk++;
+      job.results = replaceSource
+        ? replaceWalkinsFromSource(replaceSource, drives, preferredCity)
+        : upsertUpcomingWalkins(drives, preferredCity);
+      job.keptFromEarlier = job.results.filter(drive => !freshKeys.has(walkinStoreKey(drive))).length;
+    };
+    const technopark = loadTechnoparkWalkins(now)
+      .then(drives => recordResults(drives, TECHNOPARK_WALKIN_SOURCE))
+      .catch(error => job.feedsFailed.push({ feed: TECHNOPARK_WALKIN_SOURCE, error: String(error?.message || error) }))
+      .finally(() => { job.scanned++; });
+
     try {
       const workers = Array.from(
         { length: Math.min(CONCURRENCY, queue.length) },
@@ -113,17 +128,13 @@ export function startWalkinScan(opts: {
                 if (seen.has(key)) continue;
                 seen.add(key);
                 const drive = classifyItem(it, feed.name, now);
-                if (drive) {
-                  feedDrives.push(drive);
-                  freshKeys.add(walkinStoreKey(drive));
-                }
+                if (drive) feedDrives.push(drive);
               }
-              job.feedsOk++;
-              const merged = upsertUpcomingWalkins(feedDrives, preferredCity);
-              job.results = merged;
-              job.keptFromEarlier = merged.filter(
-                (d) => !freshKeys.has(walkinStoreKey(d))
-              ).length;
+              const reachable = await Promise.all(feedDrives.map(async drive => {
+                const url = await reachableWalkinPost(drive.url, feed.url);
+                return url ? { ...drive, url } : null;
+              }));
+              recordResults(reachable.filter((drive): drive is WalkinDrive => drive !== null));
             } catch (e: any) {
               job.feedsFailed.push({
                 feed: feed.name,
@@ -135,7 +146,7 @@ export function startWalkinScan(opts: {
           }
         }
       );
-      await Promise.all(workers);
+      await Promise.all([...workers, technopark]);
     } finally {
       job.status = 'done';
       job.finishedAt = Date.now();

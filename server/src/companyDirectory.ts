@@ -21,6 +21,7 @@ export interface CompanyRow {
   ats: string | null;
   atsToken: string | null;
   careersUrl?: string | null;
+  sourceUrl?: string | null;
   lat: number | null;
   lon: number | null;
 }
@@ -63,11 +64,25 @@ export function listCities(): CityMeta[] {
 export function resolveCitySlug(text: string): string | null {
   if (!text) return null;
   const t = text.trim().toLowerCase();
-  for (const c of listCities()) {
-    if (c.slug === t || c.city.toLowerCase() === t) return c.slug;
-    if (c.aliases.some((a) => t === a || t.includes(a))) return c.slug;
+  const cities = listCities();
+  const primary = t.split(',')[0].trim();
+  const exact = cities.find(c => c.slug === primary || c.city.toLowerCase() === primary);
+  if (exact) return exact.slug;
+  const alias = cities.find(c => c.aliases.includes(t));
+  if (alias) return alias.slug;
+  // Geocoders can return "City, State" or a district name. Prefer the
+  // most specific place name or alias that appears as a whole phrase.
+  const words = ` ${t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+  let best: { slug: string; length: number } | undefined;
+  for (const c of cities) {
+    for (const name of [c.city.toLowerCase(), ...c.aliases]) {
+      const phrase = name.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      if (phrase && words.includes(` ${phrase} `) && phrase.length > (best?.length ?? 0)) {
+        best = { slug: c.slug, length: phrase.length };
+      }
+    }
   }
-  return null;
+  return best?.slug ?? null;
 }
 
 export function loadCityDirectory(slug: string): CityDirectory | null {
@@ -85,6 +100,7 @@ export function loadCityDirectory(slug: string): CityDirectory | null {
       ats: c.ats ? String(c.ats) : null,
       atsToken: c.atsToken ? String(c.atsToken) : null,
       careersUrl: c.careersUrl ? String(c.careersUrl) : null,
+      sourceUrl: c.sourceUrl ? String(c.sourceUrl) : null,
       lat: typeof c.lat === 'number' ? c.lat : null,
       lon: typeof c.lon === 'number' ? c.lon : null,
     })).filter((c) => c.name),
@@ -119,4 +135,17 @@ export function haversineKm(lat1: number, lon1: number, lat2: number, lon2: numb
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
   const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+export const ALL_COMPANY_CITIES = 'all';
+
+export function loadAllCompanyCities(): CityDirectory {
+  const directories = listCities().map(({ slug }) => loadCityDirectory(slug))
+    .filter((directory): directory is CityDirectory => directory !== null);
+  const companies = directories.flatMap(directory => directory.companies);
+  return {
+    slug: ALL_COMPANY_CITIES, city: 'All indexed cities', aliases: [],
+    count: companies.length, updatedAt: directories.reduce((latest, directory) => directory.updatedAt > latest ? directory.updatedAt : latest, ''),
+    companies,
+  };
 }

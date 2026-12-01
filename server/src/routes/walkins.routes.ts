@@ -37,18 +37,24 @@ router.post('/scan', async (req: AuthedRequest, res: Response) => {
     }
   }
 
-  if (!force) {
-    const existing = findRecentWalkinJob(userId, cityName || 'Bengaluru');
-    if (existing) {
-      res.json({
-        jobId: existing.id,
-        reused: true,
-        city: existing.city,
-        total: existing.total,
-        status: existing.status,
-      });
+  const existing = findRecentWalkinJob(userId, cityName || 'Bengaluru', force ? 0 : 60_000);
+  if (existing) {
+    res.json({
+      jobId: existing.id,
+      reused: true,
+      city: existing.city,
+      total: existing.total,
+      status: existing.status,
+    });
+    return;
+  }
+  if (force) {
+    const allowed = checkForceAllowed(userId);
+    if (!allowed.ok) {
+      res.status(429).json({ error: `Please wait ${allowed.retryAfterSec} seconds before scanning again.` });
       return;
     }
+    noteForceRefresh(userId);
   }
 
   const job = startWalkinScan({
@@ -66,6 +72,7 @@ router.post('/scan', async (req: AuthedRequest, res: Response) => {
 
 // Poll live progress and streaming drive results (mirroring GET /api/companies/scan/:jobId).
 router.get('/scan/:jobId', (req: AuthedRequest, res: Response) => {
+  res.set('Cache-Control', 'no-store');
   const userId = req.userId as string;
   const job = getWalkinScanJob(req.params.jobId);
   if (!job || job.userId !== userId) {

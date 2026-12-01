@@ -100,6 +100,7 @@ export interface NearbyCompany {
   name: string;
   website: string;
   careersUrl: string;
+  sourceUrl?: string;
   city: string;
   distanceKm: number | null;
   ats: string | null;
@@ -113,6 +114,7 @@ export interface NearbyCompany {
 }
 
 export interface NearbyScanJob {
+  offset?: number;
   jobId: string;
   city: string;
   citySlug: string;

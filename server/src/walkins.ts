@@ -553,7 +553,14 @@ function pruneStore(): void {
 export function upsertUpcomingWalkins(drives: WalkinDrive[], preferredCity = 'Bengaluru'): WalkinDrive[] {
   for (const drive of drives) upcomingStore.set(walkinStoreKey(drive), drive);
   pruneStore();
-  return sortDrives([...upcomingStore.values()], preferredCity).slice(0, 50);
+  return sortDrives([...upcomingStore.values()], preferredCity);
+}
+
+export function replaceWalkinsFromSource(source: string, drives: WalkinDrive[], preferredCity: string): WalkinDrive[] {
+  for (const [key, drive] of upcomingStore) {
+    if (drive.source === source) upcomingStore.delete(key);
+  }
+  return upsertUpcomingWalkins(drives, preferredCity);
 }
 
 export function getStoredWalkins(preferredCity = 'Bengaluru'): WalkinDrive[] {
