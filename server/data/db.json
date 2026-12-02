@@ -3131,8 +3131,8 @@
    "location": "Bengaluru",
    "platform": "Company site",
    "dateApplied": "2026-11-05",
-   "status": "Applied",
-   "notes": "Global sweep 10:47; official AIOC-S01665346; platform submission confirmation; supersedes 09:52 MFA-wall park, first submission."
+   "status": "Rejected",
+   "notes": "Global sweep 10:47; official AIOC-S01665346; platform submission confirmation; supersedes 09:52 MFA-wall park, first submission. Rejected: mail 17:44 IST 2 Dec 2026 (accenture@myworkday.com, Gmail id 1a236ad2743442ea, CID C23811861) - role filled, not moving forward. Flipped 3 Dec nightly refresh."
   },
   {
    "company": "Bizaxl",
@@ -11226,8 +11226,8 @@
    "location": "Kandivali, Mumbai, Maharashtra",
    "platform": "Indeed",
    "dateApplied": "2026-11-30",
-   "status": "Applied",
-   "notes": "Counted 30 Nov 2026 (Indeed 19:53 Phase 2; TRIGGER 30 Nov). Indeed jk 36b54d4ade15fc9c; Gmail 20:45:26 IST id 1a22d068f10a0a18. Fit 4."
+   "status": "Rejected",
+   "notes": "Counted 30 Nov 2026 (Indeed 19:53 Phase 2; TRIGGER 30 Nov). Indeed jk 36b54d4ade15fc9c; Gmail 20:45:26 IST id 1a22d068f10a0a18. Fit 4. Rejected: Indeed My Jobs 'Not selected by employer' (1 Dec 17:53 cycle check); no rejection mail on file. Flipped 3 Dec nightly refresh."
   },
   {
    "company": "Source Integreta",
@@ -11475,6 +11475,123 @@
    "status": "Applied",
    "link": "https://elementsenergies.com/talent/dXx1fXV-ZWU",
    "notes": "Company talent page (user-ordered 23:59 IST 1 Dec 2026; device-browser task, submitted 00:04 IST 2 Dec 2026); on-screen 'Thank you Komma Sasikumar Yadav - We will review your application and get back to you soon.'; resume-general-fresher-v2.pdf uploaded, DOB 18/09/2005 entered; no reference number shown. OWNER ORDER overrides the dedupe-index OWNER-QUEUE HOLD (LinkedIn 4478077363, awaiting his word — his word came 23:59 IST 1 Dec: 'apply it na why telling to me?'). Supersedes the 11 Oct 2026 MANUAL entry for the same role (never in JobRadar base) — posting verified same role, not a re-post; expires 7 Dec 2026. Counted 2 Dec 2026 (first counted application of 2 Dec)."
+  },
+  {
+   "company": "Array management",
+   "role": "Full Stack Developer (MERN Stack)",
+   "location": "Kota, Rajasthan",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Indeed jk 58f2c094143f9670; Indeed Easy Apply ~02:35 IST 2 Dec 2026; on-screen confirmation + My Jobs top entry + Gmail Indeed Apply confirmation id 1a2336d99b944acb 02:35:50 IST. Fit 3, FRESH-WEEK. Pay Rs 3,84,000-8,00,000/yr JD-stated. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "SEDOTS Info Technologies",
+   "role": "Full Stack Developer",
+   "location": "Hyderabad",
+   "platform": "Email",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Email application sent 02:58:20 IST 2 Dec 2026 to published hr@sedots.com (Gmail id 1a2338232505683e, resume-general-fresher-v2.pdf attached). Naukri 090426500281 has no in-platform apply (redirect-only). Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "GLORY",
+   "role": "Software Engineer (Associate)",
+   "location": "Hyderabad",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Indeed jk 209c09a74b5ce6c6; Indeed Easy Apply ~04:10 IST 2 Dec 2026; on-screen confirmation + My Jobs Applied 5 -> 6 + Gmail Indeed Apply confirmation id 1a233c4bd629c5fe, 04:11:00 IST. Fit 5, FRESH-WEEK. Live JD re-verified pre-apply - fresher/2025-2026 graduates considered. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "identixweb",
+   "role": "AI Engineer - Fresher",
+   "location": "Surat",
+   "platform": "Company site",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Company-site Keka identixweb.keka.com/careers/jobdetails/98607 ~04:13 IST 2 Dec 2026; on-screen \"Application Submitted!\" + Gmail Keka confirmation id 1a233c7318d9f6db, 04:13:40 IST. Fit 4, FRESH-WEEK. Current Salary Rs 1,80,000 / Expected Rs 5,00,000 entered per 23 Nov owner override (JD states no figure). Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Nyros Futureworks",
+   "role": "Software Engineer – Data Science & AI",
+   "location": "Rajahmundry, Andhra Pradesh",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Rejected",
+   "notes": "Indeed jk d4fa658c532ef2d0; Indeed Easy Apply ~10:13 IST 2 Dec 2026; on-screen confirmation + My Jobs + Gmail Indeed Apply confirmation id 1a23510a76e982a7, 10:13:32 IST. Fit 4, FRESH-WEEK. Same-day \"Not selected by employer\" in Indeed My Jobs - rejected same day; count stands, never re-apply. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Cisco",
+   "role": "Software Engineer",
+   "location": "Bangalore, India",
+   "platform": "Company site",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Job 2029326; on-screen confirmation + Gmail id 1a23535c490c943d 10:54:04 IST; Job Application ID 2aca489691bc90550d3027526c2b0001. Fit 5, FRESH-WEEK. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "JLL Technologies",
+   "role": "Software Engineer 1 (Azara AI data platform)",
+   "location": "Bengaluru, KA",
+   "platform": "Company site",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "REQ524024; on-screen confirmation + Gmail id 1a23542b1498a4c5 11:08:12 IST; Job Application ID be243bc94ee39006829cc359215e0000. Fit 4, FRESH-WEEK. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Neurosoft",
+   "role": "Software Engineer fresher (Software Developer – Fresher)",
+   "location": "Hybrid, Gurugram, Haryana",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Indeed jk 7f28c8b619d3362b; Indeed Easy Apply ~12:13 IST 2 Dec 2026; on-screen confirmation + My Jobs Applied today 3 -> 4 + Gmail Indeed Apply confirmation id 1a2357dccc9a212a, 12:12:45 IST. Fit 4, FRESH-WEEK. Pay Rs 3,00,000-4,00,000/yr JD-stated. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Deepmindz",
+   "role": "Junior Software Developer",
+   "location": "Ahmedabad, Gujarat",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Rejected",
+   "notes": "Indeed jk 4d136ae7da612a18; Indeed Easy Apply ~12:16 IST 2 Dec 2026; on-screen confirmation + My Jobs Applied today 4 -> 5 + Gmail Indeed Apply confirmation id 1a235811de88bb45, 12:16:22 IST. Fit 4, FRESH-WEEK. Same-day \"Not selected by employer\" in Indeed My Jobs - rejected same day; count stands, never re-apply. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Comprino Technologies",
+   "role": "AI Engineer (Data & AI Engineer)",
+   "location": "Pune, Maharashtra",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Rejected",
+   "notes": "Comprinno Technologies Pvt. Ltd.; Indeed jk 5e652737ab4abd28; Indeed Easy Apply ~14:16 IST 2 Dec 2026; Gmail confirmation id 1a235eee44ac1b68, 14:16:17 IST. Fit 4, FRESH-WEEK. Same-day \"Not selected by employer\" in Indeed My Jobs - rejected same day; count stands, never re-apply. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Housy",
+   "role": "SDE-1 Full Stack Developer",
+   "location": "Pune (On-site)",
+   "platform": "Email",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Wellfound job 3699491; email application sent to naman@housy.co.in (Gmail id 1a236846d84921d3, resume-general-fresher-v2.pdf attached). Fit 3, FRESH-WEEK; JD full-time, \"2 years min experience (fresh graduates welcome)\". Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "Skylark Drones",
+   "role": "AI and Automation Engineer - Founders Office",
+   "location": "Bengaluru, Karnataka",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Indeed jk a4d2ca0fd5feab4b; Indeed Easy Apply (SmartApply) 18:16 IST 2 Dec 2026; on-screen confirmation + My Jobs 6 -> 7 + Gmail Indeed Apply id 1a236caa6ac366b8 18:16:20 IST + Keka employer receipt id 1a236cac22faddac 18:16:27 IST. Fit 4, FRESH-WEEK. Counted 2 Dec (TRIGGER 2 Dec)."
+  },
+  {
+   "company": "EdgeVerve Systems",
+   "role": "Product Engineer (PE) / Member - Product Engineering",
+   "location": "Bengaluru",
+   "platform": "Company site",
+   "dateApplied": "2026-12-02",
+   "status": "Applied",
+   "notes": "Naukri 021226500393 / EdgeVerve req 3718BR; live BrassRing submit ~22:52 IST 2 Dec 2026; on-screen \"Application Complete - 100%\" + Gmail EdgeVerve confirmation id 1a237c73bf02ee4d, 22:52:12 IST; candidate reference number 18331056. Fit 4, FRESH-WEEK; live JD re-verified pre-apply - no experience floor, React/TypeScript, full-time permanent. Counted 2 Dec (TRIGGER 2 Dec)."
   }
  ],
  "assessments": [
@@ -11878,9 +11995,45 @@
   {
    "company": "Dionce.ai",
    "title": "Dionce.ai AI Engineer Round 2 interview",
-   "deadline": "2026-12-02T16:00",
+   "deadline": "2026-12-02T17:30",
+   "done": true,
+   "notes": "Round 2 Wed 2 Dec 2026, 4:00-4:30 PM IST, Microsoft Teams (Meeting ID 421 021 025 126 305, passcode Zb27CD7n); invite Gmail 1a231703a89558e6 (1 Dec 17:19 IST), accepted + on calendar; JK Singh (ceooffice@dionce.ai) + Shashi Singh (shashisingh@dionce.ai) also on invite; salary discussion expected — expected CTC ~5 LPA, flexible on structure; do NOT quote the 1.8 LPA Bookgentl offer as his expectation; do not accept a number on the spot. Rescheduled to 5:30-6:00 PM IST 2 Dec (Swarupa Pachpande mail 10:13:19 IST 2 Dec, SEQUENCE:1). HELD 2 Dec 5:30-6:00 PM IST on Teams; no verdict yet, decision expected in 2-3 days (~4-5 Dec). Updated 3 Dec nightly refresh."
+  },
+  {
+   "company": "Credit Samadhaan",
+   "title": "Credit Samadhaan Frontend Developer Stage 2 take-home",
+   "type": "Take-home",
+   "deadline": "2026-12-07T23:59",
    "done": false,
-   "notes": "Round 2 Wed 2 Dec 2026, 4:00-4:30 PM IST, Microsoft Teams (Meeting ID 421 021 025 126 305, passcode Zb27CD7n); invite Gmail 1a231703a89558e6 (1 Dec 17:19 IST), accepted + on calendar; JK Singh (ceooffice@dionce.ai) + Shashi Singh (shashisingh@dionce.ai) also on invite; salary discussion expected — expected CTC ~5 LPA, flexible on structure; do NOT quote the 1.8 LPA Bookgentl offer as his expectation; do not accept a number on the spot."
+   "link": "https://creditsamadhaan.com/our-network/careers/journey/ceeaf2ec-5493-41dc-92a4-d9297efa9e74_1y4tACwkucZoQY0XKLzu2fHTrUGr_CN_/",
+   "notes": "Stage 2 take-home task emailed 2 Dec 02:31:34 IST (Gmail id 1a23369bbf95e794, ~120-min task); submit by 7 Dec 2026. Follows the counted 11 Nov Frontend Developer application; Stage 1 questionnaires submitted 2 Dec 02:29-02:32 IST and passed the first step."
+  },
+  {
+   "company": "Credit Samadhaan",
+   "title": "Credit Samadhaan Backend Developer Stage 2 take-home",
+   "type": "Take-home",
+   "deadline": "2026-12-07T23:59",
+   "done": false,
+   "link": "https://creditsamadhaan.com/our-network/careers/journey/8d92d818-7223-4161-ad1b-37655e4b5344_8I2MKCWL1szIjHHzVfnZuydRM5dfpqjq/",
+   "notes": "Stage 2 take-home task emailed 2 Dec 02:32:35 IST (Gmail id 1a2336aa0e1584c9, ~120-min task); submit by 7 Dec 2026. Follows the counted 11 Nov Backend Developer application; Stage 1 questionnaires submitted 2 Dec 02:29-02:32 IST and passed the first step."
+  },
+  {
+   "company": "Psybe Labs",
+   "title": "Psybe Labs interview",
+   "type": "Interview",
+   "deadline": "2026-12-02T15:00",
+   "done": true,
+   "link": "",
+   "notes": "Interview held 2 Dec ~3:00 PM IST via Google Meet (caller +91 73301 03353, Vanaja; Meet link only in WhatsApp). Interviewer asked about experience incl. Binoct project deep-dive (backend/database); teammates will get back; Vanaja follow-up awaited, no outcome yet. Role and salary never stated. Resume sent 11:58 IST 2 Dec."
+  },
+  {
+   "company": "Jolly Healthcare",
+   "title": "Jolly Healthcare Full Stack Development Internship assignment (JollyRx)",
+   "type": "Take-home",
+   "deadline": "2026-12-05T23:59",
+   "done": false,
+   "link": "",
+   "notes": "Assignment for further evaluation, mail 2 Dec 23:11 IST (Gmail id 1a237d892c6a2a05), Internshala chat c-128733058 (Mahima Jhamb). Build 'JollyRx' mini prototype on free Zoho Creator + Commerce trials; deliverables: live storefront preview URL + 3-min screen-recording video + AI-use note. Brief states deadline 5 Dec 2026; 'within 48 hours' reading = 4 Dec 23:09 IST. Internship-class role (3 mo, Rs 20,000-35,000/mo, WFH); owner authorised BUILD + SUBMIT 3 Dec 00:48 IST despite intern-class."
   }
  ],
  "referrals": [
@@ -13161,8 +13314,8 @@
    "company": "Codilar Technologies",
    "role": "NodeJs Backend Developer Fresher",
    "stage": "HR Contacted",
-   "dateLastContact": "2026-11-17",
-   "notes": "Thank-you for HR-share reply sent 2026-11-02 00:37 IST (tracker cycle, verified in-thread + toast); opinion/suggestions ask in-thread 2026-11-02 05:14 IST (NOT tracker-sent — pre-existing at the 06:25 HR-ENGAGED check-in sent 7 Nov 00:34 IST; no reply; next check-in ripens 12 Nov. HR-ENGAGED check-in sent 12 Nov 00:29 IST (tracker 00:21 cycle, verified in-thread + toast); no reply; next check-in ripens 17 Nov. HR-ENGAGED CHECK-IN sent 2026-11-17 00:33 IST (tracker 00:21 cycle — shortlist-update ask + Bengaluru / open anywhere India/remote / immediate joiner). Next HR-ENGAGED check-in ripens 2026-11-22."
+   "dateLastContact": "2026-12-02",
+   "notes": "Thank-you for HR-share reply sent 2026-11-02 00:37 IST (tracker cycle, verified in-thread + toast); opinion/suggestions ask in-thread 2026-11-02 05:14 IST (NOT tracker-sent — pre-existing at the 06:25 HR-ENGAGED check-in sent 7 Nov 00:34 IST; no reply; next check-in ripens 12 Nov. HR-ENGAGED check-in sent 12 Nov 00:29 IST (tracker 00:21 cycle, verified in-thread + toast); no reply; next check-in ripens 17 Nov. HR-ENGAGED CHECK-IN sent 2026-11-17 00:33 IST (tracker 00:21 cycle — shortlist-update ask + Bengaluru / open anywhere India/remote / immediate joiner). Next HR-ENGAGED check-in ripens 2026-11-22. Replied 2 Dec 00:38 IST: 'Hi Sasi. I am not sure maybe it is filled.' (Codilar role may be filled). Thank-you + graceful close owed 3 Dec."
   },
   {
    "name": "Sourabh Pandey",
@@ -15110,9 +15263,9 @@
   },
   {
    "company": "SterSoft",
-   "dateLastContact": "2026-12-01",
+   "dateLastContact": "2026-12-02",
    "name": "Bhumika Kumawat",
-   "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; HR Executive). Template A owed 27 Nov 2026. Template A sent-verified 28 Nov 07:46 IST (tracker cycle). CV sent 30 Nov 00:27 IST (her 27 Nov ask 'Please send me your cv'). Replied 09:30 IST 30 Nov: 'Okay' / \"I'll check and connect you\" — referral-intent offer (she will check his application and connect him); thank-you owed 1 Dec. Thank-you SENT-VERIFIED 1 Dec 00:39 IST (tracker cycle). REPLIED 1 Dec 10:07 IST (verified in-thread): 'Sure' / 'Drop your updated resume here' — updated-resume request (she offered 30 Nov 09:30 to check and connect him); reply + updated resume (resume-general-fresher-v2.pdf) OWED 2 Dec. NOTE: the 30 Nov 00:27 resume send remains unattested by any lane log — do NOT assume she has it.",
+   "notes": "Accepted 25 Nov 2026 (referrals Cycle 172 acceptance check — Connected Nov 25, 2026; HR Executive). Template A owed 27 Nov 2026. Template A sent-verified 28 Nov 07:46 IST (tracker cycle). CV sent 30 Nov 00:27 IST (her 27 Nov ask 'Please send me your cv'). Replied 09:30 IST 30 Nov: 'Okay' / \"I'll check and connect you\" — referral-intent offer (she will check his application and connect him); thank-you owed 1 Dec. Thank-you SENT-VERIFIED 1 Dec 00:39 IST (tracker cycle). REPLIED 1 Dec 10:07 IST (verified in-thread): 'Sure' / 'Drop your updated resume here' — updated-resume request (she offered 30 Nov 09:30 to check and connect him); reply + updated resume (resume-general-fresher-v2.pdf) OWED 2 Dec. NOTE: the 30 Nov 00:27 resume send remains unattested by any lane log — do NOT assume she has it. Reply + updated resume sent 2 Dec 00:30 IST (tracker cycle, verified in-thread). Replied 2 Dec 12:05 IST asking if Vadodara works - reply owed 3 Dec FIRST.",
    "role": "Junior Python & React Developer",
    "stage": "Accepted"
   },
@@ -15321,8 +15474,8 @@
    "company": "CogniAI Advanced Research Solutions",
    "role": "Full Stack Developer",
    "stage": "Accepted",
-   "dateLastContact": "2026-12-01",
-   "notes": "Accepted 29 Nov 2026 (referrals Cycle 186 acceptance check — Connections 1080 -> 1081; GIS Analyst & GeoAI Developer at CogniAI; Cycle 185 invite, sent 29 Nov). Template B SENT-VERIFIED 2026-11-30 00:34 IST (tracker 00:21 cycle, verified in-thread). Replied 14:28 IST 30 Nov: 'Share your cv to @Sai Prakash Harendran' — redirect to Sai Prakash Harendran at CogniAI (Full Stack Developer role, Chennai); referral-positive, NOT urgent. Thank-you + clarifying question owed 1 Dec (Sai Prakash's role at CogniAI — HR or engineering? hiring contact for the FSD role?). Sai Prakash invite = owner exception (company already covered); flagged to main chat, NOT auto-invited. Thank-you + clarifying question SENT-VERIFIED 1 Dec 00:38 IST (tracker cycle, verified in-thread — Sai Prakash's role at CogniAI, HR or engineering?)."
+   "dateLastContact": "2026-12-02",
+   "notes": "Accepted 29 Nov 2026 (referrals Cycle 186 acceptance check — Connections 1080 -> 1081; GIS Analyst & GeoAI Developer at CogniAI; Cycle 185 invite, sent 29 Nov). Template B SENT-VERIFIED 2026-11-30 00:34 IST (tracker 00:21 cycle, verified in-thread). Replied 14:28 IST 30 Nov: 'Share your cv to @Sai Prakash Harendran' — redirect to Sai Prakash Harendran at CogniAI (Full Stack Developer role, Chennai); referral-positive, NOT urgent. Thank-you + clarifying question owed 1 Dec (Sai Prakash's role at CogniAI — HR or engineering? hiring contact for the FSD role?). Sai Prakash invite = owner exception (company already covered); flagged to main chat, NOT auto-invited. Thank-you + clarifying question SENT-VERIFIED 1 Dec 00:38 IST (tracker cycle, verified in-thread — Sai Prakash's role at CogniAI, HR or engineering?). Replied 2 Dec 15:42 IST: Sai Prakash Harendran is an operational manager at CogniAI."
   },
   {
    "name": "Abhishek Dere",
@@ -15360,9 +15513,9 @@
    "name": "Niranjan Krishnan",
    "company": "Emagesoft",
    "role": "Software Engineer",
-   "stage": "Accepted",
-   "dateLastContact": "2026-12-01",
-   "notes": "Accepted 30 Nov 2026 (tracker 00:21 cycle acceptance check — Connections 1085 -> 1086; Machine Learning Engineer, VIT alum; Cycle 185 invite for Emagesoft Software Engineer, Ramamurthy Nagar). Template B OWED (day-count 10/10 reached, no send). Template B SENT-VERIFIED 1 Dec 01:04 IST (tracker cycle, verified in-thread)."
+   "stage": "Closed",
+   "dateLastContact": "2026-12-02",
+   "notes": "Accepted 30 Nov 2026 (tracker 00:21 cycle acceptance check — Connections 1085 -> 1086; Machine Learning Engineer, VIT alum; Cycle 185 invite for Emagesoft Software Engineer, Ramamurthy Nagar). Template B OWED (day-count 10/10 reached, no send). Template B SENT-VERIFIED 1 Dec 01:04 IST (tracker cycle, verified in-thread). Referral declined 2 Dec 07:17/07:21 IST - 'recently referred a friend, not selected'; Emagesoft referral path closed. HR-mail route taken instead: resume mailed to keerthi.rajk@emagegroup.com 2 Dec ~16:35 IST. Thank-you + graceful close owed 3 Dec."
   },
   {
    "name": "Manasvi Nakrani",
@@ -15488,9 +15641,9 @@
    "name": "Ashika S",
    "company": "Logitech",
    "role": "Firmware QA Engineer",
-   "stage": "Accepted",
-   "dateLastContact": "2026-12-01",
-   "notes": "ACCEPTED 2026-12-01 (referrals Cycle 194 acceptance check — Connections 1097 → 1101; Firmware QA Engineer at Logitech; Cycle 193 invite, outreach-log line 6275). Template B OWED 2 Dec (day-count 10/10 on 1 Dec — cap reached, no send)."
+   "stage": "Closed",
+   "dateLastContact": "2026-12-02",
+   "notes": "ACCEPTED 2026-12-01 (referrals Cycle 194 acceptance check — Connections 1097 → 1101; Firmware QA Engineer at Logitech; Cycle 193 invite, outreach-log line 6275). Template B OWED 2 Dec (day-count 10/10 on 1 Dec — cap reached, no send). Referral declined 2 Dec 12:08 IST - 'apply from the portal / I was not able to refer'. Thank-you + graceful close owed 3 Dec."
   },
   {
    "name": "lavanya injeti",
@@ -15504,9 +15657,9 @@
    "name": "Yashika Khatri",
    "company": "Rylestate",
    "role": "AI Agent Developer",
-   "stage": "Accepted",
-   "dateLastContact": "2026-12-01",
-   "notes": "ACCEPTED 2026-12-01 (tracker 12:21 cycle acceptance check — Connections 1101 → 1104; AI agent developer at Rylestate, Haryana; Cycle 193 invite, outreach-log line 6268 — exact role match, Greater Delhi Area, Remote). Template B OWED 2 Dec (day-count 10/10 on 1 Dec — cap reached, no send)."
+   "stage": "Closed",
+   "dateLastContact": "2026-12-02",
+   "notes": "ACCEPTED 2026-12-01 (tracker 12:21 cycle acceptance check — Connections 1101 → 1104; AI agent developer at Rylestate, Haryana; Cycle 193 invite, outreach-log line 6268 — exact role match, Greater Delhi Area, Remote). Template B OWED 2 Dec (day-count 10/10 on 1 Dec — cap reached, no send). Replied 2 Dec 13:24 IST - could not refer; directed resume to Support@rylestate.com. Resume mail sent 2 Dec ~16:35 IST (Gmail id 1a2366e77826b839). Thank-you + opinion ask owed 3 Dec."
   },
   {
    "name": "Aaron Rock Menezes",
@@ -15579,6 +15732,110 @@
    "stage": "Accepted",
    "dateLastContact": "2026-12-01",
    "notes": "ACCEPTED 2026-12-01 (referrals Cycle 196 acceptance check — Connections 1108 → 1112; HR Consultant, HR Anexi / BOTS.AI, Mumbai; Cycle 186 invite, outreach-log line 5908). Template A OWED 2 Dec (day-count 10/10 on 1 Dec — cap reached, no send)."
+  },
+  {
+   "company": "BackAI",
+   "dateLastContact": "2026-12-02",
+   "name": "Afi SV",
+   "notes": "Accepted 2 Dec 2026 (register row 471; ACCEPTED 2026-12-02 (tracker 00:21 cycle acceptance check — Connections 1112 → 1113; Founder & Engineer at BackAI, Bengaluru; Cycle ~185 invite 25 Nov for Founding AI Implementation Engineer, HSR Bengaluru, outreach-log line 5193). Template B OWED 3 Dec (day-c). Template follow-up owed 3 Dec.",
+   "role": "Founding AI Implementation Engineer",
+   "stage": "Accepted"
+  },
+  {
+   "company": "GoGHL.ai",
+   "dateLastContact": "2026-12-02",
+   "name": "Yogesh Kumawat",
+   "notes": "Accepted 2 Dec 2026 (register row 472; ACCEPTED 2026-12-02 (tracker 06:21 cycle acceptance check — Connections 1,113 → 1,114; Co-founder at GoGHL.ai, ex-HighLevel; trigger invite 16 Nov 2026 ~16:40 IST, Software Engineer (MERN) (0–2 YoE), Gurugram) — Template B owed 3 Dec (cap spent)). Template follow-up owed 3 Dec.",
+   "role": "Software Engineer (MERN)",
+   "stage": "Accepted"
+  },
+  {
+   "company": "IVTEX Corporate Solutions",
+   "dateLastContact": "2026-12-02",
+   "name": "Rudranarayan Sahu",
+   "notes": "Accepted 2 Dec 2026 (register row 473; ACCEPTED 2026-12-02 (referrals Cycle 198 acceptance check — \"Connected Dec 2, 2026\"; Full Stack Engineer at IVTEX, Bhubaneswar; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template B OWED 3 Dec (day-count 10/10 on 2 Dec — cap spent by th). Template follow-up owed 3 Dec.",
+   "role": "Backend Developer",
+   "stage": "Accepted"
+  },
+  {
+   "company": "GLORY",
+   "dateLastContact": "2026-12-02",
+   "name": "SREE VARDHAN TULLURI",
+   "notes": "Accepted 2 Dec 2026 (register row 474; ACCEPTED 2026-12-02 (tracker 12:21 cycle acceptance check — Connections 1,115 → 1,118 with Mohammed Safil PK + Nithya P; Software Engineer at GLORY, Hyderabad; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template B OWED 3 Dec (day-count ). Template follow-up owed 3 Dec.",
+   "role": "Software Engineer (Associate)",
+   "stage": "Accepted"
+  },
+  {
+   "company": "Nucore Software Solutions",
+   "dateLastContact": "2026-12-02",
+   "name": "Mohammed Safil PK",
+   "notes": "Accepted 2 Dec 2026 (register row 475; ACCEPTED 2026-12-02 (tracker 12:21 cycle acceptance check — Connections 1,115 → 1,118 with SREE VARDHAN TULLURI + Nithya P; Backend & DevOps Engineer at Nucore, Kozhikode; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template B OWED 3 Dec). Template follow-up owed 3 Dec.",
+   "role": "Trainee – Engineering",
+   "stage": "Accepted"
+  },
+  {
+   "company": "PS Collaborations",
+   "dateLastContact": "2026-12-02",
+   "name": "Nithya P",
+   "notes": "Accepted 2 Dec 2026 (register row 476; ACCEPTED 2026-12-02 (tracker 12:21 cycle acceptance check — Connections 1,115 → 1,118; Human Resources Manager at PS Collaborations, Hyderabad; Cycle 193 invite 1 Dec, outreach-log line 6278). Template A OWED 3 Dec (day-count 10/10 on 2 Dec — cap spent, no sen). Template follow-up owed 3 Dec.",
+   "role": "Software Developer",
+   "stage": "Accepted"
+  },
+  {
+   "company": "DVERTEX",
+   "dateLastContact": "2026-12-02",
+   "name": "Avi Raj",
+   "notes": "Accepted 2 Dec 2026 (register row 477; ACCEPTED 2026-12-02 (referrals Cycle 199 acceptance check — \"Connected Dec 2, 2026\"; Tech Lead @DVertex, Full Stack Engineer; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template B OWED 3 Dec (day-count 10/10 on 2 Dec — cap spent, no sen). Template follow-up owed 3 Dec.",
+   "role": "Backend Engineer",
+   "stage": "Accepted"
+  },
+  {
+   "company": "Cliperact",
+   "dateLastContact": "2026-12-02",
+   "name": "Hrithik Kumar",
+   "notes": "Accepted 2 Dec 2026 (register row 478; ACCEPTED 2026-12-02 (referrals Cycle 199 acceptance check — \"Connected Dec 2, 2026\"; Senior Software Engineer, Cliperact, founding team; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template B OWED 3 Dec (day-count 10/10 on 2 Dec — cap sp). Template follow-up owed 3 Dec.",
+   "role": "Software Engineer - Javascript",
+   "stage": "Accepted"
+  },
+  {
+   "company": "Smarter Start",
+   "dateLastContact": "2026-12-02",
+   "name": "Mansi Choubey",
+   "notes": "Accepted 2 Dec 2026 (register row 479; ACCEPTED 2026-12-02 (referrals Cycle 199 acceptance check — \"Connected Dec 2, 2026\"; Talent Acquisition Executive, Smarter Start, Goregaon East; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template A OWED 3 Dec (day-count 10/10 on 2 Dec ). Template follow-up owed 3 Dec.",
+   "role": "Full Stack Developer",
+   "stage": "Accepted"
+  },
+  {
+   "company": "Nyros Futureworks",
+   "dateLastContact": "2026-12-02",
+   "name": "Venkata Satya Narayana Raju Vatshavayi",
+   "notes": "Accepted 2 Dec 2026 (register row 480; ACCEPTED 2026-12-02 (referrals Cycle 199 acceptance check — \"Connected Dec 2, 2026\"; HR Executive, Nyros Futureworks, Kakinada; Cycle 198 trigger invite 10:28 IST 2 Dec, outreach-log line 6515). Template A OWED 3 Dec (day-count 10/10 on 2 Dec — cap spent, no s). Template follow-up owed 3 Dec.",
+   "role": "Software Engineer – Data Science & AI",
+   "stage": "Accepted"
+  },
+  {
+   "company": "Deepmindz Innovations",
+   "dateLastContact": "2026-12-02",
+   "name": "Dharya Aggarwal",
+   "notes": "Accepted 2 Dec 2026 (register row 481; ACCEPTED 2026-12-02 (tracker 18:21 cycle acceptance check — Connections 1,122 → 1,125 with Sahil Rana + Sandeep Kumar Maurya; Senior Human Resource Executive at Deepmindz Innovations; Cycle 199 trigger invite 16:28 IST 2 Dec, outreach-log line 6602). Template ). Template follow-up owed 3 Dec.",
+   "role": "Junior Software Developer",
+   "stage": "Accepted"
+  },
+  {
+   "company": "Emerson",
+   "dateLastContact": "2026-12-02",
+   "name": "Sahil Rana",
+   "notes": "Accepted 2 Dec 2026 (register row 482; ACCEPTED 2026-12-02 (tracker 18:21 cycle acceptance check — Connections 1,122 → 1,125 with Dharya Aggarwal + Sandeep Kumar Maurya; Senior Business Analyst, Digital Transformation / Enterprise Applications, Emerson; 30 Nov trigger invite, Cycle ~192, outreach-l). Template follow-up owed 3 Dec.",
+   "role": "Software Engineer - Digital Applications",
+   "stage": "Accepted"
+  },
+  {
+   "company": "IQWorks",
+   "dateLastContact": "2026-12-02",
+   "name": "Sonali GN",
+   "notes": "Accepted 2 Dec 2026 (register row 484; ACCEPTED 2026-12-02 (referrals Cycle 200 acceptance check — \"Connected Dec 2, 2026\", top of Recently added; Senior Talent Acquisition Executive, IQWorks; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486; trigger line 14476: Software Engineer, B). Template follow-up owed 3 Dec.",
+   "role": "Software Engineer",
+   "stage": "Accepted"
   }
  ]
 }
