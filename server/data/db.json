@@ -10603,8 +10603,8 @@
    "location": "Sangolda, Goa",
    "platform": "Indeed",
    "dateApplied": "2026-11-28",
-   "status": "Applied",
-   "notes": "Counted 28 Nov 2026. Indeed 01:53 continuation; on-screen confirmation ~14:48 IST + Gmail Indeed Apply 14:48:19 IST id 1a22172c79c3a0f6; JD full-time permanent, freshers/recent graduates, immediate joiners (trainee title, JD-verified full-time — counts under full-time-only rule)."
+   "status": "Rejected",
+   "notes": "Counted 28 Nov 2026. Indeed 01:53 continuation; on-screen confirmation ~14:48 IST + Gmail Indeed Apply 14:48:19 IST id 1a22172c79c3a0f6; JD full-time permanent, freshers/recent graduates, immediate joiners (trainee title, JD-verified full-time — counts under full-time-only rule). REJECTED 2 Dec 2026 — Keka mail 19:34:26 IST id 1a237122a2d61eec (Nordic Intent, \"decided not to proceed with your candidacy\"); counted 28 Nov; count stands, never re-apply."
   },
   {
    "company": "Profenaa Digital Marketing Solutions",
@@ -11085,8 +11085,8 @@
    "location": "India (Remote)",
    "platform": "LinkedIn",
    "dateApplied": "2026-11-30",
-   "status": "Applied",
-   "notes": "Counted 30 Nov 2026 (LinkedIn 11:52 Phase 2 Easy Apply; TRIGGER 30 Nov). LinkedIn 4495691959; on-screen 'Application submitted — now' ~12:28 IST + My Jobs 785->786 + Gmail LinkedIn 12:29:01 IST id 1a22b3ff51b4e7b5. JD pay Rs 25,000/month (Rs 3 LPA). Referrals invite owed 1 Dec.",
+   "status": "Rejected",
+   "notes": "Counted 30 Nov 2026 (LinkedIn 11:52 Phase 2 Easy Apply; TRIGGER 30 Nov). LinkedIn 4495691959; on-screen 'Application submitted — now' ~12:28 IST + My Jobs 785->786 + Gmail LinkedIn 12:29:01 IST id 1a22b3ff51b4e7b5. JD pay Rs 25,000/month (Rs 3 LPA). Referrals invite owed 1 Dec. REJECTED 3 Dec 2026 — LinkedIn rejection mail 12:29:28 IST id 1a23ab3739980b9d (counted 30 Nov; count stands, never re-apply).",
    "link": "https://www.linkedin.com/jobs/view/4495691959/"
   },
   {
@@ -11727,6 +11727,246 @@
    "workType": "Remote",
    "link": "https://www.linkedin.com/jobs/view/4498223443/",
    "notes": "LinkedIn 4498223443; Easy Apply ~00:05 IST 4 Dec 2026; on-screen \"Application status — Application submitted — now\"; Gmail LinkedIn confirmation 00:05:46 IST id 1a23d30efa139edd; Applied 804 -> 805. Answers: email kommamani012@gmail.com, phone 8985037606, Bachelor's: Yes, years IT experience: 0, can start immediately: Yes. Cycle fired 23:52 IST 3 Dec, submission landed 00:05 IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Zeno HR",
+   "role": "Software Engineer",
+   "location": "Noida",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "Remote",
+   "link": "https://www.linkedin.com/jobs/view/4497302834/",
+   "notes": "LinkedIn 4497302834; Easy Apply ~02:07 IST 4 Dec 2026; on-screen \"Your application was sent to Zeno HR!\" + \"Application status — Application submitted — now\"; Gmail LinkedIn confirmation 02:07:58 IST id 1a23da0d1827a64b; Applied 805 -> 806. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Quest Global",
+   "role": "Front End (UI/UX) Developer",
+   "location": "Bengaluru",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Rejected",
+   "workType": "On-site",
+   "link": "https://www.linkedin.com/jobs/view/4497320664/",
+   "notes": "LinkedIn 4497320664 / P-125176, jobApplicationId 6b11d39c5538762c605e9ce0; careers.quest-global.com Phenom form ~02:09 IST 4 Dec 2026; on-screen \"K, you have successfully applied for: Front End (UI/UX) Developer\" + Gmail receipt 02:09:57 IST id 1a23da2a3ab2ca9e; Applied 806 -> 807. Screening completed + submitted ~02:47 IST 4 Dec — AUTO-REJECTED on hidden 6-10 yrs experience gate (\"Unfortunately, based on your responses, you haven't met the criteria\"). Application counted stands; never re-apply. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Riverstone Infotech",
+   "role": "AI/ML",
+   "location": "Chennai, Tamil Nadu",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Indeed jk f2f0483993a2848c, role Ref. #RIT-AIML031123; company-site Google Form ~02:29 IST 4 Dec 2026; on-screen formResponse \"Thank you for your interest! We will review your profile...\" + Gmail Google Forms receipt 02:28:57 IST id 1a23db409d4845c5; JD full-time, no experience floor, Python/AI-ML fundamentals. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "La-ee",
+   "role": "Junior Python Developer",
+   "location": "Valsad, Gujarat",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "link": "https://www.linkedin.com/jobs/view/4497821875/",
+   "notes": "LinkedIn 4497821875; Easy Apply ~04:07 IST 4 Dec 2026; on-screen \"Your application was sent to La-ee!\" + Gmail LinkedIn confirmation 04:07:23 IST id 1a23e0e2222f993f; JD Full-time, no experience floor; My Jobs Applied 807 -> 808. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Trademarkia",
+   "role": "Data Scientist – Paid Search & AI Growth Optimization",
+   "location": "India (Remote)",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "Remote",
+   "link": "https://www.linkedin.com/jobs/view/4498125469/",
+   "notes": "LinkedIn 4498125469; Easy Apply ~06:09 IST 4 Dec 2026; on-screen \"Your application was sent to Trademarkia!\" + Gmail LinkedIn confirmation 06:09:19 IST id 1a23e7dc6172d69a + My Jobs Applied 808 -> 809 — triple-verified; JD Full-time, Remote, no numeric experience floor. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Vision Infotech",
+   "role": "AI/ML Developer",
+   "location": "Surat",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "Indeed vjk 1a0ebe14c83154eb; company-site ~08:28 IST 4 Dec 2026; on-screen confirmation + Gmail id 1a23efd5151734e1 08:28:34 IST; Current 180000 / Expected 500000 per 23 Nov override. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "SRM Technologies",
+   "role": "Full Stack Developer (Python + React JS)",
+   "location": "Chennai",
+   "platform": "Company site",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "careers.srmtech.com job 664168000027353023; account created + email-verified in-session 4 Dec (user-supplied one-time password, transient, not stored); application submitted ~09:27 IST 4 Dec; on-screen \"Success! Dear Sasikumar, We appreciate your interest at SRM Technologies...\" + portal \"Applied on Dec 04, 2026\". Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "techbrj",
+   "role": "Frontend Developer",
+   "location": "Lucknow",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "link": "https://www.linkedin.com/jobs/view/4495144660/",
+   "notes": "LinkedIn Easy Apply 4495144660 (foundit 157582799 was click-through only); on-screen \"Application submitted — now\" 10:37 IST 4 Dec + Gmail confirmation 10:37:51 IST id 1a23f739e342e40f; techbrj.com verified (Lucknow, own SaaS products). Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "ACI Worldwide",
+   "role": "Assoc Software Engineer",
+   "location": "Pune",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "Hybrid",
+   "notes": "Naukri 031226500349 / Oracle HCM Job ID 20224; portal ebwg.fa.us2.oraclecloud.com; JD 0-2 yrs, fresh graduates encouraged; submitted ~12:56 IST 4 Dec; portal toast \"Thank you for your job application.\" + My Applications \"Applied on 12/04/2026\", Status: Under Consideration + Gmail confirmation 12:56:03 IST id 1a23ff22ea29042f. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Palk Street",
+   "role": "Data Analytics Associate",
+   "location": "Hyderabad",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Internshala 1796189154; JD \"No experience required\", fresher, full-time, Rs 2.5-3 LPA; submitted ~12:56 IST 4 Dec; verified by My Applications entry \"Applied on 4 Dec '26 — Status: Applied\". Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Arivlabs",
+   "role": "Junior Software Engineer (JavaScript / Node.js)",
+   "location": "Bengaluru",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Naukri 041226018199; JD 0-2 yrs, Rs 3.36-4.44 LPA, Full Time Permanent; submitted ~14:41 IST 4 Dec; on-screen \"You have successfully applied to 'Junior Software Engineer (JavaScript / Node.js)'\" + multiApplyResp 200. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Saatvik Agro",
+   "role": "Software Engineer",
+   "location": "Morena",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "link": "https://www.linkedin.com/jobs/view/4497396991/",
+   "notes": "LinkedIn 4497396991; Easy Apply ~16:04 IST 4 Dec; on-screen \"Application submitted — now\" + My Jobs Applied 810 -> 811 + Gmail LinkedIn confirmation 16:04:18 IST id 1a2409e81c2aebfc — triple-verified; JD no experience floor; distinct from the 10 counted Oct-Nov Saatvik roles. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Conduent",
+   "role": "Fresher Graduate Hiring - Test Engineers",
+   "location": "Noida",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "Naukri 271126926251; JD 0-1 yrs, Full Time Permanent, B.E./B.Tech CSE eligible, 100 openings; submitted 4 Dec; on-screen \"You have successfully applied...\" + multiApplyResp 200; application id 274215902. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Qualcomm",
+   "role": "Associate Engineer",
+   "location": "Bengaluru",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "link": "https://www.linkedin.com/jobs/view/4489270410/",
+   "notes": "LinkedIn 4489270410 / portal Job ID 3098178; portal JD Bachelor's degree only, no experience floor, band \"0-5 years of relevant experience\"; submitted ~18:21-18:22 IST 4 Dec; on-screen portal \"Thank you for your application, K.!\" + Gmail qualcomm@myworkday.com confirmation 18:22:15 IST id 1a2411cca349ce71 + My Jobs Applied 811 -> 812 — triple-verified; req 3098178, NOT the already-applied 3094023. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "NMG Technologies",
+   "role": "Hiring AI Agent Engineer / AI Builder",
+   "location": "Gurugram",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "Indeed vjk 4322f331c3b293ea; Indeed Easy Apply ~18:52 IST 4 Dec; on-screen \"Your application has been submitted!\" + My Jobs today 0 -> 1 + Gmail Indeed Apply confirmation 18:52:05 IST id 1a241381bb7ddb59; JD 0-2 yrs, Permanent, Rs 20,000-50,000/month. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Plutas.ai",
+   "role": "Engineering Fresher (Backend)",
+   "location": "Hyderabad",
+   "platform": "Email",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Email bipasha.chhabra@plutas.ai; mail 1a241aaea93bbc81; JD \"Hiring Freshers\", Python/FastAPI/PostgreSQL/REST/Airflow, immediate joining; resume-general-fresher-v2.pdf attached; sent ~21:1x IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Plutas.ai",
+   "role": "Engineering Fresher (Frontend)",
+   "location": "Hyderabad",
+   "platform": "Email",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Email bipasha.chhabra@plutas.ai; mail 1a241aaea93bbc81; JD \"Hiring Freshers\", ReactJS/Node.js/any database, immediate joining; resume-general-fresher-v2.pdf attached; sent ~21:1x IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Dynamic Pixel",
+   "role": "DevOps Engineer (Fresher)",
+   "location": "Ghaziabad",
+   "platform": "Email",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "Email hr@dynamicpixel.co.in; mail 1a241aa277182a63; JD \"Employment Type: Full-Time\", \"Experience: 0-1 Year (Freshers Only)\", AWS/GCP/Azure/Linux/Docker/Git/CI-CD; resume-general-fresher-v2.pdf attached; sent ~21:15 IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "ONE Simulation",
+   "role": "Junior DevOps Engineer",
+   "location": "Greater Noida West",
+   "platform": "Email",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "Email hr@onesimulation.co.in; CIN U33119UP2022PTC168686; JD 0-2 yrs, Full-Time On-Site; DISTINCT role from counted 27 Nov AI/ML Engineer LinkedIn 4495070587; resume-general-fresher-v2.pdf attached; sent ~21:16 IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Quytech",
+   "role": "React.js Developer",
+   "location": "Gurugram",
+   "platform": "Email",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "notes": "Email hr@quytech.com; Quy Technology Pvt. Ltd., Clutch Premier Verified 4.8 stars, 250-999 employees; freshers, Rs 25-30k/mo; React.js variant only, NOT PHP; resume-general-fresher-v2.pdf attached; sent ~21:16 IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Grhombus Technologies",
+   "role": "Fresher AI Engineer",
+   "location": "Hyderabad / Warangal / Nizamabad",
+   "platform": "Email",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Email career@grhombus.com; CIN U72900TG2019PTC137668; JD 0-2 yrs, Full Time Permanent, Python/TensorFlow/OpenCV/SQL/NoSQL; company-site form dead twice (6 Nov + 4 Dec), email route only; resume-general-fresher-v2.pdf attached; sent ~21:16 IST 4 Dec. Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "CloudNexus",
+   "role": "DevOps Engineer",
+   "location": "Bhopal",
+   "platform": "Other",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Google Form 1FAIpQLScrHztLNdb-HvOA432Epnfvr6wZseAGRSi57DiWvYS1rrwrJw; mail 1a241ab402554176; form \"DevOps Engineer – Freshers\", no internship/contract/trainee/fee mention — full-time verified at the form; submitted ~21:18 IST 4 Dec, \"Your response has been recorded.\" Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Highspring India",
+   "role": "Product / Associate Product Analyst",
+   "location": "Gurugram",
+   "platform": "Other",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "notes": "Google Form 1FAIpQLSfqR5fMNenhaHFBgcB_lDodmao6sF6djLecRvB6lLM8ByDN9w; mail 1a241aa90481dfbb; role \"Employment Type: Permanent\", 0-4 yrs, SQL/Excel/Power BI/Tableau, CTC Rs 4.8-6 LPA; submitted ~21:55 IST 4 Dec, \"Your response has been recorded.\" Counted 4 Dec (TRIGGER 4 Dec)."
+  },
+  {
+   "company": "Kodo",
+   "role": "AI Engineer",
+   "location": "Mumbai",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-04",
+   "status": "Applied",
+   "workType": "On-site",
+   "link": "https://www.linkedin.com/jobs/view/4497533256/",
+   "notes": "LinkedIn 4497533256; Easy Apply ~22:18 IST 4 Dec; on-screen \"Application status — Application submitted — now\" + My Jobs Applied 812 -> 813 + Gmail confirmation 22:18:04 IST id 1a241f4aeadd1d83; repost of PARKED 20 Nov LinkedIn 4475779146, retry condition met by 23 Nov owner override; Kodo YC W21. Counted 4 Dec (TRIGGER 4 Dec)."
   }
  ],
  "assessments": [
@@ -12166,9 +12406,9 @@
    "title": "Jolly Healthcare Full Stack Development Internship assignment (JollyRx)",
    "type": "Take-home",
    "deadline": "2026-12-05T23:59",
-   "done": false,
+   "done": true,
    "link": "",
-   "notes": "Assignment for further evaluation, mail 2 Dec 23:11 IST (Gmail id 1a237d892c6a2a05), Internshala chat c-128733058 (Mahima Jhamb). Build 'JollyRx' mini prototype on free Zoho Creator + Commerce trials; deliverables: live storefront preview URL + 3-min screen-recording video + AI-use note. Brief states deadline 5 Dec 2026; 'within 48 hours' reading = 4 Dec 23:09 IST. Internship-class role (3 mo, Rs 20,000-35,000/mo, WFH); owner authorised BUILD + SUBMIT 3 Dec 00:48 IST despite intern-class. Update 3 Dec 00:54 IST: build blocked on Google 2-step during Zoho sign-in; submission still pending."
+   "notes": "Assignment for further evaluation, mail 2 Dec 23:11 IST (Gmail id 1a237d892c6a2a05), Internshala chat c-128733058 (Mahima Jhamb). Build 'JollyRx' mini prototype on free Zoho Creator + Commerce trials; deliverables: live storefront preview URL + 3-min screen-recording video + AI-use note. Brief states deadline 5 Dec 2026; 'within 48 hours' reading = 4 Dec 23:09 IST. Internship-class role (3 mo, Rs 20,000-35,000/mo, WFH); owner authorised BUILD + SUBMIT 3 Dec 00:48 IST despite intern-class. Update 3 Dec 00:54 IST: build blocked on Google 2-step during Zoho sign-in; submission still pending. SUBMITTED BY THE OWNER 4 Dec 2026 8:32 PM IST (Internshala thread c-128733058) — Zoho demo store https://demo-60098864929.zohoecommerce.in/ + \"How I used AI\" note; ahead of the 5 Dec deadline. Verified in daily note 2026-12-05."
   },
   {
    "company": "BI Worldwide",
@@ -12196,6 +12436,42 @@
    "done": false,
    "link": "",
    "notes": "Second Xobin invite 30 Nov 2026 09:54 IST via Internshala from Vivek Gupta, for the Data Science role. No deadline stated; proctored status unclear; owner decision. May be a re-invite of the same Xobin process as the 18 Nov Associate Data Scientist invite (separate base record) — owner decision pending; do not sit without his call."
+  },
+  {
+   "company": "Quest Global",
+   "title": "Quest Global screening (P-125176)",
+   "type": "Assessment",
+   "deadline": "2026-12-18T23:59",
+   "done": true,
+   "link": "",
+   "notes": "Screening invite Gmail 02:10:15 IST 4 Dec id 1a23da2e7dfe4d4f (5 questions, self-paced, no interviewer, due Dec 18 11:59 PM IST). Completed + submitted ~02:47 IST 4 Dec (Main 02:17 Phase 2) — AUTO-REJECTED: truthful \"No\" to 6-10 yrs experience knocked it out (\"Unfortunately, based on your responses, you haven't met the criteria\"). Application COUNTED 02:09 IST stands; never re-apply; Quest guard re-affirmed in full."
+  },
+  {
+   "company": "Honhr",
+   "title": "Honhr Machine Learning Engineer assignment",
+   "type": "Take-home",
+   "deadline": "2026-12-10T23:59",
+   "done": false,
+   "link": "",
+   "notes": "New assignment via Internshala, mails 12:57 + 13:23 IST 3 Dec (threads c-128748039 / c-128749199, same assignment, two mails); due 10 Dec 2026 per My Applications (ML Engineer line). Owner decision — not done, no reply sent. Distinct from the 23 Nov assignment whose 30 Nov deadline passed and the expired 31 Oct assignment."
+  },
+  {
+   "company": "Honhr",
+   "title": "Honhr Full Stack Developer assignment",
+   "type": "Take-home",
+   "deadline": "2026-12-11T23:59",
+   "done": false,
+   "link": "",
+   "notes": "Assignment due 11 Dec 2026 per My Applications (Full Stack Developer line); date verified on the Internshala assignment page in the 180th freelancing pass. Owner decision — not done. Distinct from the ML Engineer assignment due 10 Dec."
+  },
+  {
+   "company": "JP IT Staffing",
+   "title": "JP IT Staffing assignment (Internshala thread c-128369218)",
+   "type": "Assessment",
+   "deadline": "2026-12-07T23:59",
+   "done": false,
+   "link": "https://forms.gle/5Hqsa2zcjiPNg7QGA",
+   "notes": "Short assignment via Google form, submission deadline 7 Dec 2026 (Internshala thread c-128369218, Shalini, 10:55 PM 4 Dec); the form again asks to join a WhatsApp group (no group joined, no reply sent). Owner decision — Main chat owns the thread."
   }
  ],
  "referrals": [
@@ -15961,11 +16237,11 @@
   },
   {
    "company": "Smarter Start",
-   "dateLastContact": "2026-12-02",
+   "dateLastContact": "2026-12-05",
    "name": "Mansi Choubey",
-   "notes": "Accepted 2 Dec 2026 (register row 479; ACCEPTED 2026-12-02 (referrals Cycle 199 acceptance check — \"Connected Dec 2, 2026\"; Talent Acquisition Executive, Smarter Start, Goregaon East; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template A OWED 3 Dec (day-count 10/10 on 2 Dec ). Template follow-up owed 3 Dec.",
+   "notes": "Accepted 2 Dec 2026 (register row 479; ACCEPTED 2026-12-02 (referrals Cycle 199 acceptance check — \"Connected Dec 2, 2026\"; Talent Acquisition Executive, Smarter Start, Goregaon East; Cycle 197 trigger invite 04:28 IST 2 Dec, outreach-log line 6486). Template A OWED 3 Dec (day-count 10/10 on 2 Dec ). Template follow-up owed 3 Dec. REPLIED 2026-12-04 10:45 IST: Smarter Start withdrew — workplace relocation, Mumbai-based candidates prioritised; application will not move forward. Graceful thank-you close SENT-VERIFIED 2026-12-05 00:37 IST (tracker cycle, verified in-thread + toast). Stays CLOSED.",
    "role": "Full Stack Developer",
-   "stage": "Accepted"
+   "stage": "Closed"
   },
   {
    "company": "Nyros Futureworks",
@@ -16001,67 +16277,123 @@
   },
   {
    "company": "identixweb",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "Nensi Patel",
-   "notes": "Accepted 3 Dec 2026 (register row 485; tracker 12:21 cycle acceptance check — \"Connected Dec 3, 2026\"; HR Manager at iDentixweb Limited; referrals trigger invite 2 Dec, outreach-log line 6463; role: AI Engineer - Fresher, Surat, Indeed jk 1c7c33bc6f2d65b4, COUNTED 2 Dec). Template A owed 4 Dec (Dec 3 message cap 10/10 spent, no send).",
+   "notes": "Accepted 3 Dec 2026 (register row 485; tracker 12:21 cycle acceptance check — \"Connected Dec 3, 2026\"; HR Manager at iDentixweb Limited; referrals trigger invite 2 Dec, outreach-log line 6463; role: AI Engineer - Fresher, Surat, Indeed jk 1c7c33bc6f2d65b4, COUNTED 2 Dec). Template A owed 4 Dec (Dec 3 message cap 10/10 spent, no send). Template A SENT-VERIFIED 2026-12-04 00:41 IST (tracker cycle, verified in-thread — AI Engineer - Fresher, identixweb; new thread via profile Message button). Awaiting reply.",
    "role": "AI Engineer - Fresher",
    "stage": "Accepted"
   },
   {
    "company": "Nielsen",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "Deepti Adlakha",
-   "notes": "Accepted 3 Dec 2026 (register row 486; tracker 12:21 cycle acceptance check — \"Connected Dec 3, 2026\"; Senior Talent Acquisition Partner at Nielsen, Bengaluru; referrals trigger invite, outreach-log line 6269). Template A owed 4 Dec.",
+   "notes": "Accepted 3 Dec 2026 (register row 486; tracker 12:21 cycle acceptance check — \"Connected Dec 3, 2026\"; Senior Talent Acquisition Partner at Nielsen, Bengaluru; referrals trigger invite, outreach-log line 6269). Template A owed 4 Dec. Template A SENT-VERIFIED 2026-12-04 00:49 IST (tracker cycle, verified in-thread — AI / ML Data Scientist I, Nielsen; new thread via profile Message button). Awaiting reply.",
    "role": "AI / ML Data Scientist I",
    "stage": "Accepted"
   },
   {
    "company": "AiPrise",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "Bhaskar Yadav",
-   "notes": "Accepted 3 Dec 2026 (register row 487; tracker 12:21 cycle acceptance check — \"Connected Dec 3, 2026\"; SDE II @ AiPrise (YC S22); referrals Cycle 3 invite 2026-10-13, outreach-log line 47). Template B owed 4 Dec.",
+   "notes": "Accepted 3 Dec 2026 (register row 487; tracker 12:21 cycle acceptance check — \"Connected Dec 3, 2026\"; SDE II @ AiPrise (YC S22); referrals Cycle 3 invite 2026-10-13, outreach-log line 47). Template B owed 4 Dec. Template B SENT-VERIFIED 2026-12-04 00:57 IST (tracker cycle, verified in-thread — Software Engineer I, AiPrise; new thread via profile Message button). Awaiting reply.",
    "role": "Software Engineer I",
    "stage": "Accepted"
   },
   {
    "company": "Hansraj Ventures",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "Sana Shaw",
-   "notes": "Accepted 3 Dec 2026 (register row 488; referrals Cycle 203 acceptance check — \"Connected Dec 3, 2026\"; Human Resources Manager, Hansraj Ventures; Cycle 7 invite 15 Oct 2026, outreach-log line ~1200s). Template A owed 4 Dec.",
+   "notes": "Accepted 3 Dec 2026 (register row 488; referrals Cycle 203 acceptance check — \"Connected Dec 3, 2026\"; Human Resources Manager, Hansraj Ventures; Cycle 7 invite 15 Oct 2026, outreach-log line ~1200s). Template A owed 4 Dec. Template A SENT-VERIFIED 2026-12-04 01:04 IST (tracker cycle, verified in-thread — DigiAiO Software Tester, Hansraj Ventures; new thread via profile Message button). Awaiting reply.",
    "role": "DigiAiO Software Tester",
    "stage": "Accepted"
   },
   {
    "company": "Team Everest NGO",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "LOGESH R",
-   "notes": "Accepted 3 Dec 2026 (register row 489; referrals Cycle 203 acceptance check — \"Connected Dec 3, 2026\"; Junior Developer @ Team Everest NGO, Greater Chennai; invite per outreach-log line 5137). Template B owed 4 Dec. DISTINCT from LOGESHWARA R (row 490, Tridin Software) — different person.",
+   "notes": "Accepted 3 Dec 2026 (register row 489; referrals Cycle 203 acceptance check — \"Connected Dec 3, 2026\"; Junior Developer @ Team Everest NGO, Greater Chennai; invite per outreach-log line 5137). Template B owed 4 Dec. DISTINCT from LOGESHWARA R (row 490, Tridin Software) — different person. Template B SENT-VERIFIED 2026-12-04 01:12 IST (tracker cycle, verified in-thread — Junior Developer – Tech Team, Team Everest NGO; new thread via profile Message button). Awaiting reply.",
    "role": "Junior Developer – Tech Team",
    "stage": "Accepted"
   },
   {
    "company": "Tridin Software",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "LOGESHWARA R",
-   "notes": "Accepted 3 Dec 2026 (register row 490; tracker 18:21 cycle acceptance check — \"Connected Dec 3, 2026\"; Full Stack Engineer at Tridin Software; referrals Cycle 177 invite 27 Nov, outreach-log line 5507). Template B owed 4 Dec. FLAG: Tridin hiring posts advertise paid-placement charges — referral follow-up is an ask only, no payment. DISTINCT from LOGESH R (row 489, Team Everest NGO).",
+   "notes": "Accepted 3 Dec 2026 (register row 490; tracker 18:21 cycle acceptance check — \"Connected Dec 3, 2026\"; Full Stack Engineer at Tridin Software; referrals Cycle 177 invite 27 Nov, outreach-log line 5507). Template B owed 4 Dec. FLAG: Tridin hiring posts advertise paid-placement charges — referral follow-up is an ask only, no payment. DISTINCT from LOGESH R (row 489, Team Everest NGO). Template B SENT-VERIFIED 2026-12-04 01:19 IST (tracker cycle, verified in-thread — Software Engineer, Tridin Software; new thread via profile Message button). Awaiting reply.",
    "role": "Software Engineer",
    "stage": "Accepted"
   },
   {
    "company": "Morulaa HealthTech",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-04",
    "name": "Swetha Chandrasekaran",
-   "notes": "Accepted 3 Dec 2026 (register row 491; tracker 18:21 cycle acceptance check — \"Connected Dec 3, 2026\"; HR Executive; referrals Cycle 203 trigger invite 16:28 IST 3 Dec with note, outreach-log line 6793; role: Prompt Engineer, Morulaa HealthTech, Perungudi, Chennai, COUNTED 3 Dec). Template A owed 4 Dec.",
+   "notes": "Accepted 3 Dec 2026 (register row 491; tracker 18:21 cycle acceptance check — \"Connected Dec 3, 2026\"; HR Executive; referrals Cycle 203 trigger invite 16:28 IST 3 Dec with note, outreach-log line 6793; role: Prompt Engineer, Morulaa HealthTech, Perungudi, Chennai, COUNTED 3 Dec). Template A owed 4 Dec. Template A SENT-VERIFIED 2026-12-04 01:20 IST (tracker cycle, verified in-thread — Prompt Engineer, Morulaa HealthTech; new thread via profile Message button). Awaiting reply.",
    "role": "Prompt Engineer",
    "stage": "Accepted"
   },
   {
    "company": "Rackloom.in",
-   "dateLastContact": "2026-12-03",
+   "dateLastContact": "2026-12-05",
    "name": "Deepak Singh",
-   "notes": "Accepted 3 Dec 2026 (register row 492; referrals Cycle 204 acceptance check — \"Connected Dec 3, 2026\"; HR at Rackloom.in; Cycle 20 pick, outreach-log line 464). Template A owed 4 Dec.",
+   "notes": "Accepted 3 Dec 2026 (register row 492; referrals Cycle 204 acceptance check — \"Connected Dec 3, 2026\"; HR at Rackloom.in; Cycle 20 pick, outreach-log line 464). Template A owed 4 Dec. Template A SENT-VERIFIED 2026-12-05 00:42 IST (tracker cycle, verified in-thread + toast — Python Developer, Rackloom.in; new thread). Awaiting reply.",
    "role": "Python Developer",
    "stage": "Accepted"
+  },
+  {
+   "company": "La-ee",
+   "dateLastContact": "2026-12-05",
+   "name": "Harshiv Patel",
+   "role": "Junior Python Developer",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 493; referrals Cycle 205 acceptance check — \"Connected Dec 4, 2026\"; Co-Founder at La-ee; plain invite sent ~04:41 IST 4 Dec, accepted within minutes; role: Junior Python Developer, Valsad, LinkedIn 4497821875, COUNTED 4 Dec). Template B SENT-VERIFIED 2026-12-05 00:38 IST (tracker cycle, verified in-thread + toast). Awaiting reply."
+  },
+  {
+   "company": "techbrj",
+   "dateLastContact": "2026-12-04",
+   "name": "Siddhartha Mishra",
+   "role": "Frontend Developer",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 499; referrals Cycle 207 acceptance check — \"Connected Dec 4, 2026\"; SDE II @ TechBRJ, React Developer, Lucknow; referrals Cycle 206 trigger invite ~10:46 IST 4 Dec, PLAIN; role: Frontend Developer, Lucknow, LinkedIn Easy Apply 4495144660, COUNTED 4 Dec 10:37 IST). Template B owed 5 Dec (Dec 4 message cap 10/10 spent, no send)."
+  },
+  {
+   "company": "Munim ERP",
+   "dateLastContact": "2026-12-05",
+   "name": "Yash Rana",
+   "role": "QA Engineer-Fresher",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 500; tracker 12:21 cycle acceptance check — \"Connected Dec 4, 2026\"; Senior QA Engineer at Munim ERP, Greater Surat Area; Cycle 190 trigger invite ~11:26 IST 30 Nov; role: QA Engineer-Fresher, Surat, LinkedIn 4469395753, COUNTED 30 Nov). Template B SENT-VERIFIED 2026-12-05 00:39 IST (tracker cycle, verified in-thread + toast). Awaiting reply."
+  },
+  {
+   "company": "Edgeverve",
+   "dateLastContact": "2026-12-04",
+   "name": "Lalitha Gopalakrishnan",
+   "role": "Product Engineer",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 501; referrals Cycle 207 acceptance check — \"Connected Dec 4, 2026\"; Talent acquisition at Edgeverve; plain-connect invite from the Cycle-1 era ~20 Oct 2026, accepted after ~6 weeks pending; role: Product Engineer, COUNTED 2 Dec). Template A owed 5 Dec (Dec 4 message cap 10/10 spent, no send)."
+  },
+  {
+   "company": "Pro Ultimate",
+   "dateLastContact": "2026-12-04",
+   "name": "Vanshika Sehgal",
+   "role": "Quality Analyst",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 502; tracker 18:21 cycle acceptance check — \"Connected Dec 4, 2026\"; Sr. HR Executive at Pro Ultimate, Panchkula; invite origin: referrals Cycle 157 overflow invite 21 Nov; role: Quality Analyst, Mohali, LinkedIn 4492890473, COUNTED 21 Nov). Template A owed 5 Dec (Dec 4 message cap 10/10 spent, no send)."
+  },
+  {
+   "company": "Kodo",
+   "dateLastContact": "2026-12-04",
+   "name": "Aadit Singal",
+   "role": "AI Engineer",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 503; referrals Cycle 208 acceptance check — \"Connected on December 4, 2026\"; AI Engineer at Kodo, Mumbai; Vellore Institute of Technology alumnus; plain invite sent ~22:36 IST 4 Dec, accepted within ~10 min; role: AI Engineer, Mumbai, COUNTED 4 Dec ~22:18 IST). Template B owed 5 Dec (Dec 4 message cap 10/10 spent, no send) — rolls to 6 Dec (Dec 5 cap spent)."
+  },
+  {
+   "company": "Appscrip",
+   "dateLastContact": "2026-12-04",
+   "name": "Ojaswa Sharma",
+   "role": "Python Developer",
+   "stage": "Accepted",
+   "notes": "Accepted 4 Dec 2026 (register row 516; tracker 00:21 cycle acceptance check — \"Connected Dec 4, 2026\"; Python and AI developer, Vellore Institute of Technology alum; invite origin: referrals Cycle 185 trigger invite). Template B owed 6 Dec (Dec 5 message cap 10/10 spent, no send)."
   }
  ]
 }
