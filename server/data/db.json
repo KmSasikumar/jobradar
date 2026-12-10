@@ -6673,8 +6673,8 @@
    "location": "Hyderabad",
    "platform": "LinkedIn",
    "dateApplied": "2026-11-12",
-   "status": "Applied",
-   "notes": "LinkedIn apply 12 Nov (4488519172, Oracle HCM job 2020); platform-confirmed. Counted 12 Nov (TRIGGER 12 Nov)."
+   "status": "Rejected",
+   "notes": "LinkedIn apply 12 Nov (4488519172, Oracle HCM job 2020); platform-confirmed. Counted 12 Nov (TRIGGER 12 Nov). Rejected — Argano mail 12:11:16 IST 9 Dec 2026 (Gmail id 1a25988f33a43087, Sailaja Pothireddy Venkata, job 2020): 'we won't be able to invite you to the next stage'. Count stands; never re-apply."
   },
   {
    "company": "Red Crystal",
@@ -11510,8 +11510,8 @@
    "location": "Surat",
    "platform": "Company site",
    "dateApplied": "2026-12-02",
-   "status": "Applied",
-   "notes": "Company-site Keka identixweb.keka.com/careers/jobdetails/98607 ~04:13 IST 2 Dec 2026; on-screen \"Application Submitted!\" + Gmail Keka confirmation id 1a233c7318d9f6db, 04:13:40 IST. Fit 4, FRESH-WEEK. Current Salary Rs 1,80,000 / Expected Rs 5,00,000 entered per 23 Nov owner override (JD states no figure). Counted 2 Dec (TRIGGER 2 Dec)."
+   "status": "Rejected",
+   "notes": "Company-site Keka identixweb.keka.com/careers/jobdetails/98607 ~04:13 IST 2 Dec 2026; on-screen \"Application Submitted!\" + Gmail Keka confirmation id 1a233c7318d9f6db, 04:13:40 IST. Fit 4, FRESH-WEEK. Current Salary Rs 1,80,000 / Expected Rs 5,00,000 entered per 23 Nov owner override (JD states no figure). Counted 2 Dec (TRIGGER 2 Dec). Rejected — Identixweb mail 16:27:58 IST 9 Dec 2026 (Gmail id 1a25a73f61a2fcec, Keka): no matching vacancies, profile retained. Count stands; never re-apply."
   },
   {
    "company": "Nyros Futureworks",
@@ -12932,6 +12932,123 @@
    "dateApplied": "2026-12-10",
    "status": "Applied",
    "notes": "Email route to hr@techorcoffee.com, parent email route 10 Dec, Gmail id 1a25e6a075e46f47, resume v2 attached. Fit 4; JD 0-3 yrs, Full Time Permanent, Next.js/TypeScript/Node/Express/MongoDB/React, all on file."
+  },
+  {
+   "company": "Gephels System",
+   "role": "Full Stack Developer",
+   "location": "Pune, Maharashtra",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Indeed vjk 4a9820b1b767bd0b; Indeed 11:53 Phase 2; on-screen 'Your application has been submitted!' + My Jobs 'Applied today on Indeed' + Gmail Indeed Apply id 1a25eb996d8c34c8 12:22:30 IST. JD re-verified live pre-submit: Permanent Full-time, ReactJS+NodeJS, pay up to Rs 50,000/mo; 2-yr 'Preferred' soft, form did not enforce a minimum; no CTC field; on-profile resume v2 used. Fit 2."
+  },
+  {
+   "company": "Syntrex Technology",
+   "role": "Multiple Opening For Java Software Python Html CSS Angular SQL (Full Stack Developer)",
+   "location": "Pune",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Naukri 101226012000; Main 12:17 Phase 2; on-screen verbatim \"You have successfully applied to 'Multiple Opening For Java Software Python Html CSS Angular SQL'\" + Application ID 274215902 + Naukri History 725 (435 Naukri + 290 external, up from 724); 0 yrs, Rs 3-5 LPA, Full Time Permanent. Fit 4. Distinct from counted 29 Oct 'Web And Software Developer' role."
+  },
+  {
+   "company": "Dhanraj Yadav Fitness",
+   "role": "Full Stack Developer – AI Integration & Automation",
+   "location": "Jaipur",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Naukri 091226003117; Main 14:17 Phase 2; on-screen verbatim \"You have successfully applied to 'Full Stack Developer - AI Integration & Automation'\" + Naukri history 726 -> 727, 'Application sent today / Applied 10 Dec '26 / Awaiting Recruiter Action'; JD body re-read live pre-submit (0-2 yrs, 'Freshers with app projects & AI-agent demos' welcome; '2 to 4 years' only in the browser page title, not the JD body); 0-2 yrs, Rs 3-3.6 LPA, Full Time Permanent. Fit 3."
+  },
+  {
+   "company": "Appscrip",
+   "role": "ReactJS Developer",
+   "location": "Bengaluru",
+   "platform": "Cutshort",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Cutshort 7Gr5khQf; Main 14:17 Phase 2, Cutshort official route only, verbatim 'Message sent successfully', card now 'View conversation' instead of 'Apply now'; stored resume attached, no fresh upload; WhatsApp number in JD never used; 0-1.5 yrs, Rs 2.5-4 LPA. Fit 4. Distinct from counted 28 Nov Appscrip Python Developer."
+  },
+  {
+   "company": "Quixta",
+   "role": "Junior Next.js Developer",
+   "location": "Remote only",
+   "platform": "Cutshort",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Cutshort QFOj2H8s; Main 14:17 Phase 2, Cutshort official route only, verbatim 'Message sent successfully', card now 'View conversation'; equivalence route presented truthfully (Binoct Nov 2024-Jan 2025 + ZIDIO Nov-Dec 2024 internships, 11 projects) per JD 'internships and strong personal projects count'; stored resume attached; 1-3 yrs, Rs 8-11 LPA; genuineness verified by parent search (quixta.com, founded 2016 Bengaluru, 480+ projects / 27+ countries). Fit 3. Distinct Cutshort posting from counted 31 Oct Junior Next.js Developer (LinkedIn route); parent adjudicated COUNTED."
+  },
+  {
+   "company": "Amazon",
+   "role": "Software Development Engineer I, Amazon University Talent Acquisition",
+   "location": "Bengaluru/Hyderabad/Chennai",
+   "platform": "Company site",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "amazon.jobs Job ID A10611128; Main 18:17 Phase 2; on-screen verbatim 'Your application has been submitted!' + status 'Under consideration — Software Dev Engineer I, Amazon University Talent Acquisition'; verified on My applications dashboard 'Applied on December 10, 2026 — Under consideration'; tracking ID 01a430b1-41a4-4ed4-9ea8-ae9af62efc76; JD re-verified pre-submit ('intended for 2026 and 2025 graduates only', full-time, posted Nov 25, 2026); standing park CLEARED 10 Dec 11:05 IST (sign-in verified); distinct from parked A10623018 and applied 10454438 (1 Oct 2026, never re-apply). Fit 5."
+  },
+  {
+   "company": "Visa",
+   "role": "Data Engineer",
+   "location": "Bengaluru",
+   "platform": "Workday",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Workday REF091478W; Main chat direct; on-screen 'Application Submitted — Your application has been submitted successfully', resume-general-fresher-v2.pdf uploaded. Fit 3 (Bachelor's meets \"Bachelor's degree, OR 3+ years of relevant work experience\", SQL/Python). Global 16:47 PARK cleared by the direct apply."
+  },
+  {
+   "company": "Copart",
+   "role": "Technology – Software Development / IT Engineering",
+   "location": "Hyderabad",
+   "platform": "Workday",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Workday JR111995; Main chat direct; on-screen 'Congratulations! Your application has been submitted.' + Candidate Home verified. Long-standing park (Workday Create Account wall, owner password) cleared 10 Dec."
+  },
+  {
+   "company": "metaruleX",
+   "role": "Backend Developer",
+   "location": "Pune, Maharashtra",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Indeed vjk 86227b887b2c79c0; Indeed 19:53 Phase 2; triple-confirmed: on-screen + My Jobs + Gmail Indeed Apply id 1a26070cd85f67dd 20:22:14 IST. Fit 3."
+  },
+  {
+   "company": "Fractal",
+   "role": "Gen AI Engineer-AWS",
+   "location": "Bengaluru",
+   "platform": "Workday",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Workday SR-47131; Main chat direct; on-screen 'Application Submitted — Thank you for applying!' + Candidate Home Active (1) 'Under Review'. Park (15 Nov, Workday wall) cleared. Distinct from screened-out Fractal Kafka Engineer (hands-on Kafka required, not on file)."
+  },
+  {
+   "company": "Capgemini",
+   "role": "Associate Software Engineer",
+   "location": "Noida",
+   "platform": "Company site",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Permanent, ID 536338-en_GB; Main chat direct; on-screen 'Your application has been sent. Thank you!'; resume-general-fresher-v2.pdf uploaded. Park (3 Dec) cleared. Distinct from counted 6 Dec ASE (foundit 70100518, different posting) and from guarded ASE Noida L1 Service Desk screen-outs."
+  },
+  {
+   "company": "Visa",
+   "role": "Data platform Engineer",
+   "location": "Bengaluru",
+   "platform": "Workday",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Workday REF091214W; Main chat direct; Candidate Home Active (2) status 'Application Under Review', Date Submitted December 10, 2026. Distinct role/req from Visa Data Engineer REF091478W counted the same day."
+  },
+  {
+   "company": "Cardinal Health",
+   "role": "Analyst, Application Development & Maintenance",
+   "location": "Bengaluru East (IND07, Hybrid)",
+   "platform": "Workday",
+   "dateApplied": "2026-12-10",
+   "status": "Applied",
+   "notes": "Job 20191055; Main chat direct (LinkedIn 21:52 lane park cleared by owner-created account); Workday cardinalhealth.wd1.myworkdayjobs.com; 'Application Submitted' dialog 'You have no more tasks.' + Candidate Home Active (1) 'In Progress', Date Submitted 10 Dec 2026; resume-general-fresher-v2.pdf uploaded via Autofill with Resume; no CTC/salary field appeared; Field of Study left blank (Workday taxonomy had no exact CSE entry; stated on resume)."
   }
  ],
  "assessments": [
@@ -13312,8 +13429,8 @@
    "company": "Azzurro Hotels",
    "title": "Azzurro Hotels developer trial — Booking.com review insights dashboard (camera)",
    "deadline": "2026-11-26T23:59",
-   "done": false,
-   "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time. Update 26 Nov evening: trial link still dead; nudge to Mike Lapout sent 08:23 IST 26 Nov; no reply as of 26 Nov evening; trial due 26 Nov. Update 27 Nov 12:21 IST: no reply from Mike Lapout; trial link still dead; trial due date (26 Nov) passed. Update 8 Dec: process moved to the camera/mic AI interview (invited 7 Dec 17:30 IST) — see separate AI interview record. The new interview link was checked live 8 Dec and loads clean; owner chose Azzurro only, to do it 9 Dec 2026. The old trial link stayed dead; trial due 26 Nov passed unsubmitted."
+   "done": true,
+   "notes": "Practical developer trial invite via Indeed Message Center 07:27:39 IST 23 Nov (Mike Lapout, Gmail id 1a2061f8a927bad3) on the counted 21 Nov Full-Stack Developer application (Indeed jk 29ab4caec3a94f41). Build a Booking.com review insights dashboard; 5 operations questions ON CAMERA first, 25-min text updates, GitHub repo + demo link, closing voice note. Start BY 26 Nov 2026 — owner-only, decision to start is his. Personal link kept private, not opened. Deadline = 26 Nov date-only, 23:59 by convention, not a stated time. Update 26 Nov evening: trial link still dead; nudge to Mike Lapout sent 08:23 IST 26 Nov; no reply as of 26 Nov evening; trial due 26 Nov. Update 27 Nov 12:21 IST: no reply from Mike Lapout; trial link still dead; trial due date (26 Nov) passed. Update 8 Dec: process moved to the camera/mic AI interview (invited 7 Dec 17:30 IST) — see separate AI interview record. The new interview link was checked live 8 Dec and loads clean; owner chose Azzurro only, to do it 9 Dec 2026. The old trial link stayed dead; trial due 26 Nov passed unsubmitted. SUBMITTED 9 Dec 2026 ~22:13 IST by the owner (repo github.com/KmSasikumar/azzurro-review-insights head 24dfedb3; live demo azzurro-review-insights-uo9a.onrender.com verified live: root 200, 96 reviews, /api/actions up; 40 tests green). Outcome awaited (Mike Lapout / CBIT); collector turned off per owner. Supersedes the 8 Dec 'passed unsubmitted' note."
   },
   {
    "company": "Intellibooks",
@@ -13418,7 +13535,7 @@
    "deadline": "2026-12-10T23:59",
    "done": false,
    "link": "",
-   "notes": "New assignment via Internshala, mails 12:57 + 13:23 IST 3 Dec (threads c-128748039 / c-128749199, same assignment, two mails); due 10 Dec 2026 per My Applications (ML Engineer line). Owner decision — not done, no reply sent. Distinct from the 23 Nov assignment whose 30 Nov deadline passed and the expired 31 Oct assignment."
+   "notes": "New assignment via Internshala, mails 12:57 + 13:23 IST 3 Dec (threads c-128748039 / c-128749199, same assignment, two mails); due 10 Dec 2026 per My Applications (ML Engineer line). Owner decision — not done, no reply sent. Distinct from the 23 Nov assignment whose 30 Nov deadline passed and the expired 31 Oct assignment. Update 10 Dec: due-date reminder mails arrived 9 Dec 19:04 + 19:05 IST — reminder-only on the already-carried assignments; no outcome; owner decision."
   },
   {
    "company": "Honhr",
@@ -13427,7 +13544,7 @@
    "deadline": "2026-12-11T23:59",
    "done": false,
    "link": "",
-   "notes": "Assignment due 11 Dec 2026 per My Applications (Full Stack Developer line); date verified on the Internshala assignment page in the 180th freelancing pass. Owner decision — not done. Distinct from the ML Engineer assignment due 10 Dec."
+   "notes": "Assignment due 11 Dec 2026 per My Applications (Full Stack Developer line); date verified on the Internshala assignment page in the 180th freelancing pass. Owner decision — not done. Distinct from the ML Engineer assignment due 10 Dec. Update 10 Dec: due-date reminder mails arrived 9 Dec 19:04 + 19:05 IST — reminder-only on the already-carried assignments; no outcome; owner decision."
   },
   {
    "company": "JP IT Staffing",
@@ -17610,11 +17727,11 @@
   },
   {
    "company": "Asset Online Private Limited",
-   "dateLastContact": "2026-12-09",
+   "dateLastContact": "2026-12-10",
    "name": "Tanushree Reddy",
-   "notes": "Invited 9 Dec (row 617).",
+   "notes": "Invited 9 Dec (row 617). ACCEPTED 2026-12-10 (referrals 16:28 cycle — 'Connected Dec 10, 2026'). Template A OWED Dec 11 reset.",
    "role": "Front End Developer",
-   "stage": "Invited"
+   "stage": "Accepted"
   },
   {
    "company": "Deqode",
@@ -17767,6 +17884,38 @@
    "stage": "Accepted",
    "dateLastContact": "2026-12-10",
    "notes": "INVITED 2026-12-10 ~04:5x IST (referrals 04:28 cycle; AI & ML Developer, Chennai; VIT alumnus). ACCEPTED 2026-12-10 (referrals 10:28 cycle — Connections 1,186 -> 1,189). Template B OWED Dec 11 reset. Ganit application COUNTED 18 Nov."
+  },
+  {
+   "name": "Sravan Kumar Naredla",
+   "company": "Anusha Bazaar Technologies",
+   "role": "Software Developer",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-10",
+   "notes": "INVITED 2026-12-10 ~10:39 IST (referrals 10:28 cycle; Frontend Developer @ Anusha Bazaar Technologies, Hyderabad; 3rd connection). ACCEPTED 2026-12-10 (tracker 12:21 cycle — 'Connected on December 10, 2026'; Connections 1,189 -> 1,190). Template B OWED Dec 11 reset. Anusha Bazaar application COUNTED 18 Nov."
+  },
+  {
+   "name": "Riya Uppal",
+   "company": "NB Media",
+   "role": "Artificial Intelligence Engineer",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-10",
+   "notes": "INVITED 2026-12-10 ~10:43 IST (referrals 10:28 cycle; Talent Acquisition @ NB Media, Mohali). ACCEPTED 2026-12-10 (referrals 22:28 cycle — 'Connected Dec 10, 2026'; Connections 1,194 -> 1,196). Template A OWED Dec 11 reset. NB Media application COUNTED 15 Nov. FLAG: one-per-company breach in the register (Palak Khunger row 467 already covers NB Media, invited 15 Nov, accepted 1 Dec) — parent brief defect, carried here, no second ask sent."
+  },
+  {
+   "name": "Dhrupad Shrivastava",
+   "company": "Osheeva",
+   "role": "Junior Software Developer (Fresher)",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-10",
+   "notes": "INVITED ~2026-11-09 (referrals cycle, outreach-log.md:4444; Founder, Osheeva). ACCEPTED 2026-12-10 (referrals 16:28 cycle — 'Connected Dec 10, 2026'). Template A OWED Dec 11 reset. Repair row — no prior register row existed."
+  },
+  {
+   "name": "Ishan Sharma",
+   "company": "Cardboard, Inc",
+   "role": "Product Engineer (Fullstack)",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-10",
+   "notes": "INVITED 2026-11-08 (referrals cycle ~130, outreach-log.md:3138; Co-Founder & CTO, YC W26). ACCEPTED 2026-12-10 (referrals 22:28 cycle — 'Connected Dec 10, 2026'; Connections 1,194 -> 1,196). Template B OWED Dec 11 reset. Backfilled register row 644. NOTE: the Cardboard Product Engineer application (counted 8 Nov) was REJECTED 3 Dec, so this referral is moot for that role."
   }
  ]
 }
