@@ -12611,8 +12611,8 @@
       "location": "Tiruppur, Tamil Nadu",
       "platform": "Indeed",
       "dateApplied": "2026-12-08",
-      "status": "Applied",
-      "notes": "Indeed vjk f0f4fde90b39213e; Indeed Apply submitted ~12:16 IST 8 Dec; on-screen 'Your application has been submitted!' + My Jobs 'Applied today on Indeed' + Gmail Indeed Apply 12:16:05 IST id 1a2546703eae5537. Resume v2."
+      "status": "Rejected",
+      "notes": "Indeed vjk f0f4fde90b39213e; Indeed Apply submitted ~12:16 IST 8 Dec; on-screen 'Your application has been submitted!' + My Jobs 'Applied today on Indeed' + Gmail Indeed Apply 12:16:05 IST id 1a2546703eae5537. Resume v2. REJECTED: rejection mail 11:57 IST 13 Dec 2026. Count stands; never re-apply."
     },
     {
       "company": "Bluphlux",
@@ -13354,8 +13354,8 @@
       "location": "Remote Worldwide",
       "platform": "Company site",
       "dateApplied": "2026-12-12",
-      "status": "Applied",
-      "notes": "Job 6707669 submitted 12 Dec, 'Thank you for applying'; owner completed attestation/submit himself in browser. Never re-apply."
+      "status": "Rejected",
+      "notes": "Job 6707669 submitted 12 Dec, 'Thank you for applying'; owner completed attestation/submit himself in browser. Never re-apply. REJECTED: rejection mail 17:30 IST 13 Dec 2026. Count stands; never re-apply."
     },
     {
       "company": "MultiHealthcare Technology",
@@ -13509,6 +13509,69 @@
       "dateApplied": "2026-12-12",
       "status": "Applied",
       "notes": "Indeed vjk fec8a825fae0f469; JD Full-time Permanent Rs18-20k/mo, 0-2 yr freshers welcome; SmartApply submitted + My Jobs Applied + Gmail 20:03:43 IST 12 Dec id 1a26aac8e46d2bc4. Never re-apply."
+    },
+    {
+      "company": "MySivi (YC W22)",
+      "role": "Software Full Stack Developer",
+      "location": "HSR Layout, Bengaluru",
+      "platform": "HireDoor",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026 (Slack digest pass). HireDoor Apply opened MySivi official Google Form (full-time, HSR Layout); submitted truthfully, resume-general-fresher-v3.pdf uploaded; on-screen 'Your response has been recorded.' Never re-apply."
+    },
+    {
+      "company": "Nexgen Innovators It Services",
+      "role": "Front End Developer",
+      "location": "Delhi",
+      "platform": "Indeed",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026. Indeed vjk c8dc4ddd57764c1a; confirmation mail 12:05 IST 13 Dec. Never re-apply."
+    },
+    {
+      "company": "Stirring Minds",
+      "role": "AI Engineer (Fresher)",
+      "location": "Delhi",
+      "platform": "Internshala",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026. Internshala 1797139752; counted in Main cycle, Internshala Applied list verified. Never re-apply."
+    },
+    {
+      "company": "synfosys business solutions",
+      "role": "Software Developer Engineer",
+      "location": "Hyderabad",
+      "platform": "Indeed",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026. Indeed vjk b929d081477de8f2. Never re-apply."
+    },
+    {
+      "company": "Embolo Technologies Pvt Ltd",
+      "role": "Software Developer",
+      "location": "Chandigarh",
+      "platform": "Unstop",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026. Unstop 1860864; confirmation 20:36 IST 13 Dec. Never re-apply."
+    },
+    {
+      "company": "Lord Krishna Arcade (OPC) Pvt Ltd",
+      "role": "NodeJs Backend Developer",
+      "location": "Thrissur, Kerala",
+      "platform": "Indeed",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026. Indeed vjk 6dd05b24fa06def0. Never re-apply."
+    },
+    {
+      "company": "LiveHint",
+      "role": "Full Stack Developer",
+      "location": "WFH/Remote",
+      "platform": "Internshala",
+      "dateApplied": "2026-12-13",
+      "status": "Applied",
+      "notes": "Counted 13 Dec 2026. Internshala 1797174190; newest Applied on Internshala verified 22:17 cycle. Never re-apply."
     }
   ],
   "assessments": [
@@ -18472,6 +18535,14 @@
       "stage": "Accepted",
       "dateLastContact": "2026-12-12",
       "notes": "INVITED 2026-12-10 (register row 641). ACCEPTED 2026-12-10 ('Connected on December 10, 2026'). Template B SENT-VERIFIED 2026-12-12 00:27 IST. Awaiting reply. Late-added: accepted row missed by 11 Dec nightly run."
+    },
+    {
+      "name": "Dhigan Seenivasan",
+      "company": "TigerGate Solutions",
+      "role": "Frontend Developer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-12-13",
+      "notes": "INVITED 2026-12-12 (register row 676). ACCEPTED 2026-12-13. Template B owed Dec 14 reset."
     }
   ]
 }
