@@ -3061,8 +3061,8 @@
       "location": "Bengaluru",
       "platform": "Company site",
       "dateApplied": "2026-11-04",
-      "status": "Applied",
-      "notes": "TI 25019732. Portal: applied 11/04/2026; code step completed 5 Nov 15:0x IST. Counted 4 Nov (main-confirmed 15:24 IST 5 Nov; 4 Nov FINAL = 41)."
+      "status": "Rejected",
+      "notes": "TI 25019732. Portal: applied 11/04/2026; code step completed 5 Nov 15:0x IST. Counted 4 Nov (main-confirmed 15:24 IST 5 Nov; 4 Nov FINAL = 41). Rejected: TI req 25019732 rejection mail 13 Dec 2026, read full 14 Dec 08:53 cycle. Never re-apply."
     },
     {
       "company": "Bajaj Finance",
@@ -12666,8 +12666,8 @@
       "location": "Noida",
       "platform": "Internshala",
       "dateApplied": "2026-12-08",
-      "status": "Applied",
-      "notes": "Internshala 1791657067 / Cutshort yaMGya6I; device-browser retry run 8 Dec (browser-task:627575f2); Cutshort card 'View conversation' to Kajal GIRI. CAVEAT: resume went as old SasiResume_Kpub.pdf (signed-URL upload failed), not v2; v2 re-sent via Cutshort message 8 Dec ~16:2x IST. NOTE: Internshala posting 404'd/closed 19 Nov, but the live Cutshort posting accepted the submission 8 Dec (parent device-run close ~16:1x IST). Update 12 Dec: AI interview slot mail 19:43 IST 12 Dec (dual-camera proctored, owner-only, slot to pick); earlier slot 10 Dec 17:51 IST + reminders. No outcome yet."
+      "status": "Interview",
+      "notes": "Internshala 1791657067 / Cutshort yaMGya6I; device-browser retry run 8 Dec (browser-task:627575f2); Cutshort card 'View conversation' to Kajal GIRI. CAVEAT: resume went as old SasiResume_Kpub.pdf (signed-URL upload failed), not v2; v2 re-sent via Cutshort message 8 Dec ~16:2x IST. NOTE: Internshala posting 404'd/closed 19 Nov, but the live Cutshort posting accepted the submission 8 Dec (parent device-run close ~16:1x IST). Update 12 Dec: AI interview slot mail 19:43 IST 12 Dec (dual-camera proctored, owner-only, slot to pick); earlier slot 10 Dec 17:51 IST + reminders. No outcome yet. AI interview open, slot owner's to pick (14 Dec 2026)."
     },
     {
       "company": "Rajyug IT Solutions",
@@ -13174,8 +13174,8 @@
       "location": "Mumbai",
       "platform": "SuccessFactors",
       "dateApplied": "2026-12-11",
-      "status": "Applied",
-      "notes": "SuccessFactors 119041; COUNTED 11 Dec."
+      "status": "Assessment",
+      "notes": "SuccessFactors 119041; COUNTED 11 Dec. Preliminary screening invite 14 Dec 2026, due ~10:50 IST 16 Dec (camera/mic/ID, owner-only)."
     },
     {
       "company": "TSYS / Global Payments",
@@ -13572,6 +13572,60 @@
       "dateApplied": "2026-12-13",
       "status": "Applied",
       "notes": "Counted 13 Dec 2026. Internshala 1797174190; newest Applied on Internshala verified 22:17 cycle. Never re-apply."
+    },
+    {
+      "company": "Azusys technologies private limited",
+      "role": "Application Developer fresher",
+      "location": "Chennai, Tamil Nadu",
+      "platform": "Indeed",
+      "dateApplied": "2026-12-14",
+      "status": "Applied",
+      "notes": "Counted 14 Dec 2026. Indeed vjk 7a4bc54d1047d33c; invite Balachandar Thiruvarasamoorthy (Managing Director, Azusys, Chennai) 2026-12-14. Never re-apply."
+    },
+    {
+      "company": "Neubizz",
+      "role": "Software Engineer (0-4 years)",
+      "location": "Remote India",
+      "platform": "Wellfound",
+      "dateApplied": "2026-12-14",
+      "status": "Applied",
+      "notes": "Counted 14 Dec 2026. Wellfound 5304570, Pending verified 22:47 cycle. Never re-apply."
+    },
+    {
+      "company": "Symtrax",
+      "role": "Quality Assurance Engineer",
+      "location": "Pune",
+      "platform": "Naukri",
+      "dateApplied": "2026-12-14",
+      "status": "Applied",
+      "notes": "Counted 14 Dec 2026. Naukri 141226002966, Rs3-4 LPA JD-stated, platform confirmation multiApplyResp 200. Never re-apply."
+    },
+    {
+      "company": "FirstHyre AI",
+      "role": "Software Test Engineer (Fresher)",
+      "location": "Hyderabad",
+      "platform": "Other",
+      "dateApplied": "2026-12-14",
+      "status": "Applied",
+      "notes": "Counted 14 Dec 2026. ATS 3-software-test-engineer-fresher via LinkedIn 21:52 cycle. Never re-apply."
+    },
+    {
+      "company": "Designosoft",
+      "role": "Full Stack Developer",
+      "location": "Coimbatore",
+      "platform": "Other",
+      "dateApplied": "2026-12-14",
+      "status": "Applied",
+      "notes": "Counted 14 Dec 2026. Naukri 141226505106 -> official designosoft.com; on-screen 'Your Application Has Been Sent Successfully!' 22:28-22:30 IST. Never re-apply."
+    },
+    {
+      "company": "Northern Trust",
+      "role": "Analyst (Python) - Software Engineering",
+      "location": "Pune",
+      "platform": "Other",
+      "dateApplied": "2026-12-14",
+      "status": "Applied",
+      "notes": "Counted 14 Dec 2026. Workday R159413; confirmation mail 22:44:05 IST 14 Dec 'Success! Your application has been received'. Never re-apply."
     }
   ],
   "assessments": [
@@ -14109,6 +14163,22 @@
       "deadline": "",
       "done": false,
       "notes": "Test invite received 12 Dec 2026 for counted 12 Dec London application. First-come, no formal deadline stated; AI use monitored and disqualifies — owner sits it himself. Final stage in-person London, international travel not paid."
+    },
+    {
+      "company": "Deloitte India",
+      "title": "Deloitte preliminary screening (Analyst, Data Analytics)",
+      "type": "Assessment",
+      "deadline": "2026-12-16T10:50",
+      "done": false,
+      "notes": "Invite mail recorded 14 Dec 2026; ~15 min camera/mic/photo ID screening, 48h from 10:50 IST 14 Dec, due ~10:50 IST 16 Dec. Owner-only."
+    },
+    {
+      "company": "Mellow Vault",
+      "title": "Mellow Vault AI interview (Software Developer)",
+      "type": "Interview",
+      "deadline": "",
+      "done": false,
+      "notes": "AI interview open, slot owner's to pick (recorded 14 Dec 2026). No deadline stated. Owner-only."
     }
   ],
   "referrals": [
@@ -18543,6 +18613,22 @@
       "stage": "Accepted",
       "dateLastContact": "2026-12-13",
       "notes": "INVITED 2026-12-12 (register row 676). ACCEPTED 2026-12-13. Template B owed Dec 14 reset."
+    },
+    {
+      "name": "SAJITH M",
+      "company": "Alponent Digital Solutions",
+      "role": "Data Engineer",
+      "stage": "Accepted",
+      "dateLastContact": "2026-12-14",
+      "notes": "INVITED 2026-12-12 (register row 664). ACCEPTED 2026-12-13 23:04 IST. Template B sent 2026-12-14 00:28 IST."
+    },
+    {
+      "name": "Donny Trieu",
+      "company": "Nuance Labs",
+      "role": "Member of Technical Staff (New Grad), Seattle",
+      "stage": "Accepted",
+      "dateLastContact": "2026-12-14",
+      "notes": "INVITED 2026-12-12 (register row 680). ACCEPTED 2026-12-14. Template A sent 2026-12-14 10:31 IST."
     }
   ]
 }
