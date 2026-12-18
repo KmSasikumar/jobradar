@@ -10020,8 +10020,8 @@
    "location": "Chennai",
    "platform": "Company site",
    "dateApplied": "2026-11-25",
-   "status": "Applied",
-   "notes": "Counted 25 Nov 2026. Main in-chat Workday submission (R0000383550); Gmail Application Received 16:12:55 IST id 1a2124d24279d86c; apply-by Wed 25 Nov 2026 met; full-time regular, no numeric experience floor. Distinct from counted Caterpillar Inc. Full Stack Developer R0000378884."
+   "status": "Rejected",
+   "notes": "Counted 25 Nov 2026. Main in-chat Workday submission (R0000383550); Gmail Application Received 16:12:55 IST id 1a2124d24279d86c; apply-by Wed 25 Nov 2026 met; full-time regular, no numeric experience floor. Distinct from counted Caterpillar Inc. Full Stack Developer R0000378884. Rejection mail 18 Dec 2026 11:42 IST (req R0000383550)."
   },
   {
    "company": "Sanvima Solutions",
@@ -12553,9 +12553,9 @@
    "platform": "LinkedIn",
    "link": "https://www.linkedin.com/jobs/view/4498656917/",
    "dateApplied": "2026-12-08",
-   "status": "Applied",
+   "status": "Interview",
    "workType": "Remote",
-   "notes": "LinkedIn 4498656917; Easy Apply ~06:31 IST 8 Dec, on-screen 'Application submitted \u2014 now'. JD Rs 6-12 LPA; live-JD hours check: no US-hours/night-shift language. Resume v2."
+   "notes": "LinkedIn 4498656917; Easy Apply ~06:31 IST 8 Dec, on-screen 'Application submitted \u2014 now'. JD Rs 6-12 LPA; live-JD hours check: no US-hours/night-shift language. Resume v2. Shortlisted by CEO Shabaan Hossain 18 Dec 2026; Teams interview booked Wed 23 Dec 2026 11:00 PM IST."
   },
   {
    "company": "SaveIN",
@@ -13210,8 +13210,8 @@
    "location": "Bengaluru",
    "platform": "Company site",
    "dateApplied": "2026-12-11",
-   "status": "Applied",
-   "notes": "SuccessFactors req 795805; CONFIRMED 'Your Application has been sent. Thank you!' + Candidate Profile Jobs Applied (1) Application Review 12/11/2026; resume v3. Late-verified: supersession #207 (12 Dec) \u2014 counts in 11 Dec = 18 final; missed by 11 Dec nightly as stale park. Never re-apply."
+   "status": "Rejected",
+   "notes": "SuccessFactors req 795805; CONFIRMED 'Your Application has been sent. Thank you!' + Candidate Profile Jobs Applied (1) Application Review 12/11/2026; resume v3. Late-verified: supersession #207 (12 Dec) \u2014 counts in 11 Dec = 18 final; missed by 11 Dec nightly as stale park. Never re-apply. Rejection mail 18 Dec 2026 09:02 IST (req 795805)."
   },
   {
    "company": "Gohil Technologies Pvt Ltd",
@@ -15190,8 +15190,8 @@
    "location": "Remote India",
    "platform": "LinkedIn",
    "dateApplied": "2026-12-17",
-   "status": "Applied",
-   "notes": "Counted 2026-12-17. LinkedIn 4502162902 external hiring.id8devhub.com | FT Rs25-42 LPA stated 0-6yr freshers welcome | LinkedIn \"Your application was sent to ID8NXT!\" + portal dashboard \"Your take-home is ready\" Applied 864->865, no resume-upload field offered (v3 not uploaded), portal states no fee at any stage | COUNTED (LinkedIn 23:52 16Dec cycle, submitted 17Dec ~00:05-00:11 IST) never re-apply. TAKE-HOME PARK owner-machine: non-pro"
+   "status": "Assessment",
+   "notes": "Counted 2026-12-17. LinkedIn 4502162902 external hiring.id8devhub.com | FT Rs25-42 LPA stated 0-6yr freshers welcome | LinkedIn \"Your application was sent to ID8NXT!\" + portal dashboard \"Your take-home is ready\" Applied 864->865, no resume-upload field offered (v3 not uploaded), portal states no fee at any stage | COUNTED (LinkedIn 23:52 16Dec cycle, submitted 17Dec ~00:05-00:11 IST) never re-apply. TAKE-HOME PARK owner-machine: non-pro Take-home pending; last-note reminder 18 Dec 2026 19:30 IST, no deadline stated."
   },
   {
    "company": "Aaptatt",
@@ -16128,6 +16128,843 @@
    "dateApplied": "2026-12-17",
    "status": "Applied",
    "notes": "Counted INTERN 2026-12-17. Wellfound 5371618 | INTERN Rs10,000-20,000/mo 3mo PPO chance | \"SUCCESS! YOUR APPLICATION HAS BEEN SENT\" + Gmail 1a28512ddbe4d68d | COUNTED INTERN (Global 22:47) never re-apply"
+  },
+  {
+   "company": "Gleuhr",
+   "role": "Full Stack Developer Intern (AI-Assisted Development) (INTERN)",
+   "location": "Chandigarh",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk a1d5d0d8fc82a8a1 Easy Apply | INTERN Rs10,000-15,000/mo 6mo PPO on performance (JD body; ChatGPT snippet differed) | \"Your application has been submitted\" stored resume v3, Gmail confirmation not yet in connector at close | COUNTED INTERN (Indeed 23:53 17Dec cycle, CHATGPT-APP lead) never re-apply"
+  },
+  {
+   "company": "Ausmic",
+   "role": "AI Automation Intern (n8n, Claude Code & Web Development) (INTERN)",
+   "location": "Remote",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 87bd5be33a3f6649 Easy Apply | INTERN Rs10,000/mo 4mo then Rs20,000-40,000/mo performance | \"Your application has been submitted\" stored resume v3, honest n8n no-experience/no-samples screener, Gmail confirmation not yet in connector at close | COUNTED INTERN (Indeed 23:53 17Dec cycle, INDEED-SEARCH lead) never re-apply"
+  },
+  {
+   "company": "Trinity Edu Res Pvt Ltd",
+   "role": "Python/Django Developer",
+   "location": "Madurai",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk a1c87a528515a96b Easy Apply | FT up to Rs20,000/mo 0-3yr freshers welcome | \"Your application has been submitted!\" stored resume v3 | COUNTED (Indeed 01:53, CHATGPT-APP lead) never re-apply"
+  },
+  {
+   "company": "AR Tech Solutions",
+   "role": "AI/ML Engineer",
+   "location": "Amaravati",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk f5fe8f77375a91bc Easy Apply | FT Rs20,000-40,000/mo recent graduates/freshers | \"Your application has been submitted!\" stored resume v3 | COUNTED (Indeed 01:53, CHATGPT-APP lead) never re-apply"
+  },
+  {
+   "company": "AtumX",
+   "role": "AI Engineer Intern (Paid) (INTERN)",
+   "location": "Chennai",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk e83ce3aa99c050ef Easy Apply | INTERN Rs5,000-10,000/mo 6mo PPO on performance | \"Your application has been submitted!\" stored resume v3, reCAPTCHA cleared | COUNTED INTERN (Indeed 01:53, CHATGPT-APP lead) never re-apply"
+  },
+  {
+   "company": "Uncle Sam Tours",
+   "role": "Full Stack Development Intern (INTERN)",
+   "location": "Hyderabad",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797508603 | INTERN Rs15,000/mo 6mo PPO fit4 | My Applications \"Applied on 18 Dec\" status Applied | COUNTED INTERN (Main 02:17) never re-apply"
+  },
+  {
+   "company": "Busigrow",
+   "role": "Full Stack Development Intern (INTERN)",
+   "location": "WFH",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797519712 | INTERN Rs3,001-5,001/mo 3mo PPO fit3 | My Applications \"Applied on 18 Dec\" status Applied | COUNTED INTERN (Main 02:17) never re-apply"
+  },
+  {
+   "company": "Siemens Healthineers",
+   "role": "AI Engineer",
+   "location": "Bengaluru",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 171226501856 official P-101771 | FT pay ND apply-anyway 0-3yr fit4 | \"Application Received / Thank you for your application\" resume v3 | COUNTED (Main 02:17) never re-apply"
+  },
+  {
+   "company": "Neoquant Solutions",
+   "role": "AI Engineer",
+   "location": "Mumbai",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 171226032254 | FT pay ND apply-anyway 0-3yr fit3 | \"You have successfully applied to AI Engineer ... applied on 18 Dec, 2026\" honest 0yr agent-framework answers | COUNTED (Main 02:17) never re-apply"
+  },
+  {
+   "company": "10decoders",
+   "role": "Junior AI Engineer (Fresher)",
+   "location": "Madurai",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 141226504665 Keka 149848 | FT pay ND 2025/2026 grads fit3 | \"Application Submitted!\" resume v3, salary fields forced 0/0 (JD no figure) | COUNTED (Main 02:17) never re-apply"
+  },
+  {
+   "company": "Optum India",
+   "role": "AI or ML Engineer",
+   "location": "Hyderabad On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4503739409 via Taleo req 2400150 | FT pay ND apply-anyway no years stated Python/React | \"You have completed the process and your job submission was received\" resume v3 Google sign-in | COUNTED (LinkedIn 01:52, 23:52 carry) never re-apply"
+  },
+  {
+   "company": "Open Theory Labs",
+   "role": "Shadow Engineer - Founding Team (AI)",
+   "location": "Gurugram Hybrid",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502477081 Easy Apply | FT pay ND 0-2yr freshers welcome | \"Your application was sent to Open Theory Labs!\" resume v3 | COUNTED (LinkedIn 01:52) never re-apply"
+  },
+  {
+   "company": "Antarix",
+   "role": "Rust Platform Junior Engineer",
+   "location": "Thiruvananthapuram On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502460664 Easy Apply | pay ND recent-graduate eligible Rust 0yr truthful | \"Your application was sent to Antarix!\" resume v3 | COUNTED (LinkedIn 01:52) never re-apply"
+  },
+  {
+   "company": "Kavlorix",
+   "role": "Android App Developer",
+   "location": "Madurai",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk c775afb8e392e7be Easy Apply | FT Rs12,000-55,000/mo | \"Your application has been submitted!\" stored resume v3, Gmail confirmation 04:07 IST | COUNTED (Indeed 03:53, CHATGPT-APP lead verified live) never re-apply"
+  },
+  {
+   "company": "Worknique Technologies",
+   "role": "Mobile Application Developer",
+   "location": "Hyderabad On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502479109 Easy Apply | FT pay ND apply-anyway | \"Your application was sent to Worknique Technologies\" Gmail 04:01 IST, Applied list verified 05:52 cycle Applied 892 | COUNTED (LinkedIn 03:52 lane, ledgered 05:52) never re-apply"
+  },
+  {
+   "company": "Netcomm IT Solutions Pvt. Ltd.",
+   "role": "Java Microservices Developer",
+   "location": "Bengaluru South On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4501612634 Easy Apply | FT pay ND apply-anyway | \"Your application was sent to Netcomm IT Solutions Pvt. Ltd.\" Gmail 04:02 IST, Applied verified 05:52 | COUNTED (LinkedIn 03:52 lane, ledgered 05:52) never re-apply"
+  },
+  {
+   "company": "Onified.ai",
+   "role": "AI/ML Intern (INTERN)",
+   "location": "Gurugram On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4499302992 Easy Apply | INTERN stipend/duration ND | \"Your application was sent to Onified.ai\" Gmail 04:04 IST, Applied verified 05:52 | COUNTED INTERN (LinkedIn 03:52 lane, ledgered 05:52) never re-apply"
+  },
+  {
+   "company": "Codemonk",
+   "role": "Machine Learning Intern (AI/ML) (INTERN)",
+   "location": "Bengaluru On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4492529829 Easy Apply | INTERN stipend/duration ND | \"Your application was sent to Codemonk\" Gmail 04:06 IST, Applied verified 05:52 | COUNTED INTERN (LinkedIn 03:52 lane, ledgered 05:52) never re-apply"
+  },
+  {
+   "company": "Bootcoding Pvt. Ltd.",
+   "role": "Full Stack Developer Intern (INTERN)",
+   "location": "Nagpur",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 0c32fd34f355d229 Easy Apply | INTERN Rs5,000-10,000/mo duration ND PPO mentioned fit4 | \"Your application has been submitted!\" stored resume v3, Gmail confirmation 06:06 IST | COUNTED INTERN (Indeed 05:53, INDEED-SEARCH fromage14 start30 lead) never re-apply"
+  },
+  {
+   "company": "Saturn Labs",
+   "role": "Machine Learning Researcher",
+   "location": "Bengaluru On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502041349 via Ashby 66117ebc-fc58-4eb0-a621-4d348251077b | FT 0-3yr base 25-40 units unstated + equity | \"Success - Your application has been submitted successfully!\" resume v3 | COUNTED (LinkedIn 05:52) never re-apply"
+  },
+  {
+   "company": "ExamDuo",
+   "role": "Software Developer Intern - React Native (INTERN)",
+   "location": "Remote India",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502461014 Easy Apply + Google Form forms.gle/itTaLxjGDoubsWPH8 | INTERN Rs20,000/mo 3-6mo FTO top performers | \"Application sent to ExamDuo.ai\" + form \"Your response has been recorded.\" resume v3 both | COUNTED INTERN (LinkedIn 05:52) never re-apply"
+  },
+  {
+   "company": "PwC India",
+   "role": "TOT - AI Build Associate",
+   "location": "Bengaluru East On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502032720 via jobs-ta.pwc.com req 773627WD | FT pay ND apply-anyway no mandatory years Python/React/LangChain | \"Thank you for your application and interest in a role with PwC. TOT- AI Build Associate(773627WD).\" resume v3 | COUNTED (LinkedIn 05:52) never re-apply Candidate Home access restored 18 Dec 2026; sole pending task Update Government IDs (no deadline shown); English assessment link mail awaited if selected."
+  },
+  {
+   "company": "Designosoft",
+   "role": "React Native Professional",
+   "location": "Coimbatore",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 141226505079 via designosoft.com/careers | FT pay ND apply-anyway 0-2yr fit4 | \"Your Application Has Been Sent Successfully!\" resume stored/DOB entered | COUNTED (Main 06:17) never re-apply"
+  },
+  {
+   "company": "Factech Automation Solutions",
+   "role": "Playwright Automation Testing Intern (INTERN)",
+   "location": "Remote",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797239653 | INTERN Rs5,000/mo 3mo PPO ND fit3 | My Applications \"Applied on 18 Dec\" status Applied | COUNTED INTERN (Main 06:17) never re-apply"
+  },
+  {
+   "company": "Toposel",
+   "role": "Quality Assurance Tester Intern (INTERN)",
+   "location": "Remote",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1796880567 | INTERN Rs6,000-8,000/mo 6mo PPO ND fit2 | My Applications \"Applied on 18 Dec\" status Applied | COUNTED INTERN (Main 06:17) never re-apply"
+  },
+  {
+   "company": "SciTech Patent Art Services Private Limited",
+   "role": "Junior Data Scientist",
+   "location": "Hyderabad On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502003161 Easy Apply | FT pay ND apply-anyway no mandatory years Python/ML/NLP | \"Application submitted\" / \"Application submitted now\" resume v3 Applied 893->894 | COUNTED (LinkedIn 07:52) never re-apply"
+  },
+  {
+   "company": "iMagnum Healthcare Solution",
+   "role": "Node.js Developer",
+   "location": "Chennai",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk 0300be8c455502c3 Easy Apply | FT Rs15,000-20,000/mo 1-2yr fit4 | \"Your application has been submitted!\" stored resume v3, Gmail confirmation 08:07 IST | COUNTED FT (Indeed 07:53 cycle, INDEED-SEARCH Phase1B lead) never re-apply"
+  },
+  {
+   "company": "Constelli Signals",
+   "role": "Embedded Software Intern (INTERN)",
+   "location": "Madhapur Hyderabad",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 5ec9a242459069d1 via Keka job 172282 | INTERN stipend/duration ND apply-anyway fit3 | \"Application Submitted!\" resume v3 uploaded, truthful C/C++/Python no embedded claim | COUNTED INTERN (Indeed 07:53 cycle, INDEED-SEARCH Phase1B lead) never re-apply"
+  },
+  {
+   "company": "Movate Technologies",
+   "role": "Software Engineer",
+   "location": "Bengaluru",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 181226009543 | FT Rs2.75-7.75 LPA 0yr fresher Java/OOP JD, no support wording, fit3 | \"You have successfully applied to 'Software Engineer' job\" stored resume, v3 not uploaded | COUNTED (Main 08:17) never re-apply"
+  },
+  {
+   "company": "Next Automate",
+   "role": "Software Developer Intern (INTERN)",
+   "location": "Kochi",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 1ebdcddce835c5d1 Easy Apply | INTERN Rs5,000-10,000/mo 6mo conversion opportunity fit4 | \"Your application has been submitted!\" stored resume v3 | COUNTED INTERN (Indeed 09:53, CHATGPT-APP lead verified live) never re-apply"
+  },
+  {
+   "company": "TradeWeave",
+   "role": "Software Development Engineering (Web) Intern (INTERN)",
+   "location": "WFH",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797563769 (cleared 1797534663 404, live repost) | INTERN Rs5,000-15,000/mo 3mo PPO on performance fit4 | \"Application submitted successfully!\" My Applications Applied 18 Dec status Applied, resume v3 | COUNTED INTERN (Main 10:17) never re-apply"
+  },
+  {
+   "company": "Duck Creek Technologies",
+   "role": "Associate Software Engineer (Workday REQID55234)",
+   "location": "Bengaluru",
+   "platform": "Other",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. COUNTED (Slack digest 18 Dec, Browser Task B: verified distinct from REQID55236 counted 17 Dec at duckcreek.com/careers \u2014 Full time, posted 11 Dec 2026, fresh graduates welcome, 0-2 yrs preferred; applied via Workday saved login, resume-general-fresher-v3.pdf, Gender Male, first-person fit note (prefilled RAG line rewritten out); confirmation 'Application Submitted' / 'Congratulations! Your application has been submi"
+  },
+  {
+   "company": "HCLTech",
+   "role": "Campus-Trainee (Req 165729)",
+   "location": "Bengaluru",
+   "platform": "Other",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. COUNTED (Slack digest 18 Dec, Browser Task B: verified at careers.hcltech.com \u2014 Graduate Trainee Intern, entry-level, recent graduates, no batch restriction, no fee/bond, pay undisclosed applied anyway per owner order; distinct from counted Analyst-GenAI 166721 + Functional Tester; saved login, old v2 resume replaced with resume-general-fresher-v3.pdf, Gender Male; confirmation 'Your application was submitted success"
+  },
+  {
+   "company": "Academian",
+   "role": "Trainee Software Engineer",
+   "location": "Pune On-site",
+   "platform": "Company site",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. official Keka academian.keka.com/careers/applyjob/174397 | FT pay ND apply-anyway | \"Application Submitted! Thank you for submitting your application.\" | COUNTED (Global 10:47, FRESH-WEEK posted 17 Dec) resume v3 never re-apply"
+  },
+  {
+   "company": "Interview Kickstart",
+   "role": "Intern - Software Development Engineer (Backend) (INTERN)",
+   "location": "Remote-India",
+   "platform": "Ashby",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Ashby jobs.ashbyhq.com/interview-kickstart | INTERN stipend ND duration ND conversion ND | \"Success \u2014 Your application was successfully submitted.\" | COUNTED INTERN (Global 10:47) resume v3 never re-apply; distinct from Intern-Agentic AI counted 17 Dec"
+  },
+  {
+   "company": "ABC Fitness",
+   "role": "Junior AI Engineer-2",
+   "location": "Hyderabad Hybrid",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502370041 Workday REQ-1701 | FT pay ND apply-anyway up to 2yr | \"Congratulations! Your application has been submitted.\" Candidate Home In Process, distinct from REQ-1700 counted 17Dec, resume v3 | COUNTED (LinkedIn 09:52) never re-apply"
+  },
+  {
+   "company": "Unicorn Infotech Consulting Services",
+   "role": "Dot Net Programmer - SQL",
+   "location": "Navi Mumbai",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502344800 Shine 20210009 | FT pay ND 0-3yr | \"Applied just now\" / \"Applied to Unicorn Infotech\" resume v3 | COUNTED (LinkedIn 09:52) never re-apply"
+  },
+  {
+   "company": "Blue Yonder",
+   "role": "Technical Consultant Int - Cloud Python Automation",
+   "location": "Coimbatore",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4483673519 req BYPBYXUS261885EXTERNALENUS | FT full-time company site pay ND no student requirement | \"you have successfully applied for: Technical Consultant Int - Cloud\" candidateId C26889557 resume v3 | COUNTED (LinkedIn 09:52) never re-apply"
+  },
+  {
+   "company": "21K School",
+   "role": "Software Developer Intern INTERN (Keka 96794) (INTERN)",
+   "location": "Bengaluru",
+   "platform": "Other",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. COUNTED (Slack digest 18 Dec, Browser Task A: official 21kschool.com careers \u2014 Full-Time, 0-1 yr, 3-month internship, fresher/recent graduate, React/TypeScript/Node.js/REST/MySQL/Git, stipend undisclosed applied per no-pay rule; applied via Keka with resume-general-fresher-v3.pdf, Male, current 180000/expected 500000 INR, parsed RAG tag removed; confirmation 'Success! Your application has been submitted successfully."
+  },
+  {
+   "company": "Atlas Systems",
+   "role": "Junior Software Engineer (FTE) (RP-P1, BambooHR 650)",
+   "location": "Bengaluru",
+   "platform": "Other",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. COUNTED (Slack digest 18 Dec, Browser Task A: verified direct FTE at atlassystems.com/career-atlas \u2014 India-Salaried, Entry-level, freshers to 2 yrs, Java/Python + SQL/OOP required, React/Angular/.NET/Spring preferred only; applied via BambooHR with resume-general-fresher-v3.pdf, first-person answers, Desired Pay 'As per company standards'; confirmation 'Thank You \u2014 Your application was submitted successfully') \u2713 2026"
+  },
+  {
+   "company": "Zuvomo",
+   "role": "Full Stack Developer",
+   "location": "Hauz Khas Delhi",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk 3f745f326dfa0076 Easy Apply | FT Rs30,000-60,000/mo 1yr preferred React/TypeScript/Node fit4 | \"Your application has been submitted\" stored resume v3 | COUNTED FT (Indeed 11:53, INDEED-SEARCH) never re-apply"
+  },
+  {
+   "company": "Leverage Edu",
+   "role": "Software Developer Intern (INTERN)",
+   "location": "Noida",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 8ee064e9d3c21098 Easy Apply | INTERN Rs20,000-25,000/mo duration/conversion ND recently-completed eligible fit4 | \"Your application has been submitted\" stored resume v3 | COUNTED INTERN (Indeed 11:53, INDEED-SEARCH page2) never re-apply"
+  },
+  {
+   "company": "FeatureBox AI",
+   "role": "Software Development Engineer (SDE I) (INTERN)",
+   "location": "Remote Everywhere",
+   "platform": "Wellfound",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Wellfound 5374849 | INTERN stipend ND 3mo FT conversion on performance | \"Application scheduled\" tracker Scheduled | COUNTED INTERN (Wellfound 11:53) never re-apply"
+  },
+  {
+   "company": "aiqod",
+   "role": "MEAN Stack Developer Intern (INTERN)",
+   "location": "Pune/Remote India",
+   "platform": "Wellfound",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Wellfound 5143293 | INTERN stipend ND 3-6mo PPO | \"Application scheduled\" tracker Scheduled | COUNTED INTERN (Wellfound 11:53) never re-apply"
+  },
+  {
+   "company": "Oli & Hue",
+   "role": "Design Engineer Intern (INTERN)",
+   "location": "Bengaluru HSR in-office",
+   "platform": "Wellfound",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Wellfound 5308068 | INTERN stipend ND 6mo FT chance | \"Application scheduled\" tracker Scheduled | COUNTED INTERN (Wellfound 11:53) never re-apply"
+  },
+  {
+   "company": "Zcty Inc",
+   "role": "Systems & Database Engineers (All Levels)",
+   "location": "Bengaluru On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502089193 Easy Apply | FT pay ND apply-anyway all-levels no mandatory exp | \"Application submitted now\" Applied 894->896 stored v3 selected not replaced | COUNTED (LinkedIn 11:52) never re-apply"
+  },
+  {
+   "company": "NammaGuru EdTech India Private Limited",
+   "role": "Python Back-End Developer Internship (INTERN)",
+   "location": "Salem Hybrid/Remote",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502049899 Easy Apply | INTERN stipend ND 6mo potential FT conversion | \"Application submitted now\" Python 0yr read back, stored v3 | COUNTED INTERN (LinkedIn 11:52) never re-apply"
+  },
+  {
+   "company": "riz Software Consultancy",
+   "role": "Frontend Developer",
+   "location": "Kolkata",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 171226500897 via official careers email jobs@rizsoftware.com | FT Rs2-3 LPA 0-3yr fresher-inclusive fit3 | Gmail SENT id 1a287f4c22c0fbfc resume v3 PDF + passport photo attached per site instruction | COUNTED (Main 12:17) never re-apply"
+  },
+  {
+   "company": "Expleo Group",
+   "role": "Associate Software QA Analyst",
+   "location": "Chennai Hybrid",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502092571 Oracle job 2752 | FT pay ND apply-anyway fresh graduates QA | \"Profile Under Review \u2014 Expleo 2752 Applied on 12/18/2026\" resume v3 uploaded | COUNTED (LinkedIn 13:52) never re-apply"
+  },
+  {
+   "company": "YUMO care",
+   "role": "React Native Developer (intern) (INTERN)",
+   "location": "Hyderabad On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502065568 Easy Apply | INTERN stipend/duration/conversion ND freshers/recent graduates | \"Application submitted \u2014 now / Your application was sent to YUMO care\" stored v3 | COUNTED INTERN (LinkedIn 13:52) never re-apply"
+  },
+  {
+   "company": "AKS Tech",
+   "role": "AI/ML Intern (INTERN)",
+   "location": "WFH",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797580404 | INTERN Rs25,000-30,000/mo 3mo PPO Rs6.5-7LPA | COUNTED INTERN (Main 14:17) never re-apply"
+  },
+  {
+   "company": "AKS Tech",
+   "role": "Full Stack Development Intern (INTERN)",
+   "location": "WFH",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797580307 | INTERN Rs20,000-25,000/mo 3mo PPO Rs6.5-7LPA | COUNTED INTERN (Main 14:17) never re-apply"
+  },
+  {
+   "company": "SeyonovaET",
+   "role": "Full Stack Development Intern (INTERN)",
+   "location": "Chennai",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797577302 | INTERN Rs3,000-7,000/mo 4mo PPO ND | COUNTED INTERN (Main 14:17) never re-apply"
+  },
+  {
+   "company": "Instrek Technologies",
+   "role": "UI/Front-End (Real-Time Dashboards) Intern (INTERN)",
+   "location": "Ahmedabad",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1796803958 | INTERN Rs10,000-11,000/mo 6mo PPO Rs2.5LPA | COUNTED INTERN (Main 14:17) never re-apply \u2713 2026-12-18"
+  },
+  {
+   "company": "Senwell",
+   "role": "Junior MERN Stack Developer",
+   "location": "Pune WFO",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk bbe74eafb66b6f47 Easy Apply | FT Rs15,000-30,000/mo 0-1yr MERN fit5 | \"Your application has been submitted\" stored resume v3 | COUNTED FT (Indeed 15:53, INDEED-SEARCH) never re-apply \u2713 2026-12-18"
+  },
+  {
+   "company": "AxCrypt",
+   "role": "Quality Analyst Intern (INTERN)",
+   "location": "Bengaluru WFO",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk ae5b9016f9ad0861 Easy Apply | INTERN from Rs2,000/mo 6mo conversion ND graduate-eligible fit4 | \"Your application has been submitted\" stored resume v3 | COUNTED INTERN (Indeed 15:53, FEED/Gmail-alert verified) never re-apply \u2713 2026-12-18"
+  },
+  {
+   "company": "Amlgo Labs",
+   "role": "Full Stack Developer",
+   "location": "Gurugram Hybrid",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 181226501213 official amlgolabs.com/careers/683ff424c0e090b5b03f63c1 | FT pay ND apply-anyway 0-1yr React/Next/Node/Python fit5 FRESH-WEEK | \"we have received your application\" noreply@amlgolabs.com 16:28 IST mail 1a288ce1fa677b9d resume v3 | COUNTED FT (Main 16:17) never re-apply"
+  },
+  {
+   "company": "Tribeca Creators LLP (Tribeca Developers)",
+   "role": "AI Engineer",
+   "location": "Mumbai Lower Parel",
+   "platform": "Naukri",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Naukri 181226022490 | FT Rs10-15LPA 0-2yr Python/FastAPI/LLM fit4 FRESH-WEEK | \"You have successfully applied to 'AI Engineer _ Mumbai_ Tribeca Developers'\" stored resume | COUNTED FT (Main 16:17) never re-apply"
+  },
+  {
+   "company": "NexBrix",
+   "role": "Mobile App Developer (React Native)",
+   "location": "Remote (hires in India)",
+   "platform": "Company site",
+   "dateApplied": "2026-12-18",
+   "status": "Assessment",
+   "notes": "Counted 2026-12-18. Official nexbrix.com.au/apply/job_a2f163ea2d5f436f97bf518852eac4b2 via Wellfound 5375880 | FT pay ND apply-anyway expected Rs40,000/mo stated, 0-2yr fit5 FRESH-WEEK | Assessment built same cycle: private repo github.com/KmSasikumar/nexbrix-timesheet (Expo TS timesheet, tsc clean, logic tested, 10s recording in README, JeetDas5 collaborator invite verified) | \"Application received / Status In Review\" | COUNTED FT (Glo Assessment built and submitted same cycle 18 Dec 2026; status In Review."
+  },
+  {
+   "company": "PayPal",
+   "role": "Software Engineer",
+   "location": "Bengaluru",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4503927770 Eightfold R0139513 | FT pay ND apply-anyway Bachelor OR 1yr route verified portal | \"Thank you for your application, Sasikumar! Your application has been submitted successfully.\" resume v3 | COUNTED (LinkedIn 15:52) never re-apply"
+  },
+  {
+   "company": "Light & Wonder",
+   "role": "Associate QA Engineer, Software",
+   "location": "Pune On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4503982166 Workday R323341 | FT pay ND no mandatory years portal | \"Congratulations! Your application has been submitted.\" resume v3 Binoct intern 11/2024-01/2025 Hyderabad truthful | COUNTED (LinkedIn 15:52) never re-apply"
+  },
+  {
+   "company": "Mentorque",
+   "role": "Software Engineer Intern (INTERN)",
+   "location": "Remote India",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4503948575 Easy Apply | INTERN stipend/duration/conversion ND recently-completed eligible | \"Application submitted now\" resume v3 | COUNTED INTERN (LinkedIn 15:52) never re-apply"
+  },
+  {
+   "company": "HireveinAI",
+   "role": "Full-stack Developer Intern (INTERN)",
+   "location": "Remote India",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502082464 Easy Apply | INTERN stipend/duration/conversion ND recently-completed eligible | \"Application submitted now\" resume v3 | COUNTED INTERN (LinkedIn 15:52) never re-apply"
+  },
+  {
+   "company": "Bugsmirror",
+   "role": "Mobile Application Developer Intern (INTERN)",
+   "location": "Indore On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502515033 Easy Apply | INTERN Rs8,000 fixed+Rs4,000 variable/mo 6mo PPO relocation Yes | \"Application sent now / Applied 1 minute ago\" resume v3 | COUNTED INTERN (LinkedIn 15:52) never re-apply"
+  },
+  {
+   "company": "Cigna",
+   "role": "Software Engineering Intern (INTERN)",
+   "location": "Bengaluru",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk be4b6b5cdd5c597f company site job 26014915 candidateId CA6858710 | INTERN stipend/duration ND graduate-eligible fit4 | \"You have successfully applied for the Software Engineering Intern (26014915)\" resume v3 uploaded | COUNTED INTERN (Indeed 17:53, INDEED-SEARCH) never re-apply"
+  },
+  {
+   "company": "Jetex Consulting",
+   "role": "Software Engineer Intern (INTERN)",
+   "location": "Gurugram",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 8e46ba478c769430 Easy Apply | INTERN Rs10,000-20,000/mo 6mo fit4 | \"Your application has been submitted\" stored resume v3, JD shows Applied | COUNTED INTERN (Indeed 17:53, CHATGPT-INDEED-APP) never re-apply"
+  },
+  {
+   "company": "Vinfro IT Solutions",
+   "role": "Manual Software Tester",
+   "location": "Wakad Pune",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk 65ef192a7792ecb2 Easy Apply | FT Rs360,000-450,000/yr 0-1yr freshers welcome fit4 | \"Your application has been submitted\" resume v3, JD shows Applied | COUNTED FT (Indeed 17:53, CHATGPT-INDEED-APP) never re-apply"
+  },
+  {
+   "company": "Screl Info",
+   "role": "Software Testing Engineer",
+   "location": "Malappuram",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk 961f14e5b403b2ad Easy Apply | FT Rs15,000-25,000/mo 0-2yr freshers welcome fit4 | \"Your application has been submitted\" resume v3 | COUNTED FT (Indeed 17:53, CHATGPT-INDEED-APP) never re-apply"
+  },
+  {
+   "company": "Solution Cone",
+   "role": "Flutter/React/Next.js Developer Fresher",
+   "location": "Palghar",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk d625194a0fa57f46 Easy Apply | FT/Intern/Fresher Rs5,000-15,000/mo 0-1yr fit4 | \"Your application has been submitted\" resume v3 | COUNTED FT (Indeed 17:53, CHATGPT-INDEED-APP) never re-apply"
+  },
+  {
+   "company": "Teemers Global",
+   "role": "Full Stack Developer Intern (INTERN)",
+   "location": "Ambala",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk e7c3ea2d7a66aae8 Easy Apply | INTERN Rs5,000+/mo recent graduates conversion ND fit4 | \"Your application has been submitted\" resume v3 | COUNTED INTERN (Indeed 17:53, CHATGPT-INDEED-APP) never re-apply"
+  },
+  {
+   "company": "Nokia",
+   "role": "Applied R&D Engineer SW (Software Engineer, R&D)",
+   "location": "Bengaluru Hybrid",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502504668 Oracle req 42764 | FT pay ND apply-anyway up to 2yr Java/Spring/React/Python quality pick | \"Thank you for your application / Your application has been successfully submitted\" resume v3, Oracle email-code via Gmail connector protected entry | COUNTED FT (LinkedIn 17:52) never re-apply"
+  },
+  {
+   "company": "GE Vernova",
+   "role": "Engineer - Platform NPI",
+   "location": "Hyderabad Hybrid",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4495303191 Workday R5059887 | FT pay ND apply-anyway 0-2yr Python/Linux/Git quality pick | \"You have successfully submitted your application for Engineer - Platform NPI\" Candidate Home In Process 18Dec resume v3 | COUNTED FT (LinkedIn 17:52) never re-apply"
+  },
+  {
+   "company": "Prudent Corporate Advisory",
+   "role": "Dotnet Developer",
+   "location": "Ahmedabad On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4492295117 Easy Apply | FT Rs600K/yr JD 0-3yr, Angular/SQL/.NET years truthfully 0 | \"Application submitted \u2014 Now / Your application was sent to Prudent Corporate Advisory Services Ltd.\" resume v3 | COUNTED FT (LinkedIn 17:52) never re-apply"
+  },
+  {
+   "company": "Groxifi",
+   "role": "Junior Software Engineer",
+   "location": "Indore",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502933536 Easy Apply | FT pay undisclosed 0-1 basic exp JD | \"Application submitted now\" resume v3 stored | COUNTED (LinkedIn 19:52) never re-apply"
+  },
+  {
+   "company": "Maven Tech Services",
+   "role": "ASP.NET Developer",
+   "location": "Pune",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502536235 Easy Apply | FT pay undisclosed no years JD, ASP.NET exp answered 0 truthful | \"Your application was sent to Maven Tech Services Pvt. Ltd!\" resume v3 | COUNTED (LinkedIn 19:52) never re-apply"
+  },
+  {
+   "company": "Inanovai Technologies",
+   "role": "Python Developer - Intern (INTERN)",
+   "location": "Mangaluru",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502516838 official HR-OPN-2026-0002 | INTERN stipend/duration undisclosed PPO top performers, graduate-eligible | \"Application submitted successfully\" resume v3 uploaded | COUNTED INTERN (LinkedIn 19:52) never re-apply"
+  },
+  {
+   "company": "ExamDuo.ai",
+   "role": "Software Developer Intern - Django Backend (INTERN)",
+   "location": "India Remote",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4503943554 Easy Apply + Google Form role-specific Backend | INTERN Rs20,000/mo 3-6mo FTE top performers | \"Your application was sent to ExamDuo.ai!\" + form \"Your response has been recorded.\" resume v3 both | COUNTED INTERN (LinkedIn 19:52) never re-apply"
+  },
+  {
+   "company": "SalesDuo",
+   "role": "Full Stack Developer Intern (INTERN)",
+   "location": "Remote",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 3d441fae069a6121 Easy Apply | INTERN 3mo pay ND apply-anyway conversion ND React/Node/Python/SQL/MongoDB/GenAI fit5 | \"Your application has been submitted\" stored resume v3 | COUNTED INTERN (Indeed 19:53, CHATGPT-INDEED-APP lead verified live) never re-apply"
+  },
+  {
+   "company": "App Knit",
+   "role": "QA Intern (INTERN)",
+   "location": "Mohali",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk e5837ee35104e9fe Easy Apply | INTERN Rs7,500-12,500/mo 3-6mo conversion CTC Rs2-3.6LPA fresher recent-graduates fit3 | \"Your application has been submitted\" stored resume v3, 4 screener Qs first-person | COUNTED INTERN (Indeed 19:53, CHATGPT-INDEED-APP lead verified live) never re-apply"
+  },
+  {
+   "company": "OBLYTECH INDIA",
+   "role": "Software Development Intern (INTERN)",
+   "location": "Remote WFH",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797600656 | INTERN Rs10,000/mo 6mo conversion ND fit3 | My Applications top row \"Software Development Internship / OBLYTECH INDIA PRIVATE LIMITED / Applied on 18 Dec' 26 / Applied\" stored resume v3 | COUNTED INTERN (MAIN 20:17) never re-apply"
+  },
+  {
+   "company": "Avanade",
+   "role": "AI/ML Engineer Generative AI",
+   "location": "Bengaluru",
+   "platform": "foundit",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. foundit 70335777 Quick Apply | FT pay ND apply-anyway fresher JD, no LangChain/LangGraph claim | \"You have successfully applied to AI/ML Engineer Generative AI at Avanade\" / \"Applied just now\" 18 Dec 2026 | COUNTED (Hirist+foundit 21:56 cycle Phase2)"
+  },
+  {
+   "company": "BlueOrbit Tech Innovations",
+   "role": "Software Developer",
+   "location": "Bengaluru On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502394237 Easy Apply | FT pay undisclosed no years JD, exp answered 0 | \"Application submitted now\" resume v3, Gmail 22:06 IST | COUNTED (LinkedIn 21:52) never re-apply"
+  },
+  {
+   "company": "Criclive.in",
+   "role": "Laravel Developer",
+   "location": "Patna Hybrid",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502546232 Easy Apply | FT pay undisclosed no years JD, distinct from counted AI Developer Nov | \"Your application was sent to Criclive.in!\" resume v3, Gmail 22:06 IST | COUNTED (LinkedIn 21:52) never re-apply"
+  },
+  {
+   "company": "SIAL Technology Partners",
+   "role": "Full Stack .NET Angular Developer (AI Tools)",
+   "location": "Pune Remote",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502955366 Easy Apply | FT pay undisclosed no years JD | \"Your application was sent to SIAL Technology Partners!\" resume v3, Gmail 22:07 IST | COUNTED (LinkedIn 21:52) never re-apply"
+  },
+  {
+   "company": "FruitBowl Digital",
+   "role": "Shopify Developer Intern (INTERN)",
+   "location": "Mumbai On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. LinkedIn 4502938332 Easy Apply | INTERN Rs12,000-15,000/mo duration/conversion undisclosed graduate-eligible | \"Your application was sent to FruitBowl Digital!\" resume v3, Gmail 22:08 IST | COUNTED INTERN (LinkedIn 21:52) never re-apply"
+  },
+  {
+   "company": "The Brand Chimp",
+   "role": "Flutter Developer (0-1 Year)",
+   "location": "Hyderabad On-site",
+   "platform": "LinkedIn",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. LinkedIn 4502089323 Easy Apply | FT Rs10,000/mo first 6m then Rs15,000/mo, 18-month agreement flagged, Flutter exp answered 0 | \"Application submitted now\" resume v3, Gmail 22:09 IST | COUNTED (LinkedIn 21:52) never re-apply"
+  },
+  {
+   "company": "HCLTech",
+   "role": "Platform Engineer I",
+   "location": "Chennai",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18. Indeed vjk 1d7385a0ab0b49b8 company site careers.hcltech.com job 208299 SAP SuccessFactors | FT pay ND apply-anyway graduate/early-career Python/LLM platform fit4 | \"Success \u2014 Your application for Platform Engineer I has been submitted.\" resume v3 on file Gender=Male | COUNTED FT (Indeed 21:53, INDEED-SEARCH) never re-apply \u2713 2026-12-18"
+  },
+  {
+   "company": "AOW Information Technology",
+   "role": "Full Stack Developer Internship (INTERN)",
+   "location": "Richmond Town Bengaluru",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk b1d2eb678d939e3a SmartApply | INTERN Rs9,000-13,000/mo 6mo conversion ND fresher/graduate fit4 | \"Your application has been submitted / We sent your application to AOW Information Technology\" stored resume v3 | COUNTED INTERN (Indeed 21:53, CHATGPT-INDEED-APP verified live; 1Dec intern-class SO superseded) never re-apply \u2713 2026-12-18"
+  },
+  {
+   "company": "Render Infotech Pvt. Ltd.",
+   "role": "React JS Developer Intern (INTERN)",
+   "location": "Kalyan Nagar Bengaluru",
+   "platform": "Indeed",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Indeed vjk 8f1e9c96671f716a company site mailto hr@renderinfotech.com | INTERN stipend ND 6mo PPO outstanding performers fees Rs0 CS graduates fit3 | Gmail \"Message sent\" to hr@renderinfotech.com subject Application for React JS Developer Intern resume v3 attached first-person | COUNTED INTERN (Indeed 21:53, INDEED-SEARCH; distinct from counted Web Developer Intern ea3d0d41f24f89a2) never re-apply \u2713 2026-12-18"
+  },
+  {
+   "company": "TechnoCipher IT Solutions",
+   "role": "Java Development Intern (INTERN)",
+   "location": "Pune On-site",
+   "platform": "Internshala",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Internshala 1797597385 | INTERN Rs5,000-10,000/mo 3mo conversion ND graduate-eligible fit3 | My Applications \"Java Development \u2014 TechnoCipher IT Solutions \u2014 Applied on 18 Dec 2026\" resume v3 present stored untouched | COUNTED INTERN (MAIN 22:17) never re-apply"
+  },
+  {
+   "company": "Auroscale",
+   "role": "Full Stack Engineer Intern (INTERN)",
+   "location": "Delhi/Remote everywhere",
+   "platform": "Wellfound",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Wellfound 4688521 | INTERN Rs1-1.5L period ND stipend competitive duration/conversion ND fresh graduates welcome fit5 FRESH-WEEK | \"Your application to Auroscale will be sent in a few minutes.\" tracker Scheduled, stored resume untouched | COUNTED INTERN (Global 22:47) never re-apply"
+  },
+  {
+   "company": "Swift",
+   "role": "Intern Backend Developer (Java/MongoDB/K8s/Google Cloud) (INTERN)",
+   "location": "Bengaluru in-office",
+   "platform": "Wellfound",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted INTERN 2026-12-18. Wellfound 5375915 | INTERN Rs3-4.8L header duration/conversion ND JD 6mo-1yr gate, truthful 0yr FT + Binoct/ZIDIO internships stated, no K8s/GCP claimed fit3 FRESH-WEEK | \"Your application to Swift will be sent in a few minutes.\" tracker Scheduled, stored resume untouched | COUNTED INTERN (Global 22:47) never re-apply"
+  },
+  {
+   "company": "Vitol",
+   "role": "Early Careers 2027 - Technology",
+   "location": "London, UK",
+   "platform": "SmartRecruiters",
+   "dateApplied": "2026-12-18",
+   "status": "Applied",
+   "notes": "Counted 2026-12-18 (unledgered-reconciled). Submitted successfully via SmartRecruiters with resume v3; confirmation mail 16:16 IST 18 Dec 2026. Full-time London role, closing 3 Jan 2027; later assessments in London."
   }
  ],
  "assessments": [
@@ -16687,8 +17524,8 @@
    "title": "Prewise Digital next-round interview (AI Full Stack Intern)",
    "type": "Interview",
    "deadline": "2026-12-18T14:05",
-   "done": false,
-   "notes": "Assignment cleared; next-round interview booked Fri 18 Dec 2026 2:05-2:30 PM IST on Microsoft Teams (join link in mail, recorded 16 Dec 2026). Owner-only."
+   "done": true,
+   "notes": "Assignment cleared; next-round interview booked Fri 18 Dec 2026 2:05-2:30 PM IST on Microsoft Teams (join link in mail, recorded 16 Dec 2026). Owner-only. Interview HELD 18 Dec 2026 2:05 PM IST: live demo persistence failed, another demo round asked; terms 3 months unpaid, no conversion guarantee. Fixed same day (Neon+Render, persistence verified); follow-up send/drop decision owner's."
   },
   {
    "company": "COSGrid Systems Pvt Ltd",
@@ -16736,7 +17573,7 @@
    "type": "Interview",
    "deadline": "2026-12-18T16:00",
    "done": false,
-   "notes": "Technical interview scheduled Fri 18 Dec 2026 4:00 PM IST; availability confirmed by reply (recorded 17 Dec 2026). Owner-only."
+   "notes": "Technical interview scheduled Fri 18 Dec 2026 4:00 PM IST; availability confirmed by reply (recorded 17 Dec 2026). Owner-only. 18 Dec 2026: HR never sent join link despite chases 12:38 + 15:44 IST; reschedule mail sent on owner instruction, reply awaited. Not held, not marked done."
   },
   {
    "company": "Regami Solutions",
@@ -16744,7 +17581,7 @@
    "type": "Assessment",
    "deadline": "2026-12-18T19:50",
    "done": false,
-   "notes": "RSAT proctored camera/mic assessment, 42 MCQ in 60 min, invite 17 Dec 2026 19:50 IST, expires ~19:50 IST 18 Dec 2026. Owner-only, not started."
+   "notes": "RSAT proctored camera/mic assessment, 42 MCQ in 60 min, invite 17 Dec 2026 19:50 IST, expires ~19:50 IST 18 Dec 2026. Owner-only, not started. Expiry ~19:50 IST 18 Dec 2026 passed with no verified outcome on record; left open per rule (deadline passing is not an outcome)."
   },
   {
    "company": "WhatBytes",
@@ -16752,7 +17589,7 @@
    "type": "Assessment",
    "deadline": "2026-12-19T23:59",
    "done": true,
-   "notes": "Assignment deadline 19 Dec 2026 EOD (date-only, 23:59 convention). Built, verified and submitted reply-all 17 Dec 2026 with zip, screenshots and resume v3."
+   "notes": "Assignment deadline 19 Dec 2026 EOD (date-only, 23:59 convention). Built, verified and submitted reply-all 17 Dec 2026 with zip, screenshots and resume v3. Resent reply-all ~00:2x IST 18 Dec 2026 without zip after archive-block bounce."
   },
   {
    "company": "TypeInPic",
@@ -16760,7 +17597,7 @@
    "type": "Assessment",
    "deadline": "2026-12-21T23:59",
    "done": false,
-   "notes": "Application accepted 17 Dec 2026; 6-task pre-selection assessment due 21 Dec 2026 (date-only, 23:59 convention). Independent-work policy: owner completes personally."
+   "notes": "Application accepted 17 Dec 2026; 6-task pre-selection assessment due 21 Dec 2026 (date-only, 23:59 convention). Independent-work policy: owner completes personally. Deadline conflict noted 18 Dec 2026: Wellfound inbox described submit within 72h (~20 Dec 04:10 IST) vs 21 Dec on record; verify exact deadline."
   },
   {
    "company": "Wyrd Media Labs",
@@ -16769,6 +17606,30 @@
    "deadline": "2026-12-20T23:59",
    "done": true,
    "notes": "Shortlisted 17 Dec 2026; assignment deadline 20 Dec 2026 11:59 PM IST, submission confirmed 12:11 IST 17 Dec 2026; outcome in 4-5 business days."
+  },
+  {
+   "company": "Find Me",
+   "title": "Find Me CEO interview with Shabaan Hossain (Full Stack Developer)",
+   "type": "Interview",
+   "deadline": "2026-12-23T23:00",
+   "done": false,
+   "notes": "Shortlisted by CEO Shabaan Hossain 18 Dec 2026; 30-min Microsoft Teams interview booked Wed 23 Dec 2026 11:00 PM IST. Owner-only."
+  },
+  {
+   "company": "Wyrd Media Labs",
+   "title": "Wyrd Media Labs Part 2 assignment (Frontend Developer Intern)",
+   "type": "Assessment",
+   "deadline": "",
+   "done": false,
+   "notes": "Part 2 sent 18 Dec 2026: build one app from scratch holding five tools (Projects, Clients, Finance, Hiring, Sales). No deadline stated in record."
+  },
+  {
+   "company": "ID8NXT",
+   "title": "ID8NXT Full-Stack Engineer take-home",
+   "type": "Assessment",
+   "deadline": "",
+   "done": false,
+   "notes": "Take-home on hiring.id8devhub.com; duplicate/last-note reminder 18 Dec 2026 19:30 IST; no deadline stated; pending, needs owner local machine/own-work attestation."
   }
  ],
  "referrals": [
@@ -21432,9 +22293,9 @@
    "name": "Aaditya Prakash",
    "company": "Richpanel",
    "role": "Full Stack Intern",
-   "stage": "Invited",
-   "dateLastContact": "2026-12-16",
-   "notes": "INVITED 2026-12-16 (referrals 04:28 cycle, plain connect; Senior Software Engineer; on acceptance \u2192 Template B) (register row 707)."
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-16 (referrals 04:28 cycle, plain connect; Senior Software Engineer; on acceptance \u2192 Template B) (register row 707). ACCEPTED 2026-12-18; Template B sent 12:34 IST."
   },
   {
    "name": "Vaibhav Goel",
@@ -21536,9 +22397,9 @@
    "name": "Neha Shantaram Dhangar",
    "company": "College KakshA",
    "role": "",
-   "stage": "Invited",
-   "dateLastContact": "2026-12-17",
-   "notes": "INVITED 2026-12-17 (referrals 22:28 cycle, plain connect; Data Analyst; on acceptance \u2192 Template B) (register row 720)."
+   "stage": "Closed",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-17 (referrals 22:28 cycle, plain connect; Data Analyst; on acceptance \u2192 Template B) (register row 720). ACCEPTED 2026-12-18, Template B sent 12:35 IST; REPLIED 13:05 IST: no open positions suitable right now. Register CLOSED."
   },
   {
    "name": "Hemalatha Manoharan",
@@ -21560,9 +22421,9 @@
    "name": "Nitin Gogia",
    "company": "ClearTrail Technologies",
    "role": "",
-   "stage": "Invited",
-   "dateLastContact": "2026-12-17",
-   "notes": "INVITED 2026-12-17 (referrals 22:28 cycle, plain connect; Manager TA; on acceptance \u2192 Template A) (register row 723)."
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-17 (referrals 22:28 cycle, plain connect; Manager TA; on acceptance \u2192 Template A) (register row 723). ACCEPTED 2026-12-18; Template B sent 12:35 IST."
   },
   {
    "name": "Tani Roy",
@@ -21600,25 +22461,25 @@
    "name": "INDUJA A",
    "company": "Predigle",
    "role": "",
-   "stage": "Invited",
-   "dateLastContact": "2026-12-17",
-   "notes": "INVITED 2026-12-17 (referrals 22:28 cycle, plain connect; HR/TA Executive; on acceptance \u2192 Template A) (register row 728)."
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-17 (referrals 22:28 cycle, plain connect; HR/TA Executive; on acceptance \u2192 Template A) (register row 728). ACCEPTED 2026-12-18; follow-up sent 16:34 IST."
   },
   {
    "name": "Hema Dasari",
    "company": "Satyukt Analytics",
    "role": "",
    "stage": "Accepted",
-   "dateLastContact": "2026-12-17",
-   "notes": "ACCEPTED 2026-12-17 (referrals 22:28 cycle; Template B OWED \u2014 pass message cap) (register row 729)."
+   "dateLastContact": "2026-12-18",
+   "notes": "ACCEPTED 2026-12-17 (referrals 22:28 cycle; Template B OWED \u2014 pass message cap) (register row 729). Template B sent 2026-12-18 12:32 IST (accepted 17 Dec)."
   },
   {
    "name": "kirti Shree Omer",
    "company": "Galgotias GCET",
    "role": "Software Engineer",
-   "stage": "Accepted",
-   "dateLastContact": "2026-12-17",
-   "notes": "INVITED 2026-12-12 (register row 662). ACCEPTED; Template A sent 2026-12-17 22:28 cycle."
+   "stage": "Closed",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-12 (register row 662). ACCEPTED; Template A sent 2026-12-17 22:28 cycle. REPLIED 2026-12-18 10:10 IST: not the right person; answered 10:27 IST asking to point to right person. Register CLOSED."
   },
   {
    "name": "Varun K Nair",
@@ -21635,6 +22496,62 @@
    "stage": "Accepted",
    "dateLastContact": "2026-12-17",
    "notes": "INVITED 2026-12-05 (register row 518). Template A sent 2026-12-17 22:28 cycle (owed cleared)."
+  },
+  {
+   "name": "Komal Khatik Patil",
+   "company": "Senwell",
+   "role": "",
+   "stage": "Invited",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-18 (referrals 16:28 cycle, plain connect; on acceptance \u2192 Template A) (register row 730)."
+  },
+  {
+   "name": "Sreejaya S S",
+   "company": "AxCrypt",
+   "role": "",
+   "stage": "Invited",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-18 (referrals 16:28 cycle, plain connect; on acceptance \u2192 Template A) (register row 731)."
+  },
+  {
+   "name": "Vineet Sharma",
+   "company": "Instrek",
+   "role": "",
+   "stage": "Invited",
+   "dateLastContact": "2026-12-18",
+   "notes": "INVITED 2026-12-18 (referrals 16:28 cycle, plain connect; on acceptance \u2192 Template A) (register row 732)."
+  },
+  {
+   "name": "Swapnil Amin",
+   "company": "Open Theory Labs",
+   "role": "",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "ACCEPTED 2026-12-18 \u2014 Template B sent 22:37 IST (referrals 22:28 cycle) (register row 733)."
+  },
+  {
+   "name": "Prakash Jayaramaraju",
+   "company": "iMagnum Healthcare Solution",
+   "role": "",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "ACCEPTED 2026-12-18 \u2014 Template B sent 22:39 IST (referrals 22:28 cycle) (register row 734)."
+  },
+  {
+   "name": "Charles Rapaka",
+   "company": "Optum India",
+   "role": "",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "ACCEPTED 2026-12-18 \u2014 Template A sent 22:42 IST (referrals 22:28 cycle) (register row 735)."
+  },
+  {
+   "name": "Adarsh Rai",
+   "company": "Bootcoding Pvt. Ltd.",
+   "role": "",
+   "stage": "Accepted",
+   "dateLastContact": "2026-12-18",
+   "notes": "ACCEPTED 2026-12-18 \u2014 follow-up OWED next pass (message cap 10/10) (register row 736)."
   }
  ]
 }
